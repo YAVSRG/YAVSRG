@@ -13,7 +13,7 @@ module Version =
 
         f.Substring(i, j - i).Substring("<AssemblyVersion>".Length)
 
-    let create_publish_commit () : unit =
+    let version_change () : unit =
 
         let changelog = Path.Combine(FULL_CHANGELOG_PATH)
         let logtxt = File.ReadAllText(changelog)
@@ -45,8 +45,5 @@ module Version =
         File.WriteAllText(file, f)
 
         current_version <- v
-        Site.generate_index v
-
-        Shell.Exec("git", sprintf "commit -a -m \"🏷️ release: Version %s\"" v) |> ignore
 
     let version () = current_version
