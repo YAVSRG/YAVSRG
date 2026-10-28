@@ -15,9 +15,7 @@ module Site =
             | Span(body, _) -> spans body
             | ListBlock(_kind, items, _) ->
                 let content =
-                    items
-                    |> List.map(fun ps -> sprintf "<li>%s</li>" (paragraphs ps))
-                    |> String.concat ""
+                    items |> List.map(fun ps -> sprintf "<li>%s</li>" (paragraphs ps)) |> String.concat ""
 
                 sprintf "<ul>%s</ul>" content
             | HorizontalRule(_char, _) -> "<hr/>"
@@ -72,8 +70,8 @@ module Site =
             CounterpartPath: string
             IsDeveloper: bool
         }
-        member this.Label =
-            if this.IsDeveloper then "Developer Wiki" else "User Wiki"
+
+        member this.Label = if this.IsDeveloper then "Developer Wiki" else "User Wiki"
 
     let private parse_wiki_file (path: string) =
         let text = File.ReadAllText(path).Replace("\r", "")
@@ -106,20 +104,24 @@ module Site =
             let current = if page.Filename = active_page then " aria-current=\"page\"" else ""
             sprintf "<a class=\"wiki-sidebar-link\" href=\"%s\"%s>%s</a>" (page.Filename + ".html") current page.Title
 
-        let index =
-            pages
-            |> Array.find(fun p -> p.Filename = "index")
-        
-        let links =
-            pages
-            |> Array.filter(fun p -> p.Filename <> "index")
-            |> Array.map page_link
-            |> String.concat "\n"
+        let index = pages |> Array.find(fun p -> p.Filename = "index")
 
-        sprintf "<a class=\"wiki-sidebar-link wiki-home-link\" href=\"index.html\"%s>%s</a>%s" (if active_page = "index" then " aria-current=\"page\"" else "") index.Title links
+        let links =
+            pages |> Array.filter(fun p -> p.Filename <> "index") |> Array.map page_link |> String.concat "\n"
+
+        sprintf
+            "<a class=\"wiki-sidebar-link wiki-home-link\" href=\"index.html\"%s>%s</a>%s"
+            (if active_page = "index" then " aria-current=\"page\"" else "")
+            index.Title
+            links
 
     let private rewrite_markdown_links (html: string) =
-        Regex.Replace(html, "(?<prefix>href=\"[^\"]+)\\.md(?<suffix>(?:#[^\"]*)?\")", "${prefix}.html${suffix}", RegexOptions.IgnoreCase)
+        Regex.Replace(
+            html,
+            "(?<prefix>href=\"[^\"]+)\\.md(?<suffix>(?:#[^\"]*)?\")",
+            "${prefix}.html${suffix}",
+            RegexOptions.IgnoreCase
+        )
 
     let private generate_wiki (wiki: Wiki) =
         let source_files =
@@ -129,19 +131,20 @@ module Site =
             |> Array.ofSeq
 
         let pages =
-            source_files
-            |> Array.filter(fun p -> p.Filename <> "index")
-            |> Array.sortBy(_.Title)
+            source_files |> Array.filter(fun p -> p.Filename <> "index") |> Array.sortBy(_.Title)
 
         let index_page = source_files |> Array.find(fun p -> p.Filename = "index")
         let all_pages = Array.append [| index_page |] pages
         let output_directory = Path.Combine(SITE_PATH, "files", wiki.OutputPath)
         Directory.CreateDirectory(output_directory) |> ignore
-        let wiki_template = File.ReadAllText(Path.Combine(SITE_PATH, "templates", "wiki_template.html"))
+
+        let wiki_template =
+            File.ReadAllText(Path.Combine(SITE_PATH, "templates", "wiki_template.html"))
 
         for page in all_pages do
             let edit_link =
-                if page.SourcePath = "" then ""
+                if page.SourcePath = "" then
+                    ""
                 else
                     let relative = Path.GetRelativePath(YAVSRG_PATH, page.SourcePath).Replace('\\', '/')
                     sprintf "https://github.com/YAVSRG/YAVSRG/edit/main/%s" relative
@@ -160,22 +163,23 @@ module Site =
             File.WriteAllText(Path.Combine(output_directory, page.Filename + ".html"), page_html)
 
     let private generate_index (version: string) : unit =
-        let release_date = File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
-        let template = File.ReadAllText(Path.Combine(SITE_PATH, "templates", "index_template.html"))
+        let release_date =
+            File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
+
+        let template =
+            File.ReadAllText(Path.Combine(SITE_PATH, "templates", "index_template.html"))
 
         File.WriteAllText(
             Path.Combine(SITE_PATH, "files", "index.html"),
             template.Replace("{{latest_release}}", version).Replace("{{latest_release_date}}", release_date)
         )
-        
-    let private generate_tos_pp() : unit =
-        let template = File.ReadAllText(Path.Combine(SITE_PATH, "templates", "page_template.html"))
+
+    let private generate_tos_pp () : unit =
+        let template =
+            File.ReadAllText(Path.Combine(SITE_PATH, "templates", "page_template.html"))
 
         let build_page (file: string) (title: string) (content: string) =
-            File.WriteAllText(
-                file,
-                template.Replace("{{title}}", title).Replace("{{content}}", content)
-            )
+            File.WriteAllText(file, template.Replace("{{title}}", title).Replace("{{content}}", content))
 
         Markdown.Parse(File.ReadAllText(Path.Combine(SITE_PATH, "templates", "terms_of_service.md")))
         |> MarkdownToHtml.render_document
@@ -184,11 +188,11 @@ module Site =
         Markdown.Parse(File.ReadAllText(Path.Combine(SITE_PATH, "templates", "privacy_policy.md")))
         |> MarkdownToHtml.render_document
         |> build_page (Path.Combine(SITE_PATH, "files", "privacy_policy.html")) "Privacy Policy"
-    
-    let private generate_changelog() : unit =
+
+    let private generate_changelog () : unit =
         let changelog_template =
             File.ReadAllText(Path.Combine(SITE_PATH, "templates", "changelog_template.html"))
-            
+
         let re = Regex("(?=\s[0-9]\.[0-9]+\.[0-9]+.*\s*\=\=\=\=)")
 
         let content =
@@ -200,33 +204,39 @@ module Site =
             |> Array.map MarkdownToHtml.render_document
             |> Array.map(sprintf "<div class=\"frame text-2xl container flex flex-col mx-auto p-4\">%s</div>")
             |> String.concat ""
-            
+
         File.WriteAllText(
             Path.Combine(SITE_PATH, "files", "interlude", "changelog.html"),
             changelog_template.Replace("{{title}}", "Changelog").Replace("{{content}}", content)
         )
-        
-    let private copy_site_assets() : unit =
+
+    let private copy_site_assets () : unit =
         let src = Path.Combine(SITE_PATH, "templates")
         let dest = Path.Combine(SITE_PATH, "files")
-        
+
         Directory.GetFiles(src)
-        |> Seq.filter (fun path -> let name = Path.GetFileName(path) in not(name.EndsWith("_template.html")) && not(name.EndsWith(".md")))
-        |> Seq.iter (fun path -> File.Copy(path, path.Replace(src, dest), true))
+        |> Seq.filter(fun path ->
+            let name = Path.GetFileName(path) in not(name.EndsWith("_template.html")) && not(name.EndsWith(".md"))
+        )
+        |> Seq.iter(fun path -> File.Copy(path, path.Replace(src, dest), true))
 
     let generate_site () : unit =
-        generate_wiki {
-            SourcePath = WIKI_FILES_PATH
-            OutputPath = Path.Combine("interlude", "wiki")
-            CounterpartPath = "../developers/index.html"
-            IsDeveloper = false
-        }
-        generate_wiki {
-            SourcePath = DEVELOPER_WIKI_FILES_PATH
-            OutputPath = Path.Combine("interlude", "developers")
-            CounterpartPath = "../wiki/index.html"
-            IsDeveloper = true
-        }
+        generate_wiki
+            {
+                SourcePath = WIKI_FILES_PATH
+                OutputPath = Path.Combine("interlude", "wiki")
+                CounterpartPath = "../developers/index.html"
+                IsDeveloper = false
+            }
+
+        generate_wiki
+            {
+                SourcePath = DEVELOPER_WIKI_FILES_PATH
+                OutputPath = Path.Combine("interlude", "developers")
+                CounterpartPath = "../wiki/index.html"
+                IsDeveloper = true
+            }
+
         generate_tos_pp()
         generate_changelog()
         generate_index(Version.version())
