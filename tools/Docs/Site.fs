@@ -105,12 +105,12 @@ module Site =
         }
 
     let private generate_index (version: string) : unit =
-        let today = System.DateTime.UtcNow.ToString("dd-MM-yyyy") // todo: store and access release date?
+        let release_date = File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
         let template = File.ReadAllText(Path.Combine(SITE_PATH, "templates", "index_template.html"))
 
         File.WriteAllText(
             Path.Combine(SITE_PATH, "files", "index.html"),
-            template.Replace("{{latest_release}}", version).Replace("{{latest_release_date}}", today)
+            template.Replace("{{latest_release}}", version).Replace("{{latest_release_date}}", release_date)
         )
         
     let private generate_wiki() =
