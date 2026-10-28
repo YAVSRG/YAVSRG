@@ -189,6 +189,7 @@ a:hover {
 }
 /* Shared documentation layout */
 .wiki-page {
+    background-color: var(--cyan-shadow);
     min-height: 100vh;
     color: #fff;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -209,6 +210,20 @@ a:hover {
     top: 0;
     z-index: 20;
 }
+.header-favicon { height: 2.5rem; margin-left: 2.5rem; margin-right: 1.5rem; }
+.header-icon-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    margin-right: 2.5rem;
+    column-gap: 1.5rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+.header-icon-discord { height: 1.5rem; }
+.header-icon-github { height: 2rem; }
 .wiki-brand, .wiki-top-links, .wiki-github { display: flex; align-items: center; }
 .wiki-brand { gap: 10px; color: white; font-weight: 750; font-size: 1.1rem; white-space: nowrap; }
 .wiki-brand img { width: 34px; height: 34px; }
