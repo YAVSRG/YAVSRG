@@ -1,5 +1,5 @@
 ---
-title: Developer Wiki
+title: Welcome
 ---
 
 # Welcome to the Interlude Developer Wiki!

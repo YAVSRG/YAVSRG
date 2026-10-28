@@ -124,14 +124,14 @@ module Site =
     let private generate_wiki (wiki: Wiki) =
         let source_files =
             Directory.EnumerateFiles(wiki.SourcePath)
-            |> Seq.filter(fun f -> f.EndsWith(".md", System.StringComparison.OrdinalIgnoreCase))
+            |> Seq.filter(_.EndsWith(".md", System.StringComparison.OrdinalIgnoreCase))
             |> Seq.map parse_wiki_file
             |> Array.ofSeq
 
         let pages =
             source_files
             |> Array.filter(fun p -> p.Filename <> "index")
-            |> Array.sortBy(fun p -> p.Title)
+            |> Array.sortBy(_.Title)
 
         let index_page = source_files |> Array.find(fun p -> p.Filename = "index")
         let all_pages = Array.append [| index_page |] pages

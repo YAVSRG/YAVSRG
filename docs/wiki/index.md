@@ -1,5 +1,5 @@
 ---
-title: Interlude Wiki
+title: Welcome
 ---
 
 # Welcome to the Interlude Wiki!
