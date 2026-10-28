@@ -10,19 +10,19 @@ module Site =
 
         let rec private paragraph (p: MarkdownParagraph) =
             match p with
-            | Heading(size, body, _) -> sprintf "<h%i class=\"text-3xl\">%s</h%i>" size (spans body) size
-            | Paragraph(body, _) -> sprintf "<p class=\"leading-8 mb-4\">%s</p>" (spans body)
+            | Heading(size, body, _) -> sprintf "<h%i>%s</h%i>" size (spans body) size
+            | Paragraph(body, _) -> sprintf "<p>%s</p>" (spans body)
             | Span(body, _) -> spans body
             | ListBlock(_kind, items, _) ->
                 let content =
                     items
-                    |> List.map(fun ps -> sprintf "<li class=\"ml-8 list-disc\">%s</li>" (paragraphs ps))
+                    |> List.map(fun ps -> sprintf "<li>%s</li>" (paragraphs ps))
                     |> String.concat ""
 
                 sprintf "<ul>%s</ul>" content
             | HorizontalRule(_char, _) -> "<hr/>"
-            | CodeBlock(code, _, _, _language, _, _) -> sprintf "<code>%s</code>" code
-            | QuotedBlock(ps, _) -> sprintf "<blockquote>%s<blockquote>" (paragraphs ps)
+            | CodeBlock(code, _, _, _language, _, _) -> sprintf "<pre><code>%s</code></pre>" code
+            | QuotedBlock(ps, _) -> sprintf "<blockquote>%s</blockquote>" (paragraphs ps)
             | YamlFrontmatter _
             | TableBlock _
             | OutputBlock _
@@ -42,9 +42,9 @@ module Site =
             | InlineCode(code, _) -> sprintf "<code>%s</code>" code
             | Strong(body, _) -> sprintf "<strong>%s</strong>" (spans body)
             | Emphasis(body, _) -> sprintf "<em>%s</em>" (spans body)
-            | DirectLink(body, link, _title, _) -> sprintf "<a class=\"underline\" href=\"%s\">%s</a>" link (spans body)
+            | DirectLink(body, link, _title, _) -> sprintf "<a href=\"%s\">%s</a>" link (spans body)
             | DirectImage(_body, link, title, _) ->
-                sprintf "<img class=\"feature\" src=\"%s\" alt=\"%s\" />" link (Option.defaultValue "" title)
+                sprintf "<img src=\"%s\" alt=\"%s\" />" link (Option.defaultValue "" title)
             | IndirectImage(_body, _link, _key, _) -> ""
             | IndirectLink(_body, _original, _key, _) -> ""
             | AnchorLink(_link, _) -> ""
@@ -60,10 +60,20 @@ module Site =
     type private WikiPage =
         {
             Title: string
-            Folder: string
             Html: string
             Filename: string
+            SourcePath: string
         }
+
+    type private Wiki =
+        {
+            SourcePath: string
+            OutputPath: string
+            CounterpartPath: string
+            IsDeveloper: bool
+        }
+        member this.Label =
+            if this.IsDeveloper then "Developer Wiki" else "User Wiki"
 
     let private parse_wiki_file (path: string) =
         let text = File.ReadAllText(path).Replace("\r", "")
@@ -73,36 +83,81 @@ module Site =
             failwithf "Problem with format of wiki file: %s" path
 
         let header_info =
-            try
-                let header =
-                    split.[1].Split("\n")
-                    |> Array.map(fun line ->
-                        let parts = line.Split(":", System.StringSplitOptions.TrimEntries) in (parts.[0], parts.[1])
-                    )
-                    |> Map.ofSeq
+            split.[1].Split("\n")
+            |> Array.map(fun line ->
+                let parts = line.Split(":", System.StringSplitOptions.TrimEntries) in (parts.[0], parts.[1])
+            )
+            |> Map.ofSeq
 
-                if not(header.ContainsKey("title")) then
-                    failwith "Page is missing 'title'"
+        if not(header_info.ContainsKey("title")) then
+            failwithf "Page at '%s' is missing 'title'" path
 
-                if not(header.ContainsKey("folder")) then
-                    failwith "Page is missing 'folder'"
-
-                header
-            with err ->
-                failwithf "Problem parsing header of file: %s (%O)" path err
-
-        let html =
-            split.[2].Split("::::", System.StringSplitOptions.TrimEntries)
-            |> Array.map(Markdown.Parse >> MarkdownToHtml.render_document)
-            |> Array.map(sprintf "<div class=\"frame text-2xl container flex flex-col mx-auto p-4\">%s</div>")
-            |> String.concat ""
+        let html = split.[2] |> Markdown.Parse |> MarkdownToHtml.render_document
 
         {
             Title = header_info.["title"]
-            Folder = header_info.["folder"]
             Html = html
             Filename = Path.GetFileNameWithoutExtension(path)
+            SourcePath = path
         }
+
+    let private render_sidebar (pages: WikiPage array) (active_page: string) =
+        let page_link (page: WikiPage) =
+            let current = if page.Filename = active_page then " aria-current=\"page\"" else ""
+            sprintf "<a class=\"wiki-sidebar-link\" href=\"%s\"%s>%s</a>" (page.Filename + ".html") current page.Title
+
+        let index =
+            pages
+            |> Array.find(fun p -> p.Filename = "index")
+        
+        let links =
+            pages
+            |> Array.filter(fun p -> p.Filename <> "index")
+            |> Array.map page_link
+            |> String.concat "\n"
+
+        sprintf "<a class=\"wiki-sidebar-link wiki-home-link\" href=\"index.html\"%s>%s</a>%s" (if active_page = "index" then " aria-current=\"page\"" else "") index.Title links
+
+    let private rewrite_markdown_links (html: string) =
+        Regex.Replace(html, "(?<prefix>href=\"[^\"]+)\\.md(?<suffix>(?:#[^\"]*)?\")", "${prefix}.html${suffix}", RegexOptions.IgnoreCase)
+
+    let private generate_wiki (wiki: Wiki) =
+        let source_files =
+            Directory.EnumerateFiles(wiki.SourcePath)
+            |> Seq.filter(fun f -> f.EndsWith(".md", System.StringComparison.OrdinalIgnoreCase))
+            |> Seq.map parse_wiki_file
+            |> Array.ofSeq
+
+        let pages =
+            source_files
+            |> Array.filter(fun p -> p.Filename <> "index")
+            |> Array.sortBy(fun p -> p.Title)
+
+        let index_page = source_files |> Array.find(fun p -> p.Filename = "index")
+        let all_pages = Array.append [| index_page |] pages
+        let output_directory = Path.Combine(SITE_PATH, "files", wiki.OutputPath)
+        Directory.CreateDirectory(output_directory) |> ignore
+        let wiki_template = File.ReadAllText(Path.Combine(SITE_PATH, "templates", "wiki_template.html"))
+
+        for page in all_pages do
+            let edit_link =
+                if page.SourcePath = "" then ""
+                else
+                    let relative = Path.GetRelativePath(YAVSRG_PATH, page.SourcePath).Replace('\\', '/')
+                    sprintf "https://github.com/YAVSRG/YAVSRG/edit/main/%s" relative
+
+            let page_html =
+                wiki_template
+                    .Replace("{{title}}", sprintf "%s - %s" page.Title wiki.Label)
+                    .Replace("{{wiki_label}}", wiki.Label)
+                    .Replace("{{content}}", rewrite_markdown_links page.Html)
+                    .Replace("{{sidebar}}", render_sidebar all_pages page.Filename)
+                    .Replace("{{edit_link}}", edit_link)
+                    .Replace("{{edit_visibility}}", (if edit_link = "" then " hidden" else ""))
+                    .Replace("{{counterpart_label}}", (if wiki.IsDeveloper then "User Wiki" else "Developer Wiki"))
+                    .Replace("{{counterpart_path}}", wiki.CounterpartPath)
+
+            File.WriteAllText(Path.Combine(output_directory, page.Filename + ".html"), page_html)
 
     let private generate_index (version: string) : unit =
         let release_date = File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
@@ -111,59 +166,6 @@ module Site =
         File.WriteAllText(
             Path.Combine(SITE_PATH, "files", "index.html"),
             template.Replace("{{latest_release}}", version).Replace("{{latest_release_date}}", release_date)
-        )
-        
-    let private generate_wiki() =
-
-        let wiki_section (folder: string, pages: seq<WikiPage>) =
-            sprintf
-                "<hr/><div class=\"ml-3\"><h2>%s</h2><ul class=\"ml-8 list-disc\">%s</ul></div>"
-                folder
-                (pages
-                 |> Seq.map(fun page ->
-                     sprintf "<li class=\"\"><a href=\"%s\">%s</a></li>" (page.Filename + ".html") page.Title
-                 )
-                 |> String.concat "")
-
-        Directory.CreateDirectory(Path.Combine(SITE_PATH, "files", "interlude", "wiki")) |> ignore
-        Wiki.generate_toc()
-        
-        let wiki_pages =
-            Directory.EnumerateFiles(WIKI_FILES_PATH)
-            |> Seq.filter(fun f -> f.EndsWith(".md") && not(f.EndsWith("index.md")))
-            |> Seq.map parse_wiki_file
-            |> Array.ofSeq
-
-        let wiki_sidebar_content =
-            wiki_pages
-            |> Seq.groupBy(_.Folder)
-            |> Seq.map wiki_section
-            |> String.concat ""
-            |> sprintf
-                "<div class=\"frame text-2xl container flex flex-col mx-auto p-4\"><h1 class=\"text-3xl\">Table of contents</h1>%s</div>"
-
-        let wiki_template =
-            File.ReadAllText(Path.Combine(SITE_PATH, "templates", "wiki_template.html"))
-
-        for page in wiki_pages do
-            File.WriteAllText(
-                Path.Combine(SITE_PATH, "files", "interlude", "wiki", page.Filename + ".html"),
-                wiki_template
-                    .Replace("{{title}}", sprintf "%s - Interlude Wiki" page.Title)
-                    .Replace("{{content}}", page.Html)
-            )
-
-        let content =
-            File
-                .ReadAllText(Path.Combine(WIKI_FILES_PATH, "index.md"))
-                .Split([| "::::" |], System.StringSplitOptions.TrimEntries)
-            |> Array.map(Markdown.Parse >> MarkdownToHtml.render_document)
-            |> Array.map(sprintf "<div class=\"frame text-2xl container flex flex-col mx-auto p-4\">%s</div>")
-            |> String.concat ""
-
-        File.WriteAllText(
-            Path.Combine(SITE_PATH, "files", "interlude", "wiki", "index.html"),
-             wiki_template.Replace("{{title}}", "Interlude Wiki").Replace("{{content}}", content + wiki_sidebar_content)
         )
         
     let private generate_tos_pp() : unit =
@@ -213,7 +215,18 @@ module Site =
         |> Seq.iter (fun path -> File.Copy(path, path.Replace(src, dest), true))
 
     let generate_site () : unit =
-        generate_wiki()
+        generate_wiki {
+            SourcePath = WIKI_FILES_PATH
+            OutputPath = Path.Combine("interlude", "wiki")
+            CounterpartPath = "../developers/index.html"
+            IsDeveloper = false
+        }
+        generate_wiki {
+            SourcePath = DEVELOPER_WIKI_FILES_PATH
+            OutputPath = Path.Combine("interlude", "developers")
+            CounterpartPath = "../wiki/index.html"
+            IsDeveloper = true
+        }
         generate_tos_pp()
         generate_changelog()
         generate_index(Version.version())
