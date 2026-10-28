@@ -1,3 +1,7 @@
+---
+title: Codebase overview
+---
+
 #### Brief overview of parts of the codebase
 
 For people reading it/trying to find it
