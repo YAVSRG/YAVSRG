@@ -283,7 +283,6 @@ a:hover {
     background: var(--cyan);
     border-bottom: 5px solid var(--cyan-accent);
 }
-/* Shared documentation layout */
 .wiki-page {
     background-color: var(--cyan-shadow);
     min-height: 100vh;
@@ -373,7 +372,7 @@ a:hover {
 }
 .wiki-layout {
     max-width: 1440px;
-    margin: 0 auto;
+    margin: 0 20px;
     min-height: calc(100vh - 37px);
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);

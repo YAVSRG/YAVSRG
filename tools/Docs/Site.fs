@@ -71,7 +71,7 @@ module Site =
             IsDeveloper: bool
         }
 
-        member this.Label = if this.IsDeveloper then "Developer Wiki" else "User Wiki"
+        member this.Label = if this.IsDeveloper then "Interlude Developer Wiki" else "Interlude Wiki"
 
     let private parse_wiki_file (path: string) =
         let text = File.ReadAllText(path).Replace("\r", "")
@@ -157,7 +157,7 @@ module Site =
                     .Replace("{{sidebar}}", render_sidebar all_pages page.Filename)
                     .Replace("{{edit_link}}", edit_link)
                     .Replace("{{edit_visibility}}", (if edit_link = "" then " hidden" else ""))
-                    .Replace("{{counterpart_label}}", (if wiki.IsDeveloper then "User Wiki" else "Developer Wiki"))
+                    .Replace("{{counterpart_label}}", { wiki with IsDeveloper = not wiki.IsDeveloper }.Label)
                     .Replace("{{counterpart_path}}", wiki.CounterpartPath)
 
             File.WriteAllText(Path.Combine(output_directory, page.Filename + ".html"), page_html)
