@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="theme-color" content="#042125"/>
+        <title>Building from source - Interlude Developer Wiki</title>
+        <link href="../../tailwind@2.0.1.min.css" rel="stylesheet">
+        <link href="../../style.css" rel="stylesheet"/>
+        <link rel="icon" type="image/x-icon" href="../../favicon.png"/>
+    </head>
+    <body class="page">
+        <header class="header">
+            <div class="header-inner">
+				<nav class="top-links" aria-label="Site navigation">
+					<img class="header-favicon" src="../../favicon.png"/> <a class="header-link" href="../../index.html">Home</a> <a class="header-link" href="../changelog.html">News</a> <a class="header-link" href="../wiki/index.html">Wiki</a>
+				</nav>
+				<div class="header-icon-links">
+					<a href="../../discord.html">
+					<svg viewBox="0 0 127.14 96.36" class="header-icon-discord" xmlns="http://www.w3.org/2000/svg">
+						<path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+					</svg>
+					</a> <a href="https://github.com/YAVSRG/YAVSRG">
+					<svg viewBox="0 0 98 96" class="header-icon-github" xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="currentColor"/>
+					</svg>
+					</a>
+				</div>
+			</div>
+        </header>
+        <div class="wiki-layout">
+            <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Interlude Developer Wiki pages">
+                <div class="wiki-sidebar-heading">Interlude Developer Wiki</div>
+                <nav class="wiki-page-list"><a class="wiki-sidebar-link wiki-home-link" href="index.html">Welcome</a><a class="wiki-sidebar-link" href="BUILDING.html" aria-current="page">Building from source</a>
+<a class="wiki-sidebar-link" href="codebase_overview.html">Codebase overview</a>
+<a class="wiki-sidebar-link" href="CONTRIBUTING.html">Contributing</a></nav>
+                <div class="wiki-sidebar-switch">
+                    <span>See also</span><a href="../wiki/index.html">Interlude Wiki</a>
+                </div>
+            </aside>
+            <main class="wiki-main" id="wiki-content">
+                <div class="wiki-mobile-bar">
+                    <button class="wiki-menu-button" type="button" aria-expanded="false" aria-controls="wiki-sidebar">☰ <span>Pages</span></button> <span>Interlude Developer Wiki</span>
+                </div>
+                <article class="wiki-article">
+                    <div class="wiki-article-content"><h2>Requirements</h2><ul><li><a href="https://git-scm.com/downloads">Git</a> <strong>including Git Bash if you're on Windows (option in the installer)</strong></li><li><a href="https://dotnet.microsoft.com/en-us/download/dotnet/9.0">.NET 9 SDK</a> <strong>be sure you get the SDK, not the Runtime</strong></li></ul><p>Follow the install instructions for both of these for your platform</p><p><strong>Instructions written in code blocks are commands to be executed in a terminal:</strong></p><pre><code>echo 'example'
+</code></pre><hr/><h2>Building</h2><h3>1. Clone the repository</h3><p>First navigate somewhere you want to store the codebase, then:</p><pre><code>git clone https://github.com/YAVSRG/YAVSRG.git --recurse-submodules
+cd YAVSRG
+</code></pre><p><a href="#i-forgot---recurse-submodules-when-checking-out-now-what">FAQ: Forgot --recurse-submodules</a></p><h3>2. Install required dotnet tools</h3><pre><code>dotnet tool restore
+</code></pre><p>Successful result: <code>Restore was successful.</code></p><h3>3. Build and run the game once</h3><pre><code>./scripts/yavsrg.sh run
+</code></pre><p><a href="#permission-denied-error">FAQ: Permission denied</a></p><p><a href="#missing-dlls">FAQ: Missing binaries for your platform</a></p><p>If the game opens, you're all set! See the <a href="CONTRIBUTING.html">contributor guide</a> for the process of submitting fixes or features</p><p>After this, usual <code>dotnet run</code> and <code>dotnet build</code> commands will work correctly, and your IDE of choice should be able to build and run the game<br/>If you don't have a preferred IDE, I would recommend <a href="https://www.jetbrains.com/rider/">JetBrains Rider</a> for its good F# support</p><h3>4. <strong>(Optional)</strong> Add <code>yavsrg</code> command to your path</h3><p>If you are working in multiple worktrees at once, stick to running the script directly as that will run in the worktree it's being executed in<br/>This adds <code>yavsrg</code> globally so you can run commands quickly e.g. <code>yavsrg run</code> vs <code>./scripts/yavsrg.sh run</code>:</p><pre><code>./scripts/yavsrg.sh update_cli
+</code></pre><p>Successful result: <code>You can invoke the tool using the following command: yavsrg</code></p><p>Test it installed correctly:</p><pre><code>yavsrg help
+</code></pre><p>You should see a list of commands, rather than a not found error</p><p><a href="#dotnet-tool-yavsrg-not-found">FAQ: Command not found</a></p><h3>5. <strong>(Optional)</strong> Share data with another installation of Interlude</h3><p>In YAVSRG/interlude/src/bin/Debug/net9.0/config.json you can edit <code>WorkingDirectory</code> to whatever is convenient</p><p>I use <code>"C:/Interlude/dev"</code> on Windows</p><p>If you previously installed Interlude somewhere else, setting it to that path means both copies share data</p><h2>Common issues</h2><h3>I forgot --recurse-submodules when checking out, now what?</h3><p>This will fix them:</p><pre><code>git submodule update --init libraries/Percyqaz.Common libraries/Percyqaz.Data libraries/Percyqaz.Shell
+</code></pre><h3>Permission denied error</h3><p>If running <code>yavsrg.sh</code> gives a permission error/cannot be executed, give it execute permission</p><pre><code>chmod +x ./scripts/yavsrg.sh
+</code></pre><h3>Missing DLLs</h3><p>The <code>run</code> command ensures you have the correct libraries for your platform placed in YAVSRG/interlude/src/bin/Debug/net9.0<br/>If not, the game will let you know on launch - Look for them here <a href="https://github.com/YAVSRG/YAVSRG/tree/main/engine/lib">https://github.com/YAVSRG/YAVSRG/tree/main/engine/lib</a> (you need both the main and the fx one)</p><p>If your platform isn't there contact me in the discord or search online for it</p><h3>Dotnet tool yavsrg not found</h3><p>Try this first, it will temporarily fix it until you reopen the terminal:</p><pre><code>export PATH=$HOME/.dotnet/tools:$PATH
+</code></pre><p>If that fixed it, the path dotnet tools install in isn't added to your PATH environment variable<br/>See <a href="https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install#global-tools">https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install#global-tools</a></p><p>To permanently fix it, add the line <code>export PATH=$HOME/.dotnet/tools:$PATH</code> to your terminal config<br/>This will depend on your terminal setup and operating system</p></div>
+                    <div class="wiki-edit">
+                        <a href="https://github.com/YAVSRG/YAVSRG/edit/main/docs/developers/BUILDING.md">Edit on GitHub</a>
+                    </div>
+                </article>
+            </main>
+        </div>
+		<footer class="footer">
+			<span>© Percyqaz 2018-2026</span>
+			<div></div>
+			<a href="terms_of_service.html">Terms</a> <a href="privacy_policy.html">Privacy</a> <a href="mailto:dmca@yavsrg.net">DMCA</a>
+		</footer>
+        <script>
+      const menuButton = document.querySelector('.wiki-menu-button');
+      const sidebar = document.querySelector('.wiki-sidebar');
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        sidebar.classList.toggle('wiki-sidebar-open', !isOpen);
+      });
+        </script>
+    </body>
+</html>
