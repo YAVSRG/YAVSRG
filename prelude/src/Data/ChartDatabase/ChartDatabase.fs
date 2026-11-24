@@ -17,9 +17,14 @@ type ChartDatabase =
             FastLoaded: bool
             AssetStorage: AssetStorage
             mutable RecalculationNeeded: bool
+            ChartsAddedEvent: Event<string array>
+            ChartsRemovedEvent: Event<unit>
         }
 
     member this.Entries = this.Cache.Values
+
+    member this.OnChartsAdded = this.ChartsAddedEvent.Publish
+    member this.OnChartsRemoved = this.ChartsRemovedEvent.Publish
 
     member this.GetChart(chart_id: string) : Result<Chart, string> =
         DbCharts.get_chart chart_id this.Database
@@ -46,7 +51,7 @@ type ChartDatabase =
                 | None -> if this.FastLoaded then None else fetch_chart_meta()
             )
 
-    member this.Import(imported_charts: ImportChart seq) : string array =
+    member this.Import(imported_charts: ImportChart seq) : unit =
 
         let already_moved = Dictionary<string, string>()
 
@@ -125,28 +130,29 @@ type ChartDatabase =
                         yield accepted_meta, accepted_chart
                 }
                 |> fun charts -> DbCharts.save_batch charts this.Database
-            )
 
-        successful_hashes.ToArray()
+                if successful_hashes.Count > 0 then
+                    this.ChartsAddedEvent.Trigger(successful_hashes.ToArray())
+            )
 
     member this.Delete(chart_meta: ChartMeta) : unit =
         lock
             this.LockObject
             (fun () ->
-
                 this.Cache.Remove(chart_meta.Hash) |> ignore
                 DbCharts.delete chart_meta.Hash this.Database |> ignore
+                this.ChartsRemovedEvent.Trigger()
             )
 
     member this.Delete(chart_metas: ChartMeta seq) : unit =
         lock
             this.LockObject
             (fun () ->
-
                 for chart_meta in chart_metas do
                     this.Cache.Remove(chart_meta.Hash) |> ignore
 
                 DbCharts.delete_batch (Seq.map _.Hash chart_metas) this.Database |> ignore
+                this.ChartsRemovedEvent.Trigger()
             )
 
     member this.DeleteBackground(chart_meta: ChartMeta) : unit =
@@ -257,6 +263,8 @@ type ChartDatabase =
             FastLoaded = true
             AssetStorage = asset_storage
             RecalculationNeeded = recalculation_needed
+            ChartsAddedEvent = Event<string array>()
+            ChartsRemovedEvent = Event<unit>()
         }
 
     static member CreateFullyLoaded(database: Database) : ChartDatabase =
@@ -275,6 +283,8 @@ type ChartDatabase =
             FastLoaded = false
             AssetStorage = asset_storage
             RecalculationNeeded = false
+            ChartsAddedEvent = Event<string array>()
+            ChartsRemovedEvent = Event<unit>()
         }
 
     static member CreateLazyLoaded(database: Database) : ChartDatabase =

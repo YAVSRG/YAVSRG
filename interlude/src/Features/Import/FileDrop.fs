@@ -26,8 +26,6 @@ module FileDrop =
                 [ result.ConvertedCharts.ToString(); result.SkippedCharts.Length.ToString() ]
                 %> "notification.import_success.body"
             )
-
-            Content.TriggerChartAdded(result.FirstConvertedChart)
         | Error reason -> Notifications.Error(%"notification.import_failed", reason)
 
     let import_stepmania_noteskin (path: string) : unit =

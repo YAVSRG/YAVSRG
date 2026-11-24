@@ -16,7 +16,8 @@ type Content =
     static let mutable library: Library = Unchecked.defaultof<_>
     static let mutable stats: Stats = Unchecked.defaultof<_>
 
-    static let charts_updated_ev = Event<string option>()
+    static let charts_added_ev = Event<string>()
+    static let charts_removed_ev = Event<unit>()
 
     static member Init() : unit =
         Themes.init()
@@ -28,6 +29,12 @@ type Content =
         rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
+
+        library.Charts.OnChartsAdded.Add(fun hashes ->
+            GameThread.on_game_thread(fun () -> charts_added_ev.Trigger(hashes.[0]))
+        )
+
+        library.Charts.OnChartsRemoved.Add(fun () -> GameThread.on_game_thread(fun () -> charts_removed_ev.Trigger()))
 
     static member Deinit() : unit =
         if not(isNull(stats :> obj)) then
@@ -52,7 +59,5 @@ type Content =
     static member HUDMeta: SkinMetadata = Skins.current_hud_meta
     static member Texture(id: string) : Sprite = Sprites.get(id)
 
-    static member OnChartAdded = charts_updated_ev.Publish
-
-    static member TriggerChartAdded(hash: string option) : unit =
-        GameThread.on_game_thread(fun () -> charts_updated_ev.Trigger(hash))
+    static member OnChartsAdded = charts_added_ev.Publish
+    static member OnChartsRemoved = charts_removed_ev.Publish

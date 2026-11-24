@@ -23,7 +23,6 @@ type private EditMountPage
         setting.Value <- None
         queued_import <- -1
         mount.DeleteLinkedCharts(Content.Charts)
-        Content.TriggerChartAdded(None)
         Notifications.Result(Icons.TRASH, %"notification.mount_deleted", linked_chart_count.ToString())
         Menu.Back()
 

@@ -117,7 +117,7 @@ module LobbySelectedChart =
             last_seen_loaded_chart <- Some info
         )
 
-        Content.OnChartAdded.Add(fun _ ->
+        Content.OnChartsAdded.Add(fun _ ->
             match Network.lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then

@@ -31,16 +31,19 @@ module LevelSelect =
     let on_refresh_details = refresh_details_event.Publish
 
     do
-        Content.OnChartAdded.Add(fun hash ->
+        Content.OnChartsAdded.Add(fun imported_chart ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
 
-                match hash with
-                | Some imported_chart when not(Transitions.in_progress()) && not(Dialog.exists()) ->
+                if not(Transitions.in_progress()) && not(Dialog.exists()) then
                     match Content.Charts.GetChartMeta(imported_chart) with
                     | Some chart_meta -> SelectedChart.change(chart_meta, LibraryContext.None, true)
                     | None -> ()
-                | _ -> ()
+        )
+
+        Content.OnChartsRemoved.Add(fun () ->
+            if Screen.current_type = ScreenType.LevelSelect then
+                refresh_all()
         )
 
         CollectionActions.collection_modified.Add(fun () ->
