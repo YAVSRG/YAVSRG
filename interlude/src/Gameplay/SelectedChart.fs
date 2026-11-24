@@ -38,6 +38,8 @@ type LoadedChartInfo =
 
 module SelectedChart =
 
+    let mutable ABSTRACTION_LOAD_BACKGROUND: string option -> unit = ignore
+
     let mutable autoplay = false
 
     let _rate = Setting.rate 1.0f<rate>
@@ -156,12 +158,7 @@ module SelectedChart =
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
-                            Background.load None
-
-                            Notifications.Error(
-                                %"notification.chart_load_failed.title",
-                                %"notification.chart_load_failed.body"
-                            )
+                            ABSTRACTION_LOAD_BACKGROUND(None)
 
                             yield
                                 fun () ->
@@ -170,7 +167,7 @@ module SelectedChart =
                                     chart_change_failed.Trigger()
                         | Ok chart ->
 
-                        Background.load chart_meta.Background.Path
+                        ABSTRACTION_LOAD_BACKGROUND(chart_meta.Background.Path)
                         let save_data = Content.UserData.GetChartData(chart_meta.Hash)
 
                         yield
@@ -400,7 +397,9 @@ module SelectedChart =
         elif (%%"downrate").Pressed() then
             change_rate_by(-0.1f<rate>)
 
-    let init () =
+    let init (load_background: string option -> unit) =
+
+        ABSTRACTION_LOAD_BACKGROUND <- load_background
 
         match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
@@ -413,7 +412,7 @@ module SelectedChart =
             | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
             | None ->
                 Logging.Debug("No charts installed (or loading failed twice)")
-                Background.load None
+                ABSTRACTION_LOAD_BACKGROUND(None)
 
         on_chart_change_started.Add(fun info -> collections_on_chart_changed info.LibraryContext _rate _selected_mods)
 
@@ -426,6 +425,10 @@ module SelectedChart =
                 action()
 
             on_song_load_succeeded <- []
+        )
+
+        on_chart_change_failed.Add(fun () ->
+            Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
         )
 
         Screen.animations.Add(Animation.ActionLoop(chart_loader.Join)) // todo: tidy up
