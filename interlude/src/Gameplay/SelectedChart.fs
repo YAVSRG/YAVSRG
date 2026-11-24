@@ -131,6 +131,24 @@ module SelectedChart =
     let private chart_loader =
         { new Async.CancelQueueSeq<LoadRequest, unit -> unit>() with
             override this.Process(req: LoadRequest) : (unit -> unit) seq =
+
+                let inline handle_load_actions () =
+                    if not Song.IsLoading then
+                        for _, action in on_load_succeeded do
+                            action()
+                    else
+                        on_song_load_succeeded <-
+                            on_load_succeeded
+                            |> List.choose(
+                                function
+                                | true, action -> Some action
+                                | false, action ->
+                                    action()
+                                    None
+                            )
+
+                    on_load_succeeded <- []
+
                 match req with
                 | Load(chart_meta, play_audio, rate, mods) ->
                     seq {
@@ -198,22 +216,7 @@ module SelectedChart =
                                 PATTERNS <- Some patterns
                                 FMT_NOTECOUNTS <- Some note_counts
                                 chart_change_finished.Trigger(create_loaded_chart_info())
-
-                                if not Song.IsLoading then
-                                    for _, action in on_load_succeeded do
-                                        action()
-                                else
-                                    on_song_load_succeeded <-
-                                        on_load_succeeded
-                                        |> List.choose(
-                                            function
-                                            | true, action -> Some action
-                                            | false, action ->
-                                                action()
-                                                None
-                                        )
-
-                                on_load_succeeded <- []
+                                handle_load_actions()
                     }
                 | Update(is_interrupted_load, rate, mods) ->
                     seq {
@@ -242,21 +245,7 @@ module SelectedChart =
                                 else
                                     chart_update_finished.Trigger(create_loaded_chart_info())
 
-                                if not Song.IsLoading then
-                                    for _, action in on_load_succeeded do
-                                        action()
-                                else
-                                    on_song_load_succeeded <-
-                                        on_load_succeeded
-                                        |> List.choose(
-                                            function
-                                            | true, action -> Some action
-                                            | false, action ->
-                                                action()
-                                                None
-                                        )
-
-                                on_load_succeeded <- []
+                                handle_load_actions()
                     }
                 | Recolor ->
                     seq {
@@ -269,22 +258,7 @@ module SelectedChart =
                         yield
                             fun () ->
                                 WITH_COLORS <- Some with_colors
-
-                                if not Song.IsLoading then
-                                    for _, action in on_load_succeeded do
-                                        action()
-                                else
-                                    on_song_load_succeeded <-
-                                        on_load_succeeded
-                                        |> List.choose(
-                                            function
-                                            | true, action -> Some action
-                                            | false, action ->
-                                                action()
-                                                None
-                                        )
-
-                                on_load_succeeded <- []
+                                handle_load_actions()
                     }
 
             override this.Handle(action: unit -> unit) : unit = action()
