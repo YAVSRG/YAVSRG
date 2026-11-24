@@ -164,14 +164,14 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.DurationString
+                | Some info -> Icons.CLOCK + " " + info.ChartMetaStats.Duration
                 | None -> ""
             )
                 .Align(Alignment.CENTER)
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.BpmString
+                | Some info -> Icons.MUSIC + " " + info.ChartMetaStats.BPM
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)

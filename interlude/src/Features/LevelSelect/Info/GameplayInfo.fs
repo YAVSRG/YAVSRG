@@ -97,7 +97,20 @@ type GameplayInfo() =
             Alignment.LEFT
         )
 
-        Text.fill_b(Style.font, SelectedChart.FMT_BPM, three_icon_infos, Colors.text, Alignment.CENTER)
-        Text.fill_b(Style.font, SelectedChart.FMT_DURATION, three_icon_infos, Colors.text, Alignment.RIGHT)
+        Text.fill_b(
+            Style.font,
+            sprintf "%s %s" Icons.MUSIC SelectedChart.CACHE_DATA_STATS.BPM,
+            three_icon_infos,
+            Colors.text,
+            Alignment.CENTER
+        )
+
+        Text.fill_b(
+            Style.font,
+            sprintf "%s %s" Icons.CLOCK SelectedChart.CACHE_DATA_STATS.Duration,
+            three_icon_infos,
+            Colors.text,
+            Alignment.RIGHT
+        )
 
         base.Draw()

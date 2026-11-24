@@ -18,12 +18,44 @@ open Interlude.UI
 
 type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
 
+
+type ChartMetaFormattedStats =
+    {
+        Duration: string
+        BPM: string
+    }
+
+    static member Default = { Duration = "0:00"; BPM = "120" }
+
+    static member FromChartMeta(chart_meta: ChartMeta, rate: Rate) : ChartMetaFormattedStats =
+        let duration =
+            chart_meta.Length
+            |> fun x -> x / rate
+            |> fun x -> (x / 1000.0f / 60.0f |> int, (x / 1000f |> int) % 60)
+            |> fun (x, y) -> sprintf "%i:%02i" x y
+
+        let bpm = float32 chart_meta.BPM * float32 rate |> round |> int |> sprintf "%i"
+        { Duration = duration; BPM = bpm }
+
+type ChartFormattedStats =
+    {
+        Notes: int
+        HoldNotes: int
+        HoldPercentage: float32
+    }
+
+    static member Default = { Notes = 0; HoldNotes = 0; HoldPercentage = 0.0f }
+
+    static member FromChart(chart: Chart) : ChartFormattedStats =
+        let notes, lnotes = Chart.notecount chart
+        let pc = if lnotes = 0 then 0.0f else (100.0f * float32 lnotes / float32 notes)
+        { Notes = notes; HoldNotes = lnotes; HoldPercentage = pc }
+
 type LoadedChartInfo =
     {
         ChartMeta: ChartMeta
+        ChartMetaStats: ChartMetaFormattedStats
         LibraryContext: LibraryContext
-        DurationString: string
-        BpmString: string
 
         Chart: Chart
         SaveData: ChartSaveData
@@ -45,19 +77,6 @@ module SelectedChart =
     let _rate = Setting.rate 1.0f<rate>
     let _selected_mods = options.SelectedMods
 
-    let private format_duration (chart_meta: ChartMeta option) =
-        match chart_meta with
-        | Some chart_meta -> chart_meta.Length
-        | None -> 0.0f<ms>
-        |> fun x -> x / _rate.Value
-        |> fun x -> (x / 1000.0f / 60.0f |> int, (x / 1000f |> int) % 60)
-        |> fun (x, y) -> sprintf "%s %i:%02i" Icons.CLOCK x y
-
-    let private format_bpm (chart_meta: ChartMeta option) =
-        match chart_meta with
-        | Some chart_meta -> sprintf "%s %i" Icons.MUSIC (float32 chart_meta.BPM * float32 _rate.Value |> round |> int)
-        | None -> sprintf "%s 120" Icons.MUSIC
-
     let private format_notecounts (chart: ModdedChart) =
         let notes, lnotes = Chart.notecount chart
 
@@ -72,8 +91,10 @@ module SelectedChart =
         sprintf "%iK | %i %s | %s" chart.Keys notes %"levelselect.notes" hold_count
 
     let mutable CACHE_DATA: ChartMeta option = None
-    let mutable FMT_DURATION: string = format_duration None
-    let mutable FMT_BPM: string = format_bpm None
+
+    let mutable CACHE_DATA_STATS: ChartMetaFormattedStats =
+        ChartMetaFormattedStats.Default
+
     let mutable LIBRARY_CTX = LibraryContext.None
 
     let mutable CHART: Chart option = None
@@ -89,9 +110,8 @@ module SelectedChart =
     let private create_loaded_chart_info () : LoadedChartInfo =
         {
             ChartMeta = CACHE_DATA.Value
+            ChartMetaStats = CACHE_DATA_STATS
             LibraryContext = LIBRARY_CTX
-            DurationString = FMT_DURATION
-            BpmString = FMT_BPM
 
             Chart = CHART.Value
             SaveData = SAVE_DATA.Value
@@ -283,16 +303,14 @@ module SelectedChart =
 
         chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = LIBRARY_CTX })
 
-        FMT_DURATION <- format_duration CACHE_DATA
-        FMT_BPM <- format_bpm CACHE_DATA
+        CACHE_DATA_STATS <- ChartMetaFormattedStats.FromChartMeta(chart_meta, _rate.Value)
         on_song_load_succeeded <- []
 
         chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
 
     let private trigger_update () : unit =
         if CACHE_DATA.IsSome then
-            FMT_DURATION <- format_duration CACHE_DATA
-            FMT_BPM <- format_bpm CACHE_DATA
+            CACHE_DATA_STATS <- ChartMetaFormattedStats.FromChartMeta(CACHE_DATA.Value, _rate.Value)
 
         if CHART.IsSome then
             // todo: this can be wrong: in one instant two things call update()
