@@ -46,8 +46,8 @@ type ChartFormattedStats =
 
     static member Default = { Notes = 0; HoldNotes = 0; HoldPercentage = 0.0f }
 
-    static member FromChart(chart: Chart) : ChartFormattedStats =
-        let notes, lnotes = Chart.notecount chart
+    static member FromChart(with_mods: ModdedChart) : ChartFormattedStats =
+        let notes, lnotes = Chart.notecount with_mods
         let pc = if lnotes = 0 then 0.0f else (100.0f * float32 lnotes / float32 notes)
         { Notes = notes; HoldNotes = lnotes; HoldPercentage = pc }
 
@@ -61,7 +61,7 @@ type LoadedChartInfo =
         SaveData: ChartSaveData
 
         WithMods: ModdedChart
-        NotecountsString: string
+        ChartStats: ChartFormattedStats
         Difficulty: Difficulty
         Patterns: PatternReport
 
@@ -77,19 +77,6 @@ module SelectedChart =
     let _rate = Setting.rate 1.0f<rate>
     let _selected_mods = options.SelectedMods
 
-    let private format_notecounts (chart: ModdedChart) =
-        let notes, lnotes = Chart.notecount chart
-
-        let hold_count =
-            let pc = (100.0f * float32 lnotes / float32 notes)
-
-            let lnotes_suffix =
-                if lnotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
-
-            if pc < 0.5f then sprintf "%i %s" lnotes lnotes_suffix else sprintf "%i %s (%.0f%%)" lnotes lnotes_suffix pc
-
-        sprintf "%iK | %i %s | %s" chart.Keys notes %"levelselect.notes" hold_count
-
     let mutable CACHE_DATA: ChartMeta option = None
 
     let mutable CACHE_DATA_STATS: ChartMetaFormattedStats =
@@ -101,7 +88,7 @@ module SelectedChart =
     let mutable SAVE_DATA: ChartSaveData option = None
 
     let mutable WITH_MODS: ModdedChart option = None
-    let mutable FMT_NOTECOUNTS: string option = None
+    let mutable CHART_STATS: ChartFormattedStats = ChartFormattedStats.Default
     let mutable DIFFICULTY: Difficulty option = None
     let mutable PATTERNS: PatternReport option = None
 
@@ -117,7 +104,7 @@ module SelectedChart =
             SaveData = SAVE_DATA.Value
 
             WithMods = WITH_MODS.Value
-            NotecountsString = FMT_NOTECOUNTS.Value
+            ChartStats = CHART_STATS
             Difficulty = DIFFICULTY.Value
             Patterns = PATTERNS.Value
 
@@ -219,11 +206,8 @@ module SelectedChart =
 
                         let with_mods = ModState.apply mods chart
                         let with_colors = NoteColors.apply Content.NoteskinConfig.NoteColors with_mods
-
                         let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
                         let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
-
-                        let note_counts = format_notecounts with_mods
 
                         yield
                             fun () ->
@@ -231,7 +215,7 @@ module SelectedChart =
                                 WITH_COLORS <- Some with_colors
                                 DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
-                                FMT_NOTECOUNTS <- Some note_counts
+                                CHART_STATS <- ChartFormattedStats.FromChart(with_mods)
                                 chart_change_finished.Trigger(create_loaded_chart_info())
                                 handle_load_actions()
                     }
@@ -243,10 +227,7 @@ module SelectedChart =
 
                         let with_mods = ModState.apply mods chart
                         let with_colors = NoteColors.apply Content.NoteskinConfig.NoteColors with_mods
-
                         let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
-
-                        let note_counts = format_notecounts with_mods
                         let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
 
                         yield
@@ -255,7 +236,7 @@ module SelectedChart =
                                 WITH_COLORS <- Some with_colors
                                 DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
-                                FMT_NOTECOUNTS <- Some note_counts
+                                CHART_STATS <- ChartFormattedStats.FromChart(with_mods)
 
                                 if is_interrupted_load then
                                     chart_change_finished.Trigger(create_loaded_chart_info())
@@ -296,7 +277,6 @@ module SelectedChart =
         SAVE_DATA <- None
 
         WITH_MODS <- None
-        FMT_NOTECOUNTS <- None
         DIFFICULTY <- None
 
         WITH_COLORS <- None
@@ -318,7 +298,6 @@ module SelectedChart =
             let is_interrupted = WITH_MODS.IsNone
 
             WITH_MODS <- None
-            FMT_NOTECOUNTS <- None
             DIFFICULTY <- None
 
             WITH_COLORS <- None

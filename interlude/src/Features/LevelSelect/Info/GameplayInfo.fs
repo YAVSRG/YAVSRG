@@ -22,7 +22,18 @@ type GameplayInfo() =
 
     let refresh (info: LoadedChartInfo) =
         rating <- info.Difficulty.Overall
-        notecounts <- info.NotecountsString
+
+        notecounts <-
+            let hold_count =
+                let lnotes_suffix =
+                    if info.ChartStats.HoldNotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
+
+                if info.ChartStats.HoldPercentage < 0.5f then
+                    sprintf "%i %s" info.ChartStats.HoldNotes lnotes_suffix
+                else
+                    sprintf "%i %s (%.0f%%)" info.ChartStats.HoldNotes lnotes_suffix info.ChartStats.HoldPercentage
+
+            sprintf "%iK | %i %s | %s" info.Chart.Keys info.ChartStats.Notes %"levelselect.notes" hold_count
 
         last_played <-
             let mutable ts = info.SaveData.LastPlayed
@@ -49,7 +60,7 @@ type GameplayInfo() =
 
     override this.Init(parent: Widget) : unit =
         SelectedChart.on_chart_update_or_change_finished.Add(refresh)
-        SelectedChart.if_loaded refresh
+        SelectedChart.if_loaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))
 

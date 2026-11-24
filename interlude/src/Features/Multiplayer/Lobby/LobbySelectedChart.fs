@@ -185,7 +185,21 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(160.0f).SliceT(40.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.NotecountsString
+                | Some info ->
+                    let hold_count =
+                        let lnotes_suffix =
+                            if info.ChartStats.HoldNotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
+
+                        if info.ChartStats.HoldPercentage < 0.5f then
+                            sprintf "%i %s" info.ChartStats.HoldNotes lnotes_suffix
+                        else
+                            sprintf
+                                "%i %s (%.0f%%)"
+                                info.ChartStats.HoldNotes
+                                lnotes_suffix
+                                info.ChartStats.HoldPercentage
+
+                    sprintf "%iK | %i %s | %s" info.Chart.Keys info.ChartStats.Notes %"levelselect.notes" hold_count
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)
