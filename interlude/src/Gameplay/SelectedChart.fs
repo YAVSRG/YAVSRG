@@ -318,7 +318,7 @@ module SelectedChart =
 
         chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
 
-    let update () : unit =
+    let private trigger_update () : unit =
         if CACHE_DATA.IsSome then
             FMT_DURATION <- format_duration CACHE_DATA
             FMT_BPM <- format_bpm CACHE_DATA
@@ -382,7 +382,7 @@ module SelectedChart =
             if_loading_or_loaded(fun info ->
                 collections_on_rate_changed info.LibraryContext v
                 Song.SetRate(v)
-                update()
+                trigger_update()
             )
         )
 
@@ -392,7 +392,7 @@ module SelectedChart =
             if_loading_or_loaded(fun info ->
                 collections_on_mods_changed info.LibraryContext mods
                 Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
-                update()
+                trigger_update()
             )
         )
 
@@ -405,7 +405,7 @@ module SelectedChart =
             collections_on_rate_changed info.LibraryContext rate
             Song.SetRate(rate)
             Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
-            update()
+            trigger_update()
         )
 
     let change_rate_hotkeys (change_rate_by: Rate -> unit) =
