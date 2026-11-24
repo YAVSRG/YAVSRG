@@ -2,7 +2,6 @@ namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
-open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
@@ -12,7 +11,6 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 open Interlude.Content
 open Interlude.Options
-open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
@@ -143,12 +141,13 @@ module Gameplay =
         else
             ImprovementFlags.None, None
 
-    let delete_score (score_info: ScoreInfo) : unit =
+    let delete_score (score_info: ScoreInfo) : bool =
         if Content.UserData.DeleteScore(score_info) then
             score_deleted_ev.Trigger(score_info.TimePlayed)
-            Notifications.Result(Icons.TRASH, [ score_info.Shorthand ] %> "notification.deleted")
+            true
         else
             Logging.Debug("Couldn't find score matching timestamp to delete")
+            false
 
     let mutable watch_replay: ScoreInfo -> unit = ignore
     let mutable continue_endless_mode: unit -> bool = fun () -> false

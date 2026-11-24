@@ -52,11 +52,11 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
     override this.Title = score_info.Shorthand
 
     static member ConfirmDeleteScore(score_info: ScoreInfo, is_submenu: bool) : unit =
-
         ConfirmPage(
             [ score_info.Shorthand ] %> "misc.confirmdelete",
             fun () ->
-                Gameplay.delete_score score_info
+                if Gameplay.delete_score(score_info) then
+                    Notifications.Result(Icons.TRASH, [ score_info.Shorthand ] %> "notification.deleted")
 
                 if is_submenu then
                     Menu.Back()
