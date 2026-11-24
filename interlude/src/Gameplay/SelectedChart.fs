@@ -6,7 +6,6 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Charts
-open Prelude.Gameplay.Rulesets
 open Prelude.Mods
 open Prelude.Calculator
 open Prelude.Calculator.Patterns

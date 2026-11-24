@@ -29,8 +29,6 @@ type Credentials =
 
     static member Load() : Credentials =
         if File.Exists(Credentials.Location) then
-            File.SetAttributes(Credentials.Location, FileAttributes.Normal)
-
             Credentials.Location
             |> JSON.FromFile
             |> function
