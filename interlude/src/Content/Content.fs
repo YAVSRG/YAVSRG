@@ -13,6 +13,10 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 
 type Content =
+    static let mutable library: Library = Unchecked.defaultof<_>
+    static let mutable stats: Stats = Unchecked.defaultof<_>
+
+    static let charts_updated_ev = Event<string option>()
 
     static member Init() : unit =
         Themes.init()
@@ -22,15 +26,21 @@ type Content =
     static member LoadData() : unit =
         Tables.init()
         rulesets.Load()
-        Data.init()
+        library <- Library.Load()
+        stats <- Stats.FromUserDatabase(library.UserData)
 
-    static member Deinit() : unit = Data.deinit()
+    static member Deinit() : unit =
+        if not(isNull(stats :> obj)) then
+            stats.Save()
 
-    static member Library: Library = Data.library
-    static member UserData: UserDatabase = Data.library.UserData
-    static member Charts: ChartDatabase = Data.library.Charts
-    static member Collections: Collections = Data.library.Collections
-    static member Stats: Stats = Data.stats
+        if not(isNull(library :> obj)) then
+            library.Save()
+
+    static member Library: Library = library
+    static member UserData: UserDatabase = library.UserData
+    static member Charts: ChartDatabase = library.Charts
+    static member Collections: Collections = library.Collections
+    static member Stats: Stats = stats
 
     static member Table: Table option = Tables.current
     static member ThemeConfig: ThemeConfig = Themes.current_config
@@ -42,7 +52,7 @@ type Content =
     static member HUDMeta: SkinMetadata = Skins.current_hud_meta
     static member Texture(id: string) : Sprite = Sprites.get(id)
 
-    static member OnChartAdded = Data.charts_updated
+    static member OnChartAdded = charts_updated_ev.Publish
 
     static member TriggerChartAdded(hash: string option) : unit =
-        GameThread.on_game_thread(fun () -> Data.charts_updated_ev.Trigger(hash))
+        GameThread.on_game_thread(fun () -> charts_updated_ev.Trigger(hash))
