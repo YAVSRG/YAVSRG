@@ -5,9 +5,44 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Calculator
+open Prelude.Charts
 open Prelude.Mods
 open Interlude.UI
 open Interlude.Features.Gameplay
+
+module GameplayInfo =
+
+    let mutable notecounts = ""
+    let mutable bpm = "120"
+    let mutable duration = "0:00"
+
+    let refresh (info: LoadedChartInfo) =
+        // todo: this should be part of ChartMeta(.Patterns) so it doesn't need to calculate every time and lag spike on main thread
+        let notes, lnotes = Chart.notecount info.WithMods
+
+        let hold_count =
+            let pc = (100.0f * float32 lnotes / float32 notes)
+
+            let lnotes_suffix =
+                if lnotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
+
+            if pc < 0.5f then sprintf "%i %s" lnotes lnotes_suffix else sprintf "%i %s (%.0f%%)" lnotes lnotes_suffix pc
+
+        notecounts <- sprintf "%iK | %i %s | %s" info.WithMods.Keys notes %"levelselect.notes" hold_count
+
+        let rate = SelectedChart.rate.Value
+
+        bpm <- float32 info.ChartMeta.BPM * float32 rate |> round |> int |> sprintf "%i"
+
+        duration <-
+            info.ChartMeta.Length
+            |> fun x -> x / rate
+            |> fun x -> (x / 1000.0f / 60.0f |> int, (x / 1000f |> int) % 60)
+            |> fun (x, y) -> sprintf "%i:%02i" x y
+
+    let init () : unit =
+        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
+        SelectedChart.if_loaded(refresh)
 
 type GameplayInfo() =
     inherit Container(NodeType.None)
@@ -15,25 +50,14 @@ type GameplayInfo() =
     let never_played = %"levelselect.last_played.never"
 
     let mutable rating = 0.0f
-    let mutable notecounts = ""
     let mutable last_played = K never_played
     let mutable mod_string = "--"
     let mutable mod_status = ModStatus.Ranked
 
+    do GameplayInfo.init()
+
     let refresh (info: LoadedChartInfo) =
         rating <- info.Difficulty.Overall
-
-        notecounts <-
-            let hold_count =
-                let lnotes_suffix =
-                    if info.ChartStats.HoldNotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
-
-                if info.ChartStats.HoldPercentage < 0.5f then
-                    sprintf "%i %s" info.ChartStats.HoldNotes lnotes_suffix
-                else
-                    sprintf "%i %s (%.0f%%)" info.ChartStats.HoldNotes lnotes_suffix info.ChartStats.HoldPercentage
-
-            sprintf "%iK | %i %s | %s" info.Chart.Keys info.ChartStats.Notes %"levelselect.notes" hold_count
 
         last_played <-
             let mutable ts = info.SaveData.LastPlayed
@@ -96,7 +120,7 @@ type GameplayInfo() =
             Alignment.LEFT
         )
 
-        Text.fill_b(Style.font, notecounts, chart_info, Colors.text_subheading, Alignment.RIGHT)
+        Text.fill_b(Style.font, GameplayInfo.notecounts, chart_info, Colors.text_subheading, Alignment.RIGHT)
 
         let three_icon_infos = this.Bounds.SliceT(155.0f, 70.0f).ShrinkX(15.0f)
 
@@ -110,7 +134,7 @@ type GameplayInfo() =
 
         Text.fill_b(
             Style.font,
-            sprintf "%s %s" Icons.MUSIC SelectedChart.CACHE_DATA_STATS.BPM,
+            sprintf "%s %s" Icons.MUSIC GameplayInfo.bpm,
             three_icon_infos,
             Colors.text,
             Alignment.CENTER
@@ -118,7 +142,7 @@ type GameplayInfo() =
 
         Text.fill_b(
             Style.font,
-            sprintf "%s %s" Icons.CLOCK SelectedChart.CACHE_DATA_STATS.Duration,
+            sprintf "%s %s" Icons.CLOCK GameplayInfo.duration,
             three_icon_infos,
             Colors.text,
             Alignment.RIGHT

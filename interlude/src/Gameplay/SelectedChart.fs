@@ -18,50 +18,15 @@ open Interlude.UI
 
 type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
 
-
-type ChartMetaFormattedStats =
-    {
-        Duration: string
-        BPM: string
-    }
-
-    static member Default = { Duration = "0:00"; BPM = "120" }
-
-    static member FromChartMeta(chart_meta: ChartMeta, rate: Rate) : ChartMetaFormattedStats =
-        let duration =
-            chart_meta.Length
-            |> fun x -> x / rate
-            |> fun x -> (x / 1000.0f / 60.0f |> int, (x / 1000f |> int) % 60)
-            |> fun (x, y) -> sprintf "%i:%02i" x y
-
-        let bpm = float32 chart_meta.BPM * float32 rate |> round |> int |> sprintf "%i"
-        { Duration = duration; BPM = bpm }
-
-type ChartFormattedStats =
-    {
-        Notes: int
-        HoldNotes: int
-        HoldPercentage: float32
-    }
-
-    static member Default = { Notes = 0; HoldNotes = 0; HoldPercentage = 0.0f }
-
-    static member FromChart(with_mods: ModdedChart) : ChartFormattedStats =
-        let notes, lnotes = Chart.notecount with_mods
-        let pc = if lnotes = 0 then 0.0f else (100.0f * float32 lnotes / float32 notes)
-        { Notes = notes; HoldNotes = lnotes; HoldPercentage = pc }
-
 type LoadedChartInfo =
     {
         ChartMeta: ChartMeta
-        ChartMetaStats: ChartMetaFormattedStats
         LibraryContext: LibraryContext
 
         Chart: Chart
         SaveData: ChartSaveData
 
         WithMods: ModdedChart
-        ChartStats: ChartFormattedStats
         Difficulty: Difficulty
         Patterns: PatternReport
 
@@ -79,16 +44,12 @@ module SelectedChart =
 
     let mutable CACHE_DATA: ChartMeta option = None
 
-    let mutable CACHE_DATA_STATS: ChartMetaFormattedStats =
-        ChartMetaFormattedStats.Default
-
     let mutable LIBRARY_CTX = LibraryContext.None
 
     let mutable CHART: Chart option = None
     let mutable SAVE_DATA: ChartSaveData option = None
 
     let mutable WITH_MODS: ModdedChart option = None
-    let mutable CHART_STATS: ChartFormattedStats = ChartFormattedStats.Default
     let mutable DIFFICULTY: Difficulty option = None
     let mutable PATTERNS: PatternReport option = None
 
@@ -97,14 +58,12 @@ module SelectedChart =
     let private create_loaded_chart_info () : LoadedChartInfo =
         {
             ChartMeta = CACHE_DATA.Value
-            ChartMetaStats = CACHE_DATA_STATS
             LibraryContext = LIBRARY_CTX
 
             Chart = CHART.Value
             SaveData = SAVE_DATA.Value
 
             WithMods = WITH_MODS.Value
-            ChartStats = CHART_STATS
             Difficulty = DIFFICULTY.Value
             Patterns = PATTERNS.Value
 
@@ -215,7 +174,6 @@ module SelectedChart =
                                 WITH_COLORS <- Some with_colors
                                 DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
-                                CHART_STATS <- ChartFormattedStats.FromChart(with_mods)
                                 chart_change_finished.Trigger(create_loaded_chart_info())
                                 handle_load_actions()
                     }
@@ -236,7 +194,6 @@ module SelectedChart =
                                 WITH_COLORS <- Some with_colors
                                 DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
-                                CHART_STATS <- ChartFormattedStats.FromChart(with_mods)
 
                                 if is_interrupted_load then
                                     chart_change_finished.Trigger(create_loaded_chart_info())
@@ -283,15 +240,11 @@ module SelectedChart =
 
         chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = LIBRARY_CTX })
 
-        CACHE_DATA_STATS <- ChartMetaFormattedStats.FromChartMeta(chart_meta, _rate.Value)
         on_song_load_succeeded <- []
 
         chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
 
     let private trigger_update () : unit =
-        if CACHE_DATA.IsSome then
-            CACHE_DATA_STATS <- ChartMetaFormattedStats.FromChartMeta(CACHE_DATA.Value, _rate.Value)
-
         if CHART.IsSome then
             // todo: this can be wrong: in one instant two things call update()
             // todo: the second interrupts the first but intended effect overall is update not load

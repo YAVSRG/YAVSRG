@@ -1,5 +1,6 @@
 namespace Interlude.Features.Multiplayer
 
+open Interlude.Features.LevelSelect
 open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
@@ -164,14 +165,14 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> Icons.CLOCK + " " + info.ChartMetaStats.Duration
+                | Some _ -> Icons.CLOCK + " " + GameplayInfo.duration
                 | None -> ""
             )
                 .Align(Alignment.CENTER)
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> Icons.MUSIC + " " + info.ChartMetaStats.BPM
+                | Some _ -> Icons.MUSIC + " " + GameplayInfo.bpm
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)
@@ -185,21 +186,7 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(160.0f).SliceT(40.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info ->
-                    let hold_count =
-                        let lnotes_suffix =
-                            if info.ChartStats.HoldNotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
-
-                        if info.ChartStats.HoldPercentage < 0.5f then
-                            sprintf "%i %s" info.ChartStats.HoldNotes lnotes_suffix
-                        else
-                            sprintf
-                                "%i %s (%.0f%%)"
-                                info.ChartStats.HoldNotes
-                                lnotes_suffix
-                                info.ChartStats.HoldPercentage
-
-                    sprintf "%iK | %i %s | %s" info.Chart.Keys info.ChartStats.Notes %"levelselect.notes" hold_count
+                | Some _ -> GameplayInfo.notecounts
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)
