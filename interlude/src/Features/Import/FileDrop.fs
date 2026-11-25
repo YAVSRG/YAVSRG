@@ -83,7 +83,7 @@ module FileDrop =
 
         | _ when Path.GetExtension(path).ToLower() = ".ruleset" ->
             if rulesets.Install(path).IsSome then
-                Notifications.Result(Icons.CHECK, %"notification.install_ruleset")
+                Notifications.Result(%"notification.install_ruleset")
             else
                 Notifications.Error(%"notification.install_ruleset_failed")
 

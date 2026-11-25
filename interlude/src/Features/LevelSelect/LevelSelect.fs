@@ -133,7 +133,7 @@ module LevelSelect =
             suggestion_ctx <- Some next.NextContext
             true
         | None ->
-            Notifications.Result(Icons.ALERT_CIRCLE, %"notification.suggestion_failed", "")
+            Notifications.Error(%"notification.suggestion_failed", "")
             false
 
     let start_playlist (playlist_id: string, playlist: Playlist) : unit =

@@ -14,7 +14,7 @@ module OsuExport =
         match Exports.create_osz options chart chart_meta (get_game_folder "Exports") with
         | Ok _ ->
             open_directory(get_game_folder "Exports")
-            Notifications.Result(Icons.CHECK, %"notification.song_exported.title")
+            Notifications.Result(%"notification.song_exported.title")
         | Error err ->
             Notifications.Error(%"notification.song_export_failed.title", %"notification.song_export_failed.body")
             Logging.Error "Error exporting '%s' as osz: %O" chart_meta.Title err
@@ -40,7 +40,7 @@ module OsuExport =
         match Exports.create_osz options chart_with_mods meta_with_mods (get_game_folder "Exports") with
         | Ok _ ->
             open_directory(get_game_folder "Exports")
-            Notifications.Result(Icons.CHECK, %"notification.song_exported.title")
+            Notifications.Result(%"notification.song_exported.title")
         | Error err ->
             Notifications.Error(%"notification.song_export_failed.title", %"notification.song_export_failed.body")
             Logging.Error "Error exporting '%s' as osz: %O" chart_meta.Title err
@@ -70,7 +70,6 @@ module OsuExport =
                     Logging.Error "Error fetching chart for '%s' to export: %s" chart_meta.Hash reason
 
             Notifications.Result(
-                Icons.CHECK,
                 %"notification.bulk_exported.title",
                 [ ok.ToString(); failed.ToString() ] %> "notification.bulk_exported.body"
             )

@@ -65,4 +65,4 @@ module Mounts =
             .Queue(general_task_queue)
 
         if notify_start then
-            Notifications.System(Icons.ALERT_OCTAGON, %"notification.score_import_queued")
+            Notifications.System(%"notification.score_import_queued")

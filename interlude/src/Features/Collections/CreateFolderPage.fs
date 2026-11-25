@@ -27,8 +27,7 @@ type CreateFolderPage(on_create: string * Collection -> unit) =
                             on_create(new_name.Value, Folder folder)
                             CollectionActions.collection_modified_ev.Trigger()
                         | None ->
-                            Notifications.Result(
-                                Icons.X,
+                            Notifications.Error(
                                 %"notification.collection_create_failed.title",
                                 %"notification.collection_create_failed.body"
                             )

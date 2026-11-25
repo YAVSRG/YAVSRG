@@ -21,13 +21,10 @@ module LibraryActions =
 
         RecalculatePersonalBestsTask(Content.Library, rulesets, false)
             .Track(BackgroundTaskTracking.add %"library.recalculate_personal_bests")
-            .WithCallback(fun () ->
-                Notifications.System(Icons.ALERT_OCTAGON, %"notification.score_recalculation_complete.title")
-            )
+            .WithCallback(fun () -> Notifications.System(%"notification.score_recalculation_complete.title"))
             .Queue(general_task_queue)
 
         Notifications.System(
-            Icons.ALERT_OCTAGON,
             %"notification.score_recalculation_started.title",
             %"notification.score_recalculation_started.body"
         )
@@ -35,9 +32,7 @@ module LibraryActions =
     let recalculate_patterns () : unit =
         RecalculatePatternsTask(Content.Charts)
             .Track(BackgroundTaskTracking.add %"library.recache_patterns")
-            .WithCallback(fun () ->
-                Notifications.System(Icons.ALERT_OCTAGON, %"notification.pattern_cache_complete.title")
-            )
+            .WithCallback(fun () -> Notifications.System(%"notification.pattern_cache_complete.title"))
             .Queue(general_task_queue)
 
         Notifications.System(
@@ -49,7 +44,7 @@ module LibraryActions =
     let vacuum () : unit =
         VacuumTask(true, Content.Charts)
             .Track(BackgroundTaskTracking.add %"library.vacuum")
-            .WithCallback(fun () -> Notifications.System(Icons.ALERT_OCTAGON, %"notification.vacuum_complete.title"))
+            .WithCallback(fun () -> Notifications.System(%"notification.vacuum_complete.title"))
             .Queue(general_task_queue)
 
 type LibraryPage() =

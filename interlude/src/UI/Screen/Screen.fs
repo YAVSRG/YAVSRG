@@ -41,7 +41,6 @@ module Toolbar =
         ImageServices.save_image_jpg.Request((img, path), img.Dispose)
 
         Notifications.Result(
-            Icons.IMAGE,
             %"notification.screenshot",
             id,
             %"notification.screenshot.open_folder",

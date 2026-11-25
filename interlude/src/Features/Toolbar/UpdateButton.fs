@@ -56,19 +56,11 @@ type UpdateButton() as this =
 
         elif not Updates.update_started then
 
-            Notifications.System(
-                Icons.ALERT_OCTAGON,
-                %"notification.update_installing.title",
-                %"notification.update_installing.body"
-            )
+            Notifications.System(%"notification.update_installing.title", %"notification.update_installing.body")
 
             Updates.apply_update(
                 (fun progress -> download_progress <- progress),
                 (fun () ->
-                    Notifications.System(
-                        Icons.ALERT_OCTAGON,
-                        %"notification.update_installed.title",
-                        %"notification.update_installed.body"
-                    )
+                    Notifications.System(%"notification.update_installed.title", %"notification.update_installed.body")
                 )
             )

@@ -141,7 +141,6 @@ type PositionerContext =
             this.Recreate(element)
 
         Notifications.Result(
-            Icons.REPEAT,
             %"hud.horiontal_flip_all.success",
             [ (%%"hud_flip_horizontal_all").ToString() ] %> "hud.horizontal_flip_all.undo_hint"
         )
@@ -152,7 +151,6 @@ type PositionerContext =
             this.Recreate(element)
 
         Notifications.Result(
-            Icons.REPEAT,
             %"hud.vertical_flip_all.success",
             [ (%%"hud_flip_horizontal_all").ToString() ] %> "hud.vertical_flip_all.undo_hint"
         )

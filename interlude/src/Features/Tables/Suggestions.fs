@@ -22,13 +22,12 @@ type SuggestChartPage(table: Table, chart_id: string) =
                     { ChartId = chart_id; TableId = table.Id; Level = level },
                     function
                     | Some Tables.Suggestions.Vote.Response.Ok ->
-                        Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.send_success.title")
+                        Notifications.Result(%"notification.suggestion.send_success.title")
                     | Some Tables.Suggestions.Vote.Response.OkDetailsRequired ->
                         // todo: send backbeat addition request with suggestion
-                        Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.send_success.title")
+                        Notifications.Result(%"notification.suggestion.send_success.title")
                     | Some Tables.Suggestions.Vote.Response.Rejected ->
-                        Notifications.Result(
-                            Icons.X_CIRCLE,
+                        Notifications.Error(
                             %"notification.suggestion.rejected.title",
                             %"notification.suggestion.rejected.body"
                         )
@@ -79,7 +78,7 @@ type RejectSuggestionPage(table: Table, suggestion: Suggestion) =
             : Tables.Suggestions.Reject.Request),
             function
             | Some true ->
-                Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.rejected.title")
+                Notifications.Error(%"notification.suggestion.rejected.title")
                 Menu.Back()
                 Menu.Back()
             | _ -> Notifications.Error(%"notification.suggestion.server_error.title")
@@ -102,7 +101,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
         Tables.Suggestions.Accept.post(
             ({ TableId = table.Id; ChartId = suggestion.ChartId; Level = level }: Tables.Suggestions.Accept.Request),
             function
-            | Some true -> Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.apply_success.title")
+            | Some true -> Notifications.Result(%"notification.suggestion.apply_success.title")
             | _ -> Notifications.Error(%"notification.suggestion.server_error.title")
         )
 
