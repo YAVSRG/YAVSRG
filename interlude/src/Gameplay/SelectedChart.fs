@@ -85,12 +85,18 @@ type SelectedChart() =
             WithColors = WITH_COLORS.Value
         }
 
-    let chart_update_finished = Event<LoadedChartInfo>()
 
     let chart_change_started = Event<LoadingChartInfo>()
     let chart_change_finished = Event<LoadedChartInfo>()
-
     let chart_change_failed = Event<unit>()
+
+    let chart_update_finished = Event<LoadedChartInfo>()
+
+    let chart_update_or_change_finished =
+        let ev = Event<LoadedChartInfo>()
+        chart_update_finished.Publish.Add(ev.Trigger)
+        chart_change_finished.Publish.Add(ev.Trigger)
+        ev
 
     let chart_loader =
         { new Async.CancelQueueSeq<LoadRequest, unit -> unit>() with
@@ -336,12 +342,7 @@ type SelectedChart() =
 
     // todo: this.OnChartUpdateStarted
     member this.OnChartUpdateFinished = chart_update_finished.Publish
-
-    member this.OnChartUpdateOrChangeFinished =
-        let ev = Event<LoadedChartInfo>()
-        this.OnChartChangeFinished.Add(ev.Trigger)
-        this.OnChartUpdateFinished.Add(ev.Trigger)
-        ev.Publish
+    member this.OnChartUpdateOrChangeFinished = chart_update_or_change_finished.Publish
 
     member this.Init(background: BackgroundLoader, song: SongLoader) : unit =
 
