@@ -60,6 +60,10 @@ module LevelSelect =
             | _ -> refresh_details()
         )
 
+        SelectedChart.on_chart_change_failed.Add(fun () ->
+            Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
+        )
+
     let mutable filter: LibrarySearch = LibrarySearch.Empty
 
     let private state: EndlessModeState = EndlessModeState.create()

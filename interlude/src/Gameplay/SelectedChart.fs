@@ -2,7 +2,6 @@ namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
 open Percyqaz.Flux.Audio
-open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Charts
@@ -14,7 +13,6 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Interlude.Content
 open Interlude.Options
-open Interlude.UI
 
 type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
 
@@ -372,44 +370,4 @@ module SelectedChart =
             on_song_load_succeeded <- []
         )
 
-        on_chart_change_failed.Add(fun () ->
-            Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
-        )
-
-        Screen.animations.Add(Animation.ActionLoop(chart_loader.Join)) // todo: tidy up
-
-type FluxSongLoader() =
-    inherit SongLoader()
-
-    override this.LoadSongGameThread
-        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
-        : unit =
-        let after_load =
-            if play_audio then
-                if Screen.current_type = ScreenType.MainMenu then
-                    SongLoadAction.PlayFromBeginning
-                else
-                    SongLoadAction.PlayFromPreview
-            else
-                SongLoadAction.Wait
-
-        Song.LoadSong(
-            {
-                Path = chart_meta.Audio.Path
-                AfterLoad = after_load
-                PreviewPoint = chart_meta.PreviewTime
-                LastNote = chart.LastNote
-                LocalOffset = save_data.Offset
-            },
-            rate
-        )
-
-    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
-
-    override this.IsLoading = Song.IsLoading
-    override this.OnLoaded = Song.OnLoaded
-
-type FluxBackgroundLoader() =
-    inherit BackgroundLoader()
-
-    override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
+    let update () : unit = chart_loader.Join()

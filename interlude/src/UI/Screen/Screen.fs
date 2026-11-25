@@ -1,4 +1,4 @@
-﻿namespace Interlude.UI
+namespace Interlude.UI
 
 open System
 open System.IO
@@ -12,6 +12,7 @@ open Prelude
 open Prelude.Data.Imports
 open Interlude.Content
 open Interlude.UI
+open Interlude.Features.Gameplay
 
 module Toolbar =
 
@@ -192,6 +193,7 @@ module Screen =
 
             toolbar.Update(elapsed_ms, moved)
             animations.Update(elapsed_ms)
+            SelectedChart.update()
             logo.Update(elapsed_ms, moved)
             screen_container.Update(elapsed_ms, moved)
 
@@ -247,3 +249,43 @@ module Screen =
             screen_container.Init(this)
             perf.Init(this)
             current.OnEnter(ScreenType.SplashScreen)
+
+open Prelude.Charts
+open Prelude.Data.ChartDatabase
+open Prelude.Data.UserDatabase
+
+type FluxSongLoader() =
+    inherit SongLoader()
+
+    override this.LoadSongGameThread
+        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
+        : unit =
+        let after_load =
+            if play_audio then
+                if Screen.current_type = ScreenType.MainMenu then
+                    SongLoadAction.PlayFromBeginning
+                else
+                    SongLoadAction.PlayFromPreview
+            else
+                SongLoadAction.Wait
+
+        Song.LoadSong(
+            {
+                Path = chart_meta.Audio.Path
+                AfterLoad = after_load
+                PreviewPoint = chart_meta.PreviewTime
+                LastNote = chart.LastNote
+                LocalOffset = save_data.Offset
+            },
+            rate
+        )
+
+    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
+
+    override this.IsLoading = Song.IsLoading
+    override this.OnLoaded = Song.OnLoaded
+
+type FluxBackgroundLoader() =
+    inherit BackgroundLoader()
+
+    override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
