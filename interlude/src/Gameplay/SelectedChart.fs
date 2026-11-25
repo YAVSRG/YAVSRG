@@ -33,9 +33,54 @@ type LoadedChartInfo =
         WithColors: ColoredChart
     }
 
+[<AbstractClass>]
+type BackgroundLoader() =
+    abstract member LoadBackgroundAnyThread: path: string option -> unit
+
+[<AbstractClass>]
+type SongLoader() =
+    abstract member LoadSongGameThread:
+        play_audio: bool * chart_meta: ChartMeta * chart: Chart * save_data: ChartSaveData * rate: Rate -> unit
+
+    abstract member SetRate: Rate -> unit
+    abstract member IsLoading: bool
+    abstract member OnLoaded: IEvent<unit>
+
+type FluxSongLoader() =
+    inherit SongLoader()
+
+    override this.LoadSongGameThread
+        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
+        : unit =
+        let after_load =
+            if play_audio then
+                if Screen.current_type = ScreenType.MainMenu then
+                    SongLoadAction.PlayFromBeginning
+                else
+                    SongLoadAction.PlayFromPreview
+            else
+                SongLoadAction.Wait
+
+        Song.LoadSong(
+            {
+                Path = chart_meta.Audio.Path
+                AfterLoad = after_load
+                PreviewPoint = chart_meta.PreviewTime
+                LastNote = chart.LastNote
+                LocalOffset = save_data.Offset
+            },
+            rate
+        )
+
+    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
+
+    override this.IsLoading = Song.IsLoading
+    override this.OnLoaded = Song.OnLoaded
+
 module SelectedChart =
 
     let mutable ABSTRACTION_LOAD_BACKGROUND: string option -> unit = ignore
+    let mutable ABSTRACTION_LOAD_SONG: SongLoader = Unchecked.defaultof<_>
 
     let mutable autoplay = false
 
@@ -101,7 +146,7 @@ module SelectedChart =
             override this.Process(req: LoadRequest) : (unit -> unit) seq =
 
                 let inline handle_load_actions () =
-                    if not Song.IsLoading then
+                    if not ABSTRACTION_LOAD_SONG.IsLoading then
                         for _, action in on_load_succeeded do
                             action()
                     else
@@ -139,28 +184,8 @@ module SelectedChart =
                         yield
                             fun () ->
                                 CHART <- Some chart
-
-                                let after_load =
-                                    if play_audio then
-                                        if Screen.current_type = ScreenType.MainMenu then
-                                            SongLoadAction.PlayFromBeginning
-                                        else
-                                            SongLoadAction.PlayFromPreview
-                                    else
-                                        SongLoadAction.Wait
-
-                                Song.LoadSong(
-                                    {
-                                        Path = chart_meta.Audio.Path
-                                        AfterLoad = after_load
-                                        PreviewPoint = chart_meta.PreviewTime
-                                        LastNote = chart.LastNote
-                                        LocalOffset = save_data.Offset
-                                    },
-                                    rate
-                                )
-
                                 SAVE_DATA <- Some save_data
+                                ABSTRACTION_LOAD_SONG.LoadSongGameThread(play_audio, chart_meta, chart, save_data, rate)
                         // if chart is loaded we can safely restart from this point for different rates and mods
 
                         let with_mods = ModState.apply mods chart
@@ -302,7 +327,7 @@ module SelectedChart =
         |> Setting.trigger(fun v ->
             if_loading_or_loaded(fun info ->
                 collections_on_rate_changed info.LibraryContext v
-                Song.SetRate(v)
+                ABSTRACTION_LOAD_SONG.SetRate(v)
                 trigger_update()
             )
         )
@@ -324,7 +349,7 @@ module SelectedChart =
         if_loading_or_loaded(fun info ->
             collections_on_mods_changed info.LibraryContext mods
             collections_on_rate_changed info.LibraryContext rate
-            Song.SetRate(rate)
+            ABSTRACTION_LOAD_SONG.SetRate(rate)
             Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
             trigger_update()
         )
@@ -350,6 +375,7 @@ module SelectedChart =
     let init (load_background: string option -> unit) =
 
         ABSTRACTION_LOAD_BACKGROUND <- load_background
+        ABSTRACTION_LOAD_SONG <- FluxSongLoader()
 
         match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
@@ -370,7 +396,7 @@ module SelectedChart =
             Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
         )
 
-        Song.OnLoaded.Add(fun () ->
+        ABSTRACTION_LOAD_SONG.OnLoaded.Add(fun () ->
             for action in on_song_load_succeeded do
                 action()
 
