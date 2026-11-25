@@ -23,7 +23,7 @@ type SelectTablePage(refresh_table_view: unit -> unit) =
             Dummy()
         )
 
-        for e in Tables.List() do
+        for e in Content.Tables.List() do
             container.Add(
                 PageButton(
                     e.Info.Name,

@@ -18,6 +18,7 @@ type Content =
     static let mutable library: Library = Unchecked.defaultof<_>
     static let mutable stats: Stats = Unchecked.defaultof<_>
     static let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
+    static let tables = TablesLibrary()
 
     static let charts_added_ev = Event<string>()
     static let charts_removed_ev = Event<unit>()
@@ -28,7 +29,7 @@ type Content =
         Sounds.init()
 
     static member LoadData() : unit =
-        Tables.Init()
+        tables.Init()
         rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
@@ -52,7 +53,8 @@ type Content =
     static member Collections: Collections = library.Collections
     static member Stats: Stats = stats
 
-    static member Table: Table option = Tables.Current
+    static member Table: Table option = tables.Current
+    static member Tables = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
     static member Theme: Theme = Themes.current
     static member NoteskinConfig: NoteskinConfig = Skins.current_noteskin.Config

@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
 open Interlude.Content
-open Interlude.Web.Shared
+open Interlude.Web.Shared.Requests
 open Interlude.UI
 
 [<RequireQualifiedAccess>]
@@ -16,7 +16,7 @@ type private TableStatus =
     | Installing
     | Installed
 
-type TableCard(online_table: Requests.Tables.List.Table) as this =
+type TableCard(online_table: Tables.List.Table) as this =
     inherit
         FrameContainer(
             NodeType.Button(fun () ->
@@ -51,7 +51,7 @@ type TableCard(online_table: Requests.Tables.List.Table) as this =
             MouseListener().Button(this)
         )
 
-        existing <- Tables.ById(online_table.Id)
+        existing <- Content.Tables.ById(online_table.Id)
 
         status <-
             match existing with
@@ -71,7 +71,7 @@ type TableCard(online_table: Requests.Tables.List.Table) as this =
         | TableStatus.OutOfDate as current_status ->
             status <- TableStatus.Installing
 
-            Requests.Tables.Charts.get(
+            Tables.Charts.get(
                 online_table.Id,
                 function
                 | Some charts ->
@@ -87,8 +87,8 @@ type TableCard(online_table: Requests.Tables.List.Table) as this =
                                     |> List.ofArray
                             }
 
-                        Tables.InstallOrUpdate(table)
-                        Tables.SelectedId.Value <- Some table.Id
+                        Content.Tables.InstallOrUpdate(table)
+                        Content.Tables.SelectedId.Value <- Some table.Id
                         status <- TableStatus.Installed
                         existing <- Some table
                         TableDownloaderPage.OpenAfterInstall(table, charts)
@@ -100,7 +100,7 @@ type TableCard(online_table: Requests.Tables.List.Table) as this =
             )
         | TableStatus.Installing -> ()
         | TableStatus.Installed ->
-            Tables.SelectedId.Value <- Some existing.Value.Id
+            Content.Tables.SelectedId.Value <- Some existing.Value.Id
             TableDownloaderPage.LoadOrOpen(existing.Value)
 
 type TableBrowserPage() =
@@ -112,7 +112,7 @@ type TableBrowserPage() =
         ScrollContainer(flow, Margin = Style.PADDING).Position(Position.Shrink(PAGE_MARGIN_X, PAGE_MARGIN_Y))
 
     override this.Content() : Widget =
-        Requests.Tables.List.get(
+        Tables.List.get(
             function
             | Some tables ->
                 for table in tables.Tables do
