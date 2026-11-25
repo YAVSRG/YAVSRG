@@ -54,17 +54,19 @@ type SelectedChart() =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
+    // Layer 1: Known instantly after user's choice
     let mutable _CACHE_DATA: ChartMeta option = None
-
     let mutable _LIBRARY_CTX = LibraryContext.None
 
+    // Layer 2: Database data - Gets loaded async after layer 1 changed
     let mutable _CHART: Chart option = None
     let mutable _SAVE_DATA: ChartSaveData option = None
 
+    // Layer 3: Calculations based on the chart - Gets loaded async after layer 2, refreshes when rate and mods changed
     let mutable _WITH_MODS: ModdedChart option = None
     let mutable _DIFFICULTY: Difficulty option = None
     let mutable PATTERNS: PatternReport option = None
-
+    // Layer 3b: Can refresh individually when noteskin settings updated
     let mutable WITH_COLORS: ColoredChart option = None
 
     let rate = Setting.rate 1.0f<rate>
@@ -84,7 +86,6 @@ type SelectedChart() =
 
             WithColors = WITH_COLORS.Value
         }
-
 
     let chart_change_started = Event<LoadingChartInfo>()
     let chart_change_finished = Event<LoadedChartInfo>()
@@ -350,6 +351,7 @@ type SelectedChart() =
 
     // todo: this.OnChartUpdateStarted
     member this.OnChartUpdateFinished = chart_update_finished.Publish
+    // todo: can update and change be combined ultimately into just this event without consequence?
     member this.OnChartUpdateOrChangeFinished = chart_update_or_change_finished.Publish
 
     member this.Init(background: BackgroundLoader, song: SongLoader) : unit =
