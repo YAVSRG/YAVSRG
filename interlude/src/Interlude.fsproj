@@ -34,7 +34,7 @@
     <Compile Include="Content\Sounds.fs" />
     <Compile Include="Content\Themes.fs" />
     <Compile Include="Content\Skins.fs" />
-    <Compile Include="Content\Tables.fs" />
+    <Compile Include="Content\TablesLibrary.fs" />
     <Compile Include="Content\Content.fs" />
     <Compile Include="Content\Backbeat.fs" />
     <Compile Include="Options\Hotkeys.fs" />

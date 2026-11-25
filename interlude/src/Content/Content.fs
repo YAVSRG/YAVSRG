@@ -28,7 +28,7 @@ type Content =
         Sounds.init()
 
     static member LoadData() : unit =
-        Tables.init()
+        Tables.Init()
         rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
