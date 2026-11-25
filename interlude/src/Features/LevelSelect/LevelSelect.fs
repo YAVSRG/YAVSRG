@@ -117,7 +117,7 @@ module LevelSelect =
                             SelectedChart.Rate
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
-                    Mods = SelectedChart.selected_mods.Value
+                    Mods = SelectedChart.SelectedMods
                     RulesetProvider = rulesets.RulesetProvider()
                     Library = Content.Library
                 }
@@ -174,7 +174,7 @@ module LevelSelect =
                                 SelectedChart.Rate
                         OnlyNewCharts = false
                         Filter = filter
-                        Mods = SelectedChart.selected_mods.Value
+                        Mods = SelectedChart.SelectedMods
                         RulesetProvider = rulesets.RulesetProvider()
                         Library = Content.Library
                     }
@@ -195,7 +195,7 @@ module LevelSelect =
                 match Network.lobby with
                 | Some lobby ->
                     if Screen.change ScreenType.Lobby Transitions.Default then
-                        lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.selected_mods.Value)
+                        lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.SelectedMods)
                 | None ->
                     if SelectedChart.Autoplay then
                         Screen.change_new

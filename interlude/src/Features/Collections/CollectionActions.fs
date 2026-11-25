@@ -32,7 +32,7 @@ module CollectionActions =
         if
             match collection with
             | Folder c -> c.Add(chart_meta)
-            | Playlist p -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.selected_mods.Value)
+            | Playlist p -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.SelectedMods)
         then
             collection_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title; name ] %> "collections.added")

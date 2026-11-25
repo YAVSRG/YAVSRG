@@ -77,7 +77,7 @@ type GameplayInfo() =
 
                 t
 
-        mod_string <- ModState.format(SelectedChart.Rate, SelectedChart.selected_mods.Value)
+        mod_string <- ModState.format(SelectedChart.Rate, SelectedChart.SelectedMods)
         mod_status <- info.WithMods.Status
 
     static member HEIGHT = 230.0f

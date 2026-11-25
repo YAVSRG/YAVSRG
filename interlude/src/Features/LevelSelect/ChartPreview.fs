@@ -112,7 +112,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             elif not(Mouse.held Mouse.LEFT) then
                 Song.Resume()
         elif (%%"mirror").Pressed() && can_change_rate_mods() then
-            SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
+            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
             Style.click.Play()
         elif can_change_rate_mods() then
             Gameplay.change_rate_hotkeys(fun v ->

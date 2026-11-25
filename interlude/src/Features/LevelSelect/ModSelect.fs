@@ -19,8 +19,7 @@ type private ColumnSwapPage() =
     member this.TrySaveChanges() : unit =
         match ColumnSwap.parse columns_setting.Value with
         | Ok columns ->
-            SelectedChart.selected_mods.Value <-
-                ModState.cycle_column_swap "column_swap" columns SelectedChart.selected_mods.Value
+            SelectedChart.SetMods(ModState.cycle_column_swap "column_swap" columns SelectedChart.SelectedMods)
         | Error reason -> Notifications.Error(reason)
 
     override this.Content() : Widget =
@@ -137,28 +136,22 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                                 ModSelector(
                                     id,
                                     (fun _ ->
-                                        if SelectedChart.selected_mods.Value.ContainsKey(id) then
-                                            Some SelectedChart.selected_mods.Value.[id]
+                                        if SelectedChart.SelectedMods.ContainsKey(id) then
+                                            Some SelectedChart.SelectedMods.[id]
                                         else
                                             None
                                     ),
                                     (fun _ ->
-                                        if
-                                            id = "column_swap"
-                                            && not(SelectedChart.selected_mods.Value.ContainsKey(id))
-                                        then
+                                        if id = "column_swap" && not(SelectedChart.SelectedMods.ContainsKey(id)) then
                                             ColumnSwapPage().Show()
                                         else
-                                            Setting.app (ModState.cycle_fd id) SelectedChart.selected_mods
+                                            SelectedChart.SetMods(ModState.cycle_fd id SelectedChart.SelectedMods)
                                     ),
                                     (fun _ ->
-                                        if
-                                            id = "column_swap"
-                                            && not(SelectedChart.selected_mods.Value.ContainsKey(id))
-                                        then
+                                        if id = "column_swap" && not(SelectedChart.SelectedMods.ContainsKey(id)) then
                                             ColumnSwapPage().Show()
                                         else
-                                            Setting.app (ModState.cycle_bk id) SelectedChart.selected_mods
+                                            SelectedChart.SetMods(ModState.cycle_bk id SelectedChart.SelectedMods)
                                     )
                                 )
                     }
@@ -233,7 +226,7 @@ type private ModSelectPage(change_rate: Rate -> unit) =
             SelectedChart.Autoplay <- not SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
-            SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
+            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
             SelectedChart.Autoplay <- false
@@ -262,7 +255,7 @@ type ModSelect(change_rate: Rate -> unit) =
             SelectedChart.Autoplay <- not SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
-            SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
+            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
             SelectedChart.Autoplay <- false

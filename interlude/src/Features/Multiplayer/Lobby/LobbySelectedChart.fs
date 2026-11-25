@@ -177,7 +177,7 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some _ -> ModState.format(SelectedChart.Rate, SelectedChart.selected_mods.Value)
+                | Some _ -> ModState.format(SelectedChart.Rate, SelectedChart.SelectedMods)
                 | None -> ""
             )
                 .Align(Alignment.LEFT)

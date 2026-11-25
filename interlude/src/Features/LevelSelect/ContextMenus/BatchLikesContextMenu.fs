@@ -43,7 +43,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
                     for chart_meta, ctx in charts do
                         match ctx with
                         | LibraryContext.Playlist(_, _, data) -> p.Add(chart_meta, data.Rate.Value, data.Mods.Value)
-                        | _ -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.selected_mods.Value)
+                        | _ -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.SelectedMods)
                         |> ignore
                 | Folder f ->
                     for chart_meta, _ in charts do
