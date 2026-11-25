@@ -126,9 +126,7 @@ module LevelSelect =
         match EndlessModeState.next ctx state with
         | Some next ->
             LevelSelectHistory.append_current()
-            SelectedChart._rate.Set(next.Rate)
-            SelectedChart._selected_mods.Set(next.Mods)
-            SelectedChart.change(next.ChartMeta, next.LibraryContext, false)
+            SelectedChart.change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
             SelectedChart.when_loaded true (fun info -> play info)
             suggestion_ctx <- Some next.NextContext
             true
@@ -188,8 +186,7 @@ module LevelSelect =
                 match Suggestion.get_suggestion ctx with
                 | Some(chart_meta, rate) ->
                     LevelSelectHistory.append_current()
-                    SelectedChart._rate.Value <- rate
-                    SelectedChart.change(chart_meta, LibraryContext.None, true)
+                    SelectedChart.change(chart_meta, LibraryContext.None, true, rate)
                 | None -> true_random_chart()
             else
                 true_random_chart()

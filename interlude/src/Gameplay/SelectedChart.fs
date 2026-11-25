@@ -42,71 +42,57 @@ type SongLoader() =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
-module SelectedChart =
+type private LoadRequest =
+    | Load of ChartMeta * play_audio: bool * rate: Rate * mods: ModState
+    | Update of bool * rate: Rate * mods: ModState
+    | Recolor
+
+type SelectedChart() =
 
     let mutable ABSTRACTION_LOAD_BACKGROUND: BackgroundLoader = Unchecked.defaultof<_>
     let mutable ABSTRACTION_LOAD_SONG: SongLoader = Unchecked.defaultof<_>
-
-    let mutable autoplay = false
+    let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
+    let mutable on_song_load_succeeded: (unit -> unit) list = []
 
     let _rate = Setting.rate 1.0f<rate>
     let _selected_mods = options.SelectedMods
 
-    let mutable CACHE_DATA: ChartMeta option = None
+    let mutable _CACHE_DATA: ChartMeta option = None
 
-    let mutable LIBRARY_CTX = LibraryContext.None
+    let mutable _LIBRARY_CTX = LibraryContext.None
 
-    let mutable CHART: Chart option = None
-    let mutable SAVE_DATA: ChartSaveData option = None
+    let mutable _CHART: Chart option = None
+    let mutable _SAVE_DATA: ChartSaveData option = None
 
-    let mutable WITH_MODS: ModdedChart option = None
-    let mutable DIFFICULTY: Difficulty option = None
+    let mutable _WITH_MODS: ModdedChart option = None
+    let mutable _DIFFICULTY: Difficulty option = None
     let mutable PATTERNS: PatternReport option = None
 
     let mutable WITH_COLORS: ColoredChart option = None
 
-    let private create_loaded_chart_info () : LoadedChartInfo =
+    let create_loaded_chart_info () : LoadedChartInfo =
         {
-            ChartMeta = CACHE_DATA.Value
-            LibraryContext = LIBRARY_CTX
+            ChartMeta = _CACHE_DATA.Value
+            LibraryContext = _LIBRARY_CTX
 
-            Chart = CHART.Value
-            SaveData = SAVE_DATA.Value
+            Chart = _CHART.Value
+            SaveData = _SAVE_DATA.Value
 
-            WithMods = WITH_MODS.Value
-            Difficulty = DIFFICULTY.Value
+            WithMods = _WITH_MODS.Value
+            Difficulty = _DIFFICULTY.Value
             Patterns = PATTERNS.Value
 
             WithColors = WITH_COLORS.Value
         }
 
-    let private chart_update_finished = Event<LoadedChartInfo>()
-    let on_chart_update_finished = chart_update_finished.Publish
+    let chart_update_finished = Event<LoadedChartInfo>()
 
-    let private chart_change_started = Event<LoadingChartInfo>()
-    let on_chart_change_started = chart_change_started.Publish
+    let chart_change_started = Event<LoadingChartInfo>()
+    let chart_change_finished = Event<LoadedChartInfo>()
 
-    let private chart_change_finished = Event<LoadedChartInfo>()
-    let on_chart_change_finished = chart_change_finished.Publish
+    let chart_change_failed = Event<unit>()
 
-    let private chart_change_failed = Event<unit>()
-    let on_chart_change_failed = chart_change_failed.Publish
-
-    let on_chart_update_or_change_finished =
-        let ev = Event<LoadedChartInfo>()
-        on_chart_change_finished.Add(ev.Trigger)
-        on_chart_update_finished.Add(ev.Trigger)
-        ev.Publish
-
-    let mutable private on_load_succeeded: (bool * (unit -> unit)) list = []
-    let mutable private on_song_load_succeeded: (unit -> unit) list = []
-
-    type private LoadRequest =
-        | Load of ChartMeta * play_audio: bool * rate: Rate * mods: ModState
-        | Update of bool * rate: Rate * mods: ModState
-        | Recolor
-
-    let private chart_loader =
+    let chart_loader =
         { new Async.CancelQueueSeq<LoadRequest, unit -> unit>() with
             override this.Process(req: LoadRequest) : (unit -> unit) seq =
 
@@ -148,8 +134,8 @@ module SelectedChart =
 
                         yield
                             fun () ->
-                                CHART <- Some chart
-                                SAVE_DATA <- Some save_data
+                                _CHART <- Some chart
+                                _SAVE_DATA <- Some save_data
                                 ABSTRACTION_LOAD_SONG.LoadSongGameThread(play_audio, chart_meta, chart, save_data, rate)
                         // if chart is loaded we can safely restart from this point for different rates and mods
 
@@ -160,16 +146,16 @@ module SelectedChart =
 
                         yield
                             fun () ->
-                                WITH_MODS <- Some with_mods
+                                _WITH_MODS <- Some with_mods
                                 WITH_COLORS <- Some with_colors
-                                DIFFICULTY <- Some rating
+                                _DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
                                 chart_change_finished.Trigger(create_loaded_chart_info())
                                 handle_load_actions()
                     }
                 | Update(is_interrupted_load, rate, mods) ->
                     seq {
-                        match CHART with
+                        match _CHART with
                         | None -> ()
                         | Some chart ->
 
@@ -180,9 +166,9 @@ module SelectedChart =
 
                         yield
                             fun () ->
-                                WITH_MODS <- Some with_mods
+                                _WITH_MODS <- Some with_mods
                                 WITH_COLORS <- Some with_colors
-                                DIFFICULTY <- Some rating
+                                _DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
 
                                 if is_interrupted_load then
@@ -194,7 +180,7 @@ module SelectedChart =
                     }
                 | Recolor ->
                     seq {
-                        match WITH_MODS with
+                        match _WITH_MODS with
                         | None -> ()
                         | Some with_mods ->
 
@@ -209,74 +195,30 @@ module SelectedChart =
             override this.Handle(action: unit -> unit) : unit = action()
         }
 
-    let keymode () : Keymode =
-        match CACHE_DATA with
-        | Some chart_meta -> chart_meta.Keys |> enum
-        | None -> Keymode.``4K``
-
-    let change (chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool) : unit =
-        // todo: show a one-time warning if chart loading takes over 1 second
-        CACHE_DATA <- Some chart_meta
-        LIBRARY_CTX <- ctx
-        options.CurrentChart.Value <- chart_meta.Hash
-
-        CHART <- None
-        SAVE_DATA <- None
-
-        WITH_MODS <- None
-        DIFFICULTY <- None
-
-        WITH_COLORS <- None
-
-        chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = LIBRARY_CTX })
-
-        on_song_load_succeeded <- []
-
-        chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
-
-    let private trigger_update () : unit =
-        if CHART.IsSome then
+    let trigger_update () : unit =
+        if _CHART.IsSome then
             // todo: this can be wrong: in one instant two things call update()
             // todo: the second interrupts the first but intended effect overall is update not load
-            let is_interrupted = WITH_MODS.IsNone
+            let is_interrupted = _WITH_MODS.IsNone
 
-            WITH_MODS <- None
-            DIFFICULTY <- None
+            _WITH_MODS <- None
+            _DIFFICULTY <- None
 
             WITH_COLORS <- None
 
             chart_loader.Request(Update(is_interrupted, _rate.Value, _selected_mods.Value))
 
-    let recolor () : unit =
-        if WITH_MODS.IsSome then
-            WITH_COLORS <- None
-            chart_loader.Request(Recolor)
-
-    let if_loading_or_loaded (action: LoadingChartInfo -> unit) : unit =
-        if CACHE_DATA.IsSome then
-            action { ChartMeta = CACHE_DATA.Value; LibraryContext = LIBRARY_CTX }
-
-    let if_loaded (action: LoadedChartInfo -> unit) : unit =
-        if WITH_COLORS.IsSome then
-            action(create_loaded_chart_info())
-
-    let when_loaded (also_require_song: bool) (action: LoadedChartInfo -> unit) : unit =
-        if WITH_COLORS.IsSome then
-            action(create_loaded_chart_info())
-        else
-            on_load_succeeded <- (also_require_song, fun () -> action(create_loaded_chart_info())) :: on_load_succeeded
-
-    let private collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
+    let collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
         match library_ctx with
         | LibraryContext.Playlist(_, _, d) -> d.Rate.Value <- v
         | _ -> ()
 
-    let private collections_on_mods_changed (library_ctx: LibraryContext) (mods: ModState) : unit =
+    let collections_on_mods_changed (library_ctx: LibraryContext) (mods: ModState) : unit =
         match library_ctx with
         | LibraryContext.Playlist(_, _, d) -> d.Mods.Value <- mods
         | _ -> ()
 
-    let private collections_on_chart_changed
+    let collections_on_chart_changed
         (library_ctx: LibraryContext)
         (rate: Setting.Bounded<Rate>)
         (mods: Setting<ModState>)
@@ -287,31 +229,100 @@ module SelectedChart =
             mods.Value <- d.Mods.Value
         | _ -> ()
 
-    let rate: Setting.Bounded<float32<rate>> =
+    member val autoplay = false with get, set
+
+    member this.CACHE_DATA = _CACHE_DATA
+    member this.CHART = _CHART
+    // can be set, certain collection operations will update the context of the selected chart for correctness
+    member this.LIBRARY_CTX
+        with get (): LibraryContext = _LIBRARY_CTX
+        and set (v: LibraryContext) = _LIBRARY_CTX <- v
+
+    member this.SAVE_DATA = _SAVE_DATA
+    member this.DIFFICULTY = _DIFFICULTY
+    member this.WITH_MODS = _WITH_MODS
+
+    member this.keymode() : Keymode =
+        match _CACHE_DATA with
+        | Some chart_meta -> chart_meta.Keys |> enum
+        | None -> Keymode.``4K``
+
+    member this.change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool) : unit =
+        // todo: show a one-time warning if chart loading takes over 1 second
+        _CACHE_DATA <- Some chart_meta
+        _LIBRARY_CTX <- ctx
+        options.CurrentChart.Value <- chart_meta.Hash
+
+        _CHART <- None
+        _SAVE_DATA <- None
+
+        _WITH_MODS <- None
+        _DIFFICULTY <- None
+
+        WITH_COLORS <- None
+
+        chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = _LIBRARY_CTX })
+
+        on_song_load_succeeded <- []
+
+        chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
+
+    member this.change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool, rate: Rate) : unit =
+        _rate.Set(rate)
+        this.change(chart_meta, ctx, auto_play_audio)
+
+    member this.change
+        (chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool, rate: Rate, mods: ModState)
+        : unit =
+        _selected_mods.Set(mods)
+        this.change(chart_meta, ctx, auto_play_audio, rate)
+
+    member this.recolor() : unit =
+        if _WITH_MODS.IsSome then
+            WITH_COLORS <- None
+            chart_loader.Request(Recolor)
+
+    member this.if_loading_or_loaded(action: LoadingChartInfo -> unit) : unit =
+        if _CACHE_DATA.IsSome then
+            action { ChartMeta = _CACHE_DATA.Value; LibraryContext = _LIBRARY_CTX }
+
+    member this.if_loaded(action: LoadedChartInfo -> unit) : unit =
+        if WITH_COLORS.IsSome then
+            action(create_loaded_chart_info())
+
+    member this.when_loaded (also_require_song: bool) (action: LoadedChartInfo -> unit) : unit =
+        if WITH_COLORS.IsSome then
+            action(create_loaded_chart_info())
+        else
+            on_load_succeeded <- (also_require_song, fun () -> action(create_loaded_chart_info())) :: on_load_succeeded
+
+    // todo: not member
+    member this.rate: Setting.Bounded<float32<rate>> =
         _rate
         |> Setting.trigger(fun v ->
-            if_loading_or_loaded(fun info ->
+            this.if_loading_or_loaded(fun info ->
                 collections_on_rate_changed info.LibraryContext v
                 ABSTRACTION_LOAD_SONG.SetRate(v)
                 trigger_update()
             )
         )
 
-    let selected_mods: Setting<ModState> =
+    // todo: not member
+    member this.selected_mods: Setting<ModState> =
         _selected_mods
         |> Setting.trigger(fun mods ->
-            if_loading_or_loaded(fun info ->
+            this.if_loading_or_loaded(fun info ->
                 collections_on_mods_changed info.LibraryContext mods
                 Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
                 trigger_update()
             )
         )
 
-    let set_rate_and_mods (rate: Rate, mods: ModState) =
+    member this.set_rate_and_mods(rate: Rate, mods: ModState) =
         _rate.Set(rate)
         _selected_mods.Set(mods)
 
-        if_loading_or_loaded(fun info ->
+        this.if_loading_or_loaded(fun info ->
             collections_on_mods_changed info.LibraryContext mods
             collections_on_rate_changed info.LibraryContext rate
             ABSTRACTION_LOAD_SONG.SetRate(rate)
@@ -319,27 +330,41 @@ module SelectedChart =
             trigger_update()
         )
 
-    let init (background: BackgroundLoader, song: SongLoader) =
+    member this.on_chart_update_finished = chart_update_finished.Publish
+    member this.on_chart_change_started = chart_change_started.Publish
+
+    member this.on_chart_change_finished = chart_change_finished.Publish
+    member this.on_chart_change_failed = chart_change_failed.Publish
+
+    member this.on_chart_update_or_change_finished =
+        let ev = Event<LoadedChartInfo>()
+        this.on_chart_change_finished.Add(ev.Trigger)
+        this.on_chart_update_finished.Add(ev.Trigger)
+        ev.Publish
+
+    member this.init(background: BackgroundLoader, song: SongLoader) =
 
         ABSTRACTION_LOAD_BACKGROUND <- background
         ABSTRACTION_LOAD_SONG <- song
 
         match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
-        | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
+        | Some chart_meta -> this.change(chart_meta, LibraryContext.None, true)
         | None ->
             match
                 Suggestion.get_random
                     LibraryFilter.Empty
-                    { Rate = rate.Value; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
+                    { Rate = _rate.Value; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
             with
-            | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
+            | Some chart_meta -> this.change(chart_meta, LibraryContext.None, true)
             | None ->
                 Logging.Debug("No charts installed (or loading failed twice)")
                 ABSTRACTION_LOAD_BACKGROUND.LoadBackgroundAnyThread(None)
 
-        on_chart_change_started.Add(fun info -> collections_on_chart_changed info.LibraryContext _rate _selected_mods)
+        this.on_chart_change_started.Add(fun info ->
+            collections_on_chart_changed info.LibraryContext _rate _selected_mods
+        )
 
-        on_chart_change_started.Add(fun info ->
+        this.on_chart_change_started.Add(fun info ->
             Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
         )
 
@@ -350,4 +375,9 @@ module SelectedChart =
             on_song_load_succeeded <- []
         )
 
-    let update () : unit = chart_loader.Join()
+    member this.update() : unit = chart_loader.Join()
+
+[<AutoOpen>]
+module SelectedChartInstance =
+
+    let SelectedChart = SelectedChart()
