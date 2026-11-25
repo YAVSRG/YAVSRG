@@ -235,17 +235,16 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     .Once(
                         %"chart.export_osz",
                         fun () ->
-                            match SelectedChart.CHART, SelectedChart.WITH_MODS with
-                            | Some c, Some m ->
+                            SelectedChart.IfLoaded(fun info ->
                                 OsuExportOptionsPage(
                                     %"chart.export_osz",
-                                    m.ModsApplied,
+                                    info.WithMods.ModsApplied,
                                     function
-                                    | true -> OsuExport.export_chart_with_mods m chart_meta
-                                    | false -> OsuExport.export_chart_without_mods c chart_meta
+                                    | true -> OsuExport.export_chart_with_mods info.WithMods chart_meta
+                                    | false -> OsuExport.export_chart_without_mods info.Chart chart_meta
                                 )
                                     .Show()
-                            | _ -> ()
+                            )
                     )
                     .Icon(Icons.UPLOAD)
             )

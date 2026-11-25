@@ -245,8 +245,6 @@ type SelectedChart() =
         and set (v: LibraryContext) = _LIBRARY_CTX <- v
 
     member this.SAVE_DATA = _SAVE_DATA
-    member this.DIFFICULTY = _DIFFICULTY
-    member this.WITH_MODS = _WITH_MODS
 
     member this.Keymode() : Keymode =
         match _CACHE_DATA with

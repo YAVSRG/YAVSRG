@@ -48,8 +48,8 @@ module Printerlude =
         let toggle_experiments (b: bool) = options.EnableExperiments.Value <- b
 
         let difficulty (io: IOContext) =
-            match SelectedChart.DIFFICULTY with
-            | Some d ->
+            SelectedChart.IfLoaded(fun info ->
+                let d = info.Difficulty
                 sprintf "Local: %f" d.Overall |> io.WriteLine
                 sprintf "Cached: %f" SelectedChart.CACHE_DATA.Value.Rating |> io.WriteLine
 
@@ -59,7 +59,7 @@ module Printerlude =
                     Performance.accuracy_to_rating(a, SelectedChart.Rate, SelectedChart.CHART.Value.ToNoteData(), d)
                     |> sprintf "PR for %i%% %.2f" acc
                     |> io.WriteLine
-            | None -> ()
+            )
 
         let register_commands (ctx: ShellContext) =
             ctx

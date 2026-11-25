@@ -107,16 +107,16 @@ type private ModSelector
 type private ModSelectPage(change_rate: Rate -> unit) =
     inherit Page()
 
-    let mutable last_seen_mod_status = ModStatus.Ranked
-
-    let mod_status () =
-        match SelectedChart.WITH_MODS with
-        | Some m -> last_seen_mod_status <- m.Status
-        | None -> ()
-
-        last_seen_mod_status
-
     override this.Content() : Widget =
+        let mutable mod_status = ModStatus.Ranked
+        let update_mod_status (info: LoadedChartInfo) = mod_status <- info.WithMods.Status
+        SelectedChart.IfLoaded(update_mod_status)
+
+        let listener =
+            SelectedChart.OnChartUpdateOrChangeFinished.Subscribe(update_mod_status)
+
+        this.OnClose(listener.Dispose)
+
         let mod_grid =
             GridFlowContainer<ModSelector>(ModSelector.HEIGHT, 3)
                 .Spacing(20.0f)
@@ -201,14 +201,14 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                 PageSetting(
                     %"mods.mod_status",
                     Text(fun () ->
-                        match mod_status() with
+                        match mod_status with
                         | ModStatus.Ranked -> %"mods.mod_status.ranked"
                         | ModStatus.Unranked -> %"mods.mod_status.unranked"
                         | ModStatus.Offline -> %"mods.mod_status.offline"
                         | ModStatus.Unstored -> %"mods.mod_status.unstored"
                     )
                         .Color(fun () ->
-                            match mod_status() with
+                            match mod_status with
                             | ModStatus.Ranked -> Colors.text_green_2
                             | ModStatus.Unranked -> Colors.text_yellow_2
                             | ModStatus.Offline -> Colors.text_yellow_2

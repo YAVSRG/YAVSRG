@@ -1,6 +1,5 @@
 namespace Interlude.Features.LevelSelect
 
-open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
@@ -158,10 +157,11 @@ module LevelSelect =
             | None -> ()
 
         if not(Transitions.in_progress()) then
-            if SelectedChart.DIFFICULTY.IsSome then
+            match SelectedChart.CACHE_DATA with
+            | Some chart_meta ->
                 let ctx =
                     {
-                        BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.Rate
+                        BaseChart = chart_meta, SelectedChart.Rate
                         MinimumRate =
                             if options.SuggestionsEnableRates.Value then
                                 options.SuggestionsMinRate.Value
@@ -184,14 +184,12 @@ module LevelSelect =
                     LevelSelectHistory.append_current()
                     SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
                 | None -> true_random_chart()
-            else
-                true_random_chart()
+            | None -> true_random_chart()
 
     let choose_this_chart () : unit =
         SelectedChart.when_loaded
             true
             (fun info ->
-
                 match Network.lobby with
                 | Some lobby ->
                     if Screen.change ScreenType.Lobby Transitions.Default then
