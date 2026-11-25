@@ -87,12 +87,12 @@ module LocalScores =
         }
 
     do
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        SelectedChart.OnChartChangedStarted.Add(fun _ ->
             local_scores.Clear()
             score_loader.Cancel()
         )
 
-        SelectedChart.on_chart_change_finished.Add(fun info ->
+        SelectedChart.OnChartChangeFinished.Add(fun info ->
             score_loader.Request(
                 {
                     RulesetInfo = rulesets.GetCurrent(info.ChartMeta)

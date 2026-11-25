@@ -41,7 +41,7 @@ module ScoreSync =
             synced <- true
 
     let init () =
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        SelectedChart.OnChartChangedStarted.Add(fun _ ->
             lb <- false
             local <- false
             synced <- false
@@ -75,9 +75,9 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
         )
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_change_started.Add(fun _ -> scores_list.Iter(_.FadeOut()))
+        SelectedChart.OnChartChangedStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))
 
-        SelectedChart.on_chart_change_finished.Add(fun _ ->
+        SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
             count <- 0
             load_if_visible <- true

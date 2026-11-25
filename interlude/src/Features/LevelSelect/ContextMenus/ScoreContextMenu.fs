@@ -35,7 +35,7 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
                 PageButton(
                     %"score.use_mods",
                     fun () ->
-                        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
+                        SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
                         Menu.Back()
                 )
                     .Icon(Icons.ZAP)

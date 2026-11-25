@@ -126,8 +126,8 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                 .With(
                     ModSelector(
                         "auto",
-                        (fun _ -> if SelectedChart.autoplay then Some 0 else None),
-                        (fun _ -> SelectedChart.autoplay <- not SelectedChart.autoplay)
+                        (fun _ -> if SelectedChart.Autoplay then Some 0 else None),
+                        (fun _ -> SelectedChart.Autoplay <- not SelectedChart.Autoplay)
                     )
                 )
                 .With(
@@ -230,14 +230,14 @@ type private ModSelectPage(change_rate: Rate -> unit) =
         base.Update(elapsed_ms, moved)
 
         if (%%"autoplay").Pressed() then
-            SelectedChart.autoplay <- not SelectedChart.autoplay
+            SelectedChart.Autoplay <- not SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
             SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
-            SelectedChart.autoplay <- false
-            SelectedChart.set_rate_and_mods(1.0f<rate>, Map.empty)
+            SelectedChart.Autoplay <- false
+            SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
             Style.click.Play()
         elif (%%"mods").Pressed() then
             Menu.Back()
@@ -259,14 +259,14 @@ type ModSelect(change_rate: Rate -> unit) =
         base.Update(elapsed_ms, moved)
 
         if (%%"autoplay").Pressed() then
-            SelectedChart.autoplay <- not SelectedChart.autoplay
+            SelectedChart.Autoplay <- not SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
             SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
-            SelectedChart.autoplay <- false
-            SelectedChart.set_rate_and_mods(1.0f<rate>, Map.empty)
+            SelectedChart.Autoplay <- false
+            SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
             Style.click.Play()
         else
             Gameplay.change_rate_hotkeys change_rate

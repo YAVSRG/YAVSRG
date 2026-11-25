@@ -192,7 +192,7 @@ module Screen =
 
             toolbar.Update(elapsed_ms, moved)
             animations.Update(elapsed_ms)
-            SelectedChart.update()
+            SelectedChart.Update()
             logo.Update(elapsed_ms, moved)
             screen_container.Update(elapsed_ms, moved)
 

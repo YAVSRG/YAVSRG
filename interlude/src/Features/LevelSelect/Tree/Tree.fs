@@ -109,7 +109,7 @@ module Tree =
         LevelSelect.on_refresh_all.Add(refresh)
         LevelSelect.on_refresh_details.Add(fun () -> tree_ctx.CacheFlag <- tree_ctx.CacheFlag + 1)
 
-        SelectedChart.on_chart_change_started.Add(fun info ->
+        SelectedChart.OnChartChangedStarted.Add(fun info ->
             if info.ChartMeta.Hash <> tree_ctx.SelectedChart then
                 find_selected_chart_in_tree()
         )

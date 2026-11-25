@@ -60,7 +60,7 @@ module LevelSelect =
             | _ -> refresh_details()
         )
 
-        SelectedChart.on_chart_change_failed.Add(fun () ->
+        SelectedChart.OnChartChangeFailed.Add(fun () ->
             Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
         )
 
@@ -201,7 +201,7 @@ module LevelSelect =
                     if Screen.change ScreenType.Lobby Transitions.Default then
                         lobby.SelectChart(info.ChartMeta, SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
                 | None ->
-                    if SelectedChart.autoplay then
+                    if SelectedChart.Autoplay then
                         Screen.change_new
                             (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
                             ScreenType.Replay
@@ -212,7 +212,7 @@ module LevelSelect =
             )
 
     let challenge_score (score_info: ScoreInfo) : unit =
-        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
+        SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
         SelectedChart.when_loaded
             true
@@ -229,7 +229,7 @@ module LevelSelect =
             )
 
     let watch_replay (score_info: ScoreInfo) : unit =
-        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
+        SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
         SelectedChart.when_loaded
             true

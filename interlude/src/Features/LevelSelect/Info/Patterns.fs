@@ -24,7 +24,7 @@ type Patterns(display: Setting<InfoPanelMode>) =
 
     override this.Init(parent: Widget) : unit =
         base.Init(parent)
-        SelectedChart.on_chart_change_finished.Add(on_chart_update)
+        SelectedChart.OnChartChangeFinished.Add(on_chart_update)
         SelectedChart.when_loaded false on_chart_update
 
         this.Add(

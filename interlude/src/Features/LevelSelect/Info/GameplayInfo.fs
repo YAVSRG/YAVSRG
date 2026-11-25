@@ -41,7 +41,7 @@ module GameplayInfo =
             |> fun (x, y) -> sprintf "%i:%02i" x y
 
     let init () : unit =
-        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
+        SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
         SelectedChart.if_loaded(refresh)
 
 type GameplayInfo() =
@@ -83,7 +83,7 @@ type GameplayInfo() =
     static member HEIGHT = 230.0f
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
+        SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
         SelectedChart.if_loaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))
@@ -93,7 +93,7 @@ type GameplayInfo() =
     override this.Draw() : unit =
 
         let play_info = this.Bounds.SliceT(90.0f, 40.0f).ShrinkX(15.0f)
-        let mod_string_ap = mod_string + (if SelectedChart.autoplay then ", AP" else "")
+        let mod_string_ap = mod_string + (if SelectedChart.Autoplay then ", AP" else "")
         Text.fill_b(Style.font, mod_string_ap, play_info, Colors.text, Alignment.LEFT)
         Text.fill_b(Style.font, last_played(), play_info, Colors.text, Alignment.RIGHT)
 

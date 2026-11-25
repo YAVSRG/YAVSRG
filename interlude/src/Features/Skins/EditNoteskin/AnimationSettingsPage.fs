@@ -172,7 +172,7 @@ type AnimationSettingsPage() =
 
     let receptors_tab =
 
-        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.Keymode())
 
         let receptor_colors = data.ReceptorColors
 
@@ -264,7 +264,7 @@ type AnimationSettingsPage() =
 
     let column_light_tab =
 
-        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.Keymode())
 
         let column_light_colors = data.ColumnLightColors
 

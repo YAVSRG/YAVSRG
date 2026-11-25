@@ -133,7 +133,7 @@ module OnlineScores =
             )
 
     do
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        SelectedChart.OnChartChangedStarted.Add(fun _ ->
             leaderboard_scores.Clear()
             state <- State.Unloaded
             score_loader.Cancel()

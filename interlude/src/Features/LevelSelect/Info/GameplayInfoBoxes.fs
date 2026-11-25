@@ -32,7 +32,7 @@ type GameplayInfoBoxes() =
             |> String.concat ", "
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
+        SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
         SelectedChart.if_loaded refresh
         base.Init(parent)
 

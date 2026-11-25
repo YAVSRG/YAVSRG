@@ -12,7 +12,7 @@ open Interlude.UI
 type ElementPreview(position: HudPosition) =
     inherit StaticWidget(NodeType.None)
 
-    let keycount = int(SelectedChart.keymode())
+    let keycount = int(SelectedChart.Keymode())
 
     let width, height =
         let container =
