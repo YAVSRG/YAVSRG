@@ -54,9 +54,6 @@ type SelectedChart() =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
-    let _rate = Setting.rate 1.0f<rate>
-    let _selected_mods = options.SelectedMods
-
     let mutable _CACHE_DATA: ChartMeta option = None
 
     let mutable _LIBRARY_CTX = LibraryContext.None
@@ -69,6 +66,9 @@ type SelectedChart() =
     let mutable PATTERNS: PatternReport option = None
 
     let mutable WITH_COLORS: ColoredChart option = None
+
+    let rate = Setting.rate 1.0f<rate>
+    let selected_mods = options.SelectedMods
 
     let create_loaded_chart_info () : LoadedChartInfo =
         {
@@ -212,7 +212,7 @@ type SelectedChart() =
 
             WITH_COLORS <- None
 
-            chart_loader.Request(Update(is_interrupted, _rate.Value, _selected_mods.Value))
+            chart_loader.Request(Update(is_interrupted, rate.Value, selected_mods.Value))
 
     let collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
         match library_ctx with
@@ -253,6 +253,67 @@ type SelectedChart() =
         | Some chart_meta -> chart_meta.Keys |> enum
         | None -> Keymode.``4K``
 
+    member this.Rate = rate.Value
+    member this.SelectedMods = selected_mods.Value
+
+    member internal this.SetRateNoUpdate(new_rate: Rate) : unit = rate.Set(new_rate)
+
+    member internal this.SetModsNoUpdate(new_mods: ModState) : unit = selected_mods.Set(new_mods)
+
+    member this.SetRate(new_rate: Rate) : unit =
+        this.SetRateNoUpdate(new_rate)
+
+        this.if_loading_or_loaded(fun info ->
+            collections_on_rate_changed info.LibraryContext rate.Value
+            song_loader.SetRate(rate.Value)
+            trigger_update()
+        )
+
+    member this.SetMods(new_mods: ModState) : unit =
+        this.SetModsNoUpdate(new_mods)
+
+        this.if_loading_or_loaded(fun info ->
+            collections_on_mods_changed info.LibraryContext selected_mods.Value
+            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
+            trigger_update()
+        )
+
+    member this.SetRateAndMods(rate: Rate, mods: ModState) : unit =
+        this.SetRateNoUpdate(rate)
+        this.SetModsNoUpdate(mods)
+
+        this.if_loading_or_loaded(fun info ->
+            collections_on_rate_changed info.LibraryContext rate
+            song_loader.SetRate(rate)
+
+            collections_on_mods_changed info.LibraryContext mods
+            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
+
+            trigger_update()
+        )
+
+    // todo: not member
+    member this.rate: Setting.Bounded<float32<rate>> =
+        rate
+        |> Setting.trigger(fun v ->
+            this.if_loading_or_loaded(fun info ->
+                collections_on_rate_changed info.LibraryContext v
+                song_loader.SetRate(v)
+                trigger_update()
+            )
+        )
+
+    // todo: not member
+    member this.selected_mods: Setting<ModState> =
+        selected_mods
+        |> Setting.trigger(fun mods ->
+            this.if_loading_or_loaded(fun info ->
+                collections_on_mods_changed info.LibraryContext mods
+                Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
+                trigger_update()
+            )
+        )
+
     member this.change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool) : unit =
         // todo: show a one-time warning if chart loading takes over 1 second
         _CACHE_DATA <- Some chart_meta
@@ -271,16 +332,16 @@ type SelectedChart() =
 
         on_song_load_succeeded <- []
 
-        chart_loader.Request(Load(chart_meta, auto_play_audio, _rate.Value, _selected_mods.Value))
+        chart_loader.Request(Load(chart_meta, auto_play_audio, rate.Value, selected_mods.Value))
 
     member this.change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool, rate: Rate) : unit =
-        _rate.Set(rate)
+        this.SetRateNoUpdate(rate)
         this.change(chart_meta, ctx, auto_play_audio)
 
     member this.change
         (chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool, rate: Rate, mods: ModState)
         : unit =
-        _selected_mods.Set(mods)
+        this.SetModsNoUpdate(mods)
         this.change(chart_meta, ctx, auto_play_audio, rate)
 
     member this.recolor() : unit =
@@ -302,40 +363,6 @@ type SelectedChart() =
         else
             on_load_succeeded <- (also_require_song, fun () -> action(create_loaded_chart_info())) :: on_load_succeeded
 
-    // todo: not member
-    member this.rate: Setting.Bounded<float32<rate>> =
-        _rate
-        |> Setting.trigger(fun v ->
-            this.if_loading_or_loaded(fun info ->
-                collections_on_rate_changed info.LibraryContext v
-                song_loader.SetRate(v)
-                trigger_update()
-            )
-        )
-
-    // todo: not member
-    member this.selected_mods: Setting<ModState> =
-        _selected_mods
-        |> Setting.trigger(fun mods ->
-            this.if_loading_or_loaded(fun info ->
-                collections_on_mods_changed info.LibraryContext mods
-                Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
-                trigger_update()
-            )
-        )
-
-    member this.SetRateAndMods(rate: Rate, mods: ModState) : unit =
-        _rate.Set(rate)
-        _selected_mods.Set(mods)
-
-        this.if_loading_or_loaded(fun info ->
-            collections_on_mods_changed info.LibraryContext mods
-            collections_on_rate_changed info.LibraryContext rate
-            song_loader.SetRate(rate)
-            Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
-            trigger_update()
-        )
-
     member this.OnChartChangedStarted = chart_change_started.Publish
     member this.OnChartChangeFinished = chart_change_finished.Publish
     member this.OnChartChangeFailed = chart_change_failed.Publish
@@ -355,19 +382,17 @@ type SelectedChart() =
             match
                 Suggestion.get_random
                     LibraryFilter.Empty
-                    { Rate = _rate.Value; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
+                    { Rate = rate.Value; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
             with
             | Some chart_meta -> this.change(chart_meta, LibraryContext.None, true)
             | None ->
                 Logging.Debug("No charts installed (or loading failed twice)")
                 background_loader.LoadBackgroundAnyThread(None)
 
-        this.OnChartChangedStarted.Add(fun info ->
-            collections_on_chart_changed info.LibraryContext _rate _selected_mods
-        )
+        this.OnChartChangedStarted.Add(fun info -> collections_on_chart_changed info.LibraryContext rate selected_mods)
 
         this.OnChartChangedStarted.Add(fun info ->
-            Presets.check_for_keymode_change(info.ChartMeta.Keys, _selected_mods.Value)
+            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
         )
 
         song_loader.OnLoaded.Add(fun () ->
