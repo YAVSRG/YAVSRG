@@ -117,7 +117,7 @@ module LevelSelect =
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
                     Mods = SelectedChart.SelectedMods
-                    RulesetProvider = rulesets.RulesetProvider()
+                    RulesetProvider = Content.Rulesets.RulesetProvider()
                     Library = Content.Library
                 }
             | Some ctx -> ctx
@@ -148,7 +148,11 @@ module LevelSelect =
     let random_chart () : unit =
         let true_random_chart () =
             let ctx =
-                { Rate = SelectedChart.Rate; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
+                {
+                    Rate = SelectedChart.Rate
+                    RulesetProvider = Content.Rulesets.RulesetProvider()
+                    Library = Content.Library
+                }
 
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
@@ -175,7 +179,7 @@ module LevelSelect =
                         OnlyNewCharts = false
                         Filter = filter
                         Mods = SelectedChart.SelectedMods
-                        RulesetProvider = rulesets.RulesetProvider()
+                        RulesetProvider = Content.Rulesets.RulesetProvider()
                         Library = Content.Library
                     }
 

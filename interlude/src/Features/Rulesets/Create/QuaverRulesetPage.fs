@@ -13,7 +13,7 @@ type QuaverRulesetPage() =
     let judgement = Setting.simple Quaver.Standard
 
     let create () =
-        rulesets.Install(Quaver.create judgement.Value) |> ignore
+        Content.Rulesets.Install(Quaver.create judgement.Value) |> ignore
         Menu.Back()
         Menu.Back()
 

@@ -28,7 +28,7 @@ type PlayScreen =
 
     static member Create(info: LoadedChartInfo, pacemaker_ctx: PacemakerCreationContext) : Screen =
 
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote
         let liveplay = GameplayReplaySource first_note
 

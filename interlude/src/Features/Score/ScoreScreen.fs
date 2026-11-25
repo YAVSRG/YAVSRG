@@ -59,7 +59,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         previous_personal_bests := None
         graph.Refresh()
 
-    let on_ruleset_changed = rulesets.OnChanged.Subscribe(fun _ -> refresh())
+    let on_ruleset_changed = Content.Rulesets.OnChanged.Subscribe(fun _ -> refresh())
 
     let bottom_info =
         BottomBanner(score_info, played_just_now, graph, refresh).Position(Position.SlicePercentB(0.35f))
@@ -103,7 +103,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         DiscordRPC.in_menus(%"discord_status.score_screen")
 
     override this.OnExit(_: ScreenType) : unit =
-        score_info.RulesetInfo <- rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+        score_info.RulesetInfo <- Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA)
         (graph :> System.IDisposable).Dispose()
         on_ruleset_changed.Dispose()
         Toolbar.show()

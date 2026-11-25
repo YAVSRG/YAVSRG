@@ -17,7 +17,7 @@ open Interlude.Features.Rulesets
 module LibraryActions =
 
     let recalculate_pbs () : unit =
-        let rulesets = rulesets.ToList() |> Seq.map snd |> Array.ofSeq
+        let rulesets = Content.Rulesets.ToList() |> Seq.map snd |> Array.ofSeq
 
         RecalculatePersonalBestsTask(Content.Library, rulesets, false)
             .Track(BackgroundTaskTracking.add %"library.recalculate_personal_bests")

@@ -365,7 +365,11 @@ type SelectedChart() =
             match
                 Suggestion.get_random
                     LibraryFilter.Empty
-                    { Rate = rate.Value; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
+                    {
+                        Rate = rate.Value
+                        RulesetProvider = Content.Rulesets.RulesetProvider()
+                        Library = Content.Library
+                    }
             with
             | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
             | None ->

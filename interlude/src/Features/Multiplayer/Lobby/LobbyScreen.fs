@@ -114,7 +114,7 @@ type LobbyUI(lobby: Lobby) =
 
                     let scoring =
                         ScoreProcessor.Create(
-                            rulesets.GetCurrent(info.ChartMeta),
+                            Content.Rulesets.GetCurrent(info.ChartMeta),
                             replay_source,
                             info.WithMods,
                             SelectedChart.Rate

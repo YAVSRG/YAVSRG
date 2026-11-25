@@ -26,7 +26,7 @@ type ScoreScreenRulesetSwitcher
         )
 
     let switch_to_native_ruleset () =
-        match rulesets.GetNativeRuleset(score_info.ChartMeta.Origins) with
+        match Content.Rulesets.GetNativeRuleset(score_info.ChartMeta.Origins) with
         | Some ruleset_info ->
             set_ruleset_direct(ruleset_info)
             Style.click.Play()

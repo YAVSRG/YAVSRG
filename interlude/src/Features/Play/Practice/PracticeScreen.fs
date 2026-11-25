@@ -46,7 +46,12 @@ type PracticeScreen =
             liveplay <- GameplayReplaySource FIRST_NOTE
 
             scoring <-
-                ScoreProcessor.Create(rulesets.GetCurrent(info.ChartMeta), liveplay, info.WithMods, SelectedChart.Rate)
+                ScoreProcessor.Create(
+                    Content.Rulesets.GetCurrent(info.ChartMeta),
+                    liveplay,
+                    info.WithMods,
+                    SelectedChart.Rate
+                )
 
             let ignore_notes_before_time: Time =
                 state.PracticePoint.Value + UNPAUSE_NOTE_LEADWAY * SelectedChart.Rate

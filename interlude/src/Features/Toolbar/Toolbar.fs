@@ -134,7 +134,7 @@ type Toolbar() =
                         if not(Dialog.exists()) then
                             Themes.reload_current()
                             Skins.load()
-                            rulesets.Load()
+                            Content.Rulesets.Load()
                             SelectedChart.Recolor()
                             Notifications.Result(%"notification.reload_content")
                 ),

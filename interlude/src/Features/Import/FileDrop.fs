@@ -82,7 +82,7 @@ module FileDrop =
                 Logging.Error "Error moving/importing dropped skin: %O" err
 
         | _ when Path.GetExtension(path).ToLower() = ".ruleset" ->
-            if rulesets.Install(path).IsSome then
+            if Content.Rulesets.Install(path).IsSome then
                 Notifications.Result(%"notification.install_ruleset")
             else
                 Notifications.Error(%"notification.install_ruleset_failed")

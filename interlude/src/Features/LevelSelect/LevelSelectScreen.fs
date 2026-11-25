@@ -30,7 +30,7 @@ type LevelSelectScreen() =
 
         LevelSelect.on_refresh_all.Add(Tree.refresh)
 
-        rulesets.OnChanged.Add(fun _ ->
+        Content.Rulesets.OnChanged.Add(fun _ ->
             match options.ChartGroupMode.Value with
             | "grade"
             | "lamp" -> LevelSelect.refresh_all()

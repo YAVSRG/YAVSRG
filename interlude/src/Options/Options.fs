@@ -246,7 +246,7 @@ type GameOptions =
             LaneCover = LanecoverOptions.Default
             Noteskin = Skins.selected_noteskin_id
             SelectedHUD = Skins.selected_hud_id
-            Ruleset = Setting.make rulesets.Select rulesets.get_Selected
+            Ruleset = Setting.make Content.Rulesets.Select Content.Rulesets.get_Selected
             AutomaticOsuOD = 8.0f |> Setting.bounded(0.0f, 10.0f)
 
             Pacemaker = Dictionary<string, PacemakerSettings>()

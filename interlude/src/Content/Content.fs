@@ -26,7 +26,7 @@ type Content =
 
     static member LoadData() : unit =
         Tables.init()
-        rulesets.Load()
+        Content.Rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
 
@@ -58,6 +58,7 @@ type Content =
     static member HUD: HudConfig = Skins.current_hud.Config
     static member HUDMeta: SkinMetadata = Skins.current_hud_meta
     static member Texture(id: string) : Sprite = Sprites.get(id)
+    static member Rulesets = rulesets
 
     static member OnChartsAdded = charts_added_ev.Publish
     static member OnChartsRemoved = charts_removed_ev.Publish

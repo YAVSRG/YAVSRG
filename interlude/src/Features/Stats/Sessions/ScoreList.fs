@@ -239,7 +239,7 @@ type ScoreList(start_time: int64, end_time: int64) =
         ScoreList.loader.Request(
             (start_time,
              end_time,
-             rulesets.RulesetProvider(),
+             Content.Rulesets.RulesetProvider(),
              (fun s ->
                  has_scores <- true
                  scores.Add(s)
