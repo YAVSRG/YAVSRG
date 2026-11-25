@@ -310,6 +310,8 @@ type SelectedChart() =
         WITH_COLORS <- None
 
         chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = _LIBRARY_CTX })
+        collections_on_chart_changed _LIBRARY_CTX rate selected_mods
+        Presets.check_for_keymode_change(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
 
@@ -369,12 +371,6 @@ type SelectedChart() =
             | None ->
                 Logging.Debug("No charts installed (or loading failed twice)")
                 background_loader.LoadBackgroundAnyThread(None)
-
-        this.OnChartChangedStarted.Add(fun info -> collections_on_chart_changed info.LibraryContext rate selected_mods)
-
-        this.OnChartChangedStarted.Add(fun info ->
-            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
-        )
 
         song_loader.OnLoaded.Add(fun () ->
             for action in on_song_load_succeeded do
