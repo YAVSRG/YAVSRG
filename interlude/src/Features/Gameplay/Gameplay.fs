@@ -1,7 +1,9 @@
 namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
+open Percyqaz.Flux.Input
 open Percyqaz.Flux.Windowing
+open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
@@ -153,3 +155,21 @@ module Gameplay =
     let mutable watch_replay: ScoreInfo -> unit = ignore
     let mutable continue_endless_mode: unit -> bool = fun () -> false
     let mutable retry: unit -> unit = ignore
+
+    let change_rate_hotkeys (change_rate_by: Rate -> unit) =
+        if (%%"uprate_small").Pressed() then
+            change_rate_by(0.01f<rate>)
+        elif (%%"uprate_half").Pressed() then
+            change_rate_by(0.05f<rate>)
+        elif (%%"uprate_big").Pressed() then
+            change_rate_by(0.25f<rate>)
+        elif (%%"uprate").Pressed() then
+            change_rate_by(0.1f<rate>)
+        elif (%%"downrate_small").Pressed() then
+            change_rate_by(-0.01f<rate>)
+        elif (%%"downrate_half").Pressed() then
+            change_rate_by(-0.05f<rate>)
+        elif (%%"downrate_big").Pressed() then
+            change_rate_by(-0.25f<rate>)
+        elif (%%"downrate").Pressed() then
+            change_rate_by(-0.1f<rate>)

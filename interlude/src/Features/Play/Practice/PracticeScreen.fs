@@ -158,7 +158,7 @@ type PracticeScreen =
                     if (%%"pause").Pressed() then
                         resume this
                     else
-                        SelectedChart.change_rate_hotkeys(fun change_by ->
+                        Gameplay.change_rate_hotkeys(fun change_by ->
                             SelectedChart.rate.Value <- SelectedChart.rate.Value + change_by
                         )
 

@@ -115,7 +115,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
             Style.click.Play()
         elif can_change_rate_mods() then
-            SelectedChart.change_rate_hotkeys(fun v ->
+            Gameplay.change_rate_hotkeys(fun v ->
                 SelectedChart.rate.Set(SelectedChart.rate.Value + v)
                 LevelSelect.refresh_details()
             )

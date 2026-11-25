@@ -242,7 +242,7 @@ type private ModSelectPage(change_rate: Rate -> unit) =
         elif (%%"mods").Pressed() then
             Menu.Back()
         else
-            SelectedChart.change_rate_hotkeys change_rate
+            Gameplay.change_rate_hotkeys change_rate
 
     override this.Title = sprintf "%s %s" Icons.ZAP (%"mods")
 
@@ -269,4 +269,4 @@ type ModSelect(change_rate: Rate -> unit) =
             SelectedChart.set_rate_and_mods(1.0f<rate>, Map.empty)
             Style.click.Play()
         else
-            SelectedChart.change_rate_hotkeys change_rate
+            Gameplay.change_rate_hotkeys change_rate

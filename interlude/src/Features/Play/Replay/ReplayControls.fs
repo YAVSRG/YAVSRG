@@ -134,4 +134,4 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
         elif (%%"right").Pressed() then
             Song.Seek(Song.Time + ARROW_SEEK_INCREMENT * rate |> min with_mods.LastNote)
         else
-            SelectedChart.change_rate_hotkeys(fun change_by -> playback_speed.Value <- playback_speed.Value + change_by)
+            Gameplay.change_rate_hotkeys(fun change_by -> playback_speed.Value <- playback_speed.Value + change_by)
