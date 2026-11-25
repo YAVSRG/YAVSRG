@@ -32,7 +32,6 @@
     <Compile Include="Updates.fs" />
     <Compile Include="Content\Sprites.fs" />
     <Compile Include="Content\Sounds.fs" />
-    <Compile Include="Content\Rulesets.fs" />
     <Compile Include="Content\Themes.fs" />
     <Compile Include="Content\Skins.fs" />
     <Compile Include="Content\Tables.fs" />

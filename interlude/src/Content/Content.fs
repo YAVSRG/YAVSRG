@@ -2,6 +2,8 @@ namespace Interlude.Content
 
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Graphics
+open Prelude
+open Prelude.Data.Options
 open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
@@ -15,6 +17,7 @@ open Prelude.Data.Stats
 type Content =
     static let mutable library: Library = Unchecked.defaultof<_>
     static let mutable stats: Stats = Unchecked.defaultof<_>
+    static let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
 
     static let charts_added_ev = Event<string>()
     static let charts_removed_ev = Event<unit>()
@@ -26,7 +29,7 @@ type Content =
 
     static member LoadData() : unit =
         Tables.init()
-        Content.Rulesets.Load()
+        rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
 
