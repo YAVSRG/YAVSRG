@@ -117,7 +117,7 @@ type LobbyUI(lobby: Lobby) =
                             rulesets.GetCurrent(info.ChartMeta),
                             replay_source,
                             info.WithMods,
-                            SelectedChart.rate.Value
+                            SelectedChart.Rate
                         )
 
                     let replay_info =
@@ -140,7 +140,7 @@ type LobbyUI(lobby: Lobby) =
 
                                         PlayedBy = ScorePlayedBy.Username(username)
                                         TimePlayed = Timestamp.now()
-                                        Rate = SelectedChart.rate.Value
+                                        Rate = SelectedChart.Rate
 
                                         Replay = replay
                                         Scoring = scoring

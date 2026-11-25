@@ -28,7 +28,7 @@ type MultiplayerScreen =
         let liveplay = GameplayReplaySource first_note
 
         let scoring =
-            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, SelectedChart.Rate)
 
         let binds = options.GameplayBinds.[info.WithMods.Keys - 3]
         let mutable key_state = Bitmask.Empty
@@ -70,7 +70,7 @@ type MultiplayerScreen =
 
                             PlayedBy = ScorePlayedBy.You
                             TimePlayed = Timestamp.now()
-                            Rate = SelectedChart.rate.Value
+                            Rate = SelectedChart.Rate
 
                             Replay = replay
                             Scoring = scoring
@@ -96,7 +96,7 @@ type MultiplayerScreen =
         let give_up () =
             let is_giving_up_play =
                 not (liveplay :> ReplaySource).Finished
-                && (Song.Time - first_note) / SelectedChart.rate.Value > 15000f<ms / rate>
+                && (Song.Time - first_note) / SelectedChart.Rate > 15000f<ms / rate>
 
             quit_out_early <- true
 
@@ -165,7 +165,7 @@ type MultiplayerScreen =
                 DiscordRPC.playing_timed(
                     %"discord_status.play_multiplayer",
                     info.ChartMeta.Title,
-                    info.ChartMeta.Length / SelectedChart.rate.Value
+                    info.ChartMeta.Length / SelectedChart.Rate
                 )
 
             override this.OnExit(next: ScreenType) : unit =

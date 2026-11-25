@@ -39,7 +39,7 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
                         Menu.Back()
                 )
                     .Icon(Icons.ZAP)
-                    .Disabled(score_info.Rate = SelectedChart.rate.Value && score_info.Mods = Map.empty)
+                    .Disabled(score_info.Rate = SelectedChart.Rate && score_info.Mods = Map.empty)
                     .Pos(4),
                 PageButton(%"score.delete", fun () -> ScoreContextMenu.ConfirmDeleteScore(score_info, true))
                     .TextColor(Colors.red_accent)

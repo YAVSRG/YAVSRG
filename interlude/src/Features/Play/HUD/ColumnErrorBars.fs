@@ -20,7 +20,7 @@ type ColumnErrorBars(ctx: HudContext) =
 
     let mutable last_seen_time = -Time.infinity
 
-    let animation_time = ctx.Config.ColumnErrorBarsFadeTime * SelectedChart.rate.Value
+    let animation_time = ctx.Config.ColumnErrorBarsFadeTime * SelectedChart.Rate
 
     let moving_average_sensitivity =
         ctx.Config.ColumnErrorBarsMovingAverageSensitivity * 0.5f

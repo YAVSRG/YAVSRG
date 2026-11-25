@@ -28,7 +28,7 @@ type GameplayInfoBoxes() =
         specific_patterns <-
             info.Patterns.ImportantClusters
             |> Seq.truncate 2
-            |> Seq.map(_.Format(SelectedChart.rate.Value))
+            |> Seq.map(_.Format(SelectedChart.Rate))
             |> String.concat ", "
 
     override this.Init(parent: Widget) : unit =
@@ -43,25 +43,25 @@ type GameplayInfoBoxes() =
             let pbs = save_data.PersonalBests.[ruleset_info.Hash]
 
             let accuracy =
-                match pbs.Accuracy |> PersonalBests.get_best_above SelectedChart.rate.Value with
+                match pbs.Accuracy |> PersonalBests.get_best_above SelectedChart.Rate with
                 | Some(acc, rate, timestamp) ->
                     let grade = Grade.calculate ruleset_info.Ruleset.Grades acc
                     let color = ruleset_info.Ruleset.GradeColor(grade)
                     Some(acc, rate, timestamp, color)
                 | None ->
 
-                match pbs.Accuracy |> PersonalBests.get_best_below SelectedChart.rate.Value with
+                match pbs.Accuracy |> PersonalBests.get_best_below SelectedChart.Rate with
                 | Some(acc, rate, timestamp) -> Some(acc, rate, timestamp, Colors.white.O2)
                 | None -> None
 
             let lamp =
-                match pbs.Lamp |> PersonalBests.get_best_above SelectedChart.rate.Value with
+                match pbs.Lamp |> PersonalBests.get_best_above SelectedChart.Rate with
                 | Some(lamp, rate, timestamp) ->
                     let color = ruleset_info.Ruleset.LampColor(lamp)
                     Some(lamp, rate, timestamp, color)
                 | None ->
 
-                match pbs.Lamp |> PersonalBests.get_best_below SelectedChart.rate.Value with
+                match pbs.Lamp |> PersonalBests.get_best_below SelectedChart.Rate with
                 | Some(lamp, rate, timestamp) -> Some(lamp, rate, timestamp, Colors.white.O2)
                 | None -> None
 

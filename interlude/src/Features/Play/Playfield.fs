@@ -230,7 +230,7 @@ type Playfield(chart: ColoredChart, state: PlayState, noteskin_config: NoteskinC
     member private this.DrawNotes(hitposition: float32) : unit =
         let { Rect.Left = left; Top = top; Bottom = bottom } = this.Bounds
 
-        let scroll_speed_scaled = options.ScrollSpeed.Value / SelectedChart.rate.Value
+        let scroll_speed_scaled = options.ScrollSpeed.Value / SelectedChart.Rate
         let playfield_height = bottom - top + max 0.0f holdnote_trim
 
         let inline draw_note (key: int, pos: float32, color: int) : unit =

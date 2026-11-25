@@ -28,10 +28,10 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
                 fun v ->
 
                     if fixed_scroll_speed.Value then
-                        SelectedChart.rate.Set(v)
-                        setting.Set(SelectedChart.rate.Value)
+                        SelectedChart.SetRate(rate)
+                        setting.Set(SelectedChart.Rate)
                     else
-                        SelectedChart.rate.Set(rate)
+                        SelectedChart.SetRate(rate)
                         Song.SetRate(v)
                         setting.Set(v)
 
@@ -75,7 +75,7 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
                 .Align(Alignment.RIGHT)
                 .Position(Position.SliceT(50.0f).ShrinkX(25.0f).TranslateY(210.0f)),
 
-            Timeline(with_mods, on_seek, SelectedChart.rate)
+            Timeline(with_mods, on_seek)
         )
 
         base.Init(parent)

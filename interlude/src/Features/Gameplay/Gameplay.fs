@@ -73,7 +73,7 @@ module Gameplay =
 
             PlayedBy = ScorePlayedBy.You
             TimePlayed = Timestamp.now()
-            Rate = SelectedChart.rate.Value
+            Rate = SelectedChart.Rate
 
             Replay = replay
             Scoring = scoring

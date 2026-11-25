@@ -58,9 +58,9 @@ type Patterns(display: Setting<InfoPanelMode>) =
             Text.fill_b(
                 Style.font,
                 (if entry.Mixed then
-                     sprintf "~%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.rate.Value) entry.Rating
+                     sprintf "~%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.Rate) entry.Rating
                  else
-                     sprintf "%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.rate.Value) entry.Rating),
+                     sprintf "%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.Rate) entry.Rating),
                 b.SliceB(30.0f).SliceL(TEXT_WIDTH),
                 Colors.text_subheading,
                 Alignment.LEFT
@@ -82,7 +82,7 @@ type Patterns(display: Setting<InfoPanelMode>) =
             Render.rect (b.SliceR(5.0f).SliceT(20.0f).Translate(0.0f, 10.0f)) Colors.white
 
             let density_color (nps: float32</ rate>) =
-                nps * 2.0f * SelectedChart.rate.Value |> Difficulty.color
+                nps * 2.0f * SelectedChart.Rate |> Difficulty.color
 
             let bar_scale = Math.Clamp((entry.Amount / duration), 0.02f, 1.0f)
 

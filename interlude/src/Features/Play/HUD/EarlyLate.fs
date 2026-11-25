@@ -12,7 +12,7 @@ open Interlude.Features.Gameplay
 
 type EarlyLate(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)
-    let duration = ctx.Config.EarlyLateMeterDuration * SelectedChart.rate.Value
+    let duration = ctx.Config.EarlyLateMeterDuration * SelectedChart.Rate
     let mutable early = false
     let mutable time = -Time.infinity
 
@@ -59,7 +59,7 @@ type EarlyLate(ctx: HudContext) =
                         (Sprite.fill this.Bounds texture).AsQuad
                         (Color.White.O4a(opacity).AsQuad)
                         (Sprite.pick_texture
-                            (time_ago / ctx.Config.EarlyLateMeterFrameTime / SelectedChart.rate.Value |> floor |> int,
+                            (time_ago / ctx.Config.EarlyLateMeterFrameTime / SelectedChart.Rate |> floor |> int,
                              if early then 0 else 1)
                             texture)
                 else

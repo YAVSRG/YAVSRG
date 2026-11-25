@@ -55,7 +55,7 @@ type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreP
         let ruleset = rulesets.GetCurrent(info.ChartMeta)
 
         let scoring =
-            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)
 
         let state = PlayState(info, PacemakerState.None, scoring, Song.get_TimeWithOffset)
 
@@ -63,7 +63,7 @@ type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreP
 
         let reset () =
             let recreated =
-                ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+                ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)
 
             recreated.Update(state.CurrentChartTime())
             state.ChangeScoring(recreated)

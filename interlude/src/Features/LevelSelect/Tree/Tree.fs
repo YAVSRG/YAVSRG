@@ -55,11 +55,7 @@ module Tree =
         // fetch groups
         let library_groups =
             let ctx: LibraryViewContext =
-                {
-                    Rate = SelectedChart.rate.Value
-                    RulesetProvider = rulesets.RulesetProvider()
-                    Library = Content.Library
-                }
+                { Rate = SelectedChart.Rate; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
 
             LibraryView.get_groups
                 LevelSelect.filter

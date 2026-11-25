@@ -34,7 +34,7 @@ type private SpectateOverlay(info: LoadedChartInfo, on_seek: Time -> unit, who: 
 
     override this.Init(parent: Widget) : unit =
         this.Add(
-            Timeline(info.WithMods, on_seek, SelectedChart.rate),
+            Timeline(info.WithMods, on_seek),
             SpectateControls(who, cycle).Position(Position.Box(0.0f, 0.0f, 30.0f, 70.0f, 440.0f, 100.0f))
         )
 

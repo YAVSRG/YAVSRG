@@ -38,7 +38,7 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     let filterer () : LocalScoreCard -> bool =
         match filter.Value with
-        | Filter.CurrentRate -> (fun a -> a.Data.Rate = SelectedChart.rate.Value)
+        | Filter.CurrentRate -> (fun a -> a.Data.Rate = SelectedChart.Rate)
         | Filter.CurrentMods -> (fun a -> a.Data.Mods = SelectedChart.selected_mods.Value)
         | _ -> K true
 

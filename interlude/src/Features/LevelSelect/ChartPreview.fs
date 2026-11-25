@@ -21,7 +21,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
     let mutable playfield =
         Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
 
-    let mutable timeline = Timeline(info.WithMods, Song.Seek, SelectedChart.rate)
+    let mutable timeline = Timeline(info.WithMods, Song.Seek)
 
     let mutable difficulty_overlay =
         DifficultyOverlay(info.WithMods, playfield, info.Difficulty, playstate)
@@ -36,7 +36,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
         playfield <- Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
 
         difficulty_overlay <- DifficultyOverlay(info.WithMods, playfield, info.Difficulty, playstate)
-        timeline <- Timeline(info.WithMods, Song.Seek, SelectedChart.rate)
+        timeline <- Timeline(info.WithMods, Song.Seek)
 
         if this.Initialised then
             difficulty_overlay.Init(this)
@@ -116,7 +116,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             Style.click.Play()
         elif can_change_rate_mods() then
             Gameplay.change_rate_hotkeys(fun v ->
-                SelectedChart.rate.Set(SelectedChart.rate.Value + v)
+                SelectedChart.SetRate(SelectedChart.Rate + v)
                 LevelSelect.refresh_details()
             )
 

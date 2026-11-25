@@ -12,8 +12,8 @@ open Interlude.Features.Play
 type SkipButton(ctx: HudContext) =
     inherit Container(NodeType.None)
 
-    let SKIP_THRESHOLD = 1500.0f<ms / rate> * SelectedChart.rate.Value
-    let SKIP_DISTANCE = 1000.0f<ms / rate> * SelectedChart.rate.Value
+    let SKIP_THRESHOLD = 1500.0f<ms / rate> * SelectedChart.Rate
+    let SKIP_DISTANCE = 1000.0f<ms / rate> * SelectedChart.Rate
 
     let text = [ (%%"skip").ToString() ] %> "play.skiphint"
     let mutable active = true

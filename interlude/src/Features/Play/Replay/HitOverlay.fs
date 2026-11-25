@@ -123,7 +123,7 @@ type private HitOverlay(rate: Rate, chart: ModdedChart, replay: Replay, state: P
     let draw_event (now: ChartTime) (ev: ScoringEvent) : unit =
         let ms_to_y (time: Time) =
             options.HitPosition.Value
-            + (time - now) * (options.ScrollSpeed.Value / SelectedChart.rate.Value)
+            + (time - now) * (options.ScrollSpeed.Value / SelectedChart.Rate)
             + playfield.ColumnWidth * 0.5f
 
         match ev.Inner with
@@ -135,7 +135,7 @@ type private HitOverlay(rate: Rate, chart: ModdedChart, replay: Replay, state: P
                 | None -> Colors.grey_1.O2
                 | Some(i, _) -> state.Ruleset.JudgementColor(i)
 
-            let note_y = ms_to_y(ev.Time - x.Delta * SelectedChart.rate.Value)
+            let note_y = ms_to_y(ev.Time - x.Delta * SelectedChart.Rate)
 
             if x.Missed then
                 draw_icon ev.Column note_y Icons.X color
@@ -154,7 +154,7 @@ type private HitOverlay(rate: Rate, chart: ModdedChart, replay: Replay, state: P
                 | None -> Colors.grey_1.O2
                 | Some(i, _) -> state.Ruleset.JudgementColor(i)
 
-            let note_y = ms_to_y(ev.Time - x.Delta * SelectedChart.rate.Value)
+            let note_y = ms_to_y(ev.Time - x.Delta * SelectedChart.Rate)
 
             if x.Missed then
                 draw_icon ev.Column note_y Icons.X color
@@ -205,9 +205,7 @@ type private HitOverlay(rate: Rate, chart: ModdedChart, replay: Replay, state: P
                 seek <- seek + 1
 
             let until_time =
-                now
-                + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.rate.Value)
-                + MAX_WINDOW * SelectedChart.rate.Value
+                now + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.Rate) + MAX_WINDOW * SelectedChart.Rate
 
             let mutable peek = seek
 

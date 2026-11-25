@@ -176,7 +176,7 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                 PageSetting(
                     %"gameplay.rate",
                     Slider(
-                        SelectedChart.rate
+                        SelectedChart.RateAsSetting
                         |> Setting.map id (fun v -> round(v / 0.05f<rate>) * 0.05f<rate>)
                         |> Setting.uom,
                         Format = sprintf "%.02fx"

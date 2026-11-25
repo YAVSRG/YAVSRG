@@ -104,17 +104,17 @@ module LevelSelect =
             match suggestion_ctx with
             | None ->
                 {
-                    BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.rate.Value
+                    BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.Rate
                     MinimumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMinRate.Value
                         else
-                            SelectedChart.rate.Value
+                            SelectedChart.Rate
                     MaximumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMaxRate.Value
                         else
-                            SelectedChart.rate.Value
+                            SelectedChart.Rate
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
                     Mods = SelectedChart.selected_mods.Value
@@ -149,11 +149,7 @@ module LevelSelect =
     let random_chart () : unit =
         let true_random_chart () =
             let ctx =
-                {
-                    Rate = SelectedChart.rate.Value
-                    RulesetProvider = rulesets.RulesetProvider()
-                    Library = Content.Library
-                }
+                { Rate = SelectedChart.Rate; RulesetProvider = rulesets.RulesetProvider(); Library = Content.Library }
 
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
@@ -165,17 +161,17 @@ module LevelSelect =
             if SelectedChart.DIFFICULTY.IsSome then
                 let ctx =
                     {
-                        BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.rate.Value
+                        BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.Rate
                         MinimumRate =
                             if options.SuggestionsEnableRates.Value then
                                 options.SuggestionsMinRate.Value
                             else
-                                SelectedChart.rate.Value
+                                SelectedChart.Rate
                         MaximumRate =
                             if options.SuggestionsEnableRates.Value then
                                 options.SuggestionsMaxRate.Value
                             else
-                                SelectedChart.rate.Value
+                                SelectedChart.Rate
                         OnlyNewCharts = false
                         Filter = filter
                         Mods = SelectedChart.selected_mods.Value
@@ -199,7 +195,7 @@ module LevelSelect =
                 match Network.lobby with
                 | Some lobby ->
                     if Screen.change ScreenType.Lobby Transitions.Default then
-                        lobby.SelectChart(info.ChartMeta, SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+                        lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.selected_mods.Value)
                 | None ->
                     if SelectedChart.Autoplay then
                         Screen.change_new

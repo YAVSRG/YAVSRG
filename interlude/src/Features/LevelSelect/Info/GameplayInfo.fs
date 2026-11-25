@@ -30,7 +30,7 @@ module GameplayInfo =
 
         notecounts <- sprintf "%iK | %i %s | %s" info.WithMods.Keys notes %"levelselect.notes" hold_count
 
-        let rate = SelectedChart.rate.Value
+        let rate = SelectedChart.Rate
 
         bpm <- float32 info.ChartMeta.BPM * float32 rate |> round |> int |> sprintf "%i"
 
@@ -77,7 +77,7 @@ type GameplayInfo() =
 
                 t
 
-        mod_string <- ModState.format(SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+        mod_string <- ModState.format(SelectedChart.Rate, SelectedChart.selected_mods.Value)
         mod_status <- info.WithMods.Status
 
     static member HEIGHT = 230.0f

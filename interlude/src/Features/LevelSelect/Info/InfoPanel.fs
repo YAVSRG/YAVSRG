@@ -18,7 +18,7 @@ type InfoPanel() =
 
         let change_rate (change_rate_by: Rate) : unit =
             if not(Transitions.in_progress()) then
-                SelectedChart.rate.Value <- SelectedChart.rate.Value + change_rate_by
+                SelectedChart.SetRate(SelectedChart.Rate + change_rate_by)
                 LevelSelect.refresh_details()
 
         let main_display =

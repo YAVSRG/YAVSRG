@@ -22,7 +22,7 @@ module EditHUDScreen =
         let ruleset = rulesets.GetCurrent(info.ChartMeta)
 
         let scoring =
-            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)
 
         let mutable time = -Time.infinity
 

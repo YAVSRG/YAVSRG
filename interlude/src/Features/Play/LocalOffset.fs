@@ -33,7 +33,7 @@ module LocalOffset =
                 count <- count + 1.0f
             | _ -> ()
 
-        let mean = sum / count * SelectedChart.rate.Value
+        let mean = sum / count * SelectedChart.Rate
 
         if count < 10.0f then
             match latest_suggestion with

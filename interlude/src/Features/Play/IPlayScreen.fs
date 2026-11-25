@@ -49,7 +49,7 @@ type IPlayScreen
         Dialog.close()
         Background.dim(float32 options.BackgroundDim.Value)
         Toolbar.hide()
-        Song.SetRate(SelectedChart.rate.Value)
+        Song.SetRate(SelectedChart.Rate)
         Song.SetGlobalOffset(options.AudioOffset.Value)
         Song.OnFinish(SongFinishAction.Wait)
         Song.PlayLeadin(info.WithColors.FirstNote)

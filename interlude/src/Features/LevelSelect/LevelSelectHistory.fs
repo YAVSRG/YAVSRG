@@ -15,7 +15,7 @@ module LevelSelectHistory =
         match SelectedChart.CACHE_DATA with
         | Some chart_meta ->
             forward_history <- []
-            history <- (chart_meta, SelectedChart.rate.Value) :: history
+            history <- (chart_meta, SelectedChart.Rate) :: history
         | None -> ()
 
     let back () =
@@ -24,7 +24,7 @@ module LevelSelectHistory =
             | (chart_meta, rate) :: xs ->
 
                 match SelectedChart.CACHE_DATA with
-                | Some chart_meta -> forward_history <- (chart_meta, SelectedChart.rate.Value) :: forward_history
+                | Some chart_meta -> forward_history <- (chart_meta, SelectedChart.Rate) :: forward_history
                 | None -> ()
 
                 history <- xs
@@ -39,7 +39,7 @@ module LevelSelectHistory =
             | (chart_meta, rate) :: xs ->
 
                 match SelectedChart.CACHE_DATA with
-                | Some chart_meta -> history <- (chart_meta, SelectedChart.rate.Value) :: history
+                | Some chart_meta -> history <- (chart_meta, SelectedChart.Rate) :: history
                 | None -> ()
 
                 forward_history <- xs

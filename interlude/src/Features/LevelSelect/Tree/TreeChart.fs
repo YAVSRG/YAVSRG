@@ -94,7 +94,7 @@ type private TreeChart
             let rate =
                 match library_ctx with
                 | LibraryContext.Playlist(_, _, d) -> d.Rate.Value
-                | _ -> SelectedChart.rate.Value
+                | _ -> SelectedChart.Rate
 
             personal_bests <- Some d.PersonalBests.[ruleset_hash]
 

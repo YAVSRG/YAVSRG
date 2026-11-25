@@ -30,7 +30,7 @@ type ReplayScreen =
             | ReplayMode.Auto ->
                 StoredReplaySource(Autoplay.CreateReplay(info.WithColors)) :> ReplaySource,
                 true,
-                SelectedChart.rate.Value,
+                SelectedChart.Rate,
                 false
             | ReplayMode.Replay score_info ->
                 StoredReplaySource(score_info.Replay), false, score_info.Rate, score_info.IsFailed
@@ -84,7 +84,7 @@ type ReplayScreen =
 
             override this.OnExit p =
                 base.OnExit(p)
-                Song.SetRate(SelectedChart.rate.Value)
+                Song.SetRate(SelectedChart.Rate)
                 Toolbar.show_cursor()
                 Song.Resume()
 

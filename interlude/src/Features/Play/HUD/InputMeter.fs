@@ -26,7 +26,7 @@ type InputMeter(ctx: HudContext) =
             ctx.State.WithColors.Keys
             (fun _ -> Animation.Delay(float ctx.Config.InputMeterKeyFadeTime |> max 0.5))
 
-    let SCROLL_SPEED = ctx.Config.InputMeterScrollSpeed / SelectedChart.rate.Value
+    let SCROLL_SPEED = ctx.Config.InputMeterScrollSpeed / SelectedChart.Rate
 
     let lerp_color (percentage: float) (a: byte) (b: byte) =
         (float(b - a) * percentage + float a) |> int |> max 0 |> min 255

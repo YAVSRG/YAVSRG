@@ -86,14 +86,12 @@ module LobbySelectedChart =
                         Notifications.Task(%"notification.install_song", newly_installed.Title)
 
                         GameThread.defer(fun () ->
-                            SelectedChart.change(newly_installed, LibraryContext.None, true)
-                            SelectedChart.rate.Set(chart.Rate)
-
-                            SelectedChart.selected_mods.Set(
+                            let valid_mods =
                                 chart.Mods
                                 |> Map.ofArray
                                 |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
-                            )
+
+                            SelectedChart.change(newly_installed, LibraryContext.None, true, chart.Rate, valid_mods)
                         )
                 )
             | Some chart_meta ->
@@ -179,7 +177,7 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some _ -> ModState.format(SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+                | Some _ -> ModState.format(SelectedChart.Rate, SelectedChart.selected_mods.Value)
                 | None -> ""
             )
                 .Align(Alignment.LEFT)

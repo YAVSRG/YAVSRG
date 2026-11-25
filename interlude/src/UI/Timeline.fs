@@ -1,6 +1,6 @@
 namespace Interlude.UI
 
-open Percyqaz.Common
+open Interlude.Features.Gameplay
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
@@ -9,8 +9,10 @@ open Prelude
 open Prelude.Mods
 open Prelude.Calculator.Patterns
 
-type Timeline(with_mods: ModdedChart, on_seek: Time -> unit, rate: Setting.Bounded<Rate>) =
+type Timeline(with_mods: ModdedChart, on_seek: Time -> unit) =
     inherit StaticWidget(NodeType.None)
+
+    let rate = SelectedChart.RateAsSetting
 
     let HEIGHT = 60.0f
     let LAST_NOTE = with_mods.LastNote
