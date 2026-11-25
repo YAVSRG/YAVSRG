@@ -28,7 +28,7 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
                 fun v ->
 
                     if fixed_scroll_speed.Value then
-                        SelectedChart.SetRate(rate)
+                        SelectedChart.SetRate(v)
                         setting.Set(SelectedChart.Rate)
                     else
                         SelectedChart.SetRate(rate)
