@@ -21,7 +21,6 @@ module FileDrop =
         match result with
         | Ok result ->
             Notifications.Task(
-                Icons.CHECK,
                 %"notification.import_success",
                 [ result.ConvertedCharts.ToString(); result.SkippedCharts.Length.ToString() ]
                 %> "notification.import_success.body"

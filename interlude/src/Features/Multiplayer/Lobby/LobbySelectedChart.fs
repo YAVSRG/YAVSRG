@@ -83,7 +83,7 @@ module LobbySelectedChart =
                         )
                     | true ->
                         let newly_installed = Content.Charts.GetChartMeta(chart.Hash).Value
-                        Notifications.Task(Icons.DOWNLOAD, %"notification.install_song", newly_installed.Title)
+                        Notifications.Task(%"notification.install_song", newly_installed.Title)
 
                         GameThread.defer(fun () ->
                             SelectedChart.change(newly_installed, LibraryContext.None, true)

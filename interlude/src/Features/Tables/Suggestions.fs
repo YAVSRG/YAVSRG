@@ -121,7 +121,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
             (suggestion.ChartId, table.Id),
             function
             | true ->
-                Notifications.Task(Icons.DOWNLOAD, %"notification.install_song")
+                Notifications.Task(%"notification.install_song")
 
                 GameThread.defer(fun () ->
                     if still_open then

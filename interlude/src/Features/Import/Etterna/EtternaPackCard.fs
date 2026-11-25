@@ -45,7 +45,6 @@ type EtternaPackCard(data: EtternaOnlinePack) as this =
                     function
                     | Ok(result: ConversionResult) ->
                         Notifications.Task(
-                            Icons.DOWNLOAD,
                             %"notification.install_pack",
                             [
                                 data.name

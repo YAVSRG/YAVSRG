@@ -56,7 +56,6 @@ module Mounts =
                 function
                 | Ok result ->
                     Notifications.Task(
-                        Icons.FOLDER_PLUS,
                         %"notification.score_import_success",
                         [ result.NewScores.ToString(); result.Maps.ToString() ]
                         %> "notification.score_import_success.body"

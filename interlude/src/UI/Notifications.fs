@@ -38,10 +38,10 @@ type Notifications =
             }
         )
 
-    static member Task(icon: string, title: string, description: string) : unit =
-        Notifications.Send(icon, title, description, NotificationType.Task)
+    static member Task(title: string, description: string) : unit =
+        Notifications.Send(Icons.CHECK, title, description, NotificationType.Task)
 
-    static member Task(icon: string, title: string) : unit = Notifications.Task(icon, title, "")
+    static member Task(title: string) : unit = Notifications.Task(title, "")
 
     static member Result(icon: string, title: string, description: string) : unit =
         Notifications.Send(icon, title, description, NotificationType.Result(None))

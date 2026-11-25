@@ -43,7 +43,6 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
                     function
                     | Ok(result: ConversionResult) ->
                         Notifications.Task(
-                            Icons.DOWNLOAD,
                             %"notification.install_song",
                             [
                                 data.title
