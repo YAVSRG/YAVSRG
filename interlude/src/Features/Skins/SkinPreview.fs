@@ -74,7 +74,7 @@ type SkinPreview(position: Position) as this =
         instances <- this :: instances
         fbo.Unbind()
 
-        SelectedChart.if_loaded(fun info -> renderer <- create_renderer info)
+        SelectedChart.IfLoaded(fun info -> renderer <- create_renderer info)
 
         this.Add(
             bounds_placeholder.With(
@@ -87,7 +87,7 @@ type SkinPreview(position: Position) as this =
     member this.PreviewBounds = bounds_placeholder.Bounds
 
     member this.Refresh() : unit =
-        SelectedChart.recolor()
+        SelectedChart.Recolor()
         SelectedChart.when_loaded false (fun info -> renderer <- create_renderer info)
 
     static member RefreshAll() : unit =

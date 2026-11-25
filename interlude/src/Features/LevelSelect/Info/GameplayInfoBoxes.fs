@@ -33,7 +33,7 @@ type GameplayInfoBoxes() =
 
     override this.Init(parent: Widget) : unit =
         SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
-        SelectedChart.if_loaded refresh
+        SelectedChart.IfLoaded(refresh)
         base.Init(parent)
 
     override this.Draw() : unit =

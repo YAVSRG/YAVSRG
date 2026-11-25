@@ -42,7 +42,7 @@ module GameplayInfo =
 
     let init () : unit =
         SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
-        SelectedChart.if_loaded(refresh)
+        SelectedChart.IfLoaded(refresh)
 
 type GameplayInfo() =
     inherit Container(NodeType.None)
@@ -84,7 +84,7 @@ type GameplayInfo() =
 
     override this.Init(parent: Widget) : unit =
         SelectedChart.OnChartUpdateOrChangeFinished.Add(refresh)
-        SelectedChart.if_loaded(refresh)
+        SelectedChart.IfLoaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))
 

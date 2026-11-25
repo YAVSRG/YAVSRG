@@ -35,7 +35,7 @@ type Toolbar() =
     let load_preset (i: int) : unit =
         match Presets.load i with
         | Some success_name ->
-            SelectedChart.recolor()
+            SelectedChart.Recolor()
             Notifications.Result(%"notification.preset_loaded", success_name)
         | None -> ()
 
@@ -135,7 +135,7 @@ type Toolbar() =
                             Themes.reload_current()
                             Skins.load()
                             rulesets.Load()
-                            SelectedChart.recolor()
+                            SelectedChart.Recolor()
                             Notifications.Result(%"notification.reload_content")
                 ),
 

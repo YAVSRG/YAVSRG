@@ -28,7 +28,7 @@ module LevelSelectHistory =
                 | None -> ()
 
                 history <- xs
-                SelectedChart.change(chart_meta, LibraryContext.None, true, rate)
+                SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
             | _ -> ()
 
     let can_go_back () = (List.isEmpty >> not) history
@@ -43,7 +43,7 @@ module LevelSelectHistory =
                 | None -> ()
 
                 forward_history <- xs
-                SelectedChart.change(chart_meta, LibraryContext.None, true, rate)
+                SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
             | _ -> ()
 
     let can_go_forward () = (List.isEmpty >> not) forward_history

@@ -91,11 +91,11 @@ module LobbySelectedChart =
                                 |> Map.ofArray
                                 |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
 
-                            SelectedChart.change(newly_installed, LibraryContext.None, true, chart.Rate, valid_mods)
+                            SelectedChart.Change(newly_installed, LibraryContext.None, true, chart.Rate, valid_mods)
                         )
                 )
             | Some chart_meta ->
-                SelectedChart.change(chart_meta, LibraryContext.None, true)
+                SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
                 SelectedChart.SetRateAndMods(
                     chart.Rate,
@@ -103,7 +103,7 @@ module LobbySelectedChart =
                 )
 
     let on_screen_enter (lobby: Lobby) =
-        SelectedChart.if_loaded(fun info ->
+        SelectedChart.IfLoaded(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
         )

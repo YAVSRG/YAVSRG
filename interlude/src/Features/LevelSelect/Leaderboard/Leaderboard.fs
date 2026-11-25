@@ -138,7 +138,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if load_if_visible then
-            SelectedChart.if_loaded OnlineScores.load
+            SelectedChart.IfLoaded(OnlineScores.load)
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)

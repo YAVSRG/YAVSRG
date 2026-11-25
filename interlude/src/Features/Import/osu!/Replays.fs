@@ -56,7 +56,7 @@ module Replay =
                 PlayedBy = ScorePlayedBy.Username(played_by)
             }
 
-        SelectedChart.change(chart_meta, LibraryContext.None, true)
+        SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
         SelectedChart.when_loaded
             true

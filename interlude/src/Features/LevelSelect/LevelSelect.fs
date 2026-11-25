@@ -37,7 +37,7 @@ module LevelSelect =
 
                 if not(Transitions.in_progress()) && not(Dialog.exists()) then
                     match Content.Charts.GetChartMeta(imported_chart) with
-                    | Some chart_meta -> SelectedChart.change(chart_meta, LibraryContext.None, true)
+                    | Some chart_meta -> SelectedChart.Change(chart_meta, LibraryContext.None, true)
                     | None -> ()
         )
 
@@ -126,7 +126,7 @@ module LevelSelect =
         match EndlessModeState.next ctx state with
         | Some next ->
             LevelSelectHistory.append_current()
-            SelectedChart.change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
+            SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
             SelectedChart.when_loaded true (fun info -> play info)
             suggestion_ctx <- Some next.NextContext
             true
@@ -154,7 +154,7 @@ module LevelSelect =
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
                 LevelSelectHistory.append_current()
-                SelectedChart.change(chart_meta, LibraryContext.None, true)
+                SelectedChart.Change(chart_meta, LibraryContext.None, true)
             | None -> ()
 
         if not(Transitions.in_progress()) then
@@ -182,7 +182,7 @@ module LevelSelect =
                 match Suggestion.get_suggestion ctx with
                 | Some(chart_meta, rate) ->
                     LevelSelectHistory.append_current()
-                    SelectedChart.change(chart_meta, LibraryContext.None, true, rate)
+                    SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
                 | None -> true_random_chart()
             else
                 true_random_chart()

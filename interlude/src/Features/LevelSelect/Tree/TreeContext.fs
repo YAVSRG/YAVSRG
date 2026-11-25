@@ -85,7 +85,7 @@ type private TreeContext =
         (chart_meta: ChartMeta, library_ctx: LibraryContext, group_name: string, group_ctx: LibraryGroupContext)
         : unit =
         if not(Transitions.in_progress()) then
-            SelectedChart.change(chart_meta, library_ctx, true)
+            SelectedChart.Change(chart_meta, library_ctx, true)
             Selection.clear()
             this.SelectedChart <- chart_meta.Hash
             this.ExpandedGroup <- group_name, group_ctx

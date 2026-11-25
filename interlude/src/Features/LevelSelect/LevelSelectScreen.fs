@@ -149,7 +149,7 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.LIST,
                     (fun () ->
-                        SelectedChart.if_loaded(fun info ->
+                        SelectedChart.IfLoaded(fun info ->
                             ChartContextMenu(info.ChartMeta, info.LibraryContext).Show()
                         )
                     ),

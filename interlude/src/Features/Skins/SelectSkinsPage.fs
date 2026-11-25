@@ -159,7 +159,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
 module SkinActions =
 
     let edit_hud (on_exit: unit -> unit) : unit =
-        SelectedChart.if_loaded(fun info ->
+        SelectedChart.IfLoaded(fun info ->
             if
                 Screen.change_new
                     (fun () -> EditHUDScreen.edit_hud_screen(info, on_exit))

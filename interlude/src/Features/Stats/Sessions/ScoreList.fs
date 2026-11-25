@@ -50,7 +50,7 @@ type Score(score_info: ScoreInfo) =
         Container(
             NodeType.Button(fun () ->
                 Style.click.Play()
-                SelectedChart.change(score_info.ChartMeta, LibraryContext.None, true)
+                SelectedChart.Change(score_info.ChartMeta, LibraryContext.None, true)
 
                 SelectedChart.when_loaded
                     true
