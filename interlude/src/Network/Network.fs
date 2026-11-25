@@ -7,7 +7,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Gameplay.Replays
-//open Interlude.UI
+open Interlude.UI
 open Interlude.Web.Shared
 
 module NetworkEvents =
@@ -80,7 +80,7 @@ module Network =
             | Downstream.DISCONNECT reason ->
                 Logging.Info "Disconnected from server: %s" reason
                 kicked_no_reconnect <- true
-            //Notifications.Error(%"notification.network.disconnected", reason)
+                Notifications.Error(%"notification.network.disconnected", reason)
             | Downstream.HANDSHAKE_SUCCESS ->
                 if credentials.Token <> "" then
                     this.Send(Upstream.LOGIN(credentials.Token))
@@ -94,7 +94,7 @@ module Network =
                 GameThread.defer(fun () -> NetworkEvents.waiting_registration_ev.Trigger(discord_tag))
             | Downstream.REGISTRATION_FAILED reason ->
                 Logging.Info "Registration failed: %s" reason
-                //Notifications.Error(%"notification.network.registrationfailed", reason)
+                Notifications.Error(%"notification.network.registrationfailed", reason)
                 GameThread.defer(fun () -> NetworkEvents.registration_failed_ev.Trigger(reason))
             | Downstream.AUTH_TOKEN token ->
                 credentials.Token <- token
@@ -105,24 +105,13 @@ module Network =
                 GameThread.defer(fun () ->
                     credentials.Username <- name
                     status <- LoggedIn
-
                     API.Client.authenticate credentials.Token
-
-                    //if Screen.current_type <> ScreenType.SplashScreen then
-                    //    Notifications.System([ name ] %> "notification.network.login")
-
                     NetworkEvents.successful_login_ev.Trigger(name)
                 )
             | Downstream.LOGIN_FAILED reason ->
                 Logging.Info "Login failed: %s" reason
                 credentials.Token <- ""
-
-                GameThread.defer(fun () ->
-                    //if Screen.current_type <> ScreenType.SplashScreen then
-                    //    Notifications.Error(%"notification.network.loginfailed", reason)
-
-                    NetworkEvents.login_failed_ev.Trigger(reason)
-                )
+                GameThread.defer(fun () -> NetworkEvents.login_failed_ev.Trigger(reason))
 
             | Downstream.LOBBY_LIST lobbies ->
                 GameThread.defer(fun () -> NetworkEvents.receive_lobby_list_ev.Trigger(lobbies))

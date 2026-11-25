@@ -42,6 +42,7 @@
     <Compile Include="Options\WindowSettings.fs" />
     <Compile Include="Options\Options.fs" />
     <Compile Include="Options\Presets.fs" />
+    <Compile Include="Notifications.fs" />
     <Compile Include="Network\Credentials.fs" />
     <Compile Include="Network\Lobby.fs" />
     <Compile Include="Network\Network.fs" />
@@ -51,7 +52,6 @@
     <Compile Include="UI\Icons.fs" />
     <Compile Include="UI\Animations.fs" />
     <Compile Include="UI\Callouts.fs" />
-    <Compile Include="UI\Notifications.fs" />
     <Compile Include="UI\NotificationsDisplay.fs" />
     <Compile Include="UI\Loaders.fs" />
     <Compile Include="UI\AngledButton.fs" />

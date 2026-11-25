@@ -35,11 +35,7 @@ module LibraryActions =
             .WithCallback(fun () -> Notifications.System(%"notification.pattern_cache_complete.title"))
             .Queue(general_task_queue)
 
-        Notifications.System(
-            Icons.ALERT_OCTAGON,
-            %"notification.pattern_cache_started.title",
-            %"notification.pattern_cache_started.body"
-        )
+        Notifications.System(%"notification.pattern_cache_started.title", %"notification.pattern_cache_started.body")
 
     let vacuum () : unit =
         VacuumTask(true, Content.Charts)
