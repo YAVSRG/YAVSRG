@@ -52,7 +52,7 @@ type Content =
     static member Collections: Collections = library.Collections
     static member Stats: Stats = stats
 
-    static member Table: Table option = Tables.current
+    static member Table: Table option = Tables.Current
     static member ThemeConfig: ThemeConfig = Themes.current_config
     static member Theme: Theme = Themes.current
     static member NoteskinConfig: NoteskinConfig = Skins.current_noteskin.Config

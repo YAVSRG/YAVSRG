@@ -5,8 +5,8 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
-open Interlude.Web.Shared.Requests
 open Interlude.Content
+open Interlude.Web.Shared
 open Interlude.UI
 
 [<RequireQualifiedAccess>]
@@ -16,7 +16,7 @@ type private TableStatus =
     | Installing
     | Installed
 
-type TableCard(online_table: Tables.List.Table) as this =
+type TableCard(online_table: Requests.Tables.List.Table) as this =
     inherit
         FrameContainer(
             NodeType.Button(fun () ->
@@ -71,7 +71,7 @@ type TableCard(online_table: Tables.List.Table) as this =
         | TableStatus.OutOfDate as current_status ->
             status <- TableStatus.Installing
 
-            Tables.Charts.get(
+            Requests.Tables.Charts.get(
                 online_table.Id,
                 function
                 | Some charts ->
@@ -112,7 +112,7 @@ type TableBrowserPage() =
         ScrollContainer(flow, Margin = Style.PADDING).Position(Position.Shrink(PAGE_MARGIN_X, PAGE_MARGIN_Y))
 
     override this.Content() : Widget =
-        Tables.List.get(
+        Requests.Tables.List.get(
             function
             | Some tables ->
                 for table in tables.Tables do

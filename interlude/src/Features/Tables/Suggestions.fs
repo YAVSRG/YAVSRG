@@ -7,26 +7,26 @@ open Prelude.Backbeat
 open Prelude.Backbeat.Archive
 open Prelude.Data.Library
 open Prelude
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
-open Interlude.Web.Shared.Requests
+open Interlude.Content
+open Interlude.Web.Shared
 
 type SuggestChartPage(table: Table, chart_id: string) =
     inherit
         SelectTableLevelPage(
             table,
             fun level ->
-                Tables.Suggestions.Vote.post(
+                Requests.Tables.Suggestions.Vote.post(
                     { ChartId = chart_id; TableId = table.Id; Level = level },
                     function
-                    | Some Tables.Suggestions.Vote.Response.Ok ->
+                    | Some Requests.Tables.Suggestions.Vote.Response.Ok ->
                         Notifications.Result(%"notification.suggestion.send_success.title")
-                    | Some Tables.Suggestions.Vote.Response.OkDetailsRequired ->
+                    | Some Requests.Tables.Suggestions.Vote.Response.OkDetailsRequired ->
                         // todo: send backbeat addition request with suggestion
                         Notifications.Result(%"notification.suggestion.send_success.title")
-                    | Some Tables.Suggestions.Vote.Response.Rejected ->
+                    | Some Requests.Tables.Suggestions.Vote.Response.Rejected ->
                         Notifications.Error(
                             %"notification.suggestion.rejected.title",
                             %"notification.suggestion.rejected.body"
@@ -73,9 +73,9 @@ type RejectSuggestionPage(table: Table, suggestion: Suggestion) =
     let reason = Setting.simple ""
 
     let reject () =
-        Tables.Suggestions.Reject.post(
+        Requests.Tables.Suggestions.Reject.post(
             ({ TableId = table.Id; ChartId = suggestion.ChartId; Reason = reason.Value }
-            : Tables.Suggestions.Reject.Request),
+            : Requests.Tables.Suggestions.Reject.Request),
             function
             | Some true ->
                 Notifications.Error(%"notification.suggestion.rejected.title")
@@ -98,8 +98,9 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
     inherit Page()
 
     let accept_level (level: int) =
-        Tables.Suggestions.Accept.post(
-            ({ TableId = table.Id; ChartId = suggestion.ChartId; Level = level }: Tables.Suggestions.Accept.Request),
+        Requests.Tables.Suggestions.Accept.post(
+            ({ TableId = table.Id; ChartId = suggestion.ChartId; Level = level }
+            : Requests.Tables.Suggestions.Accept.Request),
             function
             | Some true -> Notifications.Result(%"notification.suggestion.apply_success.title")
             | _ -> Notifications.Error(%"notification.suggestion.server_error.title")
@@ -226,10 +227,10 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
 
 type SuggestionsList(table: Table) =
     inherit
-        WebRequestContainer<Tables.Suggestions.List.Response>(
+        WebRequestContainer<Requests.Tables.Suggestions.List.Response>(
             fun this ->
                 if Network.status = Network.Status.LoggedIn then
-                    Tables.Suggestions.List.get(
+                    Requests.Tables.Suggestions.List.get(
                         table.Id,
                         fun response ->
                             GameThread.defer(fun () ->
