@@ -1,4 +1,4 @@
-namespace Interlude.Content
+﻿namespace Prelude.Data.Options
 
 open System.IO
 open System.Collections.Generic
@@ -73,8 +73,3 @@ type TablesLibrary() =
     member this.List() : Table list = loaded.Values |> List.ofSeq
 
     member this.Current = current
-
-[<AutoOpen>]
-module Tables =
-
-    let Tables = TablesLibrary()
