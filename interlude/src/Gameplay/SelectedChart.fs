@@ -46,40 +46,9 @@ type SongLoader() =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
-type FluxSongLoader() =
-    inherit SongLoader()
-
-    override this.LoadSongGameThread
-        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
-        : unit =
-        let after_load =
-            if play_audio then
-                if Screen.current_type = ScreenType.MainMenu then
-                    SongLoadAction.PlayFromBeginning
-                else
-                    SongLoadAction.PlayFromPreview
-            else
-                SongLoadAction.Wait
-
-        Song.LoadSong(
-            {
-                Path = chart_meta.Audio.Path
-                AfterLoad = after_load
-                PreviewPoint = chart_meta.PreviewTime
-                LastNote = chart.LastNote
-                LocalOffset = save_data.Offset
-            },
-            rate
-        )
-
-    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
-
-    override this.IsLoading = Song.IsLoading
-    override this.OnLoaded = Song.OnLoaded
-
 module SelectedChart =
 
-    let mutable ABSTRACTION_LOAD_BACKGROUND: string option -> unit = ignore
+    let mutable ABSTRACTION_LOAD_BACKGROUND: BackgroundLoader = Unchecked.defaultof<_>
     let mutable ABSTRACTION_LOAD_SONG: SongLoader = Unchecked.defaultof<_>
 
     let mutable autoplay = false
@@ -169,7 +138,7 @@ module SelectedChart =
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
-                            ABSTRACTION_LOAD_BACKGROUND(None)
+                            ABSTRACTION_LOAD_BACKGROUND.LoadBackgroundAnyThread(None)
 
                             yield
                                 fun () ->
@@ -178,7 +147,7 @@ module SelectedChart =
                                     chart_change_failed.Trigger()
                         | Ok chart ->
 
-                        ABSTRACTION_LOAD_BACKGROUND(chart_meta.Background.Path)
+                        ABSTRACTION_LOAD_BACKGROUND.LoadBackgroundAnyThread(chart_meta.Background.Path)
                         let save_data = Content.UserData.GetChartData(chart_meta.Hash)
 
                         yield
@@ -372,10 +341,10 @@ module SelectedChart =
         elif (%%"downrate").Pressed() then
             change_rate_by(-0.1f<rate>)
 
-    let init (load_background: string option -> unit) =
+    let init (background: BackgroundLoader, song: SongLoader) =
 
-        ABSTRACTION_LOAD_BACKGROUND <- load_background
-        ABSTRACTION_LOAD_SONG <- FluxSongLoader()
+        ABSTRACTION_LOAD_BACKGROUND <- background
+        ABSTRACTION_LOAD_SONG <- song
 
         match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
@@ -388,7 +357,7 @@ module SelectedChart =
             | Some chart_meta -> change(chart_meta, LibraryContext.None, true)
             | None ->
                 Logging.Debug("No charts installed (or loading failed twice)")
-                ABSTRACTION_LOAD_BACKGROUND(None)
+                ABSTRACTION_LOAD_BACKGROUND.LoadBackgroundAnyThread(None)
 
         on_chart_change_started.Add(fun info -> collections_on_chart_changed info.LibraryContext _rate _selected_mods)
 
@@ -408,3 +377,39 @@ module SelectedChart =
         )
 
         Screen.animations.Add(Animation.ActionLoop(chart_loader.Join)) // todo: tidy up
+
+type FluxSongLoader() =
+    inherit SongLoader()
+
+    override this.LoadSongGameThread
+        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
+        : unit =
+        let after_load =
+            if play_audio then
+                if Screen.current_type = ScreenType.MainMenu then
+                    SongLoadAction.PlayFromBeginning
+                else
+                    SongLoadAction.PlayFromPreview
+            else
+                SongLoadAction.Wait
+
+        Song.LoadSong(
+            {
+                Path = chart_meta.Audio.Path
+                AfterLoad = after_load
+                PreviewPoint = chart_meta.PreviewTime
+                LastNote = chart.LastNote
+                LocalOffset = save_data.Offset
+            },
+            rate
+        )
+
+    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
+
+    override this.IsLoading = Song.IsLoading
+    override this.OnLoaded = Song.OnLoaded
+
+type FluxBackgroundLoader() =
+    inherit BackgroundLoader()
+
+    override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)

@@ -31,7 +31,7 @@ module Startup =
             Content.LoadData()
             Printerlude.init instance
             StatsSync.init()
-            SelectedChart.init(Background.load)
+            SelectedChart.init(FluxBackgroundLoader(), FluxSongLoader())
             Mounts.init()
             Network.init()
             DiscordRPC.init()
