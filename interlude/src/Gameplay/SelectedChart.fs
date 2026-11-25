@@ -1,7 +1,6 @@
 namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
-open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Charts

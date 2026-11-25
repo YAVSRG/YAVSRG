@@ -48,7 +48,6 @@
     <Compile Include="Network\Network.fs" />
     <Compile Include="Network\DiscordRPC.fs" />
     <Compile Include="Gameplay\SelectedChart.fs" />
-    <Compile Include="Gameplay\Gameplay.fs" />
     <Compile Include="UI\Icons.fs" />
     <Compile Include="UI\Animations.fs" />
     <Compile Include="UI\Callouts.fs" />
@@ -99,7 +98,7 @@
     <Compile Include="Features\Online\Players\PlayerListPage.fs" />
     <Compile Include="Features\Export\OsuExport.fs" />
     <Compile Include="Features\Export\OsuExportOptionsPage.fs" />
-    <Folder Include="Features\Gameplay\" />
+    <Compile Include="Features\Gameplay\Gameplay.fs" />
     <Compile Include="Features\Rulesets\CompareRulesetsPage.fs" />
     <Compile Include="Features\Rulesets\Create\SCRulesetPage.fs" />
     <Compile Include="Features\Rulesets\Create\OsuRulesetPage.fs" />

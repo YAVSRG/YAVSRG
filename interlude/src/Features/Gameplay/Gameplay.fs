@@ -14,7 +14,8 @@ open Interlude.Options
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
-// todo: consider making 'Gameplay' folder into some kind of State management folder, outside of Features
+// todo: push score saved/deleted events down into UserDatabase
+// todo: ideally push everything here down into Prelude
 
 module Gameplay =
 
