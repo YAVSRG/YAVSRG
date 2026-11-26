@@ -22,7 +22,7 @@ module Themes =
 
     let mutable private initialised = false
     let private loaded = Dictionary<string, Theme>()
-    let mutable current = DEFAULT
+    let mutable private current = DEFAULT
     let mutable current_config = current.Config
     let private _selected_id = Setting.simple DEFAULT_ID
 

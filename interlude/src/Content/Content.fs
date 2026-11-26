@@ -56,7 +56,6 @@ type Content =
     static member Table: Table option = tables.Current
     static member Tables = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
-    static member Theme: Theme = Themes.current
     static member NoteskinConfig: NoteskinConfig = Skins.current_noteskin.Config
     static member Noteskin: Noteskin = Skins.current_noteskin
     static member NoteskinMeta: SkinMetadata = Skins.current_noteskin_meta
