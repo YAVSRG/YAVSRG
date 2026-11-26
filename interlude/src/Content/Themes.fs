@@ -84,10 +84,10 @@ module Themes =
 
         for id in Theme.SOUNDS do
             match current.GetSound(id) with
-            | Some stream -> SoundEffect.FromStream(id, stream) |> Sounds.add id
+            | Some stream -> SoundEffect.FromStream(id, stream) |> LoadedSoundEffects.add id
             | None ->
                 match loaded.["*default"].GetSound id with
-                | Some stream -> SoundEffect.FromStream(id, stream) |> Sounds.add id
+                | Some stream -> SoundEffect.FromStream(id, stream) |> LoadedSoundEffects.add id
                 | None -> failwithf "Failed to load sound '%s' from *default" id
 
         if current_config.AlwaysUseDefaultAccentColor then
@@ -104,16 +104,16 @@ module Themes =
 
         Style.font <- Fonts.create current_config.Font SpriteFontOptions.Default
 
-        Style.click <- Sounds.get "click"
-        Style.hover <- Sounds.get "hover"
-        Style.text_close <- Sounds.get "text-close"
-        Style.text_open <- Sounds.get "text-open"
-        Style.key <- Sounds.get "key"
+        Style.click <- LoadedSoundEffects.get "click"
+        Style.hover <- LoadedSoundEffects.get "hover"
+        Style.text_close <- LoadedSoundEffects.get "text-close"
+        Style.text_open <- LoadedSoundEffects.get "text-open"
+        Style.key <- LoadedSoundEffects.get "key"
 
-        Style.notify_error <- Sounds.get "notify-error"
-        Style.notify_info <- Sounds.get "notify-info"
-        Style.notify_system <- Sounds.get "notify-system"
-        Style.notify_task <- Sounds.get "notify-task"
+        Style.notify_error <- LoadedSoundEffects.get "notify-error"
+        Style.notify_info <- LoadedSoundEffects.get "notify-info"
+        Style.notify_system <- LoadedSoundEffects.get "notify-system"
+        Style.notify_task <- LoadedSoundEffects.get "notify-task"
 
     /// Reloads the theme config, all textures, sounds, fonts from the currently active theme
     let reload_current () =

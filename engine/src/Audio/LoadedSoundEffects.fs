@@ -1,9 +1,9 @@
-namespace Interlude.Content
+namespace Percyqaz.Flux.Audio
 
 open System.Collections.Generic
 open Percyqaz.Flux.Audio
 
-module Sounds =
+module LoadedSoundEffects =
 
     let private entries = Dictionary<string, SoundEffect>()
 
@@ -17,8 +17,6 @@ module Sounds =
 
         entries.Add(id, sound)
 
-    let init () =
-        Audio.current_device_changed.Add(fun () ->
-            for fx in entries.Keys do
-                entries.[fx].ChangeDevice()
-        )
+    let device_changed () : unit =
+        for fx in entries.Keys do
+            entries.[fx].ChangeDevice()

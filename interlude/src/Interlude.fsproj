@@ -31,7 +31,6 @@
     <Compile Include="Resources\EmbeddedResource.fs" />
     <Compile Include="Updates.fs" />
     <Compile Include="Content\Sprites.fs" />
-    <Compile Include="Content\Sounds.fs" />
     <Compile Include="Content\Themes.fs" />
     <Compile Include="Content\Skins.fs" />
     <Compile Include="Content\Content.fs" />

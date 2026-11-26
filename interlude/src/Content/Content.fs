@@ -26,7 +26,6 @@ type Content =
     static member Init() : unit =
         Themes.init()
         Skins.init()
-        Sounds.init()
 
     static member LoadData() : unit =
         tables.Init()
