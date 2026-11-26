@@ -54,7 +54,7 @@ module Themes =
         let available_textures = ResizeArray()
 
         for id in Theme.TEXTURES do
-            Sprites.remove id
+            Sprites.cache.Remove(id)
 
             match current.GetTexture(id) with
             | TextureOk(img, columns, rows) ->
@@ -77,10 +77,10 @@ module Themes =
             Sprite.upload_many "THEME" true LinearSampling (available_textures.ToArray())
 
         for id, sprite in sprites do
-            Sprites.add true id sprite
+            Sprites.cache.Add(id, sprite, true)
 
         for id in missing_textures do
-            Sprites.add true id (Texture.create_default_sprite atlas)
+            Sprites.cache.Add(id, Texture.create_default_sprite atlas, true)
 
         for id in Theme.SOUNDS do
             match current.GetSound(id) with

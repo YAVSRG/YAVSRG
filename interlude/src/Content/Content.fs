@@ -60,7 +60,7 @@ type Content =
     static member NoteskinMeta: SkinMetadata = Skins.current_noteskin_meta
     static member HUD: HudConfig = Skins.current_hud.Config
     static member HUDMeta: SkinMetadata = Skins.current_hud_meta
-    static member Texture(id: string) : Sprite = Sprites.get(id)
+    static member Texture(id: string) : Sprite = Sprites.cache.Get(id)
     static member Rulesets = rulesets
 
     static member OnChartsAdded = charts_added_ev.Publish

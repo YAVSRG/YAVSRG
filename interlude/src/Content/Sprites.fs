@@ -30,11 +30,3 @@ type SpriteCache() =
 module Sprites =
 
     let cache = SpriteCache()
-
-    let private entries = Dictionary<string, Sprite>()
-
-    let get (id: string) : Sprite = cache.Get(id)
-
-    let remove (id: string) : unit = cache.Remove(id)
-
-    let add (destroy_existing: bool) (id: string) (s: Sprite) : unit = cache.Add(id, s, destroy_existing)

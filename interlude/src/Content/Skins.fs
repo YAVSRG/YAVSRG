@@ -119,7 +119,7 @@ type private LoadedNoteskin =
         Texture.claim_texture_unit atlas |> ignore
 
         for texture_id, sprite in sprites do
-            Sprites.add false texture_id sprite
+            Sprites.cache.Add(texture_id, sprite, false)
 
     member this.Inactive() : unit =
         match this.Textures with
@@ -212,7 +212,7 @@ type private LoadedHUD =
         Texture.claim_texture_unit atlas |> ignore
 
         for texture_id, sprite in sprites do
-            Sprites.add false texture_id sprite
+            Sprites.cache.Add(texture_id, sprite, false)
 
     member this.Inactive() : unit =
         match this.Textures with
