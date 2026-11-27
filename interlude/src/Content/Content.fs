@@ -14,11 +14,6 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 open Interlude.Resources
 
-type SkinLoader() =
-
-    interface SkinLoader<Sprite> with
-        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
-
 type Content =
     static let mutable library: Library = Unchecked.defaultof<_>
     static let mutable stats: Stats = Unchecked.defaultof<_>
@@ -33,7 +28,13 @@ type Content =
                 DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
             }
 
-        SkinLibrary(SkinLoader(), defaults)
+        let skin_loader =
+            { new SkinLoader<Sprite> with
+                member this.Create(skin: Skin, noteskin: Noteskin option, hud: HudLayout option) : ILoadedSkin<Sprite> =
+                    LoadedSkin.Create(skin, noteskin, hud)
+            }
+
+        SkinLibrary(skin_loader, defaults)
 
     static let charts_added_ev = Event<string>()
     static let charts_removed_ev = Event<unit>()
