@@ -59,8 +59,7 @@ module Skins =
 
         loaded_skins.Add(
             DEFAULT_NOTESKIN_ID,
-            // todo: Skin should be virtualisable why did I do this
-            LoadedSkin.Create(Unchecked.defaultof<_>, Some DEFAULT_NOTESKIN, None)
+            LoadedSkin.Create(Skin.CreateVirtual(DEFAULT_NOTESKIN_META), Some DEFAULT_NOTESKIN, None)
         )
 
         // migrate old noteskins folder
@@ -143,7 +142,7 @@ module Skins =
         if not(loaded_skins.ContainsKey(DEFAULT_HUD_FOLDER)) then
 
             let hud, skin =
-                Skin.CreateDefault DEFAULT_HUD_META (Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin, None, Some hud))
 
@@ -152,9 +151,9 @@ module Skins =
             let skin = loaded_skins.[DEFAULT_HUD_FOLDER]
 
             let hud, _ =
-                Skin.CreateDefault DEFAULT_HUD_META (Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.Add(DEFAULT_HUD_FOLDER, { skin with HUD = Some(LoadedHUD.Create(hud)) })
+            loaded_skins.[DEFAULT_HUD_FOLDER] <- { skin with HUD = Some(LoadedHUD.Create(hud)) }
 
         // ensure selected IDs exist
         if not(noteskin_exists(_selected_noteskin_id.Value)) then
@@ -169,9 +168,9 @@ module Skins =
             Logging.Warn "HUD '%s' not found, switching to default" _selected_hud_id.Value
             _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
 
-        current_hud <- loaded_skins.[_selected_noteskin_id.Value].HUD.Value.HUD
-        current_hud_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
-        loaded_skins.[_selected_noteskin_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
+        current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value.HUD
+        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
+        loaded_skins.[_selected_hud_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
 
     let reload_current_noteskin () : unit =
         current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Noteskin
@@ -180,10 +179,10 @@ module Skins =
         loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Active(current_noteskin_meta.Name, false)
 
     let reload_current_hud () : unit =
-        current_hud <- loaded_skins.[_selected_noteskin_id.Value].HUD.Value.HUD
-        current_hud_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+        current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value.HUD
+        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
         current_hud.ReloadFromDisk()
-        loaded_skins.[_selected_noteskin_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
+        loaded_skins.[_selected_hud_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
 
     let selected_hud_id: Setting<string> =
         Setting.make
@@ -244,9 +243,7 @@ module Skins =
         initialised <- true
 
     let get_icon (skin_id: string) : Sprite option =
-        if skin_id = DEFAULT_NOTESKIN_ID then loaded_skins.[DEFAULT_HUD_FOLDER].Icon
-        elif loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon
-        else None
+        if loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon else None
 
     let save_noteskin_config (new_config: NoteskinConfig) : unit =
         if not current_noteskin.IsEmbedded then

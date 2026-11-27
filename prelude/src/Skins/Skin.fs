@@ -32,10 +32,13 @@ type Skin(storage) as this =
         and get () = meta
 
     override this.ReloadFromDisk() : unit =
-        meta <-
-            match this.TryGetJson<SkinMetadata>(true, "skin.json") with
-            | Some data -> data
-            | _ -> failwith "skin.json was missing or didn't load properly"
+        match storage with
+        | Folder _ ->
+            meta <-
+                match this.TryGetJson<SkinMetadata>(true, "skin.json") with
+                | Some data -> data
+                | _ -> failwith "skin.json was missing or didn't load properly"
+        | _ -> ()
 
     member this.NoteskinFolder() : string option =
         match storage with
@@ -60,8 +63,13 @@ type Skin(storage) as this =
         with err ->
             Error err
 
+    static member CreateVirtual(meta: SkinMetadata) : Skin =
+        let skin = new Skin(StorageType.Embedded(Unchecked.defaultof<_>))
+        skin.Metadata <- meta
+        skin
+
     /// Call to create default User folder with HUD data
-    static member CreateDefault (default_skin_meta: SkinMetadata) (path: string) : HudLayout * Skin =
+    static member CreateDefaultWithHUD(default_skin_meta: SkinMetadata, path: string) : HudLayout * Skin =
         let hud_path = Path.Combine(path, "HUD")
 
         if not(Directory.Exists(hud_path)) then
