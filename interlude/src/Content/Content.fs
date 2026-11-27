@@ -14,27 +14,12 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 open Interlude.Resources
 
-type Game() =
+type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>
     let mutable stats: Stats = Unchecked.defaultof<_>
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
-
-    let skins =
-        let skin_defaults =
-            {
-                DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
-                DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
-                DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
-            }
-
-        let skin_loader =
-            { new SkinLoader<Sprite> with
-                member this.Create(skin: Skin, noteskin: Noteskin option, hud: HudLayout option) : ILoadedSkin<Sprite> =
-                    LoadedSkin.Create(skin, noteskin, hud)
-            }
-
-        SkinLibrary(skin_loader, skin_defaults)
+    let skins = SkinLibrary(skin_loader, skin_defaults)
 
     let charts_added_ev = Event<string>()
     let charts_removed_ev = Event<unit>()
@@ -70,7 +55,7 @@ type Game() =
 
     member this.Tables: TablesLibrary = tables
     member this.ThemeConfig: ThemeConfig = Themes.current_config
-    member this.Skins: SkinLibrary<Sprite> = skins
+    member this.Skins: SkinLibrary<'SkinIcon> = skins
     member this.NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
     member this.Noteskin: Noteskin = skins.CurrentNoteskin
     member this.NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
@@ -85,4 +70,18 @@ type Game() =
 [<AutoOpen>]
 module Content =
 
-    let Content = Game()
+    let Content =
+        let skin_defaults =
+            {
+                DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
+                DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
+                DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
+            }
+
+        let skin_loader =
+            { new SkinLoader<Sprite> with
+                member this.Create(skin: Skin, noteskin: Noteskin option, hud: HudLayout option) : ILoadedSkin<Sprite> =
+                    LoadedSkin.Create(skin, noteskin, hud)
+            }
+
+        Game<Sprite>(skin_loader, skin_defaults)
