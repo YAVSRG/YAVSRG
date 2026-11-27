@@ -12,7 +12,7 @@ open Prelude.Skins.HudLayouts
 type EditHUDPage(ctx: PositionerContext) =
     inherit Page()
 
-    let hud_id = Skins.selected_hud_id.Value
+    let hud_id = Skins.selected_hud()
     let hud = Skins.current_hud
     let meta = Content.HUDMeta
 

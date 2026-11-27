@@ -244,8 +244,8 @@ type GameOptions =
             Upscroll = Setting.simple false
             BackgroundDim = Setting.percentf 0.5f
             LaneCover = LanecoverOptions.Default
-            Noteskin = Skins.selected_noteskin_id
-            SelectedHUD = Skins.selected_hud_id
+            Noteskin = Setting.make Skins.select_noteskin Skins.selected_noteskin
+            SelectedHUD = Setting.make Skins.select_hud Skins.selected_hud
             Ruleset = Setting.make Content.Rulesets.Select Content.Rulesets.get_Selected
             AutomaticOsuOD = 8.0f |> Setting.bounded(0.0f, 10.0f)
 

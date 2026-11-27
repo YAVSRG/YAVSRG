@@ -12,7 +12,7 @@ open Interlude.Features.Skins.EditNoteskin
 type EditNoteskinPage() =
     inherit Page()
 
-    let noteskin_id = Skins.selected_noteskin_id.Value
+    let noteskin_id = Skins.selected_noteskin()
     let noteskin = Content.Noteskin
     let meta = Content.NoteskinMeta
 

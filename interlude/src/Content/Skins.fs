@@ -153,7 +153,7 @@ module Skins =
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
-        elif not(loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone) then
+        elif loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone then
             let hud, _ =
                 Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
 
@@ -189,57 +189,53 @@ module Skins =
         current_hud.ReloadFromDisk()
         loaded_skins.[_selected_hud_id.Value].MakeHUDActive(true)
 
-    let selected_hud_id: Setting<string> =
-        Setting.make
-            (fun new_id ->
-                if initialised then
-                    let old_id = _selected_hud_id.Value
+    let select_hud (new_id: string) : unit =
+        if initialised then
+            let old_id = _selected_hud_id.Value
 
-                    if not(hud_exists(new_id)) then
-                        Logging.Warn "HUD '%s' not found, switching to default" new_id
-                        _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
-                    else
-                        _selected_hud_id.Value <- new_id
+            if not(hud_exists(new_id)) then
+                Logging.Warn "HUD '%s' not found, switching to default" new_id
+                _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
+            else
+                _selected_hud_id.Value <- new_id
 
-                    current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
-                    current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
+            current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
+            current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
 
-                    if _selected_hud_id.Value <> old_id then
+            if _selected_hud_id.Value <> old_id then
 
-                        if hud_exists(old_id) then
-                            loaded_skins.[old_id].MakeHUDInactive()
+                if hud_exists(old_id) then
+                    loaded_skins.[old_id].MakeHUDInactive()
 
-                        loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
-                else
-                    _selected_hud_id.Value <- new_id
-            )
-            (fun () -> _selected_hud_id.Value)
+                loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
+        else
+            _selected_hud_id.Value <- new_id
 
-    let selected_noteskin_id: Setting<string> =
-        Setting.make
-            (fun new_id ->
-                if initialised then
-                    let old_id = _selected_noteskin_id.Value
+    let selected_hud () : string = _selected_hud_id.Value
 
-                    if not(noteskin_exists(new_id)) then
-                        Logging.Warn "Noteskin '%s' not found, switching to default" new_id
-                        _selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
-                    else
-                        _selected_noteskin_id.Value <- new_id
+    let select_noteskin (new_id: string) : unit =
+        if initialised then
+            let old_id = _selected_noteskin_id.Value
 
-                    current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
-                    current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
+            if not(noteskin_exists(new_id)) then
+                Logging.Warn "Noteskin '%s' not found, switching to default" new_id
+                _selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
+            else
+                _selected_noteskin_id.Value <- new_id
 
-                    if _selected_noteskin_id.Value <> old_id then
+            current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
+            current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
 
-                        if noteskin_exists(old_id) then
-                            loaded_skins.[old_id].MakeNoteskinInactive()
+            if _selected_noteskin_id.Value <> old_id then
 
-                        loaded_skins.[_selected_noteskin_id.Value].MakeNoteskinActive(false)
-                else
-                    _selected_noteskin_id.Value <- new_id
-            )
-            (fun () -> _selected_noteskin_id.Value)
+                if noteskin_exists(old_id) then
+                    loaded_skins.[old_id].MakeNoteskinInactive()
+
+                loaded_skins.[_selected_noteskin_id.Value].MakeNoteskinActive(false)
+        else
+            _selected_noteskin_id.Value <- new_id
+
+    let selected_noteskin () : string = _selected_noteskin_id.Value
 
     let init () =
         load()
@@ -259,10 +255,10 @@ module Skins =
         if loaded_skins.ContainsKey(id) then
             loaded_skins.[id].Metadata <- new_meta
 
-            if id = selected_noteskin_id.Value then
+            if id = _selected_noteskin_id.Value then
                 current_noteskin_meta <- new_meta
 
-            if id = selected_hud_id.Value then
+            if id = _selected_hud_id.Value then
                 current_hud_meta <- new_meta
 
     let create_user_noteskin_from_default (username: string option) : bool =
@@ -293,7 +289,7 @@ module Skins =
             { DEFAULT_NOTESKIN_META with Editor = Option.defaultValue "Unknown" username |> Some }
 
         load()
-        selected_noteskin_id.Value <- id
+        select_noteskin(id)
         true
 
     let open_noteskin_folder (id: string) : bool =
@@ -331,8 +327,8 @@ module Skins =
             match loaded_skins.[id].Noteskin.Value.Source with
             | Embedded _ -> false
             | Folder f ->
-                if selected_noteskin_id.Value = id then
-                    selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
+                if _selected_noteskin_id.Value = id then
+                    select_noteskin(DEFAULT_NOTESKIN_ID)
 
                 try
                     Directory.Delete(f, true)
@@ -355,8 +351,8 @@ module Skins =
             match loaded_skins.[id].HUD.Value.Source with
             | Embedded _ -> false
             | Folder f ->
-                if selected_hud_id.Value = id then
-                    selected_hud_id.Value <- DEFAULT_NOTESKIN_ID
+                if _selected_hud_id.Value = id then
+                    select_hud(DEFAULT_NOTESKIN_ID)
 
                 try
                     Directory.Delete(f, true)

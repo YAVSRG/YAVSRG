@@ -24,7 +24,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
             NodeType.Button(fun _ ->
                 Style.click.Play()
 
-                if Skins.selected_noteskin_id.Value <> id then
+                if Skins.selected_noteskin() <> id then
                     options.Noteskin.Set(id)
                     on_switch()
                 else
@@ -37,7 +37,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
         | Some e -> [ meta.Author; e ] %> "skins.credit.edited"
         | None -> [ meta.Author ] %> "skins.credit"
 
-    member this.IsCurrent = Skins.selected_noteskin_id.Value = id
+    member this.IsCurrent = Skins.selected_noteskin() = id
 
     override this.Init(parent: Widget) : unit =
         this.Add(
@@ -93,7 +93,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
             NodeType.Button(fun _ ->
                 Style.click.Play()
 
-                if Skins.selected_hud_id.Value <> id then
+                if Skins.selected_hud() <> id then
                     options.SelectedHUD.Set(id)
                     on_switch()
                 else
@@ -106,7 +106,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
         | Some e -> [ meta.Author; e ] %> "skins.credit.edited"
         | None -> [ meta.Author ] %> "skins.credit"
 
-    member this.IsCurrent = Skins.selected_hud_id.Value = id
+    member this.IsCurrent = Skins.selected_hud() = id
 
     override this.Init(parent: Widget) : unit =
         this.Add(

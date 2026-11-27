@@ -14,29 +14,6 @@ type private LoadedSkin =
         mutable LoadedHUD: LoadedHUD option
     }
 
-    member this.Noteskin = this.LoadedNoteskin |> Option.map _.Noteskin
-    member this.HUD = this.LoadedHUD |> Option.map _.HUD
-
-    member this.MakeNoteskinActive(force_reload: bool) : unit =
-        match this.LoadedNoteskin with
-        | Some noteskin -> noteskin.MakeActive(this.Skin.Metadata.Name, force_reload)
-        | None -> failwithf "Skin '%s' does not have a noteskin to make active" this.Skin.Metadata.Name
-
-    member this.MakeNoteskinInactive() : unit =
-        match this.LoadedNoteskin with
-        | Some noteskin -> noteskin.MakeInactive()
-        | None -> ()
-
-    member this.MakeHUDActive(force_reload: bool) : unit =
-        match this.LoadedHUD with
-        | Some hud -> hud.MakeActive(this.Skin.Metadata.Name, force_reload)
-        | None -> failwithf "Skin '%s' does not have a HUD to make active" this.Skin.Metadata.Name
-
-    member this.MakeHUDInactive() : unit =
-        match this.LoadedHUD with
-        | Some hud -> hud.MakeInactive()
-        | None -> ()
-
     static member Create(skin: Skin, noteskin: Noteskin option, hud: HudLayout option) : LoadedSkin =
         let sprite =
             match noteskin |> Option.map(_.GetIcon()) with
