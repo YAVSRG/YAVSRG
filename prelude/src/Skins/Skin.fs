@@ -39,9 +39,6 @@ type Skin(storage) as this =
             | Some data -> data
             | _ -> failwith "skin.json was missing or didn't load properly"
 
-    member this.GetIcon() : TextureLoadResult =
-        this.LoadTexture("note", { IsRequired = false; MustBeSquare = true; MaxGridSize = (16, 32) }, "Noteskin")
-
     member this.NoteskinFolder() : string option =
         match storage with
         | Folder path ->

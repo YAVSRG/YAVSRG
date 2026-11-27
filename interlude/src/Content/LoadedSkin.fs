@@ -2,6 +2,7 @@ namespace Interlude.Content
 
 open System
 open Percyqaz.Flux.Graphics
+open Prelude.Skins.Noteskins
 open Prelude.Skins
 
 type private LoadedSkin =
@@ -10,10 +11,10 @@ type private LoadedSkin =
         Icon: Sprite option
     }
 
-    static member Create(skin: Skin) : LoadedSkin =
+    static member Create(skin: Skin, noteskin: Noteskin option) : LoadedSkin =
         let sprite =
-            match skin.GetIcon() with
-            | TextureOk(img, columns, rows) ->
+            match noteskin |> Option.map(_.GetIcon()) with
+            | Some(TextureOk(img, columns, rows)) ->
                 Sprite.upload_one
                     false
                     LinearSampling
@@ -25,8 +26,7 @@ type private LoadedSkin =
                         DisposeImageAfter = true
                     }
                 |> Some
-            | TextureNotRequired
-            | TextureError _ -> None
+            | _ -> None
 
         { Skin = skin; Icon = sprite }
 

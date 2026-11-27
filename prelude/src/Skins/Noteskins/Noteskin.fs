@@ -3,9 +3,6 @@ namespace Prelude.Skins.Noteskins
 open System.IO
 open System.IO.Compression
 open SixLabors.ImageSharp.Processing
-open Percyqaz.Common
-open Percyqaz.Data
-open Prelude
 open Prelude.Skins
 
 type Noteskin(storage: StorageType) as this =
@@ -45,6 +42,8 @@ type Noteskin(storage: StorageType) as this =
 
             yield! this.ValidateHoldTail()
         }
+
+    member this.GetIcon() : TextureLoadResult = this.GetTexture("note")
 
     member private this.ValidateHoldTail() : ValidationMessage seq =
         seq {

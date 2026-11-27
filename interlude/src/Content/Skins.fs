@@ -27,8 +27,6 @@ module Skins =
     let private DEFAULT_NOTESKIN =
         "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
 
-    let mutable private DEFAULT_SKIN_ICON = None
-
     let private loaded_noteskins = Dictionary<string, LoadedNoteskin>()
     /// Skin ID representing which skin's noteskin is selected
     let private _selected_noteskin_id = Setting.simple DEFAULT_NOTESKIN_ID
@@ -67,24 +65,6 @@ module Skins =
             DEFAULT_NOTESKIN_ID,
             { Metadata = DEFAULT_NOTESKIN_META; Noteskin = DEFAULT_NOTESKIN; Textures = None }
         )
-
-        if DEFAULT_SKIN_ICON.IsNone then
-            DEFAULT_SKIN_ICON <-
-                match DEFAULT_NOTESKIN.GetTexture("note") with
-                | TextureOk(img, columns, rows) ->
-                    Sprite.upload_one
-                        false
-                        LinearSampling
-                        {
-                            Label = "DEFAULT_SKIN_ICON"
-                            Rows = rows
-                            Columns = columns
-                            Image = img
-                            DisposeImageAfter = true
-                        }
-                    |> Some
-                | TextureNotRequired
-                | TextureError _ as x -> failwithf "%A" x
 
         // migrate old noteskins folder
         let would_be_skins_folder = Path.Combine(Directory.GetCurrentDirectory(), "Skins")
@@ -138,11 +118,15 @@ module Skins =
             match Skin.FromPath(source) with
             | Ok skin ->
 
+                let mutable noteskin_for_skin =
+                    if id = DEFAULT_HUD_FOLDER then Some DEFAULT_NOTESKIN else None
+
                 match skin.NoteskinFolder() with
                 | Some noteskin_path ->
                     match Noteskin.FromPath(noteskin_path) with
                     | Error err -> Logging.Error "  Failed to load noteskin in '%s': %O" id err
                     | Ok noteskin ->
+                        noteskin_for_skin <- Some noteskin
                         loaded_noteskins.Add(id, { Metadata = skin.Metadata; Noteskin = noteskin; Textures = None })
                 | None -> ()
 
@@ -153,7 +137,7 @@ module Skins =
                     | Ok hud -> loaded_huds.Add(id, { Metadata = skin.Metadata; HUD = hud; Textures = None })
                 | None -> ()
 
-                loaded_skins.Add(id, LoadedSkin.Create(skin))
+                loaded_skins.Add(id, LoadedSkin.Create(skin, noteskin_for_skin))
 
             | Error err -> Logging.Error "  Failed to load skin '%s': %O" id err
 
@@ -163,7 +147,7 @@ module Skins =
             let hud, skin =
                 Skin.CreateDefault DEFAULT_HUD_META (Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin))
+            loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin, Some DEFAULT_NOTESKIN))
             loaded_huds.Add(DEFAULT_HUD_FOLDER, { Metadata = skin.Metadata; HUD = hud; Textures = None })
 
         elif not(loaded_huds.ContainsKey(DEFAULT_HUD_FOLDER)) then
@@ -263,7 +247,7 @@ module Skins =
         initialised <- true
 
     let get_icon (skin_id: string) : Sprite option =
-        if skin_id = DEFAULT_NOTESKIN_ID then DEFAULT_SKIN_ICON
+        if skin_id = DEFAULT_NOTESKIN_ID then loaded_skins.[DEFAULT_HUD_FOLDER].Icon
         elif loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon
         else None
 
