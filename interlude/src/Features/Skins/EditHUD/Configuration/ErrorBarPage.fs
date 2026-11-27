@@ -33,7 +33,7 @@ type ErrorBarPage() =
 
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 TimingDisplayShowNonJudgements = show_non_judgements.Value
                 TimingDisplayThickness = thickness.Value
@@ -44,6 +44,7 @@ type ErrorBarPage() =
                 TimingDisplayMovingAverageSensitivity = moving_average_sensitivity.Value
                 TimingDisplayMovingAverageColor = moving_average_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

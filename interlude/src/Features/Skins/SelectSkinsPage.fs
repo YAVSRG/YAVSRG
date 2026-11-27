@@ -69,7 +69,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
             MouseListener().Button(this)
         )
 
-        match Skins.get_icon id with
+        match Skins.GetIcon(id) with
         | Some sprite -> this.Add(Image(sprite).Position(Position.SliceL(70.0f).Shrink(Style.PADDING)))
         | None -> ()
 
@@ -138,7 +138,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
             MouseListener().Button(this)
         )
 
-        match Skins.get_icon id with
+        match Skins.GetIcon(id) with
         | Some sprite -> this.Add(Image(sprite).Position(Position.SliceL(70.0f).Shrink(Style.PADDING)))
         | None -> ()
 
@@ -177,7 +177,7 @@ module SkinActions =
                 %"skins.confirm_extract_default",
                 (fun () ->
                     if
-                        Skins.create_user_noteskin_from_default(
+                        Skins.CreateUserNoteskinFromDefault(
                             if Network.credentials.Username <> "" then Some Network.credentials.Username else None
                         )
                     then
@@ -217,7 +217,7 @@ type SelectSkinsPage() =
 
         noteskin_grid.Clear()
 
-        for id, _, meta in Skins.list_noteskins() do
+        for id, _, meta in Skins.AvailableNoteskins() do
             let nb =
                 NoteskinButton(id, meta, preview.Refresh, SkinActions.edit_or_extract_noteskin)
 
@@ -228,7 +228,7 @@ type SelectSkinsPage() =
 
         hud_grid.Clear()
 
-        for id, _, meta in Skins.list_huds() do
+        for id, _, meta in Skins.AvailableHUDs() do
             let hb =
                 HUDButton(id, meta, preview.Refresh, fun () -> SkinActions.edit_hud(fun () -> SelectSkinsPage().Show()))
 

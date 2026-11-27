@@ -16,11 +16,12 @@ type ErrorBarGuidePage() =
     let guide_thickness = Setting.percentf config.TimingDisplayGuideThickness
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 TimingDisplayShowGuide = show_guide.Value
                 TimingDisplayGuideThickness = guide_thickness.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

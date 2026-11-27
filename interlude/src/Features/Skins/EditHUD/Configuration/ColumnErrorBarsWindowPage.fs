@@ -19,11 +19,12 @@ type ColumnErrorBarsWindowPage() =
         config.ColumnErrorBarsLogSensitivity |> Setting.bounded(0.0f, 1.0f)
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 ColumnErrorBarsWindowsOpacity = windows_opacity.Value
                 ColumnErrorBarsLogSensitivity = log_scale_sensitivity.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

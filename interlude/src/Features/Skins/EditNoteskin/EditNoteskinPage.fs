@@ -1,4 +1,4 @@
-﻿namespace Interlude.Features.Skins.EditNoteskin
+namespace Interlude.Features.Skins.EditNoteskin
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
@@ -50,7 +50,7 @@ type EditNoteskinPage() =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Skins.export_skin noteskin_id) then
+                        if not(Skins.Export(noteskin_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -59,7 +59,7 @@ type EditNoteskinPage() =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(0, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Skins.open_noteskin_folder noteskin_id |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Skins.OpenNoteskinFolder(noteskin_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(2, 2, PageWidth.Full),
                 PageButton(
@@ -68,7 +68,7 @@ type EditNoteskinPage() =
                         ConfirmPage(
                             [ meta.Name ] %> "noteskin.delete.confirm",
                             fun () ->
-                                if Skins.delete_noteskin noteskin_id then
+                                if Skins.DeleteNoteskin(noteskin_id) then
                                     Menu.Back()
                         )
                             .Show()

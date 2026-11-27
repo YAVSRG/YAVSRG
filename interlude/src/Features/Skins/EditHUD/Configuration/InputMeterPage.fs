@@ -32,7 +32,7 @@ type InputMeterPage() =
     let keybind_color = Setting.simple config.InputMeterKeybindColor
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 InputMeterScrollSpeed = scroll_speed.Value
                 InputMeterKeyFadeTime = key_fade_time.Value
@@ -46,6 +46,7 @@ type InputMeterPage() =
                 InputMeterShowKeybinds = show_keybinds.Value
                 InputMeterKeybindColor = keybind_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

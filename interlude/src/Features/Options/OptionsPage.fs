@@ -87,7 +87,7 @@ type OptionsPage() =
                     fun () ->
                         Menu.Exit()
                         Themes.reload_current()
-                        Skins.load()
+                        Skins.Load()
                         Content.Rulesets.Load()
                         Notifications.Result(%"notification.reload_content")
                         OptionsPage().Show()

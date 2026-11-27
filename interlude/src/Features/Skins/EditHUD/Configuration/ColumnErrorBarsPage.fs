@@ -34,7 +34,7 @@ type ColumnErrorBarsPage() =
     let moving_average_color = Setting.simple config.ColumnErrorBarsMovingAverageColor
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 ColumnErrorBarsWidth = width.Value
                 ColumnErrorBarsThickness = thickness.Value
@@ -46,6 +46,7 @@ type ColumnErrorBarsPage() =
                 ColumnErrorBarsMovingAverageSensitivity = moving_average_sensitivity.Value
                 ColumnErrorBarsMovingAverageColor = moving_average_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

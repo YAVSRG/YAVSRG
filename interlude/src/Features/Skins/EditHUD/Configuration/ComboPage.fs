@@ -34,7 +34,7 @@ type ComboPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 ComboLampColors = lamp_colors.Value
                 ComboPop = pop_amount.Value
@@ -42,6 +42,7 @@ type ComboPage() =
                 ComboUseFont = use_font.Value
                 ComboFontSpacing = font_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

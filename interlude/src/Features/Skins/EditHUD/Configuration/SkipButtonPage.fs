@@ -31,7 +31,7 @@ type SkipButtonPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 SkipButtonBackground =
                     {
@@ -41,6 +41,7 @@ type SkipButtonPage() =
                         AlignmentY = background_offset_y.Value
                     }
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

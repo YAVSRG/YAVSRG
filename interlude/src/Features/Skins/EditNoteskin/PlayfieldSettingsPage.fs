@@ -136,7 +136,7 @@ type PlayfieldSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
+        Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 UseKeymodeSpecificColumnWidth = use_specific_column_widths.Value
                 ColumnWidth = column_width.Value
@@ -148,6 +148,7 @@ type PlayfieldSettingsPage() =
                 UseAdvancedColumnSpacing = use_advanced_column_spacing.Value
                 EnableStageTextures = use_stage_textures.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

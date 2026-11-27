@@ -36,7 +36,7 @@ type EditHUDPage(ctx: PositionerContext) =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Skins.export_skin hud_id) then
+                        if not(Skins.Export(hud_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -45,7 +45,7 @@ type EditHUDPage(ctx: PositionerContext) =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(8, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Skins.open_hud_folder hud_id |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Skins.OpenHUDFolder(hud_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(10, 2, PageWidth.Full),
                 PageButton(
@@ -54,7 +54,7 @@ type EditHUDPage(ctx: PositionerContext) =
                         ConfirmPage(
                             [ meta.Name ] %> "hud.delete.confirm",
                             fun () ->
-                                if Skins.delete_hud hud_id then
+                                if Skins.DeleteHUD(hud_id) then
                                     Menu.Back()
                         )
                             .Show()

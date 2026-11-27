@@ -15,7 +15,7 @@ type CustomImagePage() =
         config.CustomImageFrameTime |> Setting.bounded(10.0f<ms / rate>, 2000.0f<ms / rate>)
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config { Content.HUD with CustomImageFrameTime = frame_time.Value }
+        Skins.SaveHUDConfig({ Content.HUD with CustomImageFrameTime = frame_time.Value })
 
     override this.Content() : Widget =
         page_container()

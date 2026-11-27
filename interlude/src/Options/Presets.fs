@@ -54,14 +54,14 @@ module Presets =
             options.Upscroll.Set(loaded_preset.Upscroll)
             options.LaneCover.LoadPreset(loaded_preset.LaneCover)
 
-            if Skins.noteskin_exists loaded_preset.Noteskin then
+            if Skins.NoteskinExists(loaded_preset.Noteskin) then
                 options.Noteskin.Set(loaded_preset.Noteskin)
             else
                 Logging.Debug
                     "Noteskin '%s' used in this preset has been renamed or isn't available"
                     loaded_preset.Noteskin
 
-            if Skins.hud_exists loaded_preset.HUD then
+            if Skins.HUDExists(loaded_preset.HUD) then
                 options.SelectedHUD.Set(loaded_preset.HUD)
             else
                 Logging.Debug "HUD '%O' used in this preset has been renamed or isn't available" loaded_preset.HUD

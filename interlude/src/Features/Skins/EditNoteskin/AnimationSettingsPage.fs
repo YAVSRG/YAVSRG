@@ -472,7 +472,7 @@ type AnimationSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
+        Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 NotesUnderReceptors = notes_under_receptors.Value
 
@@ -511,6 +511,7 @@ type AnimationSettingsPage() =
                         ExpandAmount = explosion_expand_hold.Value
                     }
             }
+        )
 
     override this.Content() : Widget =
         let preview =

@@ -60,7 +60,7 @@ type AccuracyPage() =
 
     member this.SaveChanges() : unit =
 
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 AccuracyGradeColors = grade_colors.Value
                 AccuracyShowName = show_name.Value
@@ -70,6 +70,7 @@ type AccuracyPage() =
                 AccuracyDotExtraSpacing = font_dot_spacing.Value
                 AccuracyPercentExtraSpacing = font_percent_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

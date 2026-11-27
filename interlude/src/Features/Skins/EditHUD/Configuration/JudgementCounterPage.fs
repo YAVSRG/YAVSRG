@@ -255,7 +255,7 @@ type JudgementCounterPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 JudgementCounterFadeTime = animation_time.Value
                 JudgementCounterPopAmount = pop_amount.Value
@@ -271,6 +271,7 @@ type JudgementCounterPage() =
                 JudgementCounterShowLabels = show_labels.Value
                 JudgementCounterCustomDisplay = Content.HUD.JudgementCounterCustomDisplay.Add(JUDGEMENT_COUNT, display)
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

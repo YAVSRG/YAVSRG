@@ -70,13 +70,14 @@ type NoteSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
+        Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 AnimationFrameTime = note_animation_time.Value
                 NoteColors = note_colors
                 Rotations = note_rotations
                 UseRotation = use_rotation.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

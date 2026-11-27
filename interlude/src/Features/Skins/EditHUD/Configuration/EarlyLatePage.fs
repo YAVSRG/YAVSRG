@@ -25,7 +25,7 @@ type EarlyLatePage() =
     let late_color = Setting.simple config.EarlyLateMeterLateColor
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 EarlyLateMeterDuration = duration.Value
                 EarlyLateMeterUseTexture = use_texture.Value
@@ -34,6 +34,7 @@ type EarlyLatePage() =
                 EarlyLateMeterLateText = late_text.Value
                 EarlyLateMeterLateColor = late_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

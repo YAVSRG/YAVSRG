@@ -29,7 +29,7 @@ type HoldNoteSettingsPage() =
     let animation = Animation.Counter(float data.AnimationFrameTime)
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
+        Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 HoldNoteTrim = hold_note_trim.Value
                 MinimumHoldNoteLength = minimum_hold_note_length.Value
@@ -37,6 +37,7 @@ type HoldNoteSettingsPage() =
                 FlipHoldTail = flip_hold_tail.Value
                 DroppedHoldColor = dropped_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

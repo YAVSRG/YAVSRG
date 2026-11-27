@@ -129,7 +129,7 @@ type JudgementPage() =
                 Array.create JUDGEMENT_COUNT JudgementDisplayType.Name
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 JudgementMeterIgnorePerfect = ignore_perfect_judgements.Value
                 JudgementMeterPrioritiseLower = prioritise_lower_judgements.Value
@@ -140,6 +140,7 @@ type JudgementPage() =
                 JudgementMeterCustomDisplay =
                     Content.HUD.JudgementMeterCustomDisplay.Add(JUDGEMENT_COUNT, judgement_display)
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

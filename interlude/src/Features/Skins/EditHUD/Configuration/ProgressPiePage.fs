@@ -1,4 +1,4 @@
-﻿namespace Interlude.Features.Skins.EditHUD
+namespace Interlude.Features.Skins.EditHUD
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
@@ -81,7 +81,7 @@ type ProgressPiePage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 ProgressMeterLabel = label.Value
                 ProgressMeterColor = color.Value
@@ -93,6 +93,7 @@ type ProgressPiePage() =
                 ProgressMeterColonExtraSpacing = font_colon_spacing.Value
                 ProgressMeterPercentExtraSpacing = font_percent_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

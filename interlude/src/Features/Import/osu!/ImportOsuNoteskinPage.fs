@@ -61,7 +61,7 @@ type ImportOsuNoteskinPage(osu_skin_conversion: OsuSkinConversion, folder_name: 
                                     with err ->
                                         Logging.Error("Error deleting old skin")
 
-                                Skins.load()
+                                Skins.Load()
                                 options.Noteskin.Set(folder_name)
                                 options.SelectedHUD.Set(folder_name)
                             with err ->

@@ -16,12 +16,13 @@ type KeysPerSecondPage() =
     let show_total = Setting.simple config.KeysPerSecondMeterShowTotal
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
+        Skins.SaveHUDConfig(
             { Content.HUD with
                 KeysPerSecondMeterShowAverage = show_average.Value
                 KeysPerSecondMeterShowMax = show_max.Value
                 KeysPerSecondMeterShowTotal = show_total.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)
