@@ -9,18 +9,15 @@ open Prelude
 open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
-open Interlude.Resources
 
-type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
+type SkinLibraryDefaults =
+    { DefaultNoteskin: Noteskin; DefaultNoteskinMeta: SkinMetadata; DefaultHudMeta: SkinMetadata }
+
+type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibraryDefaults) =
 
     let mutable initialised = false
 
     let loaded_skins = Dictionary<string, ILoadedSkin<'Sprite>>()
-
-    let DEFAULT_NOTESKIN_META =
-        { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
-
-    let DEFAULT_HUD_META = { Name = "User"; Author = "Interlude"; Editor = None }
 
     /// Skin IDs are: *chocolate_default (represents embedded skin/noteskin), or the name of a folder under Skins
     /// Skins consist of a noteskin (optional) and a HUD (optional)
@@ -29,19 +26,16 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
 
     let DEFAULT_HUD_FOLDER = "User"
 
-    let DEFAULT_NOTESKIN =
-        "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
-
     /// Skin ID representing which skin's noteskin is selected
     let _selected_noteskin_id = Setting.simple DEFAULT_NOTESKIN_ID
 
     /// Skin ID representing which skin's HUD is selected
     let _selected_hud_id = Setting.simple DEFAULT_HUD_FOLDER
 
-    let mutable current_noteskin = DEFAULT_NOTESKIN
+    let mutable current_noteskin = defaults.DefaultNoteskin
     let mutable current_hud = Unchecked.defaultof<HudLayout>
-    let mutable current_noteskin_meta = DEFAULT_NOTESKIN_META
-    let mutable current_hud_meta = DEFAULT_HUD_META
+    let mutable current_noteskin_meta = defaults.DefaultNoteskinMeta
+    let mutable current_hud_meta = defaults.DefaultHudMeta
 
     member this.CurrentNoteskin: Noteskin = current_noteskin
 
@@ -64,7 +58,7 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
 
         loaded_skins.Add(
             DEFAULT_NOTESKIN_ID,
-            skin_loader.Create(Skin.CreateVirtual(DEFAULT_NOTESKIN_META), Some DEFAULT_NOTESKIN, None)
+            skin_loader.Create(Skin.CreateVirtual(defaults.DefaultNoteskinMeta), Some defaults.DefaultNoteskin, None)
         )
 
         // migrate old noteskins folder
@@ -147,13 +141,13 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
         if not(loaded_skins.ContainsKey(DEFAULT_HUD_FOLDER)) then
 
             let hud, skin =
-                Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
         elif loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone then
             let hud, _ =
-                Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
 
             // todo: temporary hack to get it building
             loaded_skins.[DEFAULT_HUD_FOLDER].HUD <- Some hud
@@ -280,11 +274,11 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
         let target_skin_config = Path.Combine(get_game_folder "Skins", id, "skin.json")
         let target_noteskin_folder = Path.Combine(get_game_folder "Skins", id, "Noteskin")
 
-        DEFAULT_NOTESKIN.ExtractToFolder(target_noteskin_folder) |> ignore
+        defaults.DefaultNoteskin.ExtractToFolder(target_noteskin_folder) |> ignore
 
         JSON.ToFile
             (target_skin_config, true)
-            { DEFAULT_NOTESKIN_META with Editor = Option.defaultValue "Unknown" username |> Some }
+            { defaults.DefaultNoteskinMeta with Editor = Option.defaultValue "Unknown" username |> Some }
 
         this.Load()
         this.SelectNoteskin(id)
@@ -410,6 +404,7 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
         }
 
 open Percyqaz.Flux.Graphics
+open Interlude.Resources
 
 type SkinLoader() =
 
@@ -419,4 +414,12 @@ type SkinLoader() =
 [<AutoOpen>]
 module Skins =
 
-    let Skins = SkinsLibrary(SkinLoader())
+    let Skins =
+        let defaults =
+            {
+                DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
+                DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
+                DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
+            }
+
+        SkinsLibrary(SkinLoader(), defaults)
