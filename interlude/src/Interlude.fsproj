@@ -30,7 +30,7 @@
     <EmbeddedResource Include="Resources\default.zip" />
     <Compile Include="Resources\EmbeddedResource.fs" />
     <Compile Include="Updates.fs" />
-    <Compile Include="Sprites.fs" />
+    <Compile Include="SpriteCache.fs" />
     <Compile Include="Themes.fs" />
     <Compile Include="Backbeat.fs" />
     <Compile Include="Content\LoadedNoteskin.fs" />

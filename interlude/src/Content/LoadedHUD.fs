@@ -76,7 +76,7 @@ type private LoadedHUD =
         Texture.claim_texture_unit atlas |> ignore
 
         for texture_id, sprite in sprites do
-            Sprites.cache.Add(texture_id, sprite, false)
+            sprite.CacheWithId(texture_id, false)
 
     member this.MakeInactive() : unit =
         match this.Textures with

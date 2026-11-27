@@ -61,7 +61,7 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
     member this.NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
-    member this.Texture(id: string) : Sprite = Sprites.cache.Get(id)
+    member this.Texture(id: string) : Sprite = SpriteCache.Get(id)
     member this.Rulesets: RulesetLibrary = rulesets
 
     member this.OnChartsAdded = charts_added_ev.Publish
