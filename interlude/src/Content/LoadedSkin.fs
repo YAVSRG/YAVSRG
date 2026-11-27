@@ -10,9 +10,32 @@ type private LoadedSkin =
     {
         Skin: Skin
         Icon: Sprite option
-        Noteskin: LoadedNoteskin option
-        HUD: LoadedHUD option
+        LoadedNoteskin: LoadedNoteskin option
+        LoadedHUD: LoadedHUD option
     }
+
+    member this.Noteskin = this.LoadedNoteskin |> Option.map _.Noteskin
+    member this.HUD = this.LoadedHUD |> Option.map _.HUD
+
+    member this.MakeNoteskinActive(force_reload: bool) : unit =
+        match this.LoadedNoteskin with
+        | Some noteskin -> noteskin.MakeActive(this.Skin.Metadata.Name, force_reload)
+        | None -> failwithf "Skin '%s' does not have a noteskin to make active" this.Skin.Metadata.Name
+
+    member this.MakeNoteskinInactive() : unit =
+        match this.LoadedNoteskin with
+        | Some noteskin -> noteskin.MakeInactive()
+        | None -> ()
+
+    member this.MakeHUDActive(force_reload: bool) : unit =
+        match this.LoadedHUD with
+        | Some hud -> hud.MakeActive(this.Skin.Metadata.Name, force_reload)
+        | None -> failwithf "Skin '%s' does not have a HUD to make active" this.Skin.Metadata.Name
+
+    member this.MakeHUDInactive() : unit =
+        match this.LoadedHUD with
+        | Some hud -> hud.MakeInactive()
+        | None -> ()
 
     static member Create(skin: Skin, noteskin: Noteskin option, hud: HudLayout option) : LoadedSkin =
         let sprite =
@@ -34,14 +57,14 @@ type private LoadedSkin =
         {
             Skin = skin
             Icon = sprite
-            Noteskin = noteskin |> Option.map LoadedNoteskin.Create
-            HUD = hud |> Option.map LoadedHUD.Create
+            LoadedNoteskin = noteskin |> Option.map LoadedNoteskin.Create
+            LoadedHUD = hud |> Option.map LoadedHUD.Create
         }
 
     interface IDisposable with
         member this.Dispose() : unit =
-            this.Noteskin |> Option.iter(fun noteskin -> (noteskin :> IDisposable).Dispose())
-            this.HUD |> Option.iter(fun hud -> (hud :> IDisposable).Dispose())
+            this.LoadedNoteskin |> Option.iter(fun noteskin -> (noteskin :> IDisposable).Dispose())
+            this.LoadedHUD |> Option.iter(fun hud -> (hud :> IDisposable).Dispose())
 
             match this.Icon with
             | Some s -> Sprite.destroy s |> ignore
