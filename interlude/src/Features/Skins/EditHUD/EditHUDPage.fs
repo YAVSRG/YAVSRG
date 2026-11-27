@@ -13,7 +13,7 @@ type EditHUDPage(ctx: PositionerContext) =
     inherit Page()
 
     let hud_id = Skins.selected_hud()
-    let hud = Skins.current_hud
+    let hud = Skins.CurrentHUD
     let meta = Content.HUDMeta
 
     let name = Setting.simple meta.Name

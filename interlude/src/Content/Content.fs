@@ -55,11 +55,11 @@ type Content =
     static member Table: Table option = tables.Current
     static member Tables = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
-    static member NoteskinConfig: NoteskinConfig = Skins.current_noteskin.Config
-    static member Noteskin: Noteskin = Skins.current_noteskin
-    static member NoteskinMeta: SkinMetadata = Skins.current_noteskin_meta
-    static member HUD: HudConfig = Skins.current_hud.Config
-    static member HUDMeta: SkinMetadata = Skins.current_hud_meta
+    static member NoteskinConfig: NoteskinConfig = Skins.CurrentNoteskin.Config
+    static member Noteskin: Noteskin = Skins.CurrentNoteskin
+    static member NoteskinMeta: SkinMetadata = Skins.CurrentNoteskinMeta
+    static member HUD: HudConfig = Skins.CurrentHUD.Config
+    static member HUDMeta: SkinMetadata = Skins.CurrentHUDMeta
     static member Texture(id: string) : Sprite = Sprites.cache.Get(id)
     static member Rulesets = rulesets
 
