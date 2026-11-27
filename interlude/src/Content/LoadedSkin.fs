@@ -11,7 +11,7 @@ type private LoadedSkin =
         Skin: Skin
         Icon: Sprite option
         LoadedNoteskin: LoadedNoteskin option
-        LoadedHUD: LoadedHUD option
+        mutable LoadedHUD: LoadedHUD option
     }
 
     member this.Noteskin = this.LoadedNoteskin |> Option.map _.Noteskin
@@ -72,8 +72,15 @@ type private LoadedSkin =
 
     interface ILoadedSkin<Sprite> with
         member this.Noteskin = this.LoadedNoteskin |> Option.map _.Noteskin
-        member this.HUD = this.LoadedHUD |> Option.map _.HUD
+
+        member this.HUD
+            with get () = this.LoadedHUD |> Option.map _.HUD
+            and set (TEMPORARY_HACK: HudLayout option) =
+                assert this.LoadedHUD.IsNone
+                this.LoadedHUD <- Some(LoadedHUD.Create(TEMPORARY_HACK.Value))
+
         member this.Icon = this.Icon
+        member this.Skin = this.Skin
 
         member this.Metadata
             with get () = this.Skin.Metadata

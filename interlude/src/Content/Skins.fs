@@ -12,7 +12,14 @@ open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
 open Interlude.Resources
 
+type SkinLoader() =
+
+    interface SkinLoader<Sprite> with
+        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
+
 module Skins =
+
+    let skin_loader: SkinLoader<Sprite> = SkinLoader()
 
     let mutable private initialised = false
 
@@ -42,7 +49,7 @@ module Skins =
     let mutable current_hud = Unchecked.defaultof<HudLayout>
     let mutable current_hud_meta = DEFAULT_HUD_META
 
-    let private loaded_skins = Dictionary<string, LoadedSkin>()
+    let private loaded_skins = Dictionary<string, ILoadedSkin<Sprite>>()
 
     let hud_exists (id: string) : bool =
         loaded_skins.ContainsKey(id) && loaded_skins.[id].HUD.IsSome
@@ -59,7 +66,7 @@ module Skins =
 
         loaded_skins.Add(
             DEFAULT_NOTESKIN_ID,
-            LoadedSkin.Create(Skin.CreateVirtual(DEFAULT_NOTESKIN_META), Some DEFAULT_NOTESKIN, None)
+            skin_loader.Create(Skin.CreateVirtual(DEFAULT_NOTESKIN_META), Some DEFAULT_NOTESKIN, None)
         )
 
         // migrate old noteskins folder
@@ -144,16 +151,14 @@ module Skins =
             let hud, skin =
                 Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin, None, Some hud))
+            loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
         elif not(loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone) then
-
-            let skin = loaded_skins.[DEFAULT_HUD_FOLDER]
-
             let hud, _ =
                 Skin.CreateDefaultWithHUD(DEFAULT_HUD_META, Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.[DEFAULT_HUD_FOLDER] <- { skin with LoadedHUD = Some(LoadedHUD.Create(hud)) }
+            // todo: temporary hack to get it building
+            loaded_skins.[DEFAULT_HUD_FOLDER].HUD <- Some hud
 
         // ensure selected IDs exist
         if not(noteskin_exists(_selected_noteskin_id.Value)) then
@@ -161,7 +166,7 @@ module Skins =
             _selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
 
         current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
-        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
         loaded_skins.[_selected_noteskin_id.Value].MakeNoteskinActive(false)
 
         if not(hud_exists(_selected_noteskin_id.Value)) then
@@ -169,18 +174,18 @@ module Skins =
             _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
 
         current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
-        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
+        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
         loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
 
     let reload_current_noteskin () : unit =
         current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
-        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
         current_noteskin.ReloadFromDisk()
         loaded_skins.[_selected_noteskin_id.Value].MakeNoteskinActive(true)
 
     let reload_current_hud () : unit =
         current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
-        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
+        current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
         current_hud.ReloadFromDisk()
         loaded_skins.[_selected_hud_id.Value].MakeHUDActive(true)
 
@@ -197,7 +202,7 @@ module Skins =
                         _selected_hud_id.Value <- new_id
 
                     current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
-                    current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
+                    current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
 
                     if _selected_hud_id.Value <> old_id then
 
@@ -223,7 +228,7 @@ module Skins =
                         _selected_noteskin_id.Value <- new_id
 
                     current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
-                    current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+                    current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
 
                     if _selected_noteskin_id.Value <> old_id then
 
@@ -252,7 +257,7 @@ module Skins =
 
     let save_skin_meta (id: string) (new_meta: SkinMetadata) : unit =
         if loaded_skins.ContainsKey(id) then
-            loaded_skins.[id].Skin.Metadata <- new_meta
+            loaded_skins.[id].Metadata <- new_meta
 
             if id = selected_noteskin_id.Value then
                 current_noteskin_meta <- new_meta
@@ -372,7 +377,7 @@ module Skins =
     let export_skin (id: string) : bool =
         if loaded_skins.ContainsKey(id) then
             let file_name =
-                let original_name = loaded_skins.[id].Skin.Metadata.Name
+                let original_name = loaded_skins.[id].Metadata.Name
 
                 let file_safe_name =
                     Text.RegularExpressions.Regex(@"[^a-zA-Z0-9_\-'\s]").Replace(original_name, "")
@@ -397,7 +402,7 @@ module Skins =
         seq {
             for skin in loaded_skins do
                 match skin.Value.Noteskin with
-                | Some noteskin -> yield (skin.Key, noteskin, skin.Value.Skin.Metadata)
+                | Some noteskin -> yield (skin.Key, noteskin, skin.Value.Metadata)
                 | None -> ()
         }
 
@@ -406,6 +411,6 @@ module Skins =
         seq {
             for skin in loaded_skins do
                 match skin.Value.HUD with
-                | Some hud -> yield (skin.Key, hud, skin.Value.Skin.Metadata)
+                | Some hud -> yield (skin.Key, hud, skin.Value.Metadata)
                 | None -> ()
         }
