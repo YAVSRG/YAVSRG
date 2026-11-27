@@ -8,6 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
 open Interlude.UI
+open Interlude.Content
 open Interlude.Features.Play
 
 type PositionerContext =
@@ -107,7 +108,7 @@ type PositionerContext =
         match this.Selected with
         | Some element ->
             element.ShowMenu(fun () ->
-                this.HudContext <- { this.HudContext with Config = Interlude.Content.Content.HUD }
+                this.HudContext <- { this.HudContext with Config = Content.HUD }
                 GameThread.defer(fun () -> this.Recreate(element))
             )
         | None -> ()

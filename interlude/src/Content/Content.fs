@@ -14,14 +14,14 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 open Interlude.Resources
 
-type Content =
-    static let mutable library: Library = Unchecked.defaultof<_>
-    static let mutable stats: Stats = Unchecked.defaultof<_>
-    static let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
-    static let tables = TablesLibrary()
+type Game() =
+    let mutable library: Library = Unchecked.defaultof<_>
+    let mutable stats: Stats = Unchecked.defaultof<_>
+    let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
+    let tables = TablesLibrary()
 
-    static let skins =
-        let defaults =
+    let skins =
+        let skin_defaults =
             {
                 DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
                 DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
@@ -34,16 +34,16 @@ type Content =
                     LoadedSkin.Create(skin, noteskin, hud)
             }
 
-        SkinLibrary(skin_loader, defaults)
+        SkinLibrary(skin_loader, skin_defaults)
 
-    static let charts_added_ev = Event<string>()
-    static let charts_removed_ev = Event<unit>()
+    let charts_added_ev = Event<string>()
+    let charts_removed_ev = Event<unit>()
 
-    static member Init() : unit =
+    member this.Init() : unit =
         Themes.init()
         skins.Init()
 
-    static member LoadData() : unit =
+    member this.LoadData() : unit =
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
@@ -55,29 +55,34 @@ type Content =
 
         stats <- Stats.FromUserDatabase(library.UserData)
 
-    static member Deinit() : unit =
+    member this.Deinit() : unit =
         if not(isNull(stats :> obj)) then
             stats.Save()
 
         if not(isNull(library :> obj)) then
             library.Save()
 
-    static member Library: Library = library
-    static member UserData: UserDatabase = library.UserData
-    static member Charts: ChartDatabase = library.Charts
-    static member Collections: Collections = library.Collections
-    static member Stats: Stats = stats
+    member this.Library: Library = library
+    member this.UserData: UserDatabase = library.UserData
+    member this.Charts: ChartDatabase = library.Charts
+    member this.Collections: Collections = library.Collections
+    member this.Stats: Stats = stats
 
-    static member Tables: TablesLibrary = tables
-    static member ThemeConfig: ThemeConfig = Themes.current_config
-    static member Skins: SkinLibrary<Sprite> = skins
-    static member NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
-    static member Noteskin: Noteskin = skins.CurrentNoteskin
-    static member NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
-    static member HUD: HudConfig = skins.CurrentHUD.Config
-    static member HUDMeta: SkinMetadata = skins.CurrentHUDMeta
-    static member Texture(id: string) : Sprite = Sprites.cache.Get(id)
-    static member Rulesets: RulesetLibrary = rulesets
+    member this.Tables: TablesLibrary = tables
+    member this.ThemeConfig: ThemeConfig = Themes.current_config
+    member this.Skins: SkinLibrary<Sprite> = skins
+    member this.NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
+    member this.Noteskin: Noteskin = skins.CurrentNoteskin
+    member this.NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
+    member this.HUD: HudConfig = skins.CurrentHUD.Config
+    member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
+    member this.Texture(id: string) : Sprite = Sprites.cache.Get(id)
+    member this.Rulesets: RulesetLibrary = rulesets
 
-    static member OnChartsAdded = charts_added_ev.Publish
-    static member OnChartsRemoved = charts_removed_ev.Publish
+    member this.OnChartsAdded = charts_added_ev.Publish
+    member this.OnChartsRemoved = charts_removed_ev.Publish
+
+[<AutoOpen>]
+module Content =
+
+    let Content = Game()
