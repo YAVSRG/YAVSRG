@@ -141,6 +141,7 @@
     <Compile Include="Data\ChartDatabase\ChartDatabase.fs" />
     <Compile Include="Data\Options\RulesetLibrary.fs" />
     <Compile Include="Data\Options\TablesLibrary.fs" />
+    <Compile Include="Data\Options\SkinLibrary.fs" />
     <Compile Include="Data\UserDatabase\Score.fs" />
     <Compile Include="Data\UserDatabase\Session.fs" />
     <Compile Include="Data\UserDatabase\ScoreInfo.fs" />

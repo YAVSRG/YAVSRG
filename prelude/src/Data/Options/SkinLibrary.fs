@@ -1,4 +1,4 @@
-namespace Interlude.Content
+namespace Prelude.Data.Options
 
 open System
 open System.IO
@@ -31,11 +31,11 @@ type SkinLoader<'Icon> =
 type SkinLibraryDefaults =
     { DefaultNoteskin: Noteskin; DefaultNoteskinMeta: SkinMetadata; DefaultHudMeta: SkinMetadata }
 
-type SkinLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibraryDefaults) =
+type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDefaults) =
 
     let mutable initialised = false
 
-    let loaded_skins = Dictionary<string, ILoadedSkin<'Sprite>>()
+    let loaded_skins = Dictionary<string, ILoadedSkin<'Icon>>()
 
     /// Skin IDs are: *chocolate_default (represents embedded skin/noteskin), or the name of a folder under Skins
     /// Skins consist of a noteskin (optional) and a HUD (optional)
@@ -252,7 +252,7 @@ type SkinLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibrar
 
     member this.SelectedNoteskin = _selected_noteskin_id.Value
 
-    member this.GetIcon(skin_id: string) : 'Sprite option =
+    member this.GetIcon(skin_id: string) : 'Icon option =
         if loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon else None
 
     member this.SaveNoteskinConfig(new_config: NoteskinConfig) : unit =

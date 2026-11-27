@@ -47,13 +47,13 @@ type Content =
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
-        stats <- Stats.FromUserDatabase(library.UserData)
+        library.Charts.OnChartsRemoved.Add(fun () -> GameThread.on_game_thread(fun () -> charts_removed_ev.Trigger()))
 
         library.Charts.OnChartsAdded.Add(fun hashes ->
             GameThread.on_game_thread(fun () -> charts_added_ev.Trigger(hashes.[0]))
         )
 
-        library.Charts.OnChartsRemoved.Add(fun () -> GameThread.on_game_thread(fun () -> charts_removed_ev.Trigger()))
+        stats <- Stats.FromUserDatabase(library.UserData)
 
     static member Deinit() : unit =
         if not(isNull(stats :> obj)) then
@@ -69,16 +69,16 @@ type Content =
     static member Stats: Stats = stats
 
     static member Table: Table option = tables.Current
-    static member Tables = tables
+    static member Tables: TablesLibrary = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
-    static member Skins = skins
+    static member Skins: SkinLibrary<Sprite> = skins
     static member NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
     static member Noteskin: Noteskin = skins.CurrentNoteskin
     static member NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
     static member HUD: HudConfig = skins.CurrentHUD.Config
     static member HUDMeta: SkinMetadata = skins.CurrentHUDMeta
     static member Texture(id: string) : Sprite = Sprites.cache.Get(id)
-    static member Rulesets = rulesets
+    static member Rulesets: RulesetLibrary = rulesets
 
     static member OnChartsAdded = charts_added_ev.Publish
     static member OnChartsRemoved = charts_removed_ev.Publish
