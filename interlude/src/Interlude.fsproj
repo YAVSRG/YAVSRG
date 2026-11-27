@@ -32,6 +32,7 @@
     <Compile Include="Updates.fs" />
     <Compile Include="Content\Sprites.fs" />
     <Compile Include="Content\Themes.fs" />
+    <Compile Include="Content\SkinLoader.fs" />
     <Compile Include="Content\LoadedNoteskin.fs" />
     <Compile Include="Content\LoadedHUD.fs" />
     <Compile Include="Content\LoadedSkin.fs" />
