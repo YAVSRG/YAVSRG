@@ -30,13 +30,13 @@
     <EmbeddedResource Include="Resources\default.zip" />
     <Compile Include="Resources\EmbeddedResource.fs" />
     <Compile Include="Updates.fs" />
-    <Compile Include="Content\Sprites.fs" />
-    <Compile Include="Content\Themes.fs" />
+    <Compile Include="Sprites.fs" />
+    <Compile Include="Themes.fs" />
+    <Compile Include="Backbeat.fs" />
     <Compile Include="Content\LoadedNoteskin.fs" />
     <Compile Include="Content\LoadedHUD.fs" />
     <Compile Include="Content\LoadedSkin.fs" />
     <Compile Include="Content\Content.fs" />
-    <Compile Include="Content\Backbeat.fs" />
     <Compile Include="Options\Hotkeys.fs" />
     <Compile Include="Options\WindowSettings.fs" />
     <Compile Include="Options\Options.fs" />

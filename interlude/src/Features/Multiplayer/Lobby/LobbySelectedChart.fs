@@ -70,7 +70,7 @@ module LobbySelectedChart =
                 Logging.Debug("Multiplayer chart not found, downloading")
 
                 Backbeat.download_missing_chart.Request(
-                    (chart.Hash, "Multiplayer"),
+                    (Content.Charts, chart.Hash, "Multiplayer"),
                     function
                     | false ->
                         Logging.Debug("Multiplayer chart not found on the server either")

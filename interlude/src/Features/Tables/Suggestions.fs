@@ -117,7 +117,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
         | None ->
 
         Backbeat.download_missing_chart.Request(
-            (suggestion.ChartId, table.Id),
+            (Content.Charts, suggestion.ChartId, table.Id),
             function
             | true ->
                 Notifications.Task(%"notification.install_song")
