@@ -31,7 +31,7 @@ type ProgressPiePage() =
     let font_percent_spacing =
         config.ProgressMeterPercentExtraSpacing |> Setting.bounded(-1.0f, 1.0f)
 
-    let font_texture = Content.Texture("progress-meter-font")
+    let font_texture = SpriteCache.Get("progress-meter-font")
 
     let preview =
         { new ElementPreview(pos.Value) with

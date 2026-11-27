@@ -17,7 +17,7 @@ type TextureCard(source: Storage, id: string, on_click: unit -> unit) as this =
             Border = (fun () -> if this.Focused then Colors.yellow_accent else Colors.grey_2.O3)
         )
 
-    let sprite = Content.Texture(id)
+    let sprite = SpriteCache.Get(id)
     let mutable is_stitched = source.TextureIsGrid(id)
 
     override this.Init(parent: Widget) : unit =

@@ -23,9 +23,9 @@ type HoldNoteSettingsPage() =
     let flip_hold_tail = Setting.simple data.FlipHoldTail
     let dropped_color = Setting.simple data.DroppedHoldColor
 
-    let head = Content.Texture("holdhead")
-    let body = Content.Texture("holdbody")
-    let tail = Content.Texture("holdtail")
+    let head = SpriteCache.Get("holdhead")
+    let body = SpriteCache.Get("holdbody")
+    let tail = SpriteCache.Get("holdtail")
     let animation = Animation.Counter(float data.AnimationFrameTime)
 
     member this.SaveChanges() : unit =

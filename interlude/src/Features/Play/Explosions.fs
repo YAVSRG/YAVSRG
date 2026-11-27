@@ -37,12 +37,12 @@ type Explosions(keys: int, noteskin: NoteskinConfig, state: PlayState) =
     let holding: bool array = Array.create keys false
     let holding_since: Time array = Array.create keys 0.0f<ms>
 
-    let note_explosion = Content.Texture("noteexplosion")
-    let hold_explosion = Content.Texture("holdexplosion")
+    let note_explosion = SpriteCache.Get("noteexplosion")
+    let hold_explosion = SpriteCache.Get("holdexplosion")
 
     let release_explosion =
         if noteskin.HoldExplosionSettings.UseReleaseExplosion then
-            Content.Texture("releaseexplosion")
+            SpriteCache.Get("releaseexplosion")
         else
             hold_explosion
 

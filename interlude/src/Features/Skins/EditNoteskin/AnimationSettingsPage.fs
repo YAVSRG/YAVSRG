@@ -15,7 +15,7 @@ open Interlude.Features.Skins
 type ReceptorColorPicker(color: Setting<int>) =
     inherit Container(NodeType.Leaf)
 
-    let sprite = Content.Texture("receptor")
+    let sprite = SpriteCache.Get("receptor")
     let n = sprite.Rows / 2
 
     let fd () =
@@ -72,7 +72,7 @@ type ReceptorColorPicker(color: Setting<int>) =
 type ColumnLightColorPicker(color: Setting<int>) =
     inherit Container(NodeType.Leaf)
 
-    let sprite = Content.Texture("receptorlighting")
+    let sprite = SpriteCache.Get("receptorlighting")
     let n = sprite.Rows
 
     let fd () =
@@ -133,13 +133,13 @@ type AnimationSettingsPage() =
 
     (* Preview *)
 
-    let note = Content.Texture("note")
-    let noteexplosion = Content.Texture("noteexplosion")
-    let holdexplosion = Content.Texture("holdexplosion")
-    let releaseexplosion = Content.Texture("releaseexplosion")
-    let receptor = Content.Texture("receptor")
-    let judgementline = Content.Texture("judgementline")
-    let columnlighting = Content.Texture("receptorlighting")
+    let note = SpriteCache.Get("note")
+    let noteexplosion = SpriteCache.Get("noteexplosion")
+    let holdexplosion = SpriteCache.Get("holdexplosion")
+    let releaseexplosion = SpriteCache.Get("releaseexplosion")
+    let receptor = SpriteCache.Get("receptor")
+    let judgementline = SpriteCache.Get("judgementline")
+    let columnlighting = SpriteCache.Get("receptorlighting")
 
     let mutable holding = false
     let test_events = Animation.Counter(1000.0)

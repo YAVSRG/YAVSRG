@@ -39,7 +39,7 @@ type Combo(ctx: HudContext) =
     let color = Animation.Color(Color.White)
     let mutable event_count = 0
 
-    let font_texture = Content.Texture("combo-font")
+    let font_texture = SpriteCache.Get("combo-font")
 
     override this.Init(parent: Widget) : unit =
         ctx.State.Subscribe(fun ev ->

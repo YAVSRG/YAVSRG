@@ -157,13 +157,13 @@ type Logo() =
                      |> Quad.translate(0.0f, breathe_2))
                     Colors.cyan_accent
 
-                Render.sprite breathe_bounds Colors.white (Content.Texture("logo"))
+                Render.sprite breathe_bounds Colors.white (SpriteCache.Get("logo"))
 
                 // RENDER VISUALISER AND RAIN INSIDE STENCIL
 
                 Render.stencil_begin_draw()
                 Render.rect breathe_bounds Colors.cyan_accent
-                let rain = Content.Texture("rain")
+                let rain = SpriteCache.Get("rain")
                 let RAIN_SCALE = 512.0f
                 let v = float32 counter.Time
 
@@ -205,7 +205,7 @@ type Logo() =
                     prev <- level
 
                 Render.stencil_finish()
-                Render.sprite breathe_bounds Colors.white (Content.Texture("logo"))
+                Render.sprite breathe_bounds Colors.white (SpriteCache.Get("logo"))
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)

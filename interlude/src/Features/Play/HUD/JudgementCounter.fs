@@ -88,12 +88,12 @@ type JudgementCounter(ctx: HudContext) =
             ctx.State.Ruleset.Judgements.Length
             (fun _ -> Animation.Delay(float ctx.Config.JudgementCounterFadeTime))
 
-    let texture = Content.Texture("judgement-counter-judgements")
+    let texture = SpriteCache.Get("judgement-counter-judgements")
 
     let display: int option array =
         ctx.Config.GetJudgementCounterDisplay(ctx.State.Ruleset)
 
-    let font = Content.Texture("judgement-counter-font")
+    let font = SpriteCache.Get("judgement-counter-font")
 
     let opacity = 255f * ctx.Config.JudgementCounterOpacity |> int |> max 0 |> min 255
 

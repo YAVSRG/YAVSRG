@@ -15,7 +15,7 @@ type PerformanceSettingsPage() =
 
     let mutable closed = false
     let cycle = Animation.Counter(1500.0)
-    let texture = Content.Texture("note")
+    let texture = SpriteCache.Get("note")
 
     let screen_tear_alignment =
         config.SmartCapTearlinePosition |> Setting.trigger(fun v -> GameThread.tearline_position <- v) |> Setting.f32

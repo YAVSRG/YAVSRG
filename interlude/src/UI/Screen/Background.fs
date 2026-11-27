@@ -102,7 +102,7 @@ module Background =
                     background <- (sprite, Animation.Fade(0.0f, Target = 1.0f), false) :: background
                 | None ->
                     background <-
-                        (Content.Texture("background"), Animation.Fade(0.0f, Target = 1.0f), true) :: background
+                        (SpriteCache.Get("background"), Animation.Fade(0.0f, Target = 1.0f), true) :: background
 
                     Palette.accent_color.Target <- Content.ThemeConfig.DefaultAccentColor
         }

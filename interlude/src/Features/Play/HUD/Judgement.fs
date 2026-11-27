@@ -15,7 +15,7 @@ type Judgement(ctx: HudContext) =
     let mutable tier = 0
     let mutable time = -Time.infinity
 
-    let texture = Content.Texture("judgements")
+    let texture = SpriteCache.Get("judgements")
     let display = ctx.Config.GetJudgementMeterDisplay(ctx.State.Ruleset)
     let duration = ctx.Config.JudgementMeterDuration * SelectedChart.Rate
 

@@ -16,7 +16,7 @@ type EarlyLate(ctx: HudContext) =
     let mutable early = false
     let mutable time = -Time.infinity
 
-    let texture = Content.Texture("early-late")
+    let texture = SpriteCache.Get("early-late")
 
     override this.Init(parent: Widget) : unit =
         ctx.State.Subscribe(fun ev ->

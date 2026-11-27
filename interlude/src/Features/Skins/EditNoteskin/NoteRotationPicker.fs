@@ -10,7 +10,7 @@ open Interlude.Content
 type NoteRotationPicker(rotation: Setting<float>) as this =
     inherit Container(NodeType.Leaf)
 
-    let sprite = Content.Texture("note")
+    let sprite = SpriteCache.Get("note")
 
     let fd () =
         Setting.app (fun x -> (x + 22.5) % 360.0) rotation

@@ -14,7 +14,7 @@ open Interlude.Features.Play.HUD
 type private DisplayPicker(ruleset: Ruleset, i: int, data: int option array) =
     inherit Container(NodeType.Leaf)
 
-    let texture = Content.Texture("judgement-counter-judgements")
+    let texture = SpriteCache.Get("judgement-counter-judgements")
 
     let fd () =
         data.[i] <-
@@ -125,8 +125,8 @@ type JudgementCounterPage() =
     inherit Page()
 
     let config = Content.HUD
-    let texture = Content.Texture("judgement-counter-judgements")
-    let font_texture = Content.Texture("judgement-counter-font")
+    let texture = SpriteCache.Get("judgement-counter-judgements")
+    let font_texture = SpriteCache.Get("judgement-counter-font")
 
     let pos = Setting.simple config.JudgementCounterPosition
 

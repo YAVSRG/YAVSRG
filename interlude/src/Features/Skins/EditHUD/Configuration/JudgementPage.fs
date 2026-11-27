@@ -14,7 +14,7 @@ open Interlude.UI
 type JudgementDisplayPicker(ruleset: Ruleset, i: int, data: JudgementDisplayType array) =
     inherit Container(NodeType.Leaf)
 
-    let texture = Content.Texture("judgements")
+    let texture = SpriteCache.Get("judgements")
 
     let fd () =
         data.[i] <-
@@ -115,7 +115,7 @@ type JudgementPage() =
 
     let use_texture = Setting.simple config.JudgementMeterUseTexture
 
-    let texture = Content.Texture("judgements")
+    let texture = SpriteCache.Get("judgements")
     let ruleset = Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 

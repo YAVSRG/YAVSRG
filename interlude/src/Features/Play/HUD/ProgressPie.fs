@@ -122,7 +122,7 @@ type ProgressPie(ctx: HudContext) =
         let chart = ctx.State.WithColors
         chart.LastNote - chart.FirstNote
 
-    let font_texture = Content.Texture("progress-meter-font")
+    let font_texture = SpriteCache.Get("progress-meter-font")
 
     override this.Draw() : unit =
         let now = ctx.State.CurrentChartTime()

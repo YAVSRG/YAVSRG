@@ -22,7 +22,7 @@ type ComboPage() =
     let use_font = Setting.simple config.ComboUseFont
     let font_spacing = config.ComboFontSpacing |> Setting.bounded(-1.0f, 1.0f)
 
-    let texture = Content.Texture("combo-font")
+    let texture = SpriteCache.Get("combo-font")
 
     let preview =
         { new ElementPreview(config.ComboPosition) with

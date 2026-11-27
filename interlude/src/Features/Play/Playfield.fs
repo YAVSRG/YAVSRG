@@ -47,14 +47,14 @@ type Playfield(chart: ColoredChart, state: PlayState, vanishing_notes: bool) =
     let fill_column_gaps = noteskin_config.FillColumnGaps
     let receptor_colors = noteskin_config.ReceptorColors.[keys - 3]
 
-    let receptor = Content.Texture("receptor")
-    let judgement_line = Content.Texture("judgementline")
-    let holdtail = Content.Texture("holdtail")
-    let holdhead = Content.Texture("holdhead")
-    let holdbody = Content.Texture("holdbody")
-    let note = Content.Texture("note")
-    let stage_left = Content.Texture("stageleft")
-    let stage_right = Content.Texture("stageright")
+    let receptor = SpriteCache.Get("receptor")
+    let judgement_line = SpriteCache.Get("judgementline")
+    let holdtail = SpriteCache.Get("holdtail")
+    let holdhead = SpriteCache.Get("holdhead")
+    let holdbody = SpriteCache.Get("holdbody")
+    let note = SpriteCache.Get("note")
+    let stage_left = SpriteCache.Get("stageleft")
+    let stage_right = SpriteCache.Get("stageright")
     let animation = Animation.Counter(float noteskin_config.AnimationFrameTime)
     let receptor_aspect_ratio = receptor.AspectRatio
 

@@ -26,7 +26,7 @@ type SkipButton(ctx: HudContext) =
             let hi = 1.0f - lo
 
             this.Add(
-                Image(Content.Texture("skip-button-bg"), StretchToFill = false)
+                Image(SpriteCache.Get("skip-button-bg"), StretchToFill = false)
                     .Position(
                         {
                             Left = (lo - 0.5f + background.AlignmentX) %+ 0.0f

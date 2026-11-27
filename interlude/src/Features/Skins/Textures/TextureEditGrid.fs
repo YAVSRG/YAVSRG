@@ -92,7 +92,7 @@ type TextureEditGrid(source: Storage, texture_id: string) as this =
     let mutable items: NavigationContainer.Grid = Unchecked.defaultof<_>
 
     member this.Refresh() : unit =
-        sprite <- Content.Texture(texture_id)
+        sprite <- SpriteCache.Get(texture_id)
 
         if sprite.Columns <> selected.Length || sprite.Rows <> selected.[0].Length then
             selected <- Array.init sprite.Columns (fun _ -> Array.zeroCreate sprite.Rows)

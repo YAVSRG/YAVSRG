@@ -28,7 +28,7 @@ type AccuracyPage() =
 
     let alignment = config.AccuracyPosition.TextAlignment
 
-    let texture = Content.Texture("accuracy-font")
+    let texture = SpriteCache.Get("accuracy-font")
     let ruleset = Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
 
     let preview =
