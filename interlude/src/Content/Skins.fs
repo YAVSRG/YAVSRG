@@ -5,25 +5,17 @@ open System.IO
 open System.IO.Compression
 open System.Collections.Generic
 open Percyqaz.Common
-open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
 open Interlude.Resources
 
-type SkinLoader() =
-
-    interface SkinLoader<Sprite> with
-        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
-
-type SkinsLibrary() =
-
-    let skin_loader: SkinLoader<Sprite> = SkinLoader()
+type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>) =
 
     let mutable initialised = false
 
-    let loaded_skins = Dictionary<string, ILoadedSkin<Sprite>>()
+    let loaded_skins = Dictionary<string, ILoadedSkin<'Sprite>>()
 
     let DEFAULT_NOTESKIN_META =
         { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
@@ -147,7 +139,7 @@ type SkinsLibrary() =
                             None
                         | Ok hud -> Some hud
 
-                loaded_skins.Add(id, LoadedSkin.Create(skin, noteskin, hud))
+                loaded_skins.Add(id, skin_loader.Create(skin, noteskin, hud))
 
             | Error err -> Logging.Error "  Failed to load skin '%s': %O" id err
 
@@ -248,7 +240,7 @@ type SkinsLibrary() =
 
     member this.SelectedNoteskin = _selected_noteskin_id.Value
 
-    member this.GetIcon(skin_id: string) : Sprite option =
+    member this.GetIcon(skin_id: string) : 'Sprite option =
         if loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon else None
 
     member this.SaveNoteskinConfig(new_config: NoteskinConfig) : unit =
@@ -417,7 +409,14 @@ type SkinsLibrary() =
                 | None -> ()
         }
 
+open Percyqaz.Flux.Graphics
+
+type SkinLoader() =
+
+    interface SkinLoader<Sprite> with
+        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
+
 [<AutoOpen>]
 module Skins =
 
-    let Skins = SkinsLibrary()
+    let Skins = SkinsLibrary(SkinLoader())
