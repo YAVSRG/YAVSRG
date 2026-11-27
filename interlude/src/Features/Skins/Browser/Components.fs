@@ -43,7 +43,9 @@ type VersionDisplay(group: SkinGroup, version: SkinVersion) as this =
         }
 
     let mutable status =
-        if Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.contains folder_when_downloaded then
+        if
+            Content.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.contains folder_when_downloaded
+        then
             Installed
         else
             NotDownloaded
@@ -85,7 +87,7 @@ type VersionDisplay(group: SkinGroup, version: SkinVersion) as this =
                         (version.Download, target, ignore),
                         fun success ->
                             if success then
-                                GameThread.defer Skins.Load
+                                GameThread.defer Content.Skins.Load
                                 Notifications.Task(%"notification.install_skin", group.Name)
                                 status <- Installed
                             else

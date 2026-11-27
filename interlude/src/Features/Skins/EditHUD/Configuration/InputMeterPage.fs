@@ -32,7 +32,7 @@ type InputMeterPage() =
     let keybind_color = Setting.simple config.InputMeterKeybindColor
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 InputMeterScrollSpeed = scroll_speed.Value
                 InputMeterKeyFadeTime = key_fade_time.Value

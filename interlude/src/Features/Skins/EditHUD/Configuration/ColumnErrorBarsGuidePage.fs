@@ -16,7 +16,7 @@ type ColumnErrorBarsGuidePage() =
     let guide_thickness = Setting.percentf config.ColumnErrorBarsGuideThickness
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 ColumnErrorBarsShowGuide = show_guide.Value
                 ColumnErrorBarsGuideThickness = guide_thickness.Value

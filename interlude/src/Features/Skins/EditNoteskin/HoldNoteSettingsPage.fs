@@ -29,7 +29,7 @@ type HoldNoteSettingsPage() =
     let animation = Animation.Counter(float data.AnimationFrameTime)
 
     member this.SaveChanges() : unit =
-        Skins.SaveNoteskinConfig(
+        Content.Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 HoldNoteTrim = hold_note_trim.Value
                 MinimumHoldNoteLength = minimum_hold_note_length.Value

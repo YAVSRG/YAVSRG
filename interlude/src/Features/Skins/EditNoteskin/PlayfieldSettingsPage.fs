@@ -136,7 +136,7 @@ type PlayfieldSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.SaveNoteskinConfig(
+        Content.Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 UseKeymodeSpecificColumnWidth = use_specific_column_widths.Value
                 ColumnWidth = column_width.Value

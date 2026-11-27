@@ -19,7 +19,7 @@ type ErrorBarWindowPage() =
         config.TimingDisplayLogSensitivity |> Setting.bounded(0.0f, 1.0f)
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 TimingDisplayWindowsOpacity = windows_opacity.Value
                 TimingDisplayLogSensitivity = log_scale_sensitivity.Value

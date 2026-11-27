@@ -34,7 +34,7 @@ type ColumnErrorBarsPage() =
     let moving_average_color = Setting.simple config.ColumnErrorBarsMovingAverageColor
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 ColumnErrorBarsWidth = width.Value
                 ColumnErrorBarsThickness = thickness.Value

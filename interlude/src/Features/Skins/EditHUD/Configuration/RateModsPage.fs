@@ -15,7 +15,7 @@ type RateModsPage() =
     let show_mods = Setting.simple config.RateModMeterShowMods
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig({ Content.HUD with RateModMeterShowMods = show_mods.Value })
+        Content.Skins.SaveHUDConfig({ Content.HUD with RateModMeterShowMods = show_mods.Value })
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

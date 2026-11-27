@@ -12,7 +12,7 @@ open Interlude.Features.Skins.EditNoteskin
 type EditNoteskinPage() =
     inherit Page()
 
-    let noteskin_id = Skins.SelectedNoteskin
+    let noteskin_id = Content.Skins.SelectedNoteskin
     let noteskin = Content.Noteskin
     let meta = Content.NoteskinMeta
 
@@ -50,7 +50,7 @@ type EditNoteskinPage() =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Skins.Export(noteskin_id)) then
+                        if not(Content.Skins.Export(noteskin_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -59,7 +59,7 @@ type EditNoteskinPage() =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(0, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Skins.OpenNoteskinFolder(noteskin_id) |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Content.Skins.OpenNoteskinFolder(noteskin_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(2, 2, PageWidth.Full),
                 PageButton(
@@ -68,7 +68,7 @@ type EditNoteskinPage() =
                         ConfirmPage(
                             [ meta.Name ] %> "noteskin.delete.confirm",
                             fun () ->
-                                if Skins.DeleteNoteskin(noteskin_id) then
+                                if Content.Skins.DeleteNoteskin(noteskin_id) then
                                     Menu.Back()
                         )
                             .Show()
@@ -86,7 +86,7 @@ type EditNoteskinPage() =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Skins.SaveSkinMeta(
+        Content.Skins.SaveSkinMeta(
             noteskin_id,
             {
                 Name = name.Value.Trim()

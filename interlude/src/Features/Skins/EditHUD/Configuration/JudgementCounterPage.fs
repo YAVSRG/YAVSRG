@@ -255,7 +255,7 @@ type JudgementCounterPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 JudgementCounterFadeTime = animation_time.Value
                 JudgementCounterPopAmount = pop_amount.Value

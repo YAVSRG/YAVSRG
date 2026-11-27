@@ -16,7 +16,7 @@ type KeysPerSecondPage() =
     let show_total = Setting.simple config.KeysPerSecondMeterShowTotal
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 KeysPerSecondMeterShowAverage = show_average.Value
                 KeysPerSecondMeterShowMax = show_max.Value

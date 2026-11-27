@@ -32,7 +32,9 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
+            Content.Skins.AvailableNoteskins()
+            |> Seq.map(fun (id, _, _) -> id)
+            |> Seq.tryFind(fun x -> x.StartsWith(id))
 
         ImportEtternaNoteskinPage(path, id + timestamp, existing_id).Show()
 
@@ -40,7 +42,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
+            Content.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
 
         ImportOsuNoteskinPage(conversion, id + timestamp, existing_id).Show()
 
@@ -77,7 +79,7 @@ module FileDrop =
         | InterludeSkinArchive ->
             try
                 File.Copy(path, Path.Combine(get_game_folder "Skins", Path.GetFileName(path)))
-                Skins.Load()
+                Content.Skins.Load()
             with err ->
                 Logging.Error "Error moving/importing dropped skin: %O" err
 

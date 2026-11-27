@@ -34,7 +34,7 @@ type ComboPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 ComboLampColors = lamp_colors.Value
                 ComboPop = pop_amount.Value

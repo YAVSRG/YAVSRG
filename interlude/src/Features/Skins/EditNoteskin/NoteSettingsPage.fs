@@ -70,7 +70,7 @@ type NoteSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.SaveNoteskinConfig(
+        Content.Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 AnimationFrameTime = note_animation_time.Value
                 NoteColors = note_colors

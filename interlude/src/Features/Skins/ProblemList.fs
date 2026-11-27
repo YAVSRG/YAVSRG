@@ -60,7 +60,7 @@ type ProblemList =
                 noteskin,
                 problems_list,
                 fun () ->
-                    Skins.ReloadCurrentNoteskin()
+                    Content.Skins.ReloadCurrentNoteskin()
                     GameThread.defer refresh
             )
 
@@ -84,7 +84,7 @@ type ProblemList =
                 hud,
                 problems_list,
                 fun () ->
-                    Skins.ReloadCurrentHUD()
+                    Content.Skins.ReloadCurrentHUD()
                     GameThread.defer refresh
             )
 

@@ -33,7 +33,7 @@ module EditHUDScreen =
 
         let hot_reload () =
             if not(Transitions.in_progress()) then
-                Skins.ReloadCurrentHUD()
+                Content.Skins.ReloadCurrentHUD()
 
                 Screen.change_new (fun () -> edit_hud_screen(info, on_exit)) ScreenType.EditHud Transitions.Instant
                 |> ignore

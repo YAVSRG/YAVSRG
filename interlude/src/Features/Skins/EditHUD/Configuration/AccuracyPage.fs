@@ -60,7 +60,7 @@ type AccuracyPage() =
 
     member this.SaveChanges() : unit =
 
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 AccuracyGradeColors = grade_colors.Value
                 AccuracyShowName = show_name.Value

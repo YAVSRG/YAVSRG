@@ -472,7 +472,7 @@ type AnimationSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.SaveNoteskinConfig(
+        Content.Skins.SaveNoteskinConfig(
             { Content.NoteskinConfig with
                 NotesUnderReceptors = notes_under_receptors.Value
 

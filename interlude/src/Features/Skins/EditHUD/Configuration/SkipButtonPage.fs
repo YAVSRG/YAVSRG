@@ -31,7 +31,7 @@ type SkipButtonPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 SkipButtonBackground =
                     {

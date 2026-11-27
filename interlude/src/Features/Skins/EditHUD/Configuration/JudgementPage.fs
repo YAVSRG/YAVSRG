@@ -129,7 +129,7 @@ type JudgementPage() =
                 Array.create JUDGEMENT_COUNT JudgementDisplayType.Name
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 JudgementMeterIgnorePerfect = ignore_perfect_judgements.Value
                 JudgementMeterPrioritiseLower = prioritise_lower_judgements.Value

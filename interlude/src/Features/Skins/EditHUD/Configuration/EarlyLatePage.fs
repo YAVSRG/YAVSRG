@@ -25,7 +25,7 @@ type EarlyLatePage() =
     let late_color = Setting.simple config.EarlyLateMeterLateColor
 
     member this.SaveChanges() : unit =
-        Skins.SaveHUDConfig(
+        Content.Skins.SaveHUDConfig(
             { Content.HUD with
                 EarlyLateMeterDuration = duration.Value
                 EarlyLateMeterUseTexture = use_texture.Value

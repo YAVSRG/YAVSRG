@@ -25,7 +25,7 @@ type Content =
 
     static member Init() : unit =
         Themes.init()
-        Skins.Init()
+        skins.Init()
 
     static member LoadData() : unit =
         tables.Init()
@@ -55,11 +55,12 @@ type Content =
     static member Table: Table option = tables.Current
     static member Tables = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
-    static member NoteskinConfig: NoteskinConfig = Skins.CurrentNoteskin.Config
-    static member Noteskin: Noteskin = Skins.CurrentNoteskin
-    static member NoteskinMeta: SkinMetadata = Skins.CurrentNoteskinMeta
-    static member HUD: HudConfig = Skins.CurrentHUD.Config
-    static member HUDMeta: SkinMetadata = Skins.CurrentHUDMeta
+    static member Skins = skins
+    static member NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
+    static member Noteskin: Noteskin = skins.CurrentNoteskin
+    static member NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
+    static member HUD: HudConfig = skins.CurrentHUD.Config
+    static member HUDMeta: SkinMetadata = skins.CurrentHUDMeta
     static member Texture(id: string) : Sprite = Sprites.cache.Get(id)
     static member Rulesets = rulesets
 

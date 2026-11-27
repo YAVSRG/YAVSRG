@@ -414,7 +414,7 @@ type SkinLoader() =
 [<AutoOpen>]
 module Skins =
 
-    let Skins =
+    let skins =
         let defaults =
             {
                 DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
