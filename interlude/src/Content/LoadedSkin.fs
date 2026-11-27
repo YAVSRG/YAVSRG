@@ -43,6 +43,7 @@ type private LoadedSkin =
         member this.Dispose() : unit =
             this.LoadedNoteskin |> Option.iter(fun noteskin -> (noteskin :> IDisposable).Dispose())
             this.LoadedHUD |> Option.iter(fun hud -> (hud :> IDisposable).Dispose())
+            (this.Skin :> IDisposable).Dispose()
 
             match this.Icon with
             | Some s -> Sprite.destroy s |> ignore
@@ -51,11 +52,7 @@ type private LoadedSkin =
     interface ILoadedSkin<Sprite> with
         member this.Noteskin = this.LoadedNoteskin |> Option.map _.Noteskin
 
-        member this.HUD
-            with get () = this.LoadedHUD |> Option.map _.HUD
-            and set (TEMPORARY_HACK: HudLayout option) =
-                assert this.LoadedHUD.IsNone
-                this.LoadedHUD <- Some(LoadedHUD.Create(TEMPORARY_HACK.Value))
+        member this.HUD = this.LoadedHUD |> Option.map _.HUD
 
         member this.Icon = this.Icon
         member this.Skin = this.Skin

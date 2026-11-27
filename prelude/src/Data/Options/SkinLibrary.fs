@@ -16,7 +16,7 @@ type ILoadedSkin<'Icon> =
     abstract member Skin: Skin
     abstract member Metadata: SkinMetadata with get, set
     abstract member Noteskin: Noteskin option
-    abstract member HUD: HudLayout option with get, set
+    abstract member HUD: HudLayout option
     abstract member Icon: 'Icon option
 
     abstract member MakeNoteskinActive: force_reload: bool -> unit
@@ -157,18 +157,18 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
 
         // fallback HUD
         if not(loaded_skins.ContainsKey(DEFAULT_HUD_FOLDER)) then
-
             let hud, skin =
                 Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
         elif loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone then
-            let hud, _ =
+            let hud, skin =
                 Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
 
-            // todo: temporary hack to get it building
-            loaded_skins.[DEFAULT_HUD_FOLDER].HUD <- Some hud
+            loaded_skins.[DEFAULT_HUD_FOLDER].Dispose()
+            // todo: small bug where noteskin exists but not hud, on this load skin will not load
+            loaded_skins.[DEFAULT_HUD_FOLDER] <- skin_loader.Create(skin, None, Some hud)
 
         // ensure selected IDs exist
         if not(this.NoteskinExists(_selected_noteskin_id.Value)) then
