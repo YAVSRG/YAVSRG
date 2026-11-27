@@ -23,20 +23,22 @@ type SkinsLibrary() =
 
     let mutable initialised = false
 
+    let loaded_skins = Dictionary<string, ILoadedSkin<Sprite>>()
+
     let DEFAULT_NOTESKIN_META =
         { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
+
+    let DEFAULT_HUD_META = { Name = "User"; Author = "Interlude"; Editor = None }
 
     /// Skin IDs are: *chocolate_default (represents embedded skin/noteskin), or the name of a folder under Skins
     /// Skins consist of a noteskin (optional) and a HUD (optional)
     /// Skin IDs can interchangeably refer to the Skin container folder, the Noteskin within it, or the HUD within it
     let DEFAULT_NOTESKIN_ID = "*chocolate_default"
 
+    let DEFAULT_HUD_FOLDER = "User"
+
     let DEFAULT_NOTESKIN =
         "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
-
-    let DEFAULT_HUD_META = { Name = "User"; Author = "Interlude"; Editor = None }
-
-    let DEFAULT_HUD_FOLDER = "User"
 
     /// Skin ID representing which skin's noteskin is selected
     let _selected_noteskin_id = Setting.simple DEFAULT_NOTESKIN_ID
@@ -44,24 +46,22 @@ type SkinsLibrary() =
     /// Skin ID representing which skin's HUD is selected
     let _selected_hud_id = Setting.simple DEFAULT_HUD_FOLDER
 
-    let loaded_skins = Dictionary<string, ILoadedSkin<Sprite>>()
-
     let mutable current_noteskin = DEFAULT_NOTESKIN
-    let mutable current_noteskin_meta = DEFAULT_NOTESKIN_META
     let mutable current_hud = Unchecked.defaultof<HudLayout>
+    let mutable current_noteskin_meta = DEFAULT_NOTESKIN_META
     let mutable current_hud_meta = DEFAULT_HUD_META
 
     member this.CurrentNoteskin: Noteskin = current_noteskin
-    member this.CurrentNoteskinMeta: SkinMetadata = current_noteskin_meta
 
     member this.CurrentHUD: HudLayout = current_hud
+    member this.CurrentNoteskinMeta: SkinMetadata = current_noteskin_meta
     member this.CurrentHUDMeta: SkinMetadata = current_hud_meta
-
-    member this.HUDExists(id: string) : bool =
-        loaded_skins.ContainsKey(id) && loaded_skins.[id].HUD.IsSome
 
     member this.NoteskinExists(id: string) : bool =
         loaded_skins.ContainsKey(id) && loaded_skins.[id].Noteskin.IsSome
+
+    member this.HUDExists(id: string) : bool =
+        loaded_skins.ContainsKey(id) && loaded_skins.[id].HUD.IsSome
 
     member this.Load() : unit =
 
@@ -183,6 +183,11 @@ type SkinsLibrary() =
         current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
         loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
 
+    member this.Init() : unit =
+        this.Load()
+        Logging.Debug "Loaded %i skins" loaded_skins.Count
+        initialised <- true
+
     member this.ReloadCurrentNoteskin() : unit =
         current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
         current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
@@ -194,30 +199,6 @@ type SkinsLibrary() =
         current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
         current_hud.ReloadFromDisk()
         loaded_skins.[_selected_hud_id.Value].MakeHUDActive(true)
-
-    member this.SelectHUD(new_id: string) : unit =
-        if initialised then
-            let old_id = _selected_hud_id.Value
-
-            if not(this.HUDExists(new_id)) then
-                Logging.Warn "HUD '%s' not found, switching to default" new_id
-                _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
-            else
-                _selected_hud_id.Value <- new_id
-
-            current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
-            current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
-
-            if _selected_hud_id.Value <> old_id then
-
-                if this.HUDExists(old_id) then
-                    loaded_skins.[old_id].MakeHUDInactive()
-
-                loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
-        else
-            _selected_hud_id.Value <- new_id
-
-    member this.selected_hud() : string = _selected_hud_id.Value
 
     member this.SelectNoteskin(new_id: string) : unit =
         if initialised then
@@ -241,12 +222,31 @@ type SkinsLibrary() =
         else
             _selected_noteskin_id.Value <- new_id
 
-    member this.selected_noteskin() : string = _selected_noteskin_id.Value
+    member this.SelectHUD(new_id: string) : unit =
+        if initialised then
+            let old_id = _selected_hud_id.Value
 
-    member this.Init() : unit =
-        this.Load()
-        Logging.Debug "Loaded %i skins" loaded_skins.Count
-        initialised <- true
+            if not(this.HUDExists(new_id)) then
+                Logging.Warn "HUD '%s' not found, switching to default" new_id
+                _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
+            else
+                _selected_hud_id.Value <- new_id
+
+            current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value
+            current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Metadata
+
+            if _selected_hud_id.Value <> old_id then
+
+                if this.HUDExists(old_id) then
+                    loaded_skins.[old_id].MakeHUDInactive()
+
+                loaded_skins.[_selected_hud_id.Value].MakeHUDActive(false)
+        else
+            _selected_hud_id.Value <- new_id
+
+    member this.SelectedHUD = _selected_hud_id.Value
+
+    member this.SelectedNoteskin = _selected_noteskin_id.Value
 
     member this.GetIcon(skin_id: string) : Sprite option =
         if loaded_skins.ContainsKey(skin_id) then loaded_skins.[skin_id].Icon else None
@@ -257,7 +257,7 @@ type SkinsLibrary() =
 
     member this.SaveHUDConfig(new_config: HudConfig) : unit = current_hud.Config <- new_config
 
-    member this.save_skin_meta (id: string) (new_meta: SkinMetadata) : unit =
+    member this.SaveSkinMeta(id: string, new_meta: SkinMetadata) : unit =
         if loaded_skins.ContainsKey(id) then
             loaded_skins.[id].Metadata <- new_meta
 

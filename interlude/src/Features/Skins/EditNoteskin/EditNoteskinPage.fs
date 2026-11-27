@@ -12,7 +12,7 @@ open Interlude.Features.Skins.EditNoteskin
 type EditNoteskinPage() =
     inherit Page()
 
-    let noteskin_id = Skins.selected_noteskin()
+    let noteskin_id = Skins.SelectedNoteskin
     let noteskin = Content.Noteskin
     let meta = Content.NoteskinMeta
 
@@ -86,13 +86,14 @@ type EditNoteskinPage() =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Skins.save_skin_meta
-            noteskin_id
+        Skins.SaveSkinMeta(
+            noteskin_id,
             {
                 Name = name.Value.Trim()
                 Author = author.Value.Trim()
                 Editor = let e = editor.Value.Trim() in if e = "" then None else Some e
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

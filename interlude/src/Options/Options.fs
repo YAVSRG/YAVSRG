@@ -166,7 +166,6 @@ type GameOptions =
 
         ScrollSpeed: Setting.Bounded<float32<rate / ms>>
         HitPosition: Setting.Bounded<float32>
-        HitLighting: Setting<bool>
         Upscroll: Setting<bool>
         BackgroundDim: Setting.Bounded<float32>
         LaneCover: LanecoverOptions
@@ -240,12 +239,11 @@ type GameOptions =
 
             ScrollSpeed = 2.05f<rate / ms> |> Setting.bounded(0.5f<rate / ms>, 5.0f<rate / ms>) |> Setting.roundf_uom 2
             HitPosition = 0.0f |> Setting.bounded(-300.0f, 600.0f)
-            HitLighting = Setting.simple false
             Upscroll = Setting.simple false
             BackgroundDim = Setting.percentf 0.5f
             LaneCover = LanecoverOptions.Default
-            Noteskin = Setting.make Skins.SelectNoteskin Skins.selected_noteskin
-            SelectedHUD = Setting.make Skins.SelectHUD Skins.selected_hud
+            Noteskin = Setting.make Skins.SelectNoteskin Skins.get_SelectedNoteskin
+            SelectedHUD = Setting.make Skins.SelectHUD Skins.get_SelectedHUD
             Ruleset = Setting.make Content.Rulesets.Select Content.Rulesets.get_Selected
             AutomaticOsuOD = 8.0f |> Setting.bounded(0.0f, 10.0f)
 

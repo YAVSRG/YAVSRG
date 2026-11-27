@@ -12,7 +12,7 @@ open Prelude.Skins.HudLayouts
 type EditHUDPage(ctx: PositionerContext) =
     inherit Page()
 
-    let hud_id = Skins.selected_hud()
+    let hud_id = Skins.SelectedHUD
     let hud = Skins.CurrentHUD
     let meta = Content.HUDMeta
 
@@ -92,13 +92,14 @@ type EditHUDPage(ctx: PositionerContext) =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Skins.save_skin_meta
-            hud_id
+        Skins.SaveSkinMeta(
+            hud_id,
             {
                 Name = name.Value.Trim()
                 Author = author.Value.Trim()
                 Editor = let e = editor.Value.Trim() in if e = "" then None else Some e
             }
+        )
 
         ctx.CreateAll()
 
