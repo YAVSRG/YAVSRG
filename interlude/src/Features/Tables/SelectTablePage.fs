@@ -36,13 +36,13 @@ type SelectTablePage(refresh_table_view: unit -> unit) =
                         GameThread.defer refresh
                 )
                     .TextColor(fun () ->
-                        match Content.Table with
+                        match Content.Tables.Current with
                         | Some t when t.Info.Name = e.Info.Name -> Colors.text_pink_2
                         | _ -> Colors.text
                     )
             )
 
-        match Content.Table with
+        match Content.Tables.Current with
         | Some table ->
             container.Add(Dummy(), PageButton(%"table.suggestions", (fun () -> SuggestionsPage(table).Show())))
         | None -> ()

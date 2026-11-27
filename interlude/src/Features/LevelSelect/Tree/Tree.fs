@@ -68,7 +68,7 @@ module Tree =
                 LibrarySorting.modes.[options.ChartSortMode.Value]
                 options.ChartSortReverse.Value
                 options.TreeAlwaysShowCollections.Value
-                Content.Table
+                Content.Tables.Current
                 ctx
             |> Seq.toArray
 

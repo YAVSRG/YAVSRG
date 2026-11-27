@@ -19,7 +19,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
     let mutable last_time = -Time.infinity
 
     let mutable playfield =
-        Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
+        Playfield(info.WithColors, playstate, false).With(LanecoverOverReceptors())
 
     let mutable timeline = Timeline(info.WithMods, Song.Seek)
 
@@ -33,7 +33,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
         playstate <- _playstate
         recreate_scoring <- _recreate_scoring
 
-        playfield <- Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
+        playfield <- Playfield(info.WithColors, playstate, false).With(LanecoverOverReceptors())
 
         difficulty_overlay <- DifficultyOverlay(info.WithMods, playfield, info.Difficulty, playstate)
         timeline <- Timeline(info.WithMods, Song.Seek)

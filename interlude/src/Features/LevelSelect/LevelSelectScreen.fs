@@ -75,7 +75,9 @@ type LevelSelectScreen() =
                     )
                     .WithConditional(
                         (fun () ->
-                            search_text.Value = "" && options.ChartGroupMode.Value = "level" && Content.Table.IsNone
+                            search_text.Value = ""
+                            && options.ChartGroupMode.Value = "level"
+                            && Content.Tables.Current.IsNone
                         ),
                         EmptyState(Icons.SIDEBAR, %"levelselect.empty.no_table")
                     )

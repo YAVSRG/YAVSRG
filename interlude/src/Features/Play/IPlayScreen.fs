@@ -22,10 +22,7 @@ type IPlayScreen
     let state: PlayState =
         PlayState(info, pacemaker_info, scoring, Song.get_TimeWithOffset)
 
-    let noteskin_config = Content.NoteskinConfig
-
-    let playfield =
-        Playfield(info.WithColors, state, noteskin_config, options.VanishingNotes.Value)
+    let playfield = Playfield(info.WithColors, state, options.VanishingNotes.Value)
 
     let hud_ctx: HudContext =
         {

@@ -20,8 +20,7 @@ type SkinPreview(position: Position) as this =
 
     let create_renderer (info: LoadedChartInfo) =
         let state, recreate_scoring = PlayState.Dummy(info)
-        let noteskin_config = Content.NoteskinConfig
-        let playfield = Playfield(info.WithColors, state, noteskin_config, false)
+        let playfield = Playfield(info.WithColors, state, false)
 
         playfield.Add(LanecoverOverReceptors())
         let overlay_items = Container(NodeType.None)

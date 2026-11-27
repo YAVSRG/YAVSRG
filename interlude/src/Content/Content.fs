@@ -8,7 +8,6 @@ open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
 open Prelude.Skins.Themes
-open Prelude.Backbeat
 open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
 open Prelude.Data.UserDatabase
@@ -68,7 +67,6 @@ type Content =
     static member Collections: Collections = library.Collections
     static member Stats: Stats = stats
 
-    static member Table: Table option = tables.Current
     static member Tables: TablesLibrary = tables
     static member ThemeConfig: ThemeConfig = Themes.current_config
     static member Skins: SkinLibrary<Sprite> = skins

@@ -18,13 +18,14 @@ type private HoldRenderState =
     | HeadOnscreen of pos: float32 * index: int
     | NoHold
 
-type Playfield(chart: ColoredChart, state: PlayState, noteskin_config: NoteskinConfig, vanishing_notes: bool) =
+type Playfield(chart: ColoredChart, state: PlayState, vanishing_notes: bool) =
     inherit Container(NodeType.None)
 
     let NEGATIVE_SV_ROW_COUNT = 150
 
     let keys = chart.Keys
 
+    let noteskin_config = Content.Skins.CurrentNoteskin.Config
     let column_width = noteskin_config.KeymodeColumnWidth(keys)
     let column_spacing = noteskin_config.KeymodeColumnSpacing(keys)
 
