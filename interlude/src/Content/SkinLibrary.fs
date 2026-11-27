@@ -10,10 +10,28 @@ open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
 
+type ILoadedSkin<'Icon> =
+    inherit IDisposable
+
+    abstract member Skin: Skin
+    abstract member Metadata: SkinMetadata with get, set
+    abstract member Noteskin: Noteskin option
+    abstract member HUD: HudLayout option with get, set
+    abstract member Icon: 'Icon option
+
+    abstract member MakeNoteskinActive: force_reload: bool -> unit
+    abstract member MakeHUDActive: force_reload: bool -> unit
+    abstract member MakeNoteskinInactive: unit -> unit
+    abstract member MakeHUDInactive: unit -> unit
+
+type SkinLoader<'Icon> =
+
+    abstract member Create: skin: Skin * noteskin: Noteskin option * hud: HudLayout option -> ILoadedSkin<'Icon>
+
 type SkinLibraryDefaults =
     { DefaultNoteskin: Noteskin; DefaultNoteskinMeta: SkinMetadata; DefaultHudMeta: SkinMetadata }
 
-type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibraryDefaults) =
+type SkinLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibraryDefaults) =
 
     let mutable initialised = false
 
@@ -402,24 +420,3 @@ type SkinsLibrary<'Sprite>(skin_loader: SkinLoader<'Sprite>, defaults: SkinLibra
                 | Some hud -> yield (skin.Key, hud, skin.Value.Metadata)
                 | None -> ()
         }
-
-open Percyqaz.Flux.Graphics
-open Interlude.Resources
-
-type SkinLoader() =
-
-    interface SkinLoader<Sprite> with
-        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
-
-[<AutoOpen>]
-module Skins =
-
-    let skins =
-        let defaults =
-            {
-                DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
-                DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
-                DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
-            }
-
-        SkinsLibrary(SkinLoader(), defaults)

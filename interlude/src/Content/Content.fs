@@ -13,12 +13,28 @@ open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
+open Interlude.Resources
+
+type SkinLoader() =
+
+    interface SkinLoader<Sprite> with
+        member this.Create(skin, noteskin, hud) : ILoadedSkin<Sprite> = LoadedSkin.Create(skin, noteskin, hud)
 
 type Content =
     static let mutable library: Library = Unchecked.defaultof<_>
     static let mutable stats: Stats = Unchecked.defaultof<_>
     static let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     static let tables = TablesLibrary()
+
+    static let skins =
+        let defaults =
+            {
+                DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
+                DefaultNoteskinMeta = { Name = "Chocolate"; Author = "Percyqaz"; Editor = None }
+                DefaultHudMeta = { Name = "User"; Author = "Interlude"; Editor = None }
+            }
+
+        SkinLibrary(SkinLoader(), defaults)
 
     static let charts_added_ev = Event<string>()
     static let charts_removed_ev = Event<unit>()
