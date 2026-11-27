@@ -32,8 +32,6 @@ type Skin(storage) as this =
         and get () = meta
 
     override this.ReloadFromDisk() : unit =
-        base.ReloadFromDisk()
-
         meta <-
             match this.TryGetJson<SkinMetadata>(true, "skin.json") with
             | Some data -> data
@@ -44,14 +42,14 @@ type Skin(storage) as this =
         | Folder path ->
             let noteskin_path = Path.Combine(path, "Noteskin")
             if Noteskin.Exists(noteskin_path) then Some noteskin_path else None
-        | _ -> failwith "impossible"
+        | _ -> None
 
     member this.HudFolder() : string option =
         match storage with
         | Folder path ->
             let hud_path = Path.Combine(path, "HUD")
             if HudLayout.Exists(hud_path) then Some hud_path else None
-        | _ -> failwith "impossible"
+        | _ -> None
 
     static member Exists(path: string) : bool =
         Directory.Exists(path) && File.Exists(Path.Combine(path, "skin.json"))

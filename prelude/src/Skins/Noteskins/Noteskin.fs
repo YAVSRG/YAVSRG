@@ -19,8 +19,6 @@ type Noteskin(storage: StorageType) as this =
         and get (): NoteskinConfig = config
 
     override this.ReloadFromDisk() : unit =
-        base.ReloadFromDisk()
-
         config <-
             match
                 this.TryGetJson<NoteskinExplosionMigration.NoteskinMigrationModel>(false, "noteskin.json"),

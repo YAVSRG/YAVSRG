@@ -27,7 +27,6 @@ module Skins =
     let private DEFAULT_NOTESKIN =
         "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream
 
-    let private loaded_noteskins = Dictionary<string, LoadedNoteskin>()
     /// Skin ID representing which skin's noteskin is selected
     let private _selected_noteskin_id = Setting.simple DEFAULT_NOTESKIN_ID
     let mutable current_noteskin = DEFAULT_NOTESKIN
@@ -38,7 +37,6 @@ module Skins =
 
     let private DEFAULT_HUD_FOLDER = "User"
 
-    let private loaded_huds = Dictionary<string, LoadedHUD>()
     /// Skin ID representing which skin's HUD is selected
     let private _selected_hud_id = Setting.simple DEFAULT_HUD_FOLDER
     let mutable current_hud = Unchecked.defaultof<HudLayout>
@@ -46,24 +44,23 @@ module Skins =
 
     let private loaded_skins = Dictionary<string, LoadedSkin>()
 
+    let hud_exists (id: string) : bool =
+        loaded_skins.ContainsKey(id) && loaded_skins.[id].HUD.IsSome
+
+    let noteskin_exists (id: string) : bool =
+        loaded_skins.ContainsKey(id) && loaded_skins.[id].Noteskin.IsSome
+
     let load () : unit =
-
-        for noteskin in loaded_noteskins.Values do
-            (noteskin :> IDisposable).Dispose()
-
-        for hud in loaded_huds.Values do
-            (hud :> IDisposable).Dispose()
 
         for skin in loaded_skins.Values do
             (skin :> IDisposable).Dispose()
 
-        loaded_noteskins.Clear()
-        loaded_huds.Clear()
         loaded_skins.Clear()
 
-        loaded_noteskins.Add(
+        loaded_skins.Add(
             DEFAULT_NOTESKIN_ID,
-            { Metadata = DEFAULT_NOTESKIN_META; Noteskin = DEFAULT_NOTESKIN; Textures = None }
+            // todo: Skin should be virtualisable why did I do this
+            LoadedSkin.Create(Unchecked.defaultof<_>, Some DEFAULT_NOTESKIN, None)
         )
 
         // migrate old noteskins folder
@@ -118,26 +115,27 @@ module Skins =
             match Skin.FromPath(source) with
             | Ok skin ->
 
-                let mutable noteskin_for_skin =
-                    if id = DEFAULT_HUD_FOLDER then Some DEFAULT_NOTESKIN else None
+                let noteskin =
+                    match skin.NoteskinFolder() with
+                    | None -> None
+                    | Some noteskin_path ->
+                        match Noteskin.FromPath(noteskin_path) with
+                        | Error err ->
+                            Logging.Error "  Failed to load noteskin in '%s': %O" id err
+                            None
+                        | Ok noteskin -> Some noteskin
 
-                match skin.NoteskinFolder() with
-                | Some noteskin_path ->
-                    match Noteskin.FromPath(noteskin_path) with
-                    | Error err -> Logging.Error "  Failed to load noteskin in '%s': %O" id err
-                    | Ok noteskin ->
-                        noteskin_for_skin <- Some noteskin
-                        loaded_noteskins.Add(id, { Metadata = skin.Metadata; Noteskin = noteskin; Textures = None })
-                | None -> ()
+                let hud =
+                    match skin.HudFolder() with
+                    | None -> None
+                    | Some hud_path ->
+                        match HudLayout.FromPath(hud_path) with
+                        | Error err ->
+                            Logging.Error "  Failed to load HUD in '%s': %O" id err
+                            None
+                        | Ok hud -> Some hud
 
-                match skin.HudFolder() with
-                | Some hud_path ->
-                    match HudLayout.FromPath(hud_path) with
-                    | Error err -> Logging.Error "  Failed to load HUD in '%s': %O" id err
-                    | Ok hud -> loaded_huds.Add(id, { Metadata = skin.Metadata; HUD = hud; Textures = None })
-                | None -> ()
-
-                loaded_skins.Add(id, LoadedSkin.Create(skin, noteskin_for_skin))
+                loaded_skins.Add(id, LoadedSkin.Create(skin, noteskin, hud))
 
             | Error err -> Logging.Error "  Failed to load skin '%s': %O" id err
 
@@ -147,47 +145,45 @@ module Skins =
             let hud, skin =
                 Skin.CreateDefault DEFAULT_HUD_META (Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin, Some DEFAULT_NOTESKIN))
-            loaded_huds.Add(DEFAULT_HUD_FOLDER, { Metadata = skin.Metadata; HUD = hud; Textures = None })
+            loaded_skins.Add(DEFAULT_HUD_FOLDER, LoadedSkin.Create(skin, None, Some hud))
 
-        elif not(loaded_huds.ContainsKey(DEFAULT_HUD_FOLDER)) then
+        elif not(loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone) then
 
             let skin = loaded_skins.[DEFAULT_HUD_FOLDER]
 
             let hud, _ =
                 Skin.CreateDefault DEFAULT_HUD_META (Path.Combine(get_game_folder "Skins", "User"))
 
-            loaded_skins.Add(DEFAULT_HUD_FOLDER, skin)
-            loaded_huds.Add(DEFAULT_HUD_FOLDER, { Metadata = skin.Skin.Metadata; HUD = hud; Textures = None })
+            loaded_skins.Add(DEFAULT_HUD_FOLDER, { skin with HUD = Some(LoadedHUD.Create(hud)) })
 
         // ensure selected IDs exist
-        if not(loaded_noteskins.ContainsKey(_selected_noteskin_id.Value)) then
+        if not(noteskin_exists(_selected_noteskin_id.Value)) then
             Logging.Warn "Noteskin '%s' not found, switching to default" _selected_noteskin_id.Value
             _selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
 
-        current_noteskin <- loaded_noteskins.[_selected_noteskin_id.Value].Noteskin
-        current_noteskin_meta <- loaded_noteskins.[_selected_noteskin_id.Value].Metadata
-        loaded_noteskins.[_selected_noteskin_id.Value].Active(false)
+        current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Noteskin
+        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+        loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Active(current_noteskin_meta.Name, false)
 
-        if not(loaded_huds.ContainsKey(_selected_hud_id.Value)) then
+        if not(hud_exists(_selected_noteskin_id.Value)) then
             Logging.Warn "HUD '%s' not found, switching to default" _selected_hud_id.Value
             _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
 
-        current_hud <- loaded_huds.[_selected_hud_id.Value].HUD
-        current_hud_meta <- loaded_huds.[_selected_hud_id.Value].Metadata
-        loaded_huds.[_selected_hud_id.Value].Active(false)
+        current_hud <- loaded_skins.[_selected_noteskin_id.Value].HUD.Value.HUD
+        current_hud_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+        loaded_skins.[_selected_noteskin_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
 
     let reload_current_noteskin () : unit =
-        current_noteskin <- loaded_noteskins.[_selected_noteskin_id.Value].Noteskin
-        current_noteskin_meta <- loaded_noteskins.[_selected_noteskin_id.Value].Metadata
+        current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Noteskin
+        current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
         current_noteskin.ReloadFromDisk()
-        loaded_noteskins.[_selected_noteskin_id.Value].Active(true)
+        loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Active(current_noteskin_meta.Name, false)
 
     let reload_current_hud () : unit =
-        current_hud <- loaded_huds.[_selected_hud_id.Value].HUD
-        current_hud_meta <- loaded_huds.[_selected_hud_id.Value].Metadata
+        current_hud <- loaded_skins.[_selected_noteskin_id.Value].HUD.Value.HUD
+        current_hud_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
         current_hud.ReloadFromDisk()
-        loaded_huds.[_selected_hud_id.Value].Active(true)
+        loaded_skins.[_selected_noteskin_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
 
     let selected_hud_id: Setting<string> =
         Setting.make
@@ -195,21 +191,21 @@ module Skins =
                 if initialised then
                     let old_id = _selected_hud_id.Value
 
-                    if not(loaded_huds.ContainsKey(new_id)) then
+                    if not(hud_exists(new_id)) then
                         Logging.Warn "HUD '%s' not found, switching to default" new_id
                         _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
                     else
                         _selected_hud_id.Value <- new_id
 
+                    current_hud <- loaded_skins.[_selected_hud_id.Value].HUD.Value.HUD
+                    current_hud_meta <- loaded_skins.[_selected_hud_id.Value].Skin.Metadata
+
                     if _selected_hud_id.Value <> old_id then
 
-                        if loaded_huds.ContainsKey(old_id) then
-                            loaded_huds.[old_id].Inactive()
+                        if hud_exists(old_id) then
+                            loaded_skins.[old_id].HUD.Value.Inactive()
 
-                        loaded_huds.[_selected_hud_id.Value].Active(false)
-
-                    current_hud <- loaded_huds.[_selected_hud_id.Value].HUD
-                    current_hud_meta <- loaded_huds.[_selected_hud_id.Value].Metadata
+                        loaded_skins.[_selected_hud_id.Value].HUD.Value.Active(current_hud_meta.Name, false)
                 else
                     _selected_hud_id.Value <- new_id
             )
@@ -221,21 +217,22 @@ module Skins =
                 if initialised then
                     let old_id = _selected_noteskin_id.Value
 
-                    if not(loaded_noteskins.ContainsKey(new_id)) then
+                    if not(noteskin_exists(new_id)) then
                         Logging.Warn "Noteskin '%s' not found, switching to default" new_id
                         _selected_noteskin_id.Value <- DEFAULT_NOTESKIN_ID
                     else
                         _selected_noteskin_id.Value <- new_id
 
+                    current_noteskin <- loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value.Noteskin
+                    current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Skin.Metadata
+
                     if _selected_noteskin_id.Value <> old_id then
 
-                        if loaded_noteskins.ContainsKey(old_id) then
-                            loaded_noteskins.[old_id].Inactive()
+                        if noteskin_exists(old_id) then
+                            loaded_skins.[old_id].Noteskin.Value.Inactive()
 
-                        loaded_noteskins.[_selected_noteskin_id.Value].Active(false)
-
-                    current_noteskin <- loaded_noteskins.[_selected_noteskin_id.Value].Noteskin
-                    current_noteskin_meta <- loaded_noteskins.[_selected_noteskin_id.Value].Metadata
+                        loaded_skins.[_selected_noteskin_id.Value].Noteskin.Value
+                            .Active(current_noteskin_meta.Name, false)
                 else
                     _selected_noteskin_id.Value <- new_id
             )
@@ -261,17 +258,11 @@ module Skins =
         if loaded_skins.ContainsKey(id) then
             loaded_skins.[id].Skin.Metadata <- new_meta
 
-            if loaded_noteskins.ContainsKey(id) then
-                loaded_noteskins.[id].Metadata <- new_meta
+            if id = selected_noteskin_id.Value then
+                current_noteskin_meta <- new_meta
 
-                if id = selected_noteskin_id.Value then
-                    current_noteskin_meta <- new_meta
-
-            if loaded_huds.ContainsKey(id) then
-                loaded_huds.[id].Metadata <- new_meta
-
-                if id = selected_hud_id.Value then
-                    current_hud_meta <- new_meta
+            if id = selected_hud_id.Value then
+                current_hud_meta <- new_meta
 
     let create_user_noteskin_from_default (username: string option) : bool =
 
@@ -305,8 +296,8 @@ module Skins =
         true
 
     let open_noteskin_folder (id: string) : bool =
-        if loaded_noteskins.ContainsKey(id) then
-            match loaded_noteskins.[id].Noteskin.Source with
+        if noteskin_exists(id) then
+            match loaded_skins.[id].Noteskin.Value.Noteskin.Source with
             | Embedded _ -> false
             | Folder f ->
                 open_directory f
@@ -315,8 +306,8 @@ module Skins =
             false
 
     let open_hud_folder (id: string) : bool =
-        if loaded_huds.ContainsKey(id) then
-            match loaded_huds.[id].HUD.Source with
+        if hud_exists(id) then
+            match loaded_skins.[id].HUD.Value.HUD.Source with
             | Embedded _ -> false
             | Folder f ->
                 open_directory f
@@ -335,8 +326,8 @@ module Skins =
             false
 
     let delete_noteskin (id: string) : bool =
-        if loaded_noteskins.ContainsKey(id) then
-            match loaded_noteskins.[id].Noteskin.Source with
+        if noteskin_exists(id) then
+            match loaded_skins.[id].Noteskin.Value.Noteskin.Source with
             | Embedded _ -> false
             | Folder f ->
                 if selected_noteskin_id.Value = id then
@@ -345,7 +336,7 @@ module Skins =
                 try
                     Directory.Delete(f, true)
 
-                    if not(loaded_huds.ContainsKey(id)) then
+                    if not(hud_exists(id)) then
                         Directory.Delete(Path.Combine(get_game_folder "Skins", id), true)
 
                     load()
@@ -359,8 +350,8 @@ module Skins =
             false
 
     let delete_hud (id: string) : bool =
-        if loaded_huds.ContainsKey(id) then
-            match loaded_huds.[id].HUD.Source with
+        if hud_exists(id) then
+            match loaded_skins.[id].HUD.Value.HUD.Source with
             | Embedded _ -> false
             | Folder f ->
                 if selected_hud_id.Value = id then
@@ -369,7 +360,7 @@ module Skins =
                 try
                     Directory.Delete(f, true)
 
-                    if not(loaded_noteskins.ContainsKey(id)) then
+                    if not(noteskin_exists(id)) then
                         Directory.Delete(Path.Combine(get_game_folder "Skins", id), true)
 
                     load()
@@ -408,17 +399,17 @@ module Skins =
     /// Each skin ID (where that skin has a noteskin), its noteskin and the metadata of the containing skin, in no particular order
     let list_noteskins () : (string * Noteskin * SkinMetadata) seq =
         seq {
-            for noteskin in loaded_noteskins do
-                yield noteskin.Key, noteskin.Value.Noteskin, noteskin.Value.Metadata
+            for skin in loaded_skins do
+                match skin.Value.Noteskin with
+                | Some noteskin -> yield (skin.Key, noteskin.Noteskin, skin.Value.Skin.Metadata)
+                | None -> ()
         }
-
-    let noteskin_exists = loaded_noteskins.ContainsKey
 
     /// Each skin ID (where that skin has a HUD), its HUD and the metadata of the containing skin, in no particular order
     let list_huds () : (string * HudLayout * SkinMetadata) seq =
         seq {
-            for hud in loaded_huds do
-                yield hud.Key, hud.Value.HUD, hud.Value.Metadata
+            for skin in loaded_skins do
+                match skin.Value.HUD with
+                | Some hud -> yield (skin.Key, hud.HUD, skin.Value.Skin.Metadata)
+                | None -> ()
         }
-
-    let hud_exists (id: string) : bool = loaded_huds.ContainsKey(id)

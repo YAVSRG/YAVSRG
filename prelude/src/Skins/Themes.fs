@@ -48,8 +48,6 @@ type Theme(storage) as this =
         and get () = config
 
     override this.ReloadFromDisk() : unit =
-        base.ReloadFromDisk()
-
         config <-
             match this.TryGetJson<ThemeConfig>(true, "theme.json") with
             | Some data -> data.Validate

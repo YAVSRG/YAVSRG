@@ -11,12 +11,11 @@ open Prelude.Skins.Noteskins
 /// Useful because presets can change skins when a chart is selected, this hugely reduces a lag spike when that happens
 type private LoadedNoteskin =
     {
-        mutable Metadata: SkinMetadata
         Noteskin: Noteskin
         mutable Textures: (Texture * (string * Sprite) array) option
     }
 
-    member this.ReloadAtlas() : Texture * (string * Sprite) array =
+    member this.ReloadAtlas(name: string) : Texture * (string * Sprite) array =
         match this.Textures with
         | Some(existing_atlas, existing_sprites) ->
             Texture.unclaim_texture_unit existing_atlas
@@ -47,7 +46,7 @@ type private LoadedNoteskin =
                     Logging.Error
                         "Problem with noteskin texture '%s' in '%s': %s\nIt will appear as a white square ingame."
                         texture_id
-                        this.Metadata.Name
+                        name
                         reason
 
                 missing_textures.Add(texture_id)
@@ -55,7 +54,7 @@ type private LoadedNoteskin =
 
         let atlas, sprites =
             Sprite.upload_many
-                (this.Metadata.Name + "::Noteskin")
+                (name + "::Noteskin")
                 false
                 (if this.Noteskin.Config.LinearSampling then LinearSamplingFixEdges else NoSampling)
                 (available_textures.ToArray())
@@ -72,11 +71,11 @@ type private LoadedNoteskin =
 
     /// `force_reload` false: Load textures from disk if not loaded, otherwise fast-swap the existing data in
     /// `force_reload` true: Always reload textures from disk
-    member this.Active(force_reload: bool) : unit =
+    member this.Active(name: string, force_reload: bool) : unit =
         let atlas, sprites =
             match this.Textures with
             | Some(atlas, sprites) when not force_reload -> (atlas, sprites)
-            | _ -> this.ReloadAtlas()
+            | _ -> this.ReloadAtlas(name)
 
         Texture.claim_texture_unit atlas |> ignore
 
@@ -87,6 +86,9 @@ type private LoadedNoteskin =
         match this.Textures with
         | None -> ()
         | Some(atlas, _) -> Texture.unclaim_texture_unit atlas
+
+    static member Create(noteskin: Noteskin) : LoadedNoteskin =
+        { Noteskin = noteskin; Textures = None }
 
     interface IDisposable with
         member this.Dispose() : unit =
