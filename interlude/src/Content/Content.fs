@@ -33,12 +33,8 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
-        library.Charts.OnChartsRemoved.Add(charts_removed_ev.Trigger.RunOnGameThread)
-
-        library.Charts.OnChartsAdded.Add(fun hashes ->
-            (fun () -> charts_added_ev.Trigger(hashes.[0])).RunOnGameThread()
-        )
-
+        library.Charts.OnChartsRemoved.Add(charts_removed_ev.Trigger.OnGameThread)
+        library.Charts.OnChartsAdded.Add(fun hashes -> (fun () -> charts_added_ev.Trigger(hashes.[0])).OnGameThread())
         stats <- Stats.FromUserDatabase(library.UserData)
 
     member this.Deinit() : unit =
