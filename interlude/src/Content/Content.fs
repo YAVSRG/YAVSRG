@@ -1,5 +1,6 @@
 namespace Interlude.Content
 
+open Interlude
 open Prelude
 open Prelude.Data.Options
 open Prelude.Skins
@@ -11,7 +12,6 @@ open Prelude.Data.Library
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 
-open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Graphics
 open Interlude.Resources
 
@@ -33,10 +33,10 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
-        library.Charts.OnChartsRemoved.Add(fun () -> GameThread.on_game_thread(fun () -> charts_removed_ev.Trigger()))
+        library.Charts.OnChartsRemoved.Add(charts_removed_ev.Trigger.RunOnGameThread)
 
         library.Charts.OnChartsAdded.Add(fun hashes ->
-            GameThread.on_game_thread(fun () -> charts_added_ev.Trigger(hashes.[0]))
+            (fun () -> charts_added_ev.Trigger(hashes.[0])).RunOnGameThread()
         )
 
         stats <- Stats.FromUserDatabase(library.UserData)
