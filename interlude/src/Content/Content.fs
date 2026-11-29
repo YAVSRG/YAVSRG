@@ -1,7 +1,5 @@
 namespace Interlude.Content
 
-open Percyqaz.Flux.Windowing
-open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Data.Options
 open Prelude.Skins
@@ -12,6 +10,9 @@ open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
+
+open Percyqaz.Flux.Windowing
+open Percyqaz.Flux.Graphics
 open Interlude.Resources
 
 type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
