@@ -1,7 +1,7 @@
 namespace Interlude.Features.LevelSelect
 
+open Interlude
 open Percyqaz.Flux.UI
-open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
@@ -21,26 +21,26 @@ module LevelSelect =
     let private refresh_details_event = Event<unit>()
 
     let refresh_all () =
-        GameThread.defer refresh_all_event.Trigger
+        refresh_all_event.Trigger.DeferGameThread()
 
     let refresh_details () =
-        GameThread.defer refresh_details_event.Trigger
+        refresh_details_event.Trigger.DeferGameThread()
 
     let on_refresh_all = refresh_all_event.Publish
     let on_refresh_details = refresh_details_event.Publish
 
     do
-        Content.OnChartsAdded.Add(fun imported_chart ->
+        Content.Charts.OnChartsAdded.AddGameThread(fun imported_charts ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
 
                 if not(Transitions.in_progress()) && not(Dialog.exists()) then
-                    match Content.Charts.GetChartMeta(imported_chart) with
+                    match Content.Charts.GetChartMeta(imported_charts.[0]) with
                     | Some chart_meta -> SelectedChart.Change(chart_meta, LibraryContext.None, true)
                     | None -> ()
         )
 
-        Content.OnChartsRemoved.Add(fun () ->
+        Content.Charts.OnChartsRemoved.AddGameThread(fun () ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
         )

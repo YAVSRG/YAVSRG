@@ -1,6 +1,5 @@
 namespace Interlude.Content
 
-open Interlude
 open Prelude
 open Prelude.Data.Options
 open Prelude.Skins
@@ -12,18 +11,12 @@ open Prelude.Data.Library
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 
-open Percyqaz.Flux.Graphics
-open Interlude.Resources
-
 type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>
     let mutable stats: Stats = Unchecked.defaultof<_>
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
     let skins = SkinLibrary(skin_loader, skin_defaults)
-
-    let charts_added_ev = Event<string>()
-    let charts_removed_ev = Event<unit>()
 
     member this.Init() : unit =
         Themes.init()
@@ -33,8 +26,6 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
-        library.Charts.OnChartsRemoved.Add(charts_removed_ev.Trigger.OnGameThread)
-        library.Charts.OnChartsAdded.Add(fun hashes -> (fun () -> charts_added_ev.Trigger(hashes.[0])).OnGameThread())
         stats <- Stats.FromUserDatabase(library.UserData)
 
     member this.Deinit() : unit =
@@ -60,8 +51,8 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
     member this.Rulesets: RulesetLibrary = rulesets
 
-    member this.OnChartsAdded = charts_added_ev.Publish
-    member this.OnChartsRemoved = charts_removed_ev.Publish
+open Percyqaz.Flux.Graphics
+open Interlude.Resources
 
 [<AutoOpen>]
 module Content =

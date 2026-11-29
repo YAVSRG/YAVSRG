@@ -1,5 +1,6 @@
 namespace Interlude.Features.Multiplayer
 
+open Interlude
 open Interlude.Features.LevelSelect
 open Percyqaz.Common
 open Percyqaz.Flux.Audio
@@ -116,7 +117,7 @@ module LobbySelectedChart =
             last_seen_loaded_chart <- Some info
         )
 
-        Content.OnChartsAdded.Add(fun _ ->
+        Content.Charts.OnChartsAdded.AddGameThread(fun _ ->
             match Network.lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then
