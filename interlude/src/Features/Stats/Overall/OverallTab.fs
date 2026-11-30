@@ -3,8 +3,8 @@ namespace Interlude.Features.Stats
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type OverallTab =
 

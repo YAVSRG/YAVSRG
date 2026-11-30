@@ -6,7 +6,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.Features.Gameplay
 

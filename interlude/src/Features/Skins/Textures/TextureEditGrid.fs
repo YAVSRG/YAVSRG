@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.UI
 

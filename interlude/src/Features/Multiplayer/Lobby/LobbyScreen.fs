@@ -9,7 +9,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.Web.Shared
 open Interlude.UI
 open Interlude.Options

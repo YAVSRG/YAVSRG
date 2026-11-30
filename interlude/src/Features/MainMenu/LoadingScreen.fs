@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Online

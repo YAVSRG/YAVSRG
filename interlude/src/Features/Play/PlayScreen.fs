@@ -8,8 +8,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay

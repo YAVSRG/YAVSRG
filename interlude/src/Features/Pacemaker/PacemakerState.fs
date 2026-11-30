@@ -6,8 +6,8 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.Features.Gameplay
 open Interlude.UI
 

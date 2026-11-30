@@ -1,4 +1,4 @@
-namespace Interlude.Content
+namespace Interlude
 
 open Prelude.Data.Options
 open Prelude.Skins
@@ -7,9 +7,10 @@ open Prelude.Skins.Noteskins
 open Prelude.Data
 open Percyqaz.Flux.Graphics
 open Interlude.Resources
+open Interlude.Content
 
 [<AutoOpen>]
-module Content =
+module GlobalGameState =
 
     let Content =
         let skin_defaults =

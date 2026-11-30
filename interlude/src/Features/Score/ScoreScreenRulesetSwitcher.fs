@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Data.Options
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Rulesets
 

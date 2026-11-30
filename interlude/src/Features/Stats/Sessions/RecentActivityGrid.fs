@@ -8,8 +8,8 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type RecentActivityGrid(selected: Setting<(DateOnly * Session) option>) =
     inherit Container(NodeType.Leaf)

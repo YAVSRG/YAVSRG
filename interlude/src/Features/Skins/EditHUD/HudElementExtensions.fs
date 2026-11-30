@@ -5,7 +5,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.Features.Play
 open Interlude.Features.Play.HUD
 

@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Imports
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Prelude.Formats.Conversions
 
 type ConfirmUnlinkedImportPage(path: string) =

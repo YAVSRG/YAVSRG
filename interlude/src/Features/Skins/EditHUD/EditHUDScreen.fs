@@ -8,7 +8,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Interlude.Options
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Features.Play

@@ -6,7 +6,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.Features.Gameplay
 open Interlude.Features.Play

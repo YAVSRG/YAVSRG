@@ -5,8 +5,8 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Import
 
 type private CreateMountPage(game: MountedGameType, path: string, setting: Setting<MountedChartSource option>) =

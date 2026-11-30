@@ -8,7 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Features.Play
 
 type PositionerContext =

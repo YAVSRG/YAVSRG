@@ -4,8 +4,8 @@ open System.IO
 open Percyqaz.Common
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Import
 

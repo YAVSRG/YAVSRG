@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
 open Interlude.UI
+open Interlude
 
 type OsuRulesetPage() =
     inherit Page()

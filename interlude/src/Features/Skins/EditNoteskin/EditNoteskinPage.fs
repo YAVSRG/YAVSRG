@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Skins
 open Interlude.Features.Skins.EditNoteskin

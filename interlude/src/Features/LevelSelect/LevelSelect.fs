@@ -6,7 +6,7 @@ open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.Features.Pacemaker
 open Interlude.Features.Play

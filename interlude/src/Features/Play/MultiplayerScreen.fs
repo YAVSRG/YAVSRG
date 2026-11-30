@@ -10,8 +10,8 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Data.UserDatabase
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Web.Shared
 open Interlude.Features.Pacemaker

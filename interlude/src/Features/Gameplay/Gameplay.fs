@@ -11,10 +11,10 @@ open Prelude.Gameplay.Rulesets
 open Prelude.Calculator
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
-open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
+open Interlude
 
 // todo: push score saved/deleted events down into UserDatabase
 // todo: ideally push everything here down into Prelude

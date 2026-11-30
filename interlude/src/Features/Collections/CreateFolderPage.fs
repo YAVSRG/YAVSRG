@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type CreateFolderPage(on_create: string * Collection -> unit) =

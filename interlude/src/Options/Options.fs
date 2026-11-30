@@ -11,8 +11,9 @@ open Prelude
 open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Data.Imports
-open Interlude.Content
+open Interlude
 open Interlude.Resources
+open Interlude.Content
 
 [<Json.AutoCodec>]
 [<RequireQualifiedAccess>]

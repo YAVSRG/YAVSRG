@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Pacemaker

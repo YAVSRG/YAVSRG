@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Conversions.Stepmania
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Options
 
 type ImportEtternaNoteskinPage(source_path: string, folder_name: string, existing_folder: string option) =

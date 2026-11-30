@@ -7,7 +7,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Skins
-open Interlude.Content
+open Interlude
 open Interlude.Features.Online
 open Interlude.Options
 open Interlude.UI

@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type RulesetEditorPage(id: string, original: Ruleset) =
     inherit Page()

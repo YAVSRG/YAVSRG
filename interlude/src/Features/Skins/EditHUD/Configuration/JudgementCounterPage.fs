@@ -7,8 +7,9 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
+open Interlude
 open Interlude.UI
+open Interlude.Content
 open Interlude.Features.Play.HUD
 
 type private DisplayPicker(ruleset: Ruleset, i: int, data: int option array) =

@@ -2,7 +2,7 @@ namespace Interlude.Features.LevelSelect
 
 open Prelude
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Export
 

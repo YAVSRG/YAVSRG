@@ -7,7 +7,7 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.Options
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Rulesets.Edit

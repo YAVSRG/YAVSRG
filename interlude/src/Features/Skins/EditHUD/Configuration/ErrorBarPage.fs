@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type ErrorBarPage() =

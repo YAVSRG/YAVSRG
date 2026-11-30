@@ -4,8 +4,8 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Stats
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type SessionScoreBar(xp_gain: SessionXPGain) =
     inherit StaticWidget(NodeType.None)

@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Skins.Conversions.Osu
 open Interlude.UI
 open Interlude.Options
-open Interlude.Content
+open Interlude
 
 type ImportOsuNoteskinPage(osu_skin_conversion: OsuSkinConversion, folder_name: string, existing_folder: string option)
     =

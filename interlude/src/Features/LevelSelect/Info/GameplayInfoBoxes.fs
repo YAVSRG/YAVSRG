@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.Features.Gameplay
 
 type GameplayInfoBoxes() =

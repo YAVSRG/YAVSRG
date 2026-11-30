@@ -9,7 +9,7 @@ open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests

@@ -4,6 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
+open Prelude.Mods
+open Interlude
 open Interlude.Options
 open Interlude.Content
 open Interlude.Features.Gameplay
@@ -17,7 +19,6 @@ open Interlude.Features.Toolbar
 open Interlude.Features.Online
 open Interlude.Features.Stats
 open Interlude.Features.Skins
-open Prelude.Mods
 
 module Startup =
 
@@ -32,7 +33,7 @@ module Startup =
         Mounts.init()
         Network.init()
         DiscordRPC.init()
-        Interlude.Updates.check_for_updates()
+        Updates.check_for_updates()
         WindowThread.on_file_drop.Add(FileDrop.handle_many)
         deinit_required <- true
 

@@ -6,8 +6,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type TopBanner(score_info: ScoreInfo) as this =
     inherit Container(NodeType.None)

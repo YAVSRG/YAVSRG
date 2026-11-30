@@ -1,12 +1,12 @@
 namespace Interlude.Features.Pacemaker
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
+open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Content
+open Interlude.Features.Gameplay
 
 type PacemakerOptionsPage() =
     inherit Page()

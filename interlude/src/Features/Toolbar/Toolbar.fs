@@ -5,9 +5,9 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
-open Interlude.UI
 open Interlude
+open Interlude.UI
+open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Import
 open Interlude.Features.Gameplay

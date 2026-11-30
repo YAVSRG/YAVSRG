@@ -9,8 +9,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Options
 open Prelude.Gameplay.Rulesets
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Options
 
 module RulesetSwitcher =

@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Interlude.UI
-open Interlude.Content
+open Interlude
 
 type AllYearsActivityPage(selected: Setting<(DateOnly * Session) option>) =
     inherit Page()

@@ -8,7 +8,7 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data.Imports
 open Prelude.Data.OsuClientInterop
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.Score

@@ -6,8 +6,8 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Library
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type private TreeGroup
     (tree_ctx: TreeContext, name: string, items: ResizeArray<TreeChart>, group_ctx: LibraryGroupContext) =

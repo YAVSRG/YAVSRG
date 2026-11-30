@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Data.Stats
 open Interlude.Features.Online
-open Interlude.Content
+open Interlude
 
 type OverallHeader() =
     inherit Container(NodeType.Leaf)

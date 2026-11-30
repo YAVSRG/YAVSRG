@@ -10,8 +10,8 @@ open Prelude.Data.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Import.Etterna
 open Interlude.Features.Import.Osu
 

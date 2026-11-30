@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Charts
 open Prelude.Skins.Noteskins
+open Interlude
 open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Gameplay

@@ -1,6 +1,6 @@
 namespace Interlude.Features.Skins
 
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 

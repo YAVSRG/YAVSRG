@@ -7,10 +7,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
 open Interlude.Content
-open Interlude.Options
 open Interlude.UI
-open Interlude.Features.Gameplay
-open Interlude.Features.Skins
 
 type NoteColorPicker(color: Setting<byte>, style: ColorScheme, index: int) =
     inherit Container(NodeType.Leaf)

@@ -5,7 +5,7 @@ open Prelude
 open Prelude.Data.Library
 open Prelude.Data.Imports
 open Prelude.Data.Maintenance
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Import
 open Interlude.Features.Collections

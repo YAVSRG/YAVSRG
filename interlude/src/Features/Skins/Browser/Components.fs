@@ -9,7 +9,7 @@ open Prelude
 open Prelude.Skins.Repo
 open Prelude.Data.Imports
 open Interlude.UI
-open Interlude.Content
+open Interlude
 
 type private Status =
     | NotDownloaded

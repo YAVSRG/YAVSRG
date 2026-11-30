@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Play
 open Prelude.Mods

@@ -9,7 +9,7 @@ open Prelude.Skins.HudLayouts
 /// Once a HUD's textures have been loaded once, they stay in memory
 ///  Allows swapping skin textures in the next time fast instead of slowly reading it all again
 /// Useful because presets can change skins when a chart is selected, this hugely reduces a lag spike when that happens
-type private LoadedHUD =
+type LoadedHUD =
     {
         HUD: HudLayout
         mutable Textures: (Texture * (string * Sprite) array) option

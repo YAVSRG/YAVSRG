@@ -6,7 +6,7 @@ open Prelude.Mods
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.Features.Gameplay
 
 module LocalScores =

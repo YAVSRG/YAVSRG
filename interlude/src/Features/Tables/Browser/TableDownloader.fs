@@ -6,7 +6,7 @@ open Percyqaz.Flux.Windowing
 open Prelude.Backbeat
 open Prelude.Data.Imports
 open Interlude.Web.Shared.Requests
-open Interlude.Content
+open Interlude
 
 module TableDownloader =
 

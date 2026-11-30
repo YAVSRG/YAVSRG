@@ -7,7 +7,7 @@ open Prelude.Skins.Noteskins
 open Prelude.Skins
 open Prelude.Data.Options
 
-type private LoadedSkin =
+type LoadedSkin =
     {
         Skin: Skin
         Icon: Sprite option

@@ -8,7 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Interlude
 open Interlude.Resources
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Wiki

@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
-open Interlude.Content
+open Interlude
 
 #nowarn "40"
 

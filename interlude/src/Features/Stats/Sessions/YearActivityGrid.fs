@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 
 type YearActivityGrid(year: int, selected: Setting<(DateOnly * Session) option>) =
     inherit StaticWidget(NodeType.Leaf)
