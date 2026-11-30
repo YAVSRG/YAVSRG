@@ -8,8 +8,8 @@ open Prelude.Calculator
 open Prelude.Charts
 open Prelude.Mods
 open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 module GameplayInfo =
 

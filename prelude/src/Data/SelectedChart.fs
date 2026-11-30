@@ -40,8 +40,10 @@ type SongLoader =
     abstract member OnLoaded: IEvent<unit>
 
 type OptionsDependency =
+    // todo: SelectedChart owns these and Options mirrors that instead
     abstract member SelectedMods: Setting<ModState>
     abstract member CurrentChart: Setting<string>
+    // todo: event instead
     abstract member HandleKeymodeChange: original_chart_keys: int * ModState -> unit
 
 type private LoadRequest =

@@ -7,8 +7,8 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Mods
 open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 type StartOverlay(info: LoadedChartInfo, pacemaker_desc: string, on_ready: unit -> unit) =
     inherit StaticWidget(NodeType.None)

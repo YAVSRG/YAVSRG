@@ -10,7 +10,7 @@ open Prelude.Data
 open Interlude.Options
 open Interlude.UI
 open Interlude
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Online
 open Interlude.Features.Play
 open Interlude.Features.Pacemaker

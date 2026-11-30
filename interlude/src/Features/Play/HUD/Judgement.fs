@@ -6,9 +6,9 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type Judgement(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)

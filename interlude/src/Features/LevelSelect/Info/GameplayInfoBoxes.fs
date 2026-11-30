@@ -9,7 +9,6 @@ open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
 open Prelude.Data
 open Interlude
-open Interlude.Features.Gameplay
 
 type GameplayInfoBoxes() =
     inherit Container(NodeType.None)

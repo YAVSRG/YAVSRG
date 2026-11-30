@@ -6,7 +6,7 @@ open Prelude
 open Prelude.Skins.Noteskins
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins
 
 type NoteSettingsPage() =

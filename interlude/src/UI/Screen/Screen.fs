@@ -10,9 +10,9 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.Content
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 module Toolbar =
 

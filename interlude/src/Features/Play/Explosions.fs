@@ -6,9 +6,9 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.Noteskins
+open Interlude
 open Interlude.Options
 open Interlude.Content
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 [<Struct>]

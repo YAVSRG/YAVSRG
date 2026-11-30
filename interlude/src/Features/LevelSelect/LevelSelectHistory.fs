@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Prelude
 open Prelude.Data.Library
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 
 module LevelSelectHistory =
 

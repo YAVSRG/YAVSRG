@@ -4,10 +4,10 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Features.Rulesets
+open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude.Features.Rulesets
 
 type InfoPanel() =
     inherit Container(NodeType.None)

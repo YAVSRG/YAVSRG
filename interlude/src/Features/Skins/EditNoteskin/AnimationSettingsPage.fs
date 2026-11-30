@@ -10,7 +10,7 @@ open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins
 
 type ReceptorColorPicker(color: Setting<int>) =

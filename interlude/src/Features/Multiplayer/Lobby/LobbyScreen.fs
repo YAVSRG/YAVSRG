@@ -18,7 +18,7 @@ open Interlude.Features.Play.Spectate
 open Interlude.Features.Online
 open Interlude.Features.LevelSelect
 open Interlude.Features.Rulesets
-open Interlude.Features.Gameplay
+open Interlude
 
 type LobbySettingsPage(lobby: Lobby) =
     inherit Page()

@@ -5,8 +5,8 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type KeysPerSecond(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)

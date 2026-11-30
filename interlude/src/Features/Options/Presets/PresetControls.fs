@@ -7,7 +7,7 @@ open Prelude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Skins
-open Interlude.Features.Gameplay
+open Interlude
 
 module Presets =
 

@@ -15,7 +15,6 @@ open Prelude.Data.Stats
 open Interlude
 open Interlude.Options
 open Interlude.Features.Online
-open Interlude.Features.Gameplay
 open Interlude.Web.Shared.Requests
 
 // todo: push score saved/deleted events down into UserDatabase

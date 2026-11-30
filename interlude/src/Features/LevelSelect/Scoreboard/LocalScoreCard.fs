@@ -10,7 +10,7 @@ open Prelude.Calculator
 open Prelude.Data.UserDatabase
 open Interlude.UI
 open Interlude.Features.Score
-open Interlude.Features.Gameplay
+open Interlude
 
 type private LocalScoreCard(score_info: ScoreInfo) =
     inherit

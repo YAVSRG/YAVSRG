@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Prelude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.LevelSelect
 
 type Jukebox() =

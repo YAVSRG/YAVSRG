@@ -38,7 +38,6 @@
     <Compile Include="Content\LoadedHUD.fs" />
     <Compile Include="Content\LoadedSkin.fs" />
     <Compile Include="State\GlobalGameState.fs" />
-    <Compile Include="State\SelectedChart.fs" />
     <Compile Include="Options\Hotkeys.fs" />
     <Compile Include="Options\WindowSettings.fs" />
     <Compile Include="Options\Options.fs" />

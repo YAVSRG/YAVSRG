@@ -8,8 +8,8 @@ open Prelude
 open Prelude.Charts
 open Prelude.Mods
 open Prelude.Calculator
+open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 type DifficultyGraph =

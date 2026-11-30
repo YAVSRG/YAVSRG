@@ -11,7 +11,7 @@ open Prelude.Data.UserDatabase
 open Prelude.Data
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Pacemaker
 open Interlude.Features.Online
 open Interlude.Features.Score

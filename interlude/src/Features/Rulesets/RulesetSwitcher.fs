@@ -1,6 +1,6 @@
 namespace Interlude.Features.Rulesets
 
-open Interlude.Features.Gameplay
+open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing

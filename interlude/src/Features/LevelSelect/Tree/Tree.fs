@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Data.Library
 open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 
 module Tree =
 

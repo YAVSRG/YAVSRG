@@ -12,7 +12,7 @@ open Prelude.Data.Stats
 open Prelude.Data.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Score
 open Interlude.Features.Collections
 

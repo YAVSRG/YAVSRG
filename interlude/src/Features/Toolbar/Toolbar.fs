@@ -10,7 +10,7 @@ open Interlude.UI
 open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Import
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Stats
 open Interlude.Features.Wiki
 open Interlude.Features.OptionsMenu

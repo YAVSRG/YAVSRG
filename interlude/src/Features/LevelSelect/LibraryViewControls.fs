@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Data.Library
 open Interlude.Options
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Collections
 open Interlude.Features.Tables
 

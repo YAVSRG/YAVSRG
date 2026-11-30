@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude.Data.Library
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 
 [<AutoOpen>]
 module TreeConstants =

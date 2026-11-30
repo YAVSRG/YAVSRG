@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
+open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 

@@ -2,7 +2,7 @@ namespace Interlude.Features.Skins
 
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 
 module SkinHotReload =
 

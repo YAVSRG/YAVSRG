@@ -1,6 +1,5 @@
 namespace Interlude.UI
 
-open Interlude.Features.Gameplay
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
@@ -8,6 +7,7 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Mods
 open Prelude.Calculator.Patterns
+open Interlude
 
 type Timeline(with_mods: ModdedChart, on_seek: Time -> unit) =
     inherit StaticWidget(NodeType.None)

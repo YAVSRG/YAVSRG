@@ -6,7 +6,6 @@ open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Features.Collections
 open Interlude.Features.Play

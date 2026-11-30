@@ -12,7 +12,7 @@ open Prelude.Data.Library
 open Prelude.Calculator
 open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Online
 
 module Printerlude =

@@ -11,7 +11,7 @@ open Prelude.Skins.Noteskins
 open Interlude
 open Interlude.Content
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 
 [<Struct>]
 type private HoldRenderState =

@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Mods
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type private PracticeToolsPage(state: PracticeState) =

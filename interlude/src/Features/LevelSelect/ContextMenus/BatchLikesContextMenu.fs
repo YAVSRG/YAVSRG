@@ -7,7 +7,6 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Collections
 
 type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =

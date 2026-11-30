@@ -6,8 +6,8 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 open Interlude.Options
 
 type InputMeter(ctx: HudContext) =

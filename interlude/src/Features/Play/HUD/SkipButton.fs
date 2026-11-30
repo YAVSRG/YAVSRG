@@ -5,8 +5,8 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 type SkipButton(ctx: HudContext) =

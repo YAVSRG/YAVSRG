@@ -1,6 +1,6 @@
 namespace Interlude.Features.Skins.EditHUD
 
-open Interlude.Features.Gameplay
+open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input

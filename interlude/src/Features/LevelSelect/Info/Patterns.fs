@@ -8,8 +8,8 @@ open Prelude
 open Prelude.Calculator.Patterns
 open Prelude.Calculator
 open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 type Patterns(display: Setting<InfoPanelMode>) =
     inherit Container(NodeType.None)

@@ -10,7 +10,6 @@ open Prelude.Data.Imports
 open Prelude.Data.OsuClientInterop
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Score
 
 type ImportReplayPage(replay: OsuScoreDatabase_Score, chart: Chart, show_replay: Score -> unit) =

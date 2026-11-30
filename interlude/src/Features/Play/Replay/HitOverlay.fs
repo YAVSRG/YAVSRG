@@ -8,9 +8,9 @@ open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Interlude
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 type private HitOverlay(rate: Rate, chart: ModdedChart, replay: Replay, state: PlayState, playfield: Playfield) =

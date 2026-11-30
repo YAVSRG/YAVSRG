@@ -14,7 +14,7 @@ open Prelude.Data
 open Interlude.Web.Shared
 open Interlude.Content
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Collections
 open Interlude.Features.Online
 open Interlude.Features.Play.Spectate

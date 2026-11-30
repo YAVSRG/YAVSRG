@@ -7,7 +7,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield: Playfield) =

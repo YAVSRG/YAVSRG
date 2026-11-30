@@ -7,6 +7,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Mods
 open Prelude.Data
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Pacemaker

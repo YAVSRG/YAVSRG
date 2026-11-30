@@ -9,7 +9,7 @@ open Prelude.Data
 open Interlude.UI
 open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type SkinPreview(position: Position) as this =

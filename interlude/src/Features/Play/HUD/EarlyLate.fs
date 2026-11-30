@@ -6,9 +6,9 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type EarlyLate(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)
@@ -69,8 +69,8 @@ type EarlyLate(ctx: HudContext) =
                         (if early then ctx.Config.EarlyLateMeterEarlyText else ctx.Config.EarlyLateMeterLateText),
                         this.Bounds,
                         (if early then
-                             (ctx.Config.EarlyLateMeterEarlyColor.O4a(opacity))
+                             ctx.Config.EarlyLateMeterEarlyColor.O4a(opacity)
                          else
-                             (ctx.Config.EarlyLateMeterLateColor.O4a(opacity))),
+                             ctx.Config.EarlyLateMeterLateColor.O4a(opacity)),
                         Alignment.CENTER
                     )

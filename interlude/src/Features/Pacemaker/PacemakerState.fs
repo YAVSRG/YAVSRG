@@ -9,7 +9,7 @@ open Prelude.Data
 open Prelude.Data.UserDatabase
 open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.UI
 
 [<RequireQualifiedAccess>]

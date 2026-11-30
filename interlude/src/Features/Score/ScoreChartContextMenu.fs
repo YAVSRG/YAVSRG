@@ -6,7 +6,7 @@ open Prelude.Data.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Collections
 open Interlude.Features.Export
 

@@ -9,8 +9,8 @@ open Prelude
 open Prelude.Charts
 open Prelude.Data.UserDatabase
 open Prelude.Gameplay.Scoring
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 module LocalOffset =
 

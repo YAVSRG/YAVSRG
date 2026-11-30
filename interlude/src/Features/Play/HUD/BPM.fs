@@ -2,7 +2,7 @@ namespace Interlude.Features.Play.HUD
 
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type BPM(ctx: HudContext) =

@@ -3,8 +3,8 @@ namespace Interlude.Features.LevelSelect
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 type CurrentChart() =
     inherit StaticWidget(NodeType.None)

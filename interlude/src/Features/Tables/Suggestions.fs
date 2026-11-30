@@ -9,7 +9,6 @@ open Prelude.Data.Library
 open Prelude
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Content
 open Interlude.Web.Shared.Requests
