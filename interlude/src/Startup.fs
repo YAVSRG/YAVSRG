@@ -17,6 +17,7 @@ open Interlude.Features.Toolbar
 open Interlude.Features.Online
 open Interlude.Features.Stats
 open Interlude.Features.Skins
+open Prelude.Mods
 
 module Startup =
 
@@ -39,7 +40,17 @@ module Startup =
         Options.init()
         Themes.init()
         Content.Init()
-        SelectedChart <- new SelectedChart(Content, FluxBackgroundLoader(), FluxSongLoader())
+
+        let options_dep =
+            { new OptionsDependency with
+                override this.SelectedMods = options.SelectedMods
+                override this.CurrentChart = options.CurrentChart
+
+                override this.HandleKeymodeChange(original_chart_keys: int, mods: ModState) : unit =
+                    options.HandleKeymodeChange(original_chart_keys, mods)
+            }
+
+        SelectedChart <- new SelectedChart(Content, options_dep, FluxBackgroundLoader(), FluxSongLoader())
 
         Screen.init
             [|

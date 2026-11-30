@@ -10,7 +10,6 @@ open Prelude.Skins.Noteskins
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data
-open Interlude.Options
 
 type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
 
@@ -40,12 +39,18 @@ type SongLoader =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
+type OptionsDependency =
+    abstract member SelectedMods: Setting<ModState>
+    abstract member CurrentChart: Setting<string>
+    abstract member HandleKeymodeChange: original_chart_keys: int * ModState -> unit
+
 type private LoadRequest =
     | Load of ChartMeta * play_audio: bool * rate: Rate * mods: ModState
     | Update of bool * rate: Rate * mods: ModState
     | Recolor
 
-type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
+type SelectedChart
+    (game_state: GameState, options: OptionsDependency, background_loader: BackgroundLoader, song_loader: SongLoader) =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
