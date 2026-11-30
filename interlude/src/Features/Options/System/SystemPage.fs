@@ -79,11 +79,11 @@ type SystemPage() =
         PageSetting(
             %"system.language",
             SelectDropdown(
-                Options.available_locales
+                Localisation.available_locales
                 |> Seq.map(fun x ->
                     let display_option =
-                        if Options.EMBEDDED_LOCALES.ContainsKey(x) then
-                            $"{Options.EMBEDDED_LOCALES.[x]} ({x})"
+                        if Localisation.EMBEDDED_LOCALES.ContainsKey(x) then
+                            $"{Localisation.EMBEDDED_LOCALES.[x]} ({x})"
                         else
                             $"{Icons.FOLDER} ({x})"
 

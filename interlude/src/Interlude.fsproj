@@ -40,6 +40,7 @@
     <Compile Include="State\GlobalGameState.fs" />
     <Compile Include="Options\Hotkeys.fs" />
     <Compile Include="Options\WindowSettings.fs" />
+    <Compile Include="Options\Localisation.fs" />
     <Compile Include="Options\Options.fs" />
     <Compile Include="Notifications.fs" />
     <Compile Include="Network\Credentials.fs" />

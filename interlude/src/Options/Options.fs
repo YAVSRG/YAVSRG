@@ -12,8 +12,8 @@ open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Data.Imports
 open Interlude
-open Interlude.Resources
 open Interlude.Content
+open Interlude.Options
 
 [<Json.AutoCodec>]
 [<RequireQualifiedAccess>]
@@ -446,9 +446,6 @@ module Options =
 
     let private CONFIG_PATH = Path.GetFullPath("config.json")
 
-    let EMBEDDED_LOCALES: Map<string, string> = Map.ofList [ "en_GB", "English" ]
-    let mutable available_locales = Set.empty<string>
-
     let load_window_config (instance: int) () : WindowOptions =
         // Register decoding rules for Percyqaz.Flux config
         JSON.WithAutoCodec<FullscreenVideoMode>().WithAutoCodec<Bind>() |> ignore
@@ -466,45 +463,10 @@ module Options =
 
         config.ToOptions
 
-    open System.Diagnostics
-
     let init () : unit =
         options <- load_important_json_file "Options" (Path.Combine(get_game_folder "Data", "options.json")) true
         options <- { options with Hotkeys = Hotkeys.init options.Hotkeys }
-
-        let detect_locales () =
-            let locale_dir_path =
-                Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "Locale")
-
-            let locales =
-                try
-                    Directory.GetFiles(locale_dir_path)
-                with :? DirectoryNotFoundException ->
-                    [||]
-                |> Seq.where(fun x -> Path.GetExtension(x).ToLower() = ".txt")
-                |> Seq.map(fun x -> Path.GetFileNameWithoutExtension(x))
-
-            available_locales <- Set.union (Set.ofSeq EMBEDDED_LOCALES.Keys) (Set.ofSeq locales)
-            Logging.Debug "%i available locales" available_locales.Count
-
-        let get_locale_file (id: string) =
-            let locale_path =
-                Path.Combine(
-                    Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName),
-                    "Locale",
-                    id + ".txt"
-                )
-
-            if EMBEDDED_LOCALES.ContainsKey(id) then
-                EmbeddedResource.GetLocale(id) |> Some
-            elif File.Exists(locale_path) then
-                File.OpenRead(locale_path) :> Stream |> Some
-            else
-                Logging.Error "Locale not found '%s': It is not built in and there is no file @ %s" id locale_path
-                None
-
-        Localisation.init(options.Language.Value, get_locale_file)
-        detect_locales()
+        Localisation.init(options.Language.Value)
 
     let deinit () : unit =
         try
