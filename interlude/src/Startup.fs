@@ -5,6 +5,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Mods
+open Prelude.Data
 open Interlude
 open Interlude.Options
 open Interlude.Content

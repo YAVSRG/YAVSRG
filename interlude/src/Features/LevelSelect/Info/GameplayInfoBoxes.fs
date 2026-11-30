@@ -7,6 +7,7 @@ open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
+open Prelude.Data
 open Interlude
 open Interlude.Features.Gameplay
 

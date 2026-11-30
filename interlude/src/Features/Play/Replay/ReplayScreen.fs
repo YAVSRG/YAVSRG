@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
+open Prelude.Data
 open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay

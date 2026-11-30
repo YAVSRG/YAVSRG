@@ -250,6 +250,7 @@ module Screen =
             current.OnEnter(ScreenType.SplashScreen)
 
 open Prelude.Charts
+open Prelude.Data
 open Prelude.Data.ChartDatabase
 open Prelude.Data.UserDatabase
 

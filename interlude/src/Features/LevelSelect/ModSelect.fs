@@ -4,8 +4,9 @@ open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
-open Prelude.Mods
 open Prelude
+open Prelude.Mods
+open Prelude.Data
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Pacemaker

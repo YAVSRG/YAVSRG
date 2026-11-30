@@ -8,8 +8,9 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Library
 open Prelude.Mods
+open Prelude.Data.Library
+open Prelude.Data
 open Interlude.Web.Shared
 open Interlude.Content
 open Interlude.UI

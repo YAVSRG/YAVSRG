@@ -4,11 +4,11 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
+open Prelude.Mods
+open Prelude.Data
 open Interlude.UI
-open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Play
-open Prelude.Mods
 
 type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
     inherit Dialog()

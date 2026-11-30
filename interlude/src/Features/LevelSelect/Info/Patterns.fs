@@ -7,6 +7,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Calculator.Patterns
 open Prelude.Calculator
+open Prelude.Data
 open Interlude.UI
 open Interlude.Features.Gameplay
 

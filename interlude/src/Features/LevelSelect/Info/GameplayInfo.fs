@@ -7,6 +7,7 @@ open Prelude
 open Prelude.Calculator
 open Prelude.Charts
 open Prelude.Mods
+open Prelude.Data
 open Interlude.UI
 open Interlude.Features.Gameplay
 
