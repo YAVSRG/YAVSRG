@@ -14,16 +14,6 @@ open Prelude.Data.Imports
 open Interlude.Content
 open Interlude.Resources
 
-type Keymode =
-    | ``3K`` = 3
-    | ``4K`` = 4
-    | ``5K`` = 5
-    | ``6K`` = 6
-    | ``7K`` = 7
-    | ``8K`` = 8
-    | ``9K`` = 9
-    | ``10K`` = 10
-
 [<Json.AutoCodec>]
 [<RequireQualifiedAccess>]
 type PacemakerMode =
