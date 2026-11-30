@@ -179,7 +179,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
         current_noteskin_meta <- loaded_skins.[_selected_noteskin_id.Value].Metadata
         loaded_skins.[_selected_noteskin_id.Value].MakeNoteskinActive(false)
 
-        if not(this.HUDExists(_selected_noteskin_id.Value)) then
+        if not(this.HUDExists(_selected_hud_id.Value)) then
             Logging.Warn "HUD '%s' not found, switching to default" _selected_hud_id.Value
             _selected_hud_id.Value <- DEFAULT_HUD_FOLDER
 
