@@ -27,7 +27,7 @@ module Startup =
         Content.LoadData()
         Printerlude.init instance
         StatsSync.init()
-        SelectedChart.Init(FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart.SelectStartupSong()
         Mounts.init()
         Network.init()
         DiscordRPC.init()
@@ -39,6 +39,7 @@ module Startup =
         Options.init()
         Themes.init()
         Content.Init()
+        SelectedChart <- new SelectedChart(FluxBackgroundLoader(), FluxSongLoader())
 
         Screen.init
             [|

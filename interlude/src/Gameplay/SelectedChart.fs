@@ -45,10 +45,7 @@ type private LoadRequest =
     | Update of bool * rate: Rate * mods: ModState
     | Recolor
 
-type SelectedChart() =
-
-    let mutable background_loader: BackgroundLoader = Unchecked.defaultof<_>
-    let mutable song_loader: SongLoader = Unchecked.defaultof<_>
+type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader) =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
@@ -234,6 +231,14 @@ type SelectedChart() =
             mods.Value <- d.Mods.Value
         | _ -> ()
 
+    do
+        song_loader.OnLoaded.Add(fun () ->
+            for action in on_song_load_succeeded do
+                action()
+
+            on_song_load_succeeded <- []
+        )
+
     member val Autoplay = false with get, set
 
     member this.CACHE_DATA = _CACHE_DATA
@@ -352,11 +357,9 @@ type SelectedChart() =
     // todo: can update and change be combined ultimately into just this event without consequence?
     member this.OnChartUpdateOrChangeFinished = chart_update_or_change_finished.Publish
 
-    member this.Init(background: BackgroundLoader, song: SongLoader) : unit =
+    member this.Update() : unit = chart_loader.Join()
 
-        background_loader <- background
-        song_loader <- song
-
+    member this.SelectStartupSong() : unit =
         match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
         | None ->
@@ -374,16 +377,7 @@ type SelectedChart() =
                 Logging.Debug("No charts installed (or loading failed twice)")
                 background_loader.LoadBackgroundAnyThread(None)
 
-        song_loader.OnLoaded.Add(fun () ->
-            for action in on_song_load_succeeded do
-                action()
-
-            on_song_load_succeeded <- []
-        )
-
-    member this.Update() : unit = chart_loader.Join()
-
 [<AutoOpen>]
 module SelectedChartInstance =
 
-    let SelectedChart = SelectedChart()
+    let mutable SelectedChart = Unchecked.defaultof<SelectedChart>
