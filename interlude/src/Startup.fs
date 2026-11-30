@@ -23,9 +23,9 @@ module Startup =
     let mutable private deinit_required = false
     let mutable private deinit_once = false
 
-    let loading_screen_init (instance: int) =
+    let loading_screen_init (instance: int) : unit =
         Content.LoadData()
-        Printerlude.init instance
+        Printerlude.init(instance)
         StatsSync.init()
         SelectedChart.SelectStartupSong()
         Mounts.init()
@@ -39,7 +39,7 @@ module Startup =
         Options.init()
         Themes.init()
         Content.Init()
-        SelectedChart <- new SelectedChart(FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart <- new SelectedChart<_>(Content, FluxBackgroundLoader(), FluxSongLoader())
 
         Screen.init
             [|

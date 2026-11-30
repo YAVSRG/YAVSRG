@@ -9,7 +9,7 @@ open Prelude.Calculator.Patterns
 open Prelude.Skins.Noteskins
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Prelude.Data
 open Interlude.Options
 
 type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
@@ -45,7 +45,7 @@ type private LoadRequest =
     | Update of bool * rate: Rate * mods: ModState
     | Recolor
 
-type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader) =
+type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader, song_loader: SongLoader) =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
@@ -118,7 +118,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                 match req with
                 | Load(chart_meta, play_audio, rate, mods) ->
                     seq {
-                        match Content.Charts.GetChart(chart_meta.Hash) with
+                        match game_state.Charts.GetChart(chart_meta.Hash) with
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
@@ -132,7 +132,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                         | Ok chart ->
 
                         background_loader.LoadBackgroundAnyThread(chart_meta.Background.Path)
-                        let save_data = Content.UserData.GetChartData(chart_meta.Hash)
+                        let save_data = game_state.UserData.GetChartData(chart_meta.Hash)
 
                         yield
                             fun () ->
@@ -142,7 +142,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                         // if chart is loaded we can safely restart from this point for different rates and mods
 
                         let with_mods = ModState.apply mods chart
-                        let with_colors = NoteColors.apply Content.NoteskinConfig.NoteColors with_mods
+                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
                         let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
                         let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
 
@@ -162,7 +162,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                         | Some chart ->
 
                         let with_mods = ModState.apply mods chart
-                        let with_colors = NoteColors.apply Content.NoteskinConfig.NoteColors with_mods
+                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
                         let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
                         let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
 
@@ -186,7 +186,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                         | None -> ()
                         | Some with_mods ->
 
-                        let with_colors = NoteColors.apply Content.NoteskinConfig.NoteColors with_mods
+                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
 
                         yield
                             fun () ->
@@ -360,7 +360,7 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
     member this.Update() : unit = chart_loader.Join()
 
     member this.SelectStartupSong() : unit =
-        match Content.Charts.GetChartMeta(options.CurrentChart.Value) with
+        match game_state.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
         | None ->
             match
@@ -368,8 +368,8 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
                     LibraryFilter.Empty
                     {
                         Rate = rate.Value
-                        RulesetProvider = Content.Rulesets.RulesetProvider()
-                        Library = Content.Library
+                        RulesetProvider = game_state.Rulesets.RulesetProvider()
+                        Library = game_state.Library
                     }
             with
             | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
@@ -380,4 +380,5 @@ type SelectedChart(background_loader: BackgroundLoader, song_loader: SongLoader)
 [<AutoOpen>]
 module SelectedChartInstance =
 
-    let mutable SelectedChart = Unchecked.defaultof<SelectedChart>
+    let mutable SelectedChart =
+        Unchecked.defaultof<SelectedChart<Percyqaz.Flux.Graphics.Sprite>>
