@@ -39,7 +39,7 @@ module Startup =
         Options.init()
         Themes.init()
         Content.Init()
-        SelectedChart <- new SelectedChart<_>(Content, FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart <- new SelectedChart(Content, FluxBackgroundLoader(), FluxSongLoader())
 
         Screen.init
             [|

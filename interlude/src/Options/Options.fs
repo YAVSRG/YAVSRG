@@ -163,7 +163,6 @@ type GameOptions =
         MenusMuffleSong: Setting<bool>
         AudioCrossfadeEnabled: Setting<bool>
 
-
         ScrollSpeed: Setting.Bounded<float32<rate / ms>>
         HitPosition: Setting.Bounded<float32>
         Upscroll: Setting<bool>

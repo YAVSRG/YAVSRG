@@ -45,7 +45,7 @@ type private LoadRequest =
     | Update of bool * rate: Rate * mods: ModState
     | Recolor
 
-type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader, song_loader: SongLoader) =
+type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
@@ -118,7 +118,7 @@ type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader
                 match req with
                 | Load(chart_meta, play_audio, rate, mods) ->
                     seq {
-                        match game_state.Charts.GetChart(chart_meta.Hash) with
+                        match game_state.Library.Charts.GetChart(chart_meta.Hash) with
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
@@ -132,7 +132,7 @@ type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader
                         | Ok chart ->
 
                         background_loader.LoadBackgroundAnyThread(chart_meta.Background.Path)
-                        let save_data = game_state.UserData.GetChartData(chart_meta.Hash)
+                        let save_data = game_state.Library.UserData.GetChartData(chart_meta.Hash)
 
                         yield
                             fun () ->
@@ -360,7 +360,7 @@ type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader
     member this.Update() : unit = chart_loader.Join()
 
     member this.SelectStartupSong() : unit =
-        match game_state.Charts.GetChartMeta(options.CurrentChart.Value) with
+        match game_state.Library.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
         | None ->
             match
@@ -380,5 +380,4 @@ type SelectedChart<'T>(game_state: Game<'T>, background_loader: BackgroundLoader
 [<AutoOpen>]
 module SelectedChartInstance =
 
-    let mutable SelectedChart =
-        Unchecked.defaultof<SelectedChart<Percyqaz.Flux.Graphics.Sprite>>
+    let mutable SelectedChart = Unchecked.defaultof<SelectedChart>

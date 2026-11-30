@@ -25,4 +25,4 @@ module Content =
                     LoadedSkin.Create(skin, noteskin, hud)
             }
 
-        Game<Sprite>(skin_loader, skin_defaults)
+        GameState<Sprite>(skin_loader, skin_defaults)
