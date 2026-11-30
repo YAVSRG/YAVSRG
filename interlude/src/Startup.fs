@@ -23,25 +23,26 @@ module Startup =
     let mutable private deinit_required = false
     let mutable private deinit_once = false
 
-    let init (instance: int) : Screen.ScreenRoot =
-        Options.init()
-        Content.Init()
+    let loading_screen_init (instance: int) =
+        Content.LoadData()
+        Printerlude.init instance
+        StatsSync.init()
+        SelectedChart.Init(FluxBackgroundLoader(), FluxSongLoader())
+        Mounts.init()
+        Network.init()
+        DiscordRPC.init()
+        Interlude.Updates.check_for_updates()
+        WindowThread.on_file_drop.Add(FileDrop.handle_many)
+        deinit_required <- true
 
-        let post_init_thunk () =
-            Content.LoadData()
-            Printerlude.init instance
-            StatsSync.init()
-            SelectedChart.Init(FluxBackgroundLoader(), FluxSongLoader())
-            Mounts.init()
-            Network.init()
-            DiscordRPC.init()
-            Interlude.Updates.check_for_updates()
-            WindowThread.on_file_drop.Add(FileDrop.handle_many)
-            deinit_required <- true
+    let post_window_init (instance: int) : Screen.ScreenRoot =
+        Options.init()
+        Themes.init()
+        Content.Init()
 
         Screen.init
             [|
-                LoadingScreen(post_init_thunk)
+                LoadingScreen(fun () -> loading_screen_init(instance))
                 MainMenuScreen()
                 LobbyScreen()
                 LevelSelectScreen()

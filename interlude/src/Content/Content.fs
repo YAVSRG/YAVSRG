@@ -18,9 +18,7 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
     let tables = TablesLibrary()
     let skins = SkinLibrary(skin_loader, skin_defaults)
 
-    member this.Init() : unit =
-        Themes.init()
-        skins.Init()
+    member this.Init() : unit = skins.Init()
 
     member this.LoadData() : unit =
         tables.Init()

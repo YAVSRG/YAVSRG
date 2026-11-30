@@ -29,7 +29,7 @@ let launch_new_instance (instance: int) : unit =
         EmbeddedResource.SplashMessageGenerator("CrashSplashes.txt") >> Logging.Critical("%s")
 
     let init () =
-        let ui_root = Startup.init instance
+        let ui_root = Startup.post_window_init instance
         AppDomain.CurrentDomain.ProcessExit.Add(fun _ -> Startup.deinit Startup.ExternalCrash show_crash_splash)
         ui_root :> UIEntryPoint
 
