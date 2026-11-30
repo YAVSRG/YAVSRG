@@ -279,7 +279,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
         this.IfExists(fun info ->
             collections_on_mods_changed info.LibraryContext selected_mods.Value
-            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
+            options.HandleKeymodeChange(info.ChartMeta.Keys, selected_mods.Value)
             trigger_update()
         )
 
@@ -292,7 +292,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
             song_loader.SetRate(rate)
 
             collections_on_mods_changed info.LibraryContext mods
-            Presets.check_for_keymode_change(info.ChartMeta.Keys, selected_mods.Value)
+            options.HandleKeymodeChange(info.ChartMeta.Keys, selected_mods.Value)
 
             trigger_update()
         )
@@ -313,7 +313,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
         chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = _LIBRARY_CTX })
         collections_on_chart_changed _LIBRARY_CTX rate selected_mods
-        Presets.check_for_keymode_change(chart_meta.Keys, selected_mods.Value)
+        options.HandleKeymodeChange(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
 

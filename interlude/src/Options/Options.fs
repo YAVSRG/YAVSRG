@@ -357,6 +357,84 @@ type GameOptions =
 
         this.Pacemaker.[pacemaker_options_key] <- options
 
+    member this.CreatePreset(name: string) : Preset =
+        {
+            Name = name
+            Mode = PresetMode.Autosave
+
+            VisualOffset = this.VisualOffset.Value
+            ScrollSpeed = this.ScrollSpeed.Value
+            HitPosition = this.HitPosition.Value
+            Upscroll = this.Upscroll.Value
+            LaneCover = this.LaneCover.ToPreset
+            Noteskin = this.Noteskin.Value
+            HUD = this.SelectedHUD.Value
+        }
+
+    member this.UpdatePreset(preset: Preset) : Preset =
+        { preset with
+            VisualOffset = this.VisualOffset.Value
+            ScrollSpeed = this.ScrollSpeed.Value
+            HitPosition = this.HitPosition.Value
+            Upscroll = this.Upscroll.Value
+            LaneCover = this.LaneCover.ToPreset
+            Noteskin = this.Noteskin.Value
+            HUD = this.SelectedHUD.Value
+        }
+
+    member this.GetPreset(id: int) : Setting<Preset option> =
+        [| this.Preset1; this.Preset2; this.Preset3 |].[id - 1]
+
+    member this.LoadPreset(id: int) : string option =
+        match this.SelectedPreset.Value with
+        | None -> ()
+        | Some i ->
+            let setting = this.GetPreset(i)
+
+            match setting.Value with
+            | Some preset when preset.Mode = PresetMode.Autosave -> setting.Set(Some(this.UpdatePreset(preset)))
+            | _ -> ()
+
+        match this.GetPreset(id).Value with
+        | Some loaded_preset ->
+            this.SelectedPreset.Value <- Some id
+
+            this.VisualOffset.Set(loaded_preset.VisualOffset)
+            this.ScrollSpeed.Set(loaded_preset.ScrollSpeed)
+            this.HitPosition.Set(loaded_preset.HitPosition)
+            this.Upscroll.Set(loaded_preset.Upscroll)
+            this.LaneCover.LoadPreset(loaded_preset.LaneCover)
+
+            if Content.Skins.NoteskinExists(loaded_preset.Noteskin) then
+                this.Noteskin.Set(loaded_preset.Noteskin)
+            else
+                Logging.Debug
+                    "Noteskin '%s' used in this preset has been renamed or isn't available"
+                    loaded_preset.Noteskin
+
+            if Content.Skins.HUDExists(loaded_preset.HUD) then
+                this.SelectedHUD.Set(loaded_preset.HUD)
+            else
+                Logging.Debug "HUD '%O' used in this preset has been renamed or isn't available" loaded_preset.HUD
+
+            Some loaded_preset.Name
+        | None -> None
+
+    static member val private LastSeenKeymode: int option = None with get, set
+
+    member this.HandleKeymodeChange(base_keys: int, mods: ModState) : unit =
+        // todo: push down into Prelude
+        let keys =
+            if mods.ContainsKey("column_swap") then ColumnSwap.keys mods.["column_swap"] else base_keys
+
+        if GameOptions.LastSeenKeymode <> Some keys then
+
+            match this.KeymodePreferredPresets.[keys - 3] with
+            | Some preference -> this.LoadPreset(preference) |> ignore
+            | None -> ()
+
+            GameOptions.LastSeenKeymode <- Some keys
+
 [<AutoOpen>]
 module StaticOptions =
 

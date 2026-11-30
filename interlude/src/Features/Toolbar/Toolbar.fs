@@ -32,8 +32,8 @@ type Toolbar() =
             .Position(Position.ShrinkY(HEIGHT))
             .Conditional(fun () -> Screen.current_type <> ScreenType.EditHud)
 
-    let load_preset (i: int) : unit =
-        match Presets.load i with
+    let load_preset (id: int) : unit =
+        match options.LoadPreset(id) with
         | Some success_name ->
             SelectedChart.Recolor()
             Notifications.Result(%"notification.preset_loaded", success_name)
