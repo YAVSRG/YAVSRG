@@ -231,7 +231,7 @@ module Screen =
                     let x, y = Mouse.pos()
 
                     Render.sprite
-                        (Rect.FromSize(x, y, Content.ThemeConfig.CursorSize, Content.ThemeConfig.CursorSize))
+                        (Rect.FromSize(x, y, Themes.current_config.CursorSize, Themes.current_config.CursorSize))
                         (Palette.color(255, 1.0f, 0.5f))
                         (SpriteCache.Get("cursor"))
 

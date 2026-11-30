@@ -41,8 +41,8 @@ module Background =
                             | Some bmp ->
 
                             let col =
-                                if Content.ThemeConfig.AlwaysUseDefaultAccentColor then
-                                    Content.ThemeConfig.DefaultAccentColor
+                                if Themes.current_config.AlwaysUseDefaultAccentColor then
+                                    Themes.current_config.DefaultAccentColor
                                 else
                                     let vibrance (c: Color) =
                                         Math.Abs(int c.R - int c.B)
@@ -67,7 +67,7 @@ module Background =
                                         if vibrance c > 127 then
                                             Color.FromArgb(255, c)
                                         else
-                                            Content.ThemeConfig.DefaultAccentColor
+                                            Themes.current_config.DefaultAccentColor
 
                             let true_screen_width = fst(Render.framebuffer_size())
 
@@ -104,7 +104,7 @@ module Background =
                     background <-
                         (SpriteCache.Get("background"), Animation.Fade(0.0f, Target = 1.0f), true) :: background
 
-                    Palette.accent_color.Target <- Content.ThemeConfig.DefaultAccentColor
+                    Palette.accent_color.Target <- Themes.current_config.DefaultAccentColor
         }
 
     let get_current () : Sprite option =
@@ -114,7 +114,7 @@ module Background =
 
     let load (path: string option) : unit =
         List.iter (fun (_, fade: Animation.Fade, _) -> fade.Target <- 0.0f) background
-        loader.Request(if Content.ThemeConfig.AlwaysUseDefaultBackground then None else path)
+        loader.Request(if Themes.current_config.AlwaysUseDefaultBackground then None else path)
 
     let update (elapsed_ms: float) : unit =
 

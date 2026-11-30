@@ -5,7 +5,6 @@ open Prelude.Data.Options
 open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
-open Prelude.Skins.Themes
 open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
 open Prelude.Data.UserDatabase
@@ -37,17 +36,17 @@ type Game<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibr
     member this.UserData: UserDatabase = library.UserData
     member this.Charts: ChartDatabase = library.Charts
     member this.Collections: Collections = library.Collections
-    member this.Stats: Stats = stats
 
+    member this.Stats: Stats = stats
     member this.Tables: TablesLibrary = tables
-    member this.ThemeConfig: ThemeConfig = Themes.current_config
+    member this.Rulesets: RulesetLibrary = rulesets
+
     member this.Skins: SkinLibrary<'SkinIcon> = skins
     member this.NoteskinConfig: NoteskinConfig = skins.CurrentNoteskin.Config
     member this.Noteskin: Noteskin = skins.CurrentNoteskin
     member this.NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
-    member this.Rulesets: RulesetLibrary = rulesets
 
 open Percyqaz.Flux.Graphics
 open Interlude.Resources
