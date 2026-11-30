@@ -29,12 +29,10 @@ type LoadedChartInfo =
         WithColors: ColoredChart
     }
 
-[<AbstractClass>]
-type BackgroundLoader() =
+type BackgroundLoader =
     abstract member LoadBackgroundAnyThread: path: string option -> unit
 
-[<AbstractClass>]
-type SongLoader() =
+type SongLoader =
     abstract member LoadSongGameThread:
         play_audio: bool * chart_meta: ChartMeta * chart: Chart * save_data: ChartSaveData * rate: Rate -> unit
 

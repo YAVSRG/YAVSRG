@@ -254,37 +254,36 @@ open Prelude.Data.ChartDatabase
 open Prelude.Data.UserDatabase
 
 type FluxSongLoader() =
-    inherit SongLoader()
 
-    override this.LoadSongGameThread
-        (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
-        : unit =
-        let after_load =
-            if play_audio then
-                if Screen.current_type = ScreenType.MainMenu then
-                    SongLoadAction.PlayFromBeginning
+    interface SongLoader with
+        override this.LoadSongGameThread
+            (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
+            : unit =
+            let after_load =
+                if play_audio then
+                    if Screen.current_type = ScreenType.MainMenu then
+                        SongLoadAction.PlayFromBeginning
+                    else
+                        SongLoadAction.PlayFromPreview
                 else
-                    SongLoadAction.PlayFromPreview
-            else
-                SongLoadAction.Wait
+                    SongLoadAction.Wait
 
-        Song.LoadSong(
-            {
-                Path = chart_meta.Audio.Path
-                AfterLoad = after_load
-                PreviewPoint = chart_meta.PreviewTime
-                LastNote = chart.LastNote
-                LocalOffset = save_data.Offset
-            },
-            rate
-        )
+            Song.LoadSong(
+                {
+                    Path = chart_meta.Audio.Path
+                    AfterLoad = after_load
+                    PreviewPoint = chart_meta.PreviewTime
+                    LastNote = chart.LastNote
+                    LocalOffset = save_data.Offset
+                },
+                rate
+            )
 
-    override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
+        override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
 
-    override this.IsLoading = Song.IsLoading
-    override this.OnLoaded = Song.OnLoaded
+        override this.IsLoading = Song.IsLoading
+        override this.OnLoaded = Song.OnLoaded
 
 type FluxBackgroundLoader() =
-    inherit BackgroundLoader()
-
-    override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
+    interface BackgroundLoader with
+        override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
