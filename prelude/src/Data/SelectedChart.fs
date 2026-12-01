@@ -366,6 +366,8 @@ type SelectedChart
 
     member this.Update() : unit = chart_loader.Join()
 
+    member this.BackgroundLoader: BackgroundLoader = background_loader
+
     member this.SelectStartupSong() : unit =
         match game_state.Library.Charts.GetChartMeta(options.CurrentChart.Value) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
