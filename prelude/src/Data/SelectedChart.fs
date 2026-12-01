@@ -1,6 +1,7 @@
 namespace Prelude.Data
 
 open Percyqaz.Common
+open Percyqaz.Common.Async
 open Prelude
 open Prelude.Charts
 open Prelude.Mods
@@ -95,7 +96,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         ev
 
     let chart_loader =
-        { new Async.CancelQueueSeq<LoadRequest, unit -> unit>() with
+        { new CancelQueueSeq<LoadRequest, unit -> unit>() with
             override this.Process(req: LoadRequest) : (unit -> unit) seq =
 
                 let inline handle_load_actions () =
@@ -371,8 +372,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.OnKeymodeChanged = keymode_changed.Publish
 
     member this.Update() : unit = chart_loader.Join()
-
-    member this.BackgroundLoader: BackgroundLoader = background_loader
+    member this.WaitOne() : unit = chart_loader.WaitOne()
 
     member this.SelectStartupSong(chart_hash: string, rate: Rate, mods: ModState) : unit =
         this.SetRateAndMods(rate, mods)

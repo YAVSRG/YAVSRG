@@ -1,5 +1,6 @@
 namespace Prelude.Tests.Data
 
+open System.IO
 open NUnit.Framework
 open Percyqaz.Data.Sqlite
 open Prelude
@@ -7,6 +8,7 @@ open Prelude.Charts
 open Prelude.Data
 open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
+open Prelude.Data.Options
 open Prelude.Data.UserDatabase
 open Prelude.Mods
 open Prelude.Skins.Noteskins
@@ -20,6 +22,7 @@ type SelectedChartTestFramework(library: Library) =
     member val BackgroundLoads = CallbackCollector<string option>()
     member val SongLoads = CallbackCollector<_>()
     member val SongRates = CallbackCollector<Rate>()
+    member val Rulesets = RulesetLibrary(Directory.CreateTempSubdirectory().FullName)
 
     member this.FinishLoadingSong() : unit =
         if not song_loading then
@@ -42,19 +45,20 @@ type SelectedChartTestFramework(library: Library) =
                 this.SongLoads.Add(play_audio, chart_meta, chart, save_data, rate)
 
             member _.SetRate(rate: Rate) : unit = this.SongRates.Add(rate)
-            member this.OnLoaded = song_loaded.Publish
-            member this.IsLoading = song_loading
+            member _.OnLoaded = song_loaded.Publish
+            member _.IsLoading = song_loading
         }
 
     member private this.GameState: GameState =
         { new GameState with
-            member this.Library = library
-            member this.Rulesets = failwith "Not used by SelectedChart"
-            member this.NoteskinConfig = NoteskinConfig.Default
+            member _.Library = library
+            member _.Rulesets = this.Rulesets
+            member _.NoteskinConfig = NoteskinConfig.Default
         }
 
     static member Create(library: Library) : _ * SelectedChart =
         let framework = SelectedChartTestFramework(library)
+        framework.Rulesets.Load()
         framework, SelectedChart(framework.GameState, framework.BackgroundLoader, framework.SongLoader)
 
 module SelectedChartTests =
@@ -65,6 +69,11 @@ module SelectedChartTests =
             UserData = UserDatabase.CreateFullyLoaded(db)
             Collections = Collections.Default
         }
+
+    let create_one_song_library (db: Database) : Library =
+        let library = create_empty_library(db)
+        library.Charts.Import([ ChartFuzzer.GenerateImportChart(7, 123456) ])
+        library
 
     [<Test>]
     let InitialState () =
@@ -79,5 +88,99 @@ module SelectedChartTests =
 
         instance.IfExists(fun arg -> Assert.Fail(sprintf "this should not fire: %A" arg))
         instance.IfLoaded(fun arg -> Assert.Fail(sprintf "this should not fire: %A" arg))
+
+        conn.Dispose()
+
+    [<Test>]
+    let SelectStartupSong_ClearsBackground_WhenNoChartsInstalled () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_empty_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library)
+
+        Assert.AreEqual(0, framework.BackgroundLoads.Count)
+
+        instance.SelectStartupSong("", 1.0f<rate>, Map.empty)
+
+        Assert.AreEqual(None, instance.CACHE_DATA)
+        Assert.AreEqual(false, instance.Autoplay)
+        Assert.AreEqual(1.0f<rate>, instance.Rate)
+        Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
+
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+        Assert.AreEqual(None, framework.BackgroundLoads.Latest)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SelectStartupSong_ClampsRate () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_empty_library(db)
+        let _, instance = SelectedChartTestFramework.Create(library)
+
+        instance.SelectStartupSong("", 5.0f<rate>, Map.empty)
+        Assert.AreNotEqual(5.0f<rate>, instance.Rate)
+        Assert.AreEqual(HIGHEST_SUPPORTED_RATE, instance.Rate)
+
+        instance.SelectStartupSong("", -1.0f<rate>, Map.empty)
+        Assert.AreNotEqual(-1.0f<rate>, instance.Rate)
+        Assert.AreEqual(LOWEST_SUPPORTED_RATE, instance.Rate)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SelectStartupSong_SelectsRandomSong_WhenSongNotFound () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_one_song_library(db)
+        let _, instance = SelectedChartTestFramework.Create(library)
+
+        instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
+
+        Assert.AreNotEqual(None, instance.CACHE_DATA)
+        Assert.AreEqual(1.1f<rate>, instance.Rate)
+        Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SelectStartupSong_LoadingStages () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_one_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library)
+
+        let loading_info () : LoadingChartInfo option =
+            let mutable result = None
+            instance.IfExists(fun info -> result <- Some info)
+            result
+
+        let loaded_info () : LoadedChartInfo option =
+            let mutable result = None
+            instance.IfLoaded(fun info -> result <- Some info)
+            result
+
+        Assert.AreEqual(None, loading_info())
+
+        // Immediately after: SelectedChart knows what chart is requested, but not loaded
+        instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreEqual(None, instance.CHART)
+        Assert.AreEqual(None, instance.SAVE_DATA)
+        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(0, framework.SongLoads.Count)
+
+        // Next: background thread loads Chart + SaveData, loads song
+        instance.WaitOne()
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.CHART)
+        Assert.AreNotEqual(None, instance.SAVE_DATA)
+        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(1, framework.SongLoads.Count)
+
+        // Next: background thread loads everything else, making LoadedInfo available
+        instance.WaitOne()
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.CHART)
+        Assert.AreNotEqual(None, instance.SAVE_DATA)
+        Assert.AreNotEqual(None, loaded_info())
+        Assert.AreEqual(1, framework.SongLoads.Count)
 
         conn.Dispose()
