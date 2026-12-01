@@ -75,6 +75,17 @@ module SelectedChartTests =
         library.Charts.Import([ ChartFuzzer.GenerateImportChart(7, 123456) ])
         library
 
+    let song_a = ChartFuzzer.GenerateImportChart(7, 111)
+    let song_a_hash = song_a.Chart.Hash()
+
+    let song_b = ChartFuzzer.GenerateImportChart(4, 222)
+    let song_b_hash = song_b.Chart.Hash()
+
+    let create_two_song_library (db: Database) : Library =
+        let library = create_empty_library(db)
+        library.Charts.Import([ song_a; song_b ])
+        library
+
     [<Test>]
     let InitialState () =
         let db, conn = InMemoryDatabase.CreateIsolated()
@@ -174,6 +185,7 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
         Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
@@ -182,5 +194,57 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreNotEqual(None, loaded_info())
         Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+
+        conn.Dispose()
+
+    [<Test>]
+    let Change_LoadingStages () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library)
+
+        let loading_info () : LoadingChartInfo option =
+            let mutable result = None
+            instance.IfExists(fun info -> result <- Some info)
+            result
+
+        let loaded_info () : LoadedChartInfo option =
+            let mutable result = None
+            instance.IfLoaded(fun info -> result <- Some info)
+            result
+
+        // Startup song
+        instance.SelectStartupSong(song_a_hash, 1.0f<rate>, Map.empty)
+        instance.WaitOne()
+        instance.WaitOne()
+        Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+
+        // Immediately after: SelectedChart knows what chart is requested, but not loaded
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreEqual(None, instance.CHART)
+        Assert.AreEqual(None, instance.SAVE_DATA)
+        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(1, framework.SongLoads.Count)
+
+        // Next: background thread loads Chart + SaveData, loads song
+        instance.WaitOne()
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.CHART)
+        Assert.AreNotEqual(None, instance.SAVE_DATA)
+        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(2, framework.SongLoads.Count)
+        Assert.AreEqual(2, framework.BackgroundLoads.Count)
+
+        // Next: background thread loads everything else, making LoadedInfo available
+        instance.WaitOne()
+        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.CHART)
+        Assert.AreNotEqual(None, instance.SAVE_DATA)
+        Assert.AreNotEqual(None, loaded_info())
+        Assert.AreEqual(2, framework.SongLoads.Count)
+        Assert.AreEqual(2, framework.BackgroundLoads.Count)
 
         conn.Dispose()
