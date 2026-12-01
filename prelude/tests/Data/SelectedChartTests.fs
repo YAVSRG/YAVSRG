@@ -2,6 +2,7 @@ namespace Prelude.Tests.Data
 
 open System.IO
 open NUnit.Framework
+open Percyqaz.Common
 open Percyqaz.Data.Sqlite
 open Prelude
 open Prelude.Charts
@@ -287,5 +288,42 @@ module SelectedChartTests =
         Assert.True(failed)
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
         Assert.AreEqual(None, framework.BackgroundLoads.Latest)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SetRate_RequestsSongRateChange () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        Assert.AreEqual(0, framework.SongRates.Count)
+
+        instance.SetRate(1.25f<rate>)
+        Assert.AreEqual(1, framework.SongRates.Count)
+
+        conn.Dispose()
+
+    [<Test>]
+    let Change_AppliesPlaylistInfo_SetRateAndMods_UpdatesPlaylistInfo () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let _, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let playlist_info: PlaylistEntryInfo =
+            { Mods = Setting.simple Map.empty; Rate = Setting.rate 1.2f<rate> }
+
+        let playlist_ctx = LibraryContext.Playlist(0, "playlist_example", playlist_info)
+
+        let mods = ModState.cycle_fd "mirror" Map.empty
+
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, playlist_ctx, false)
+        Assert.AreEqual(1.2f<rate>, instance.Rate)
+        instance.WaitOne()
+        instance.WaitOne()
+
+        instance.SetRateAndMods(1.25f<rate>, mods)
+        Assert.AreEqual(1.25f<rate>, playlist_info.Rate.Value)
+        Assert.AreEqual(mods, playlist_info.Mods.Value)
 
         conn.Dispose()
