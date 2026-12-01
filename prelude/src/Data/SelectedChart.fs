@@ -40,9 +40,6 @@ type SongLoader =
     abstract member OnLoaded: IEvent<unit>
 
 type OptionsDependency =
-    // todo: SelectedChart owns these and Options mirrors that instead
-    abstract member SelectedMods: Setting<ModState>
-    abstract member CurrentChart: Setting<string>
     // todo: event instead
     abstract member HandleKeymodeChange: original_chart_keys: int * ModState -> unit
 
@@ -72,7 +69,7 @@ type SelectedChart
     let mutable WITH_COLORS: ColoredChart option = None
 
     let rate = Setting.rate 1.0f<rate>
-    let selected_mods = options.SelectedMods
+    let selected_mods = Setting.simple Map.empty
 
     let create_loaded_chart_info () : LoadedChartInfo =
         {
@@ -308,7 +305,6 @@ type SelectedChart
         // todo: show a one-time warning if chart loading takes over 1 second
         _CACHE_DATA <- Some chart_meta
         _LIBRARY_CTX <- ctx
-        options.CurrentChart.Value <- chart_meta.Hash
 
         _CHART <- None
         _SAVE_DATA <- None
@@ -368,15 +364,17 @@ type SelectedChart
 
     member this.BackgroundLoader: BackgroundLoader = background_loader
 
-    member this.SelectStartupSong() : unit =
-        match game_state.Library.Charts.GetChartMeta(options.CurrentChart.Value) with
+    member this.SelectStartupSong(chart_hash: string, rate: Rate, mods: ModState) : unit =
+        this.SetRateAndMods(rate, mods)
+
+        match game_state.Library.Charts.GetChartMeta(chart_hash) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
         | None ->
             match
                 Suggestion.get_random
                     LibraryFilter.Empty
                     {
-                        Rate = rate.Value
+                        Rate = 1.0f<rate>
                         RulesetProvider = game_state.Rulesets.RulesetProvider()
                         Library = game_state.Library
                     }

@@ -30,7 +30,7 @@ module Startup =
         Game.LoadData()
         Printerlude.init(instance)
         StatsSync.init()
-        SelectedChart.SelectStartupSong()
+        SelectedChart.SelectStartupSong(options.CurrentChart.Value, 1.0f<rate>, options.SelectedMods.Value)
         Mounts.init()
         Network.init()
         DiscordRPC.init()
@@ -45,9 +45,6 @@ module Startup =
 
         let options_dep =
             { new OptionsDependency with
-                override this.SelectedMods = options.SelectedMods
-                override this.CurrentChart = options.CurrentChart
-
                 override this.HandleKeymodeChange(original_chart_keys: int, mods: ModState) : unit =
                     options.HandleKeymodeChange(original_chart_keys, mods)
             }
@@ -87,6 +84,8 @@ module Startup =
 
             if deinit_required then
                 Game.Deinit()
+                SelectedChart.CACHE_DATA |> Option.iter(fun cc -> options.CurrentChart.Set(cc.Hash))
+                options.SelectedMods.Set(SelectedChart.SelectedMods)
                 Options.deinit()
                 Network.deinit()
                 Printerlude.deinit()
