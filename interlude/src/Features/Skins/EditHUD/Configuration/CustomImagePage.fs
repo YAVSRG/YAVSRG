@@ -9,13 +9,13 @@ open Interlude.UI
 type CustomImagePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let frame_time =
         config.CustomImageFrameTime |> Setting.bounded(10.0f<ms / rate>, 2000.0f<ms / rate>)
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig({ Content.HUD with CustomImageFrameTime = frame_time.Value })
+        Game.Skins.SaveHUDConfig({ Game.HUD with CustomImageFrameTime = frame_time.Value })
 
     override this.Content() : Widget =
         page_container()

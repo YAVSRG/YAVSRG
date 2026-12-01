@@ -55,11 +55,7 @@ module Tree =
         // fetch groups
         let library_groups =
             let ctx: LibraryViewContext =
-                {
-                    Rate = SelectedChart.Rate
-                    RulesetProvider = Content.Rulesets.RulesetProvider()
-                    Library = Content.Library
-                }
+                { Rate = SelectedChart.Rate; RulesetProvider = Game.Rulesets.RulesetProvider(); Library = Game.Library }
 
             LibraryView.get_groups
                 LevelSelect.filter
@@ -68,7 +64,7 @@ module Tree =
                 LibrarySorting.modes.[options.ChartSortMode.Value]
                 options.ChartSortReverse.Value
                 options.TreeAlwaysShowCollections.Value
-                Content.Tables.Current
+                Game.Tables.Current
                 ctx
             |> Seq.toArray
 

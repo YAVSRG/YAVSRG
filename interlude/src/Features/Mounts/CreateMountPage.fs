@@ -37,7 +37,7 @@ type private CreateMountPage(game: MountedGameType, path: string, setting: Setti
         setting.Value <- Some mount
 
         mount
-            .ImportAllCharts(Content.Library)
+            .ImportAllCharts(Game.Library)
             .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.importall"))
             .WithCallback(fun result ->
                 FileDrop.conversion_result_callback(result)

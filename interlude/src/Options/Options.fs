@@ -232,9 +232,9 @@ type GameOptions =
             Upscroll = Setting.simple false
             BackgroundDim = Setting.percentf 0.5f
             LaneCover = LanecoverOptions.Default
-            Noteskin = Setting.make Content.Skins.SelectNoteskin Content.Skins.get_SelectedNoteskin
-            SelectedHUD = Setting.make Content.Skins.SelectHUD Content.Skins.get_SelectedHUD
-            Ruleset = Setting.make Content.Rulesets.Select Content.Rulesets.get_Selected
+            Noteskin = Setting.make Game.Skins.SelectNoteskin Game.Skins.get_SelectedNoteskin
+            SelectedHUD = Setting.make Game.Skins.SelectHUD Game.Skins.get_SelectedHUD
+            Ruleset = Setting.make Game.Rulesets.Select Game.Rulesets.get_Selected
             AutomaticOsuOD = 8.0f |> Setting.bounded(0.0f, 10.0f)
 
             Pacemaker = Dictionary<string, PacemakerSettings>()
@@ -258,7 +258,7 @@ type GameOptions =
             TreeShowTimestamps = Setting.simple false
             TreeAlwaysShowCollections = Setting.simple false
             TreeShowNativeText = Setting.simple false
-            Table = Content.Tables.SelectedId
+            Table = Game.Tables.SelectedId
             SuggestionsMinRate = Setting.rate 1.0f<rate>
             SuggestionsMaxRate = Setting.rate 1.5f<rate>
             SuggestionsEnableRates = Setting.simple true
@@ -406,14 +406,14 @@ type GameOptions =
             this.Upscroll.Set(loaded_preset.Upscroll)
             this.LaneCover.LoadPreset(loaded_preset.LaneCover)
 
-            if Content.Skins.NoteskinExists(loaded_preset.Noteskin) then
+            if Game.Skins.NoteskinExists(loaded_preset.Noteskin) then
                 this.Noteskin.Set(loaded_preset.Noteskin)
             else
                 Logging.Debug
                     "Noteskin '%s' used in this preset has been renamed or isn't available"
                     loaded_preset.Noteskin
 
-            if Content.Skins.HUDExists(loaded_preset.HUD) then
+            if Game.Skins.HUDExists(loaded_preset.HUD) then
                 this.SelectedHUD.Set(loaded_preset.HUD)
             else
                 Logging.Debug "HUD '%O' used in this preset has been renamed or isn't available" loaded_preset.HUD

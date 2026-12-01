@@ -35,7 +35,7 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
         if status = NotDownloaded || status = DownloadFailed then
             progress <- 0.0f
 
-            DownloadOsuSetTask(sprintf "https://catboy.best/d/%in" data.id, Content.Library)
+            DownloadOsuSetTask(sprintf "https://catboy.best/d/%in" data.id, Game.Library)
                 .Track(
                     BackgroundTaskTracking.add(data.title).SubscribeDownloadProgress(fun percent -> progress <- percent)
                 )

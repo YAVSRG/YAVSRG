@@ -37,7 +37,7 @@ type EtternaPackCard(data: EtternaOnlinePack) as this =
         if status <> Downloading then
             progress <- 0.0f
 
-            DownloadEtternaPackTask(data.name, data.download, Content.Library)
+            DownloadEtternaPackTask(data.name, data.download, Game.Library)
                 .Track(
                     BackgroundTaskTracking.add(data.name).SubscribeDownloadProgress(fun percent -> progress <- percent)
                 )

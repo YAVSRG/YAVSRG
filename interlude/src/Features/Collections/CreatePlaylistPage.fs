@@ -21,7 +21,7 @@ type CreatePlaylistPage(starting_name: string, on_create: string * Collection ->
                 PageButton(
                     %"confirm.yes",
                     fun () ->
-                        match Content.Collections.CreatePlaylist(new_name.Value, icon.Value) with
+                        match Game.Collections.CreatePlaylist(new_name.Value, icon.Value) with
                         | Some playlist ->
                             Menu.Back()
                             on_create(new_name.Value, Playlist playlist)

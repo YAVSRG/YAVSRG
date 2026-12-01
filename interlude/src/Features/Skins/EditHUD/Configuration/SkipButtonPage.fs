@@ -12,7 +12,7 @@ open Interlude.UI
 type SkipButtonPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let use_background = Setting.simple config.SkipButtonBackground.Enable
 
@@ -31,8 +31,8 @@ type SkipButtonPage() =
         }
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 SkipButtonBackground =
                     {
                         Enable = use_background.Value

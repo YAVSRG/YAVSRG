@@ -31,17 +31,17 @@ type OverallTab =
                     .Position(Position.SlicePercentL(LEFT_SIDE_SPLIT).ShrinkT(150.0f).SliceT(250.0f).ShrinkX(40.0f)),
 
                 OverallTime(
-                    (fun () -> Content.Stats.GameTime),
-                    (fun () -> Content.Stats.PlayTime),
-                    (fun () -> Content.Stats.PracticeTime)
+                    (fun () -> Game.Stats.GameTime),
+                    (fun () -> Game.Stats.PlayTime),
+                    (fun () -> Game.Stats.PracticeTime)
                 )
                     .Position(Position.SlicePercentL(LEFT_SIDE_SPLIT).ShrinkT(450.0f).SliceT(250.0f).ShrinkX(40.0f)),
 
                 PlayCount(
-                    (fun () -> Content.Stats.PlaysStarted),
-                    (fun () -> Content.Stats.PlaysCompleted),
-                    (fun () -> Content.Stats.PlaysRetried),
-                    (fun () -> Content.Stats.PlaysQuit)
+                    (fun () -> Game.Stats.PlaysStarted),
+                    (fun () -> Game.Stats.PlaysCompleted),
+                    (fun () -> Game.Stats.PlaysRetried),
+                    (fun () -> Game.Stats.PlaysQuit)
                 )
                     .Position(Position.SlicePercentL(LEFT_SIDE_SPLIT).ShrinkT(750.0f).SliceT(250.0f).ShrinkX(40.0f)),
 

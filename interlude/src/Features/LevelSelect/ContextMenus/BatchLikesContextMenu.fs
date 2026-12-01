@@ -16,7 +16,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
         ConfirmPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_delete",
             fun () ->
-                Content.Charts.Delete(charts |> Seq.map fst)
+                Game.Charts.Delete(charts |> Seq.map fst)
                 LevelSelect.refresh_all()
 
                 Menu.Back()
@@ -27,7 +27,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
         ConfirmPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_unlike",
             fun () ->
-                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Content.Library.Collections.Unlike
+                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Game.Library.Collections.Unlike
                 LevelSelect.refresh_all()
 
                 Menu.Back()

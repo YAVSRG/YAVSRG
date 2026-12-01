@@ -75,58 +75,58 @@ type HudElementExtensions =
         match element with
         | HudElement.Accuracy ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with AccuracyEnabled = v }))
-                (fun () -> Content.HUD.AccuracyEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with AccuracyEnabled = v }))
+                (fun () -> Game.HUD.AccuracyEnabled)
         | HudElement.ErrorBar ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with TimingDisplayEnabled = v }))
-                (fun () -> Content.HUD.TimingDisplayEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with TimingDisplayEnabled = v }))
+                (fun () -> Game.HUD.TimingDisplayEnabled)
         | HudElement.ColumnErrorBars ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ColumnErrorBarsEnabled = v }))
-                (fun () -> Content.HUD.ColumnErrorBarsEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ColumnErrorBarsEnabled = v }))
+                (fun () -> Game.HUD.ColumnErrorBarsEnabled)
         | HudElement.Combo ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ComboEnabled = v }))
-                (fun () -> Content.HUD.ComboEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ComboEnabled = v }))
+                (fun () -> Game.HUD.ComboEnabled)
         | HudElement.SkipButton -> show_skip_button
         | HudElement.Judgement ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with JudgementMeterEnabled = v }))
-                (fun () -> Content.HUD.JudgementMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with JudgementMeterEnabled = v }))
+                (fun () -> Game.HUD.JudgementMeterEnabled)
         | HudElement.EarlyLate ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with EarlyLateMeterEnabled = v }))
-                (fun () -> Content.HUD.EarlyLateMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with EarlyLateMeterEnabled = v }))
+                (fun () -> Game.HUD.EarlyLateMeterEnabled)
         | HudElement.ProgressPie ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ProgressMeterEnabled = v }))
-                (fun () -> Content.HUD.ProgressMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ProgressMeterEnabled = v }))
+                (fun () -> Game.HUD.ProgressMeterEnabled)
         | HudElement.JudgementCounter ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with JudgementCounterEnabled = v }))
-                (fun () -> Content.HUD.JudgementCounterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with JudgementCounterEnabled = v }))
+                (fun () -> Game.HUD.JudgementCounterEnabled)
         | HudElement.RateMods ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with RateModMeterEnabled = v }))
-                (fun () -> Content.HUD.RateModMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with RateModMeterEnabled = v }))
+                (fun () -> Game.HUD.RateModMeterEnabled)
         | HudElement.BPM ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with BPMMeterEnabled = v }))
-                (fun () -> Content.HUD.BPMMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with BPMMeterEnabled = v }))
+                (fun () -> Game.HUD.BPMMeterEnabled)
         | HudElement.Pacemaker -> show_pacemaker
         | HudElement.InputMeter ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with InputMeterEnabled = v }))
-                (fun () -> Content.HUD.InputMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with InputMeterEnabled = v }))
+                (fun () -> Game.HUD.InputMeterEnabled)
         | HudElement.KeysPerSecond ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with KeysPerSecondMeterEnabled = v }))
-                (fun () -> Content.HUD.KeysPerSecondMeterEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with KeysPerSecondMeterEnabled = v }))
+                (fun () -> Game.HUD.KeysPerSecondMeterEnabled)
         | HudElement.CustomImage ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with CustomImageEnabled = v }))
-                (fun () -> Content.HUD.CustomImageEnabled)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with CustomImageEnabled = v }))
+                (fun () -> Game.HUD.CustomImageEnabled)
         | HudElement.MultiplayerScores -> show_multiplayer_scores
 
     [<Extension>]
@@ -134,68 +134,68 @@ type HudElementExtensions =
         match element with
         | HudElement.Accuracy ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with AccuracyPosition = v }))
-                (fun () -> Content.HUD.AccuracyPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with AccuracyPosition = v }))
+                (fun () -> Game.HUD.AccuracyPosition)
         | HudElement.ErrorBar ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with TimingDisplayPosition = v }))
-                (fun () -> Content.HUD.TimingDisplayPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with TimingDisplayPosition = v }))
+                (fun () -> Game.HUD.TimingDisplayPosition)
         | HudElement.ColumnErrorBars ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ColumnErrorBarsPosition = v }))
-                (fun () -> Content.HUD.ColumnErrorBarsPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ColumnErrorBarsPosition = v }))
+                (fun () -> Game.HUD.ColumnErrorBarsPosition)
         | HudElement.Combo ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ComboPosition = v }))
-                (fun () -> Content.HUD.ComboPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ComboPosition = v }))
+                (fun () -> Game.HUD.ComboPosition)
         | HudElement.SkipButton ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with SkipButtonPosition = v }))
-                (fun () -> Content.HUD.SkipButtonPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with SkipButtonPosition = v }))
+                (fun () -> Game.HUD.SkipButtonPosition)
         | HudElement.Judgement ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with JudgementMeterPosition = v }))
-                (fun () -> Content.HUD.JudgementMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with JudgementMeterPosition = v }))
+                (fun () -> Game.HUD.JudgementMeterPosition)
         | HudElement.EarlyLate ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with EarlyLateMeterPosition = v }))
-                (fun () -> Content.HUD.EarlyLateMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with EarlyLateMeterPosition = v }))
+                (fun () -> Game.HUD.EarlyLateMeterPosition)
         | HudElement.ProgressPie ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with ProgressMeterPosition = v }))
-                (fun () -> Content.HUD.ProgressMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ProgressMeterPosition = v }))
+                (fun () -> Game.HUD.ProgressMeterPosition)
         | HudElement.JudgementCounter ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with JudgementCounterPosition = v }))
-                (fun () -> Content.HUD.JudgementCounterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with JudgementCounterPosition = v }))
+                (fun () -> Game.HUD.JudgementCounterPosition)
         | HudElement.RateMods ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with RateModMeterPosition = v }))
-                (fun () -> Content.HUD.RateModMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with RateModMeterPosition = v }))
+                (fun () -> Game.HUD.RateModMeterPosition)
         | HudElement.BPM ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with BPMMeterPosition = v }))
-                (fun () -> Content.HUD.BPMMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with BPMMeterPosition = v }))
+                (fun () -> Game.HUD.BPMMeterPosition)
         | HudElement.Pacemaker ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with PacemakerPosition = v }))
-                (fun () -> Content.HUD.PacemakerPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with PacemakerPosition = v }))
+                (fun () -> Game.HUD.PacemakerPosition)
         | HudElement.InputMeter ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with InputMeterPosition = v }))
-                (fun () -> Content.HUD.InputMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with InputMeterPosition = v }))
+                (fun () -> Game.HUD.InputMeterPosition)
         | HudElement.KeysPerSecond ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with KeysPerSecondMeterPosition = v }))
-                (fun () -> Content.HUD.KeysPerSecondMeterPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with KeysPerSecondMeterPosition = v }))
+                (fun () -> Game.HUD.KeysPerSecondMeterPosition)
         | HudElement.CustomImage ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with CustomImagePosition = v }))
-                (fun () -> Content.HUD.CustomImagePosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with CustomImagePosition = v }))
+                (fun () -> Game.HUD.CustomImagePosition)
         | HudElement.MultiplayerScores ->
             Setting.make
-                (fun v -> Content.Skins.SaveHUDConfig({ Content.HUD with MultiplayerScoresPosition = v }))
-                (fun () -> Content.HUD.MultiplayerScoresPosition)
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with MultiplayerScoresPosition = v }))
+                (fun () -> Game.HUD.MultiplayerScoresPosition)
 
     [<Extension>]
     static member DefaultPosition(element: HudElement) : HudPosition =

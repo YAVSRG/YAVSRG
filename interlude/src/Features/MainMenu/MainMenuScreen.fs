@@ -130,10 +130,10 @@ type MainMenuScreen() =
 
         if prev = ScreenType.SplashScreen then
 
-            if Data.Maintenance.RecalculatePatternsTask.RecalculationNeeded(Content.Charts) then
+            if Data.Maintenance.RecalculatePatternsTask.RecalculationNeeded(Game.Charts) then
                 Library.LibraryActions.recalculate_patterns()
 
-            if Content.Stats.NotesHit = 0 then
+            if Game.Stats.NotesHit = 0 then
                 // todo: quick start wizard instead
                 WikiBrowserPage.Show()
 

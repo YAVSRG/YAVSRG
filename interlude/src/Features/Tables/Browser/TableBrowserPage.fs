@@ -51,7 +51,7 @@ type TableCard(online_table: Tables.List.Table) as this =
             MouseListener().Button(this)
         )
 
-        existing <- Content.Tables.ById(online_table.Id)
+        existing <- Game.Tables.ById(online_table.Id)
 
         status <-
             match existing with
@@ -87,8 +87,8 @@ type TableCard(online_table: Tables.List.Table) as this =
                                     |> List.ofArray
                             }
 
-                        Content.Tables.InstallOrUpdate(table)
-                        Content.Tables.SelectedId.Value <- Some table.Id
+                        Game.Tables.InstallOrUpdate(table)
+                        Game.Tables.SelectedId.Value <- Some table.Id
                         status <- TableStatus.Installed
                         existing <- Some table
                         TableDownloaderPage.OpenAfterInstall(table, charts)
@@ -100,7 +100,7 @@ type TableCard(online_table: Tables.List.Table) as this =
             )
         | TableStatus.Installing -> ()
         | TableStatus.Installed ->
-            Content.Tables.SelectedId.Value <- Some existing.Value.Id
+            Game.Tables.SelectedId.Value <- Some existing.Value.Id
             TableDownloaderPage.LoadOrOpen(existing.Value)
 
 type TableBrowserPage() =

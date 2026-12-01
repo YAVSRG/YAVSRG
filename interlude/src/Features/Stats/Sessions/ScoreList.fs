@@ -178,10 +178,10 @@ module private ScoreList =
         { new Async.CancelQueueSeq<int64 * int64 * RulesetProvider * (Widget -> unit) * (unit -> unit), unit -> unit>() with
             member this.Process((start_time, end_time, ruleset_provider, callback, callback_when_done)) =
                 seq {
-                    for chart_hash, score in Content.UserData.GetScoresInTimeRange(start_time, end_time) do
-                        match Content.Charts.TryGetCachedChartMeta(chart_hash) with
+                    for chart_hash, score in Game.UserData.GetScoresInTimeRange(start_time, end_time) do
+                        match Game.Charts.TryGetCachedChartMeta(chart_hash) with
                         | Some chart_meta ->
-                            match Content.Charts.GetChart(chart_hash) with
+                            match Game.Charts.GetChart(chart_hash) with
                             | Ok chart ->
                                 let ruleset_info = ruleset_provider(chart_meta)
                                 let score_info = ScoreInfo.CreateFromScore(chart_meta, chart, ruleset_info, score)
@@ -239,7 +239,7 @@ type ScoreList(start_time: int64, end_time: int64) =
         ScoreList.loader.Request(
             (start_time,
              end_time,
-             Content.Rulesets.RulesetProvider(),
+             Game.Rulesets.RulesetProvider(),
              (fun s ->
                  has_scores <- true
                  scores.Add(s)

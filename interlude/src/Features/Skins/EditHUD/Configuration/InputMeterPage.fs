@@ -9,7 +9,7 @@ open Interlude.UI
 type InputMeterPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let scroll_speed =
         Setting.bounded (0.5f<rate / ms>, 3.0f<rate / ms>) config.InputMeterScrollSpeed
@@ -32,8 +32,8 @@ type InputMeterPage() =
     let keybind_color = Setting.simple config.InputMeterKeybindColor
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 InputMeterScrollSpeed = scroll_speed.Value
                 InputMeterKeyFadeTime = key_fade_time.Value
                 InputMeterKeyColor = key_color.Value

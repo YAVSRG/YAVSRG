@@ -12,7 +12,7 @@ module StatsSync =
 
     let upload_online_stats () =
         if Network.status = Network.LoggedIn then
-            match StatsSyncUpstream.Create(Content.Stats) with
+            match StatsSyncUpstream.Create(Game.Stats) with
             | None -> ()
             | Some upstream_data ->
                 Stats.Sync.post(
@@ -28,7 +28,7 @@ module StatsSync =
             function
             | Some data ->
                 GameThread.defer(fun () ->
-                    if data.Accept(Content.Stats) then
+                    if data.Accept(Game.Stats) then
                         Logging.Debug("Syncing stats with online server ...")
                         upload_online_stats()
                 )

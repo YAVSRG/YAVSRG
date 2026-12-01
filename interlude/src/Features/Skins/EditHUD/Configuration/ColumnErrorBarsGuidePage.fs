@@ -10,14 +10,14 @@ open Interlude.UI
 type ColumnErrorBarsGuidePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_guide = Setting.simple config.ColumnErrorBarsShowGuide
     let guide_thickness = Setting.percentf config.ColumnErrorBarsGuideThickness
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ColumnErrorBarsShowGuide = show_guide.Value
                 ColumnErrorBarsGuideThickness = guide_thickness.Value
             }

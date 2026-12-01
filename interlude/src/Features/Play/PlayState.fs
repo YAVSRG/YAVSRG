@@ -53,7 +53,7 @@ type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreP
 
     static member Dummy(info: LoadedChartInfo) : PlayState * (unit -> unit) =
         let replay = Autoplay.CreateReplay(info.WithColors)
-        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
         let scoring =
             ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)

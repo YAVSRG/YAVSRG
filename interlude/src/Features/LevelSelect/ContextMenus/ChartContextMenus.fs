@@ -15,7 +15,7 @@ type ChartDeleteMenu(chart_meta: ChartMeta, context: LibraryContext, is_submenu:
     inherit Page()
 
     let delete_from_everywhere () =
-        Content.Charts.Delete(chart_meta)
+        Game.Charts.Delete(chart_meta)
         LevelSelect.refresh_all()
 
         if is_submenu then
@@ -29,7 +29,7 @@ type ChartDeleteMenu(chart_meta: ChartMeta, context: LibraryContext, is_submenu:
                     | LibraryContext.Pack pack_name when chart_meta.Packs.Count > 1 ->
 
                         let delete_from_pack () =
-                            Content.Charts.RemoveFromPack(chart_meta, pack_name)
+                            Game.Charts.RemoveFromPack(chart_meta, pack_name)
                             LevelSelect.refresh_all()
 
                             if is_submenu then
@@ -136,12 +136,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     [ name ] %> "chart.remove_from_collection",
                     fun () ->
                         if
-                            CollectionActions.remove_from(
-                                name,
-                                Content.Collections.Get(name).Value,
-                                chart_meta,
-                                context
-                            )
+                            CollectionActions.remove_from(name, Game.Collections.Get(name).Value, chart_meta, context)
                         then
                             Menu.Back()
                 )
@@ -164,19 +159,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         if CollectionActions.reorder_down context then
                             Menu.Back()
                 )
-                    .Disabled(index + 1 = Content.Collections.GetPlaylist(name).Value.Charts.Count)
+                    .Disabled(index + 1 = Game.Collections.GetPlaylist(name).Value.Charts.Count)
                     .Icon(Icons.ARROW_DOWN_CIRCLE)
                     .Hotkey("move_down_in_playlist"),
                 PageButton(
                     [ name ] %> "chart.remove_from_collection",
                     fun () ->
                         if
-                            CollectionActions.remove_from(
-                                name,
-                                Content.Collections.Get(name).Value,
-                                chart_meta,
-                                context
-                            )
+                            CollectionActions.remove_from(name, Game.Collections.Get(name).Value, chart_meta, context)
                         then
                             Menu.Back()
                 )
@@ -184,14 +174,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                 PageButton
                     .Once(
                         %"playlist.play",
-                        fun () -> LevelSelect.start_playlist(name, Content.Collections.GetPlaylist(name).Value)
+                        fun () -> LevelSelect.start_playlist(name, Game.Collections.GetPlaylist(name).Value)
                     )
                     .Disabled(Network.lobby.IsSome)
                     .Icon(Icons.PLAY),
                 PageButton
                     .Once(
                         %"playlist.play_shuffled",
-                        fun () -> LevelSelect.start_playlist_shuffled(name, Content.Collections.GetPlaylist(name).Value)
+                        fun () -> LevelSelect.start_playlist_shuffled(name, Game.Collections.GetPlaylist(name).Value)
                     )
                     .Disabled(Network.lobby.IsSome)
                     .Icon(Icons.SHUFFLE)
@@ -259,7 +249,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                                 if Some chart_meta = SelectedChart.CACHE_DATA then
                                     Background.load(None)
 
-                                Content.Charts.DeleteBackground(chart_meta)
+                                Game.Charts.DeleteBackground(chart_meta)
                                 LevelSelect.refresh_all()
                                 Menu.Back()
                         )

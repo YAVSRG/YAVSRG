@@ -12,7 +12,7 @@ open Interlude.Features.Play.HUD
 type ComboPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let lamp_colors = Setting.simple config.ComboLampColors
 
@@ -35,8 +35,8 @@ type ComboPage() =
         }
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ComboLampColors = lamp_colors.Value
                 ComboPop = pop_amount.Value
                 ComboGrowth = growth_amount.Value

@@ -10,7 +10,7 @@ open Interlude.UI
 type ErrorBarWindowPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let windows_opacity =
         config.TimingDisplayWindowsOpacity |> Setting.bounded(0.0f, 0.6f)
@@ -19,8 +19,8 @@ type ErrorBarWindowPage() =
         config.TimingDisplayLogSensitivity |> Setting.bounded(0.0f, 1.0f)
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 TimingDisplayWindowsOpacity = windows_opacity.Value
                 TimingDisplayLogSensitivity = log_scale_sensitivity.Value
             }

@@ -26,7 +26,7 @@ type Playfield(chart: ColoredChart, state: PlayState, vanishing_notes: bool) =
 
     let keys = chart.Keys
 
-    let noteskin_config = Content.Skins.CurrentNoteskin.Config
+    let noteskin_config = Game.Skins.CurrentNoteskin.Config
     let column_width = noteskin_config.KeymodeColumnWidth(keys)
     let column_spacing = noteskin_config.KeymodeColumnSpacing(keys)
 

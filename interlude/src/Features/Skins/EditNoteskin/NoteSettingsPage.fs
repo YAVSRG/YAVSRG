@@ -12,7 +12,7 @@ open Interlude.Features.Skins
 type NoteSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     let use_rotation = Setting.simple data.UseRotation
 
@@ -69,8 +69,8 @@ type NoteSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveNoteskinConfig(
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 AnimationFrameTime = note_animation_time.Value
                 NoteColors = note_colors
                 Rotations = note_rotations

@@ -73,7 +73,7 @@ type SpacingPicker(spacing: Setting.Bounded<float32>) =
 type PlayfieldSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     let keymode: Setting<Keymode> = Setting.simple(SelectedChart.Keymode())
 
@@ -135,8 +135,8 @@ type PlayfieldSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveNoteskinConfig(
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 UseKeymodeSpecificColumnWidth = use_specific_column_widths.Value
                 ColumnWidth = column_width.Value
                 KeymodeSpecificColumnWidth = column_widths

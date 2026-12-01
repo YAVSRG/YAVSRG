@@ -9,15 +9,15 @@ open Interlude.UI
 type KeysPerSecondPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_average = Setting.simple config.KeysPerSecondMeterShowAverage
     let show_max = Setting.simple config.KeysPerSecondMeterShowMax
     let show_total = Setting.simple config.KeysPerSecondMeterShowTotal
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 KeysPerSecondMeterShowAverage = show_average.Value
                 KeysPerSecondMeterShowMax = show_max.Value
                 KeysPerSecondMeterShowTotal = show_total.Value

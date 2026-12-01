@@ -10,14 +10,14 @@ open Interlude.UI
 type ErrorBarGuidePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_guide = Setting.simple config.TimingDisplayShowGuide
     let guide_thickness = Setting.percentf config.TimingDisplayGuideThickness
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 TimingDisplayShowGuide = show_guide.Value
                 TimingDisplayGuideThickness = guide_thickness.Value
             }

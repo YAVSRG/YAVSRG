@@ -51,7 +51,7 @@ module Replay =
 
     let show_replay (played_by: string) (chart_meta: ChartMeta) (chart: Chart) (score: Score) : unit =
         let score_info =
-            { ScoreInfo.CreateFromScore(chart_meta, chart, Content.Rulesets.GetCurrent(chart_meta), score) with
+            { ScoreInfo.CreateFromScore(chart_meta, chart, Game.Rulesets.GetCurrent(chart_meta), score) with
                 PlayedBy = ScorePlayedBy.Username(played_by)
             }
 
@@ -73,7 +73,7 @@ module Replay =
 
         // Strategy 1: Scan chart database for a chart that was imported from this .osu's md5
         let database_match =
-            Content.Charts.Entries
+            Game.Charts.Entries
             |> Seq.tryPick(fun chart_meta ->
                 match
                     chart_meta.Origins
@@ -86,7 +86,7 @@ module Replay =
                 with
                 | None -> None
                 | Some(rate, first_note) ->
-                    match Content.Charts.GetChart(chart_meta.Hash) with
+                    match Game.Charts.GetChart(chart_meta.Hash) with
                     | Error reason ->
                         Logging.Error "Failed to load chart matching replay: %s" reason
                         None

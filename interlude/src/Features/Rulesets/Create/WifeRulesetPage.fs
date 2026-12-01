@@ -13,7 +13,7 @@ type WifeRulesetPage() =
     let judge = Setting.simple 4
 
     let create () =
-        Content.Rulesets.Install(Wife3.create judge.Value) |> ignore
+        Game.Rulesets.Install(Wife3.create judge.Value) |> ignore
         Menu.Back()
         Menu.Back()
 

@@ -30,7 +30,7 @@ type LevelSelectScreen() =
 
         LevelSelect.on_refresh_all.Add(Tree.refresh)
 
-        Content.Rulesets.OnChanged.Add(fun _ ->
+        Game.Rulesets.OnChanged.Add(fun _ ->
             match options.ChartGroupMode.Value with
             | "grade"
             | "lamp" -> LevelSelect.refresh_all()
@@ -77,7 +77,7 @@ type LevelSelectScreen() =
                         (fun () ->
                             search_text.Value = ""
                             && options.ChartGroupMode.Value = "level"
-                            && Content.Tables.Current.IsNone
+                            && Game.Tables.Current.IsNone
                         ),
                         EmptyState(Icons.SIDEBAR, %"levelselect.empty.no_table")
                     )

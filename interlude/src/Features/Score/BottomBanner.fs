@@ -60,9 +60,9 @@ type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGrap
                         .Position(Position.GridX(3, 4, 30.0f)),
 
                     ScoreScreenRulesetSwitcher(
-                        Setting.simple Content.Rulesets.Selected
+                        Setting.simple Game.Rulesets.Selected
                         |> Setting.trigger(fun selection ->
-                            score_info.RulesetInfo <- Content.Rulesets.Get(score_info.ChartMeta, selection)
+                            score_info.RulesetInfo <- Game.Rulesets.Get(score_info.ChartMeta, selection)
                             refresh()
                         ),
                         (fun ruleset ->

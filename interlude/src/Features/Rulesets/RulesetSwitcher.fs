@@ -18,7 +18,7 @@ module RulesetSwitcher =
     let make_dropdown (setting: Setting<RulesetSelection>) (w: DropdownWrapper) =
 
         let get_ruleset_groups () =
-            let rulesets = Content.Rulesets.ToList()
+            let rulesets = Game.Rulesets.ToList()
             let remove_bracket = System.Text.RegularExpressions.Regex("\\(.+?\\)")
 
             rulesets
@@ -81,7 +81,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
     let switch_to_native_ruleset () =
         match SelectedChart.CACHE_DATA with
         | Some chart_meta ->
-            if Content.Rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
+            if Game.Rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
                 Style.click.Play()
             else
                 Notifications.System(%"notification.no_native_ruleset.title", %"notification.no_native_ruleset.body")
@@ -90,7 +90,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
     override this.Init(parent: Widget) : unit =
         this.Add(
             AngledButton(
-                (fun () -> Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset.Name),
+                (fun () -> Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset.Name),
                 (fun () -> this.ToggleDropdown()),
                 Palette.MAIN_100
             )

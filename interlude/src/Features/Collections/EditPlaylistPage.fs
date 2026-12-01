@@ -14,7 +14,7 @@ type EditPlaylistPage(name: string, playlist: Playlist) =
 
     member this.SaveChanges() : unit =
         if new_name.Value <> name && new_name.Value.Length > 0 then
-            if Content.Collections.RenamePlaylist(name, new_name.Value) then
+            if Game.Collections.RenamePlaylist(name, new_name.Value) then
                 CollectionActions.collection_modified_ev.Trigger()
             else
                 Notifications.Error(
@@ -38,7 +38,7 @@ type EditPlaylistPage(name: string, playlist: Playlist) =
                         ConfirmPage(
                             [ name ] %> "misc.confirmdelete",
                             fun () ->
-                                if Content.Collections.Delete(name) then
+                                if Game.Collections.Delete(name) then
                                     CollectionActions.collection_modified_ev.Trigger()
                                     Menu.Back()
                         )

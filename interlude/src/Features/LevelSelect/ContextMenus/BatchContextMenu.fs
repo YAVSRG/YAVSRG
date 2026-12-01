@@ -16,7 +16,7 @@ type BatchContextMenu(charts: (ChartMeta * LibraryContext) seq) =
         ConfirmPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_like",
             fun () ->
-                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Content.Library.Collections.Like
+                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Game.Library.Collections.Like
                 LevelSelect.refresh_all()
 
                 Menu.Back()

@@ -12,7 +12,7 @@ open Interlude.Content
 [<AutoOpen>]
 module GlobalGameState =
 
-    let Content =
+    let Game =
         let skin_defaults =
             {
                 DefaultNoteskin = "chocolate.zip" |> EmbeddedResource.GetStream |> Noteskin.FromZipStream

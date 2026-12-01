@@ -12,9 +12,9 @@ open Interlude.Features.Skins.EditNoteskin
 type EditNoteskinPage() =
     inherit Page()
 
-    let noteskin_id = Content.Skins.SelectedNoteskin
-    let noteskin = Content.Noteskin
-    let meta = Content.NoteskinMeta
+    let noteskin_id = Game.Skins.SelectedNoteskin
+    let noteskin = Game.Noteskin
+    let meta = Game.NoteskinMeta
 
     let name = Setting.simple meta.Name
     let author = Setting.simple meta.Author
@@ -50,7 +50,7 @@ type EditNoteskinPage() =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Content.Skins.Export(noteskin_id)) then
+                        if not(Game.Skins.Export(noteskin_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -59,7 +59,7 @@ type EditNoteskinPage() =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(0, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Content.Skins.OpenNoteskinFolder(noteskin_id) |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Game.Skins.OpenNoteskinFolder(noteskin_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(2, 2, PageWidth.Full),
                 PageButton(
@@ -68,7 +68,7 @@ type EditNoteskinPage() =
                         ConfirmPage(
                             [ meta.Name ] %> "noteskin.delete.confirm",
                             fun () ->
-                                if Content.Skins.DeleteNoteskin(noteskin_id) then
+                                if Game.Skins.DeleteNoteskin(noteskin_id) then
                                     Menu.Back()
                         )
                             .Show()
@@ -86,7 +86,7 @@ type EditNoteskinPage() =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveSkinMeta(
+        Game.Skins.SaveSkinMeta(
             noteskin_id,
             {
                 Name = name.Value.Trim()

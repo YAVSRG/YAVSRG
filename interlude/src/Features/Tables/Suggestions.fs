@@ -117,14 +117,14 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
         | None ->
 
         Backbeat.download_missing_chart.Request(
-            (Content.Charts, suggestion.ChartId, table.Id),
+            (Game.Charts, suggestion.ChartId, table.Id),
             function
             | true ->
                 Notifications.Task(%"notification.install_song")
 
                 GameThread.defer(fun () ->
                     if still_open then
-                        match Content.Charts.GetChartMeta(suggestion.ChartId) with
+                        match Game.Charts.GetChartMeta(suggestion.ChartId) with
                         | Some chart_meta ->
                             SelectedChart.Change(chart_meta, LibraryContext.None, true)
                             Menu.Exit()
@@ -249,7 +249,7 @@ type SuggestionsList(table: Table) =
                             ChartId = server_suggestion.ChartId
                             Votes = server_suggestion.Votes
                             BackbeatInfo = server_suggestion.BackbeatInfo
-                            LocalChart = Content.Charts.GetChartMeta(server_suggestion.ChartId)
+                            LocalChart = Game.Charts.GetChartMeta(server_suggestion.ChartId)
                         }
 
                     fc.Add(

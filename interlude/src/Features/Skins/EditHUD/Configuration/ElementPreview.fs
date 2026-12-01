@@ -17,7 +17,7 @@ type ElementPreview(position: HudPosition) =
     let width, height =
         let container =
             if position.RelativeToPlayfield then
-                let cfg = Content.NoteskinConfig
+                let cfg = Game.NoteskinConfig
 
                 let width =
                     (cfg.KeymodeColumnWidth(keycount) * float32 keycount + Array.sum(cfg.KeymodeColumnSpacing(keycount)))

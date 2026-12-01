@@ -71,7 +71,7 @@ type ScoreChartContextMenu(score_info: ScoreInfo) =
 
                             ConfirmPage(
                                 [ chart_name ] %> "misc.confirmdelete",
-                                fun () -> Content.Charts.Delete(score_info.ChartMeta)
+                                fun () -> Game.Charts.Delete(score_info.ChartMeta)
                             )
                                 .Show()
                     )

@@ -15,15 +15,15 @@ module CollectionActions =
     let likes_modified = likes_modified_ev.Publish
 
     let is_liked (chart_meta: ChartMeta) : bool =
-        Content.Library.Collections.IsLiked(chart_meta.Hash)
+        Game.Library.Collections.IsLiked(chart_meta.Hash)
 
     let toggle_liked (chart_meta: ChartMeta) : unit =
         if is_liked chart_meta then
-            Content.Library.Collections.Unlike(chart_meta.Hash)
+            Game.Library.Collections.Unlike(chart_meta.Hash)
             likes_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title ] %> "collections.unliked")
         else
-            Content.Library.Collections.Like(chart_meta.Hash)
+            Game.Library.Collections.Like(chart_meta.Hash)
             likes_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title ] %> "collections.liked")
 
@@ -61,7 +61,7 @@ module CollectionActions =
     let reorder_up (context: LibraryContext) : bool =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
-            if Content.Collections.GetPlaylist(id).Value.MoveChartUp index then
+            if Game.Collections.GetPlaylist(id).Value.MoveChartUp index then
                 if SelectedChart.LIBRARY_CTX.Matches(context) then
                     SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index - 1, id, data)
 
@@ -74,7 +74,7 @@ module CollectionActions =
     let reorder_down (context: LibraryContext) : bool =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
-            if Content.Collections.GetPlaylist(id).Value.MoveChartDown index then
+            if Game.Collections.GetPlaylist(id).Value.MoveChartDown index then
                 if SelectedChart.LIBRARY_CTX.Matches(context) then
                     SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index + 1, id, data)
 

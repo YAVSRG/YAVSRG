@@ -66,13 +66,13 @@ module LobbySelectedChart =
                 chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
             )
         | None ->
-            match Content.Charts.GetChartMeta(chart.Hash) with
+            match Game.Charts.GetChartMeta(chart.Hash) with
             | None ->
                 is_loading <- true
                 Logging.Debug("Multiplayer chart not found, downloading")
 
                 Backbeat.download_missing_chart.Request(
-                    (Content.Charts, chart.Hash, "Multiplayer"),
+                    (Game.Charts, chart.Hash, "Multiplayer"),
                     function
                     | false ->
                         Logging.Debug("Multiplayer chart not found on the server either")
@@ -84,7 +84,7 @@ module LobbySelectedChart =
                             %"notification.multiplayer_chart_not_found.body"
                         )
                     | true ->
-                        let newly_installed = Content.Charts.GetChartMeta(chart.Hash).Value
+                        let newly_installed = Game.Charts.GetChartMeta(chart.Hash).Value
                         Notifications.Task(%"notification.install_song", newly_installed.Title)
 
                         GameThread.defer(fun () ->
@@ -118,7 +118,7 @@ module LobbySelectedChart =
             last_seen_loaded_chart <- Some info
         )
 
-        Content.Charts.OnChartsAdded.AddGameThread(fun _ ->
+        Game.Charts.OnChartsAdded.AddGameThread(fun _ ->
             match Network.lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then

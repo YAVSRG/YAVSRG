@@ -10,12 +10,12 @@ open Interlude.UI
 type RateModsPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_mods = Setting.simple config.RateModMeterShowMods
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig({ Content.HUD with RateModMeterShowMods = show_mods.Value })
+        Game.Skins.SaveHUDConfig({ Game.HUD with RateModMeterShowMods = show_mods.Value })
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

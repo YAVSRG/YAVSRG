@@ -37,7 +37,7 @@ type ConfirmUnlinkedImportPage(path: string) =
                     .Once(
                         %"unlinkedsongsimport.confirm",
                         fun () ->
-                            FileSystemImportTask(path, Content.Library)
+                            FileSystemImportTask(path, Game.Library)
                                 .Track(BackgroundTaskTracking.add(Path.GetFileName(path)))
                                 .WithCallback(
                                     function

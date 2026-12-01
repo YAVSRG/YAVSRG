@@ -12,7 +12,7 @@ type YearActivityGrid(year: int, selected: Setting<(DateOnly * Session) option>)
     inherit StaticWidget(NodeType.Leaf)
 
     let session_dates =
-        Content.Stats.GetPreviousSessions()
+        Game.Stats.GetPreviousSessions()
         |> Map.filter(fun day _ -> day.Year = year)
         |> Map.map(fun _ sessions ->
             let day_playtime_hours = (sessions |> List.sumBy _.PlayTime) / 3600_000.0

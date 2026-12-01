@@ -31,7 +31,7 @@ type SkinPreview(position: Position) as this =
                 Screen = overlay_items
                 Playfield = playfield
                 State = state
-                Config = Content.HUD
+                Config = Game.HUD
                 Inner = HudContextInner.Play
             }
 

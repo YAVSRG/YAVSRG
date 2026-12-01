@@ -29,7 +29,7 @@ type PlayScreen =
 
     static member Create(info: LoadedChartInfo, pacemaker_ctx: PacemakerCreationContext) : Screen =
 
-        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote
         let liveplay = GameplayReplaySource first_note
 
@@ -209,7 +209,7 @@ type PlayScreen =
                 start_overlay.Init(this)
 
             override this.OnEnter(previous: ScreenType) : unit =
-                Content.Stats.StartOrContinueSession()
+                Game.Stats.StartOrContinueSession()
                 info.SaveData.LastPlayed <- Timestamp.now()
                 Toolbar.hide_cursor()
 
@@ -227,10 +227,9 @@ type PlayScreen =
 
             override this.OnExit(next: ScreenType) : unit =
                 match stats_exit_reason with
-                | ExitReason.Complete ->
-                    Content.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
-                | ExitReason.Retry -> Content.Stats.RetryPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
-                | ExitReason.Quit -> Content.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Complete -> Game.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Retry -> Game.Stats.RetryPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Quit -> Game.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
 
                 if not offset_manually_changed then
                     LocalOffset.automatic this.State info.SaveData options.AutoCalibrateOffset.Value

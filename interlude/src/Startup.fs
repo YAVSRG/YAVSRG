@@ -27,7 +27,7 @@ module Startup =
     let mutable private deinit_once = false
 
     let loading_screen_init (instance: int) : unit =
-        Content.LoadData()
+        Game.LoadData()
         Printerlude.init(instance)
         StatsSync.init()
         SelectedChart.SelectStartupSong()
@@ -41,7 +41,7 @@ module Startup =
     let post_window_init (instance: int) : Screen.ScreenRoot =
         Options.init()
         Themes.init()
-        Content.Init()
+        Game.Init()
 
         let options_dep =
             { new OptionsDependency with
@@ -52,7 +52,7 @@ module Startup =
                     options.HandleKeymodeChange(original_chart_keys, mods)
             }
 
-        SelectedChart <- new SelectedChart(Content, options_dep, FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart <- new SelectedChart(Game, options_dep, FluxBackgroundLoader(), FluxSongLoader())
 
         Screen.init
             [|
@@ -86,7 +86,7 @@ module Startup =
             deinit_once <- true
 
             if deinit_required then
-                Content.Deinit()
+                Game.Deinit()
                 Options.deinit()
                 Network.deinit()
                 Printerlude.deinit()

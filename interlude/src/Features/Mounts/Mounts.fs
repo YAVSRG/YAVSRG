@@ -23,7 +23,7 @@ module Mounts =
                         Logging.Info "Checking for new %s songs to import.." name
 
                         mount
-                            .ImportNewCharts(Content.Library)
+                            .ImportNewCharts(Game.Library)
                             .Track(TaskContext(sprintf "%s: %s" name %"mount.importall"))
                             .WithCallback(fun (_: Result<_, _>) -> ())
                             .Queue(import_queue)
@@ -50,7 +50,7 @@ module Mounts =
 
     let import_osu_scores (osu_mount: MountedChartSource, notify_start: bool) : unit =
 
-        ImportOsuScoresTask(Path.GetDirectoryName(osu_mount.SourceFolder), Content.Library)
+        ImportOsuScoresTask(Path.GetDirectoryName(osu_mount.SourceFolder), Game.Library)
             .Track(BackgroundTaskTracking.add %"mount.import_osu_scores")
             .WithCallback(
                 function

@@ -14,7 +14,7 @@ open Interlude.Features.Skins
 type HoldNoteSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     let hold_note_trim =
         data.HoldNoteTrim |> Setting.bounded(-1.0f, 2.0f) |> Setting.roundf 2
@@ -30,8 +30,8 @@ type HoldNoteSettingsPage() =
     let animation = Animation.Counter(float data.AnimationFrameTime)
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveNoteskinConfig(
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 HoldNoteTrim = hold_note_trim.Value
                 MinimumHoldNoteLength = minimum_hold_note_length.Value
                 UseHoldTailTexture = use_tail_texture.Value

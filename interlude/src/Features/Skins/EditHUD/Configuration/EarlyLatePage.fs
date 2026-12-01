@@ -9,7 +9,7 @@ open Interlude.UI
 type EarlyLatePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let duration =
         config.EarlyLateMeterDuration |> Setting.bounded(100.0f<ms / rate>, 2000.0f<ms / rate>)
@@ -25,8 +25,8 @@ type EarlyLatePage() =
     let late_color = Setting.simple config.EarlyLateMeterLateColor
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 EarlyLateMeterDuration = duration.Value
                 EarlyLateMeterUseTexture = use_texture.Value
                 EarlyLateMeterEarlyText = early_text.Value

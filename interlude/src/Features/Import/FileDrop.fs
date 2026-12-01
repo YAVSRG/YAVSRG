@@ -32,9 +32,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Content.Skins.AvailableNoteskins()
-            |> Seq.map(fun (id, _, _) -> id)
-            |> Seq.tryFind(fun x -> x.StartsWith(id))
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
 
         ImportEtternaNoteskinPage(path, id + timestamp, existing_id).Show()
 
@@ -42,7 +40,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Content.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
 
         ImportOsuNoteskinPage(conversion, id + timestamp, existing_id).Show()
 
@@ -79,12 +77,12 @@ module FileDrop =
         | InterludeSkinArchive ->
             try
                 File.Copy(path, Path.Combine(get_game_folder "Skins", Path.GetFileName(path)))
-                Content.Skins.Load()
+                Game.Skins.Load()
             with err ->
                 Logging.Error "Error moving/importing dropped skin: %O" err
 
         | _ when Path.GetExtension(path).ToLower() = ".ruleset" ->
-            if Content.Rulesets.Install(path).IsSome then
+            if Game.Rulesets.Install(path).IsSome then
                 Notifications.Result(%"notification.install_ruleset")
             else
                 Notifications.Error(%"notification.install_ruleset_failed")
@@ -108,7 +106,7 @@ module FileDrop =
                 Menu.Exit()
                 ConfirmUnlinkedImportPage(path).Show()
             else
-                FileSystemImportTask(path, Content.Library)
+                FileSystemImportTask(path, Game.Library)
                     .Track(BackgroundTaskTracking.add(Path.GetFileName(path)))
                     .WithCallback(
                         function

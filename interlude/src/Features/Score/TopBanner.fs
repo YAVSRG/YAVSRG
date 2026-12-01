@@ -12,7 +12,7 @@ open Interlude.UI
 type TopBanner(score_info: ScoreInfo) as this =
     inherit Container(NodeType.None)
 
-    let current_session = Content.Stats.GetCurrentSession()
+    let current_session = Game.Stats.GetCurrentSession()
 
     do
         this.Add(

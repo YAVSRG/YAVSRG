@@ -99,7 +99,7 @@ type JudgementDisplayPicker(ruleset: Ruleset, i: int, data: JudgementDisplayType
 type JudgementPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let ignore_perfect_judgements = Setting.simple config.JudgementMeterIgnorePerfect
 
@@ -117,7 +117,7 @@ type JudgementPage() =
     let use_texture = Setting.simple config.JudgementMeterUseTexture
 
     let texture = SpriteCache.Get("judgements")
-    let ruleset = Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let judgement_display =
@@ -130,8 +130,8 @@ type JudgementPage() =
                 Array.create JUDGEMENT_COUNT JudgementDisplayType.Name
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 JudgementMeterIgnorePerfect = ignore_perfect_judgements.Value
                 JudgementMeterPrioritiseLower = prioritise_lower_judgements.Value
                 JudgementMeterDuration = duration.Value
@@ -139,7 +139,7 @@ type JudgementPage() =
                 JudgementMeterUseTexture = use_texture.Value
                 JudgementMeterEffect = effect.Value
                 JudgementMeterCustomDisplay =
-                    Content.HUD.JudgementMeterCustomDisplay.Add(JUDGEMENT_COUNT, judgement_display)
+                    Game.HUD.JudgementMeterCustomDisplay.Add(JUDGEMENT_COUNT, judgement_display)
             }
         )
 

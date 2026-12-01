@@ -111,15 +111,15 @@ module Gameplay =
 
                 let xp_gain =
                     if quit_out then
-                        Content.Stats.HandleQuit()
+                        Game.Stats.HandleQuit()
                     else
-                        Content.Stats.HandleScore(standardised_score, improvement_flags)
+                        Game.Stats.HandleScore(standardised_score, improvement_flags)
 
                 if
                     (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out)
                     && (not options.OnlySaveNewRecords.Value || improvement_flags <> ImprovementFlags.None)
                 then
-                    Content.UserData.SaveScore(score_info)
+                    Game.UserData.SaveScore(score_info)
                     score_saved_ev.Trigger(score_info)
                     save_data.PersonalBests <- Map.add score_info.RulesetInfo.Hash new_bests save_data.PersonalBests
 
@@ -131,12 +131,12 @@ module Gameplay =
 
                         save_data.PersonalBests <- Map.add SC_J4.Hash new_standard_bests save_data.PersonalBests
 
-                    Content.UserData.SaveChanges()
+                    Game.UserData.SaveChanges()
 
                 improvement_flags, Some xp_gain
 
             elif (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out) then
-                Content.UserData.SaveScore(score_info)
+                Game.UserData.SaveScore(score_info)
                 score_saved_ev.Trigger(score_info)
                 ImprovementFlags.None, None
 
@@ -146,7 +146,7 @@ module Gameplay =
             ImprovementFlags.None, None
 
     let delete_score (score_info: ScoreInfo) : bool =
-        if Content.UserData.DeleteScore(score_info) then
+        if Game.UserData.DeleteScore(score_info) then
             score_deleted_ev.Trigger(score_info.TimePlayed)
             true
         else

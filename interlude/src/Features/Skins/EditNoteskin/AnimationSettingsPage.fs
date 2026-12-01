@@ -130,7 +130,7 @@ type ColumnLightColorPicker(color: Setting<int>) =
 type AnimationSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     (* Preview *)
 
@@ -473,8 +473,8 @@ type AnimationSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveNoteskinConfig(
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 NotesUnderReceptors = notes_under_receptors.Value
 
                 UseReceptors = enable_receptors.Value

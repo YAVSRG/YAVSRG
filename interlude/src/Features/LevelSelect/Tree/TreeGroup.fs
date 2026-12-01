@@ -37,11 +37,11 @@ type private TreeGroup
         label <-
             match group_ctx with
             | LibraryGroupContext.Folder id ->
-                match Content.Collections.GetFolder(id) with
+                match Game.Collections.GetFolder(id) with
                 | Some folder -> sprintf "%s %i" folder.Icon.Value items.Count
                 | None -> sprintf "%s %i" Icons.FOLDER items.Count
             | LibraryGroupContext.Playlist id ->
-                match Content.Collections.GetPlaylist(id) with
+                match Game.Collections.GetPlaylist(id) with
                 | Some playlist ->
                     let duration = items |> Seq.map(fun i -> i.PlaylistDuration) |> Seq.sum
 

@@ -51,8 +51,8 @@ type GroupContextMenu(name: string, charts: ChartMeta seq, context: LibraryGroup
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_delete",
             fun () ->
                 match ctx with
-                | LibraryGroupContext.Pack pack_name -> Content.Charts.RemoveFromPack(charts, pack_name)
-                | _ -> Content.Charts.Delete(charts)
+                | LibraryGroupContext.Pack pack_name -> Game.Charts.RemoveFromPack(charts, pack_name)
+                | _ -> Game.Charts.Delete(charts)
 
                 LevelSelect.refresh_all()
 
@@ -66,6 +66,6 @@ type GroupContextMenu(name: string, charts: ChartMeta seq, context: LibraryGroup
         | LibraryGroupContext.None
         | LibraryGroupContext.Pack _ -> GroupContextMenu(name, charts, context).Show()
         | LibraryGroupContext.Likes -> ()
-        | LibraryGroupContext.Folder id -> EditFolderPage(id, Content.Collections.GetFolder(id).Value).Show()
-        | LibraryGroupContext.Playlist id -> PlaylistContextMenu(id, Content.Collections.GetPlaylist(id).Value).Show()
+        | LibraryGroupContext.Folder id -> EditFolderPage(id, Game.Collections.GetFolder(id).Value).Show()
+        | LibraryGroupContext.Playlist id -> PlaylistContextMenu(id, Game.Collections.GetPlaylist(id).Value).Show()
         | LibraryGroupContext.Table _ -> ()

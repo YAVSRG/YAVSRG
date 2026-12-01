@@ -10,7 +10,7 @@ open Interlude.UI
 type ErrorBarPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_non_judgements = Setting.simple config.TimingDisplayShowNonJudgements
 
@@ -33,8 +33,8 @@ type ErrorBarPage() =
 
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 TimingDisplayShowNonJudgements = show_non_judgements.Value
                 TimingDisplayThickness = thickness.Value
                 TimingDisplayReleasesExtraHeight = release_thickness.Value

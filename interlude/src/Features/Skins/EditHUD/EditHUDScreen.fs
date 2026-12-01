@@ -20,7 +20,7 @@ module EditHUDScreen =
     let rec edit_hud_screen (info: LoadedChartInfo, on_exit: unit -> unit) =
 
         let replay = WavyAutoplay.CreateReplay(info.WithColors)
-        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
         let scoring =
             ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)
@@ -34,7 +34,7 @@ module EditHUDScreen =
 
         let hot_reload () =
             if not(Transitions.in_progress()) then
-                Content.Skins.ReloadCurrentHUD()
+                Game.Skins.ReloadCurrentHUD()
 
                 Screen.change_new (fun () -> edit_hud_screen(info, on_exit)) ScreenType.EditHud Transitions.Instant
                 |> ignore

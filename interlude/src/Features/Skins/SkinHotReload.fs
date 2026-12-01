@@ -12,7 +12,7 @@ module SkinHotReload =
 
     let hot_reload_noteskin (page: (unit -> #Page) option) =
         Menu.Exit()
-        Content.Skins.ReloadCurrentNoteskin()
+        Game.Skins.ReloadCurrentNoteskin()
         SelectedChart.Recolor()
         skin_select().Show()
         noteskin_edit().Show()

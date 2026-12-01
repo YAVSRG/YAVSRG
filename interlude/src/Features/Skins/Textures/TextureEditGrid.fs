@@ -19,8 +19,8 @@ module TextureEditorExtensions =
 
         member this.Reload() : unit =
             match this with
-            | :? Noteskin as _ -> Content.Skins.ReloadCurrentNoteskin()
-            | :? HudLayout as _ -> Content.Skins.ReloadCurrentHUD()
+            | :? Noteskin as _ -> Game.Skins.ReloadCurrentNoteskin()
+            | :? HudLayout as _ -> Game.Skins.ReloadCurrentHUD()
             | _ -> failwith "Unrecognised storage object (maybe a theme)"
 
         member this.GetTextureRules(texture_id: string) : TextureRules =

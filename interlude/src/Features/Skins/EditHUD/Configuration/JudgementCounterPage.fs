@@ -125,7 +125,7 @@ type private JudgementCounterDisplayPage(use_texture: Setting<bool>, display: in
 type JudgementCounterPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
     let texture = SpriteCache.Get("judgement-counter-judgements")
     let font_texture = SpriteCache.Get("judgement-counter-font")
 
@@ -154,7 +154,7 @@ type JudgementCounterPage() =
     let show_ratio = Setting.simple config.JudgementCounterShowRatio
 
     let show_labels = Setting.simple config.JudgementCounterShowLabels
-    let ruleset = Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let display: int option array =
@@ -256,8 +256,8 @@ type JudgementCounterPage() =
         }
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 JudgementCounterFadeTime = animation_time.Value
                 JudgementCounterPopAmount = pop_amount.Value
                 JudgementCounterOpacity = opacity.Value
@@ -270,7 +270,7 @@ type JudgementCounterPage() =
                 JudgementCounterShowRatio = show_ratio.Value
 
                 JudgementCounterShowLabels = show_labels.Value
-                JudgementCounterCustomDisplay = Content.HUD.JudgementCounterCustomDisplay.Add(JUDGEMENT_COUNT, display)
+                JudgementCounterCustomDisplay = Game.HUD.JudgementCounterCustomDisplay.Add(JUDGEMENT_COUNT, display)
             }
         )
 

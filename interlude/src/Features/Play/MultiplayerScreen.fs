@@ -24,7 +24,7 @@ type MultiplayerScreen =
 
     static member Create(info: LoadedChartInfo, lobby: Lobby) : Screen =
 
-        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote
         let liveplay = GameplayReplaySource first_note
 
@@ -157,7 +157,7 @@ type MultiplayerScreen =
                 base.Init(parent)
 
             override this.OnEnter(previous: ScreenType) : unit =
-                Content.Stats.StartOrContinueSession()
+                Game.Stats.StartOrContinueSession()
                 info.SaveData.LastPlayed <- Timestamp.now()
                 Toolbar.hide_cursor()
 
@@ -171,9 +171,9 @@ type MultiplayerScreen =
 
             override this.OnExit(next: ScreenType) : unit =
                 if quit_out_early then
-                    Content.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                    Game.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
                 else
-                    Content.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                    Game.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
 
                 LocalOffset.automatic this.State info.SaveData options.AutoCalibrateOffset.Value
 

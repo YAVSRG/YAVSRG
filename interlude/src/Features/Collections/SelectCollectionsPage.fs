@@ -23,7 +23,7 @@ type SelectCollectionsPage
     let refresh () =
         grid.Clear()
 
-        for name, collection in Content.Collections.List do
+        for name, collection in Game.Collections.List do
             match collection with
             | Folder f ->
                 grid.Add(

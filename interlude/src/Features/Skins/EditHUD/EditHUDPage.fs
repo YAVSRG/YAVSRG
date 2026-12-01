@@ -12,9 +12,9 @@ open Prelude.Skins.HudLayouts
 type EditHUDPage(ctx: PositionerContext) =
     inherit Page()
 
-    let hud_id = Content.Skins.SelectedHUD
-    let hud = Content.Skins.CurrentHUD
-    let meta = Content.HUDMeta
+    let hud_id = Game.Skins.SelectedHUD
+    let hud = Game.Skins.CurrentHUD
+    let meta = Game.HUDMeta
 
     let name = Setting.simple meta.Name
     let author = Setting.simple meta.Author
@@ -36,7 +36,7 @@ type EditHUDPage(ctx: PositionerContext) =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Content.Skins.Export(hud_id)) then
+                        if not(Game.Skins.Export(hud_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -45,7 +45,7 @@ type EditHUDPage(ctx: PositionerContext) =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(8, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Content.Skins.OpenHUDFolder(hud_id) |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Game.Skins.OpenHUDFolder(hud_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(10, 2, PageWidth.Full),
                 PageButton(
@@ -54,7 +54,7 @@ type EditHUDPage(ctx: PositionerContext) =
                         ConfirmPage(
                             [ meta.Name ] %> "hud.delete.confirm",
                             fun () ->
-                                if Content.Skins.DeleteHUD(hud_id) then
+                                if Game.Skins.DeleteHUD(hud_id) then
                                     Menu.Back()
                         )
                             .Show()
@@ -92,7 +92,7 @@ type EditHUDPage(ctx: PositionerContext) =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveSkinMeta(
+        Game.Skins.SaveSkinMeta(
             hud_id,
             {
                 Name = name.Value.Trim()

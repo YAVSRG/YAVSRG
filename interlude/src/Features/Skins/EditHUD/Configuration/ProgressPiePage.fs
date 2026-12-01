@@ -13,7 +13,7 @@ open Interlude.Features.Play.HUD
 type ProgressPiePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let pos = Setting.simple config.ProgressMeterPosition
 
@@ -82,8 +82,8 @@ type ProgressPiePage() =
         }
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ProgressMeterLabel = label.Value
                 ProgressMeterColor = color.Value
                 ProgressMeterBackgroundColor = background_color.Value

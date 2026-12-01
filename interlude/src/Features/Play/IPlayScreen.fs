@@ -30,7 +30,7 @@ type IPlayScreen
             Screen = this
             Playfield = playfield
             State = state
-            Config = Content.HUD
+            Config = Game.HUD
             Inner = hud_ctx_inner
         }
 

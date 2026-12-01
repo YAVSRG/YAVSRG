@@ -17,12 +17,12 @@ type private EditMountPage
     let import_on_startup = Setting.simple mount.ImportOnStartup
     let mutable queued_import = 0
 
-    let linked_chart_count = mount.FindLinkedCharts(Content.Charts) |> Seq.length
+    let linked_chart_count = mount.FindLinkedCharts(Game.Charts) |> Seq.length
 
     let delete () : unit =
         setting.Value <- None
         queued_import <- -1
-        mount.DeleteLinkedCharts(Content.Charts)
+        mount.DeleteLinkedCharts(Game.Charts)
         Notifications.Result(%"notification.mount_deleted", linked_chart_count.ToString())
         Menu.Back()
 
@@ -34,14 +34,14 @@ type private EditMountPage
 
         if queued_import = 1 then
             setting.Value.Value
-                .ImportNewCharts(Content.Library)
+                .ImportNewCharts(Game.Library)
                 .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.import"))
                 .WithCallback(FileDrop.conversion_result_callback)
                 .Queue(import_queue)
 
         elif queued_import = 2 then
             setting.Value.Value
-                .ImportAllCharts(Content.Library)
+                .ImportAllCharts(Game.Library)
                 .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.importall"))
                 .WithCallback(FileDrop.conversion_result_callback)
                 .Queue(import_queue)

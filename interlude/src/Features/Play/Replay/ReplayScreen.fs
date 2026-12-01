@@ -37,7 +37,7 @@ type ReplayScreen =
                 StoredReplaySource(score_info.Replay), false, score_info.Rate, score_info.IsFailed
 
         let LAST_NOTE = info.WithColors.LastNote
-        let ruleset = Content.Rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
         let replay_ended_fade = Animation.Fade(0.0f)
 

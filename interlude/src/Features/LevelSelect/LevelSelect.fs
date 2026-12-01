@@ -30,17 +30,17 @@ module LevelSelect =
     let on_refresh_details = refresh_details_event.Publish
 
     do
-        Content.Charts.OnChartsAdded.AddGameThread(fun imported_charts ->
+        Game.Charts.OnChartsAdded.AddGameThread(fun imported_charts ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
 
                 if not(Transitions.in_progress()) && not(Dialog.exists()) then
-                    match Content.Charts.GetChartMeta(imported_charts.[0]) with
+                    match Game.Charts.GetChartMeta(imported_charts.[0]) with
                     | Some chart_meta -> SelectedChart.Change(chart_meta, LibraryContext.None, true)
                     | None -> ()
         )
 
-        Content.Charts.OnChartsRemoved.AddGameThread(fun () ->
+        Game.Charts.OnChartsRemoved.AddGameThread(fun () ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
         )
@@ -71,9 +71,9 @@ module LevelSelect =
     let private enter_gameplay (ctx: LibraryContext) : unit =
         match ctx with
         | LibraryContext.Playlist(index, playlist_id, _) ->
-            match Content.Library.Collections.GetPlaylist(playlist_id) with
+            match Game.Library.Collections.GetPlaylist(playlist_id) with
             | Some playlist ->
-                EndlessModeState.queue_playlist (index + 1) playlist_id playlist Content.Library filter state
+                EndlessModeState.queue_playlist (index + 1) playlist_id playlist Game.Library filter state
             | None -> ()
         | _ -> ()
 
@@ -117,8 +117,8 @@ module LevelSelect =
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
                     Mods = SelectedChart.SelectedMods
-                    RulesetProvider = Content.Rulesets.RulesetProvider()
-                    Library = Content.Library
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
                 }
             | Some ctx -> ctx
 
@@ -134,11 +134,11 @@ module LevelSelect =
             false
 
     let start_playlist (playlist_id: string, playlist: Playlist) : unit =
-        EndlessModeState.queue_playlist 0 playlist_id playlist Content.Library filter state
+        EndlessModeState.queue_playlist 0 playlist_id playlist Game.Library filter state
         continue_endless_mode() |> ignore
 
     let start_playlist_shuffled (playlist_id: string, playlist: Playlist) : unit =
-        EndlessModeState.queue_shuffled_playlist playlist_id playlist Content.Library filter state
+        EndlessModeState.queue_shuffled_playlist playlist_id playlist Game.Library filter state
         continue_endless_mode() |> ignore
 
     let exit_gameplay () : unit =
@@ -148,11 +148,7 @@ module LevelSelect =
     let random_chart () : unit =
         let true_random_chart () =
             let ctx =
-                {
-                    Rate = SelectedChart.Rate
-                    RulesetProvider = Content.Rulesets.RulesetProvider()
-                    Library = Content.Library
-                }
+                { Rate = SelectedChart.Rate; RulesetProvider = Game.Rulesets.RulesetProvider(); Library = Game.Library }
 
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
@@ -179,8 +175,8 @@ module LevelSelect =
                         OnlyNewCharts = false
                         Filter = filter
                         Mods = SelectedChart.SelectedMods
-                        RulesetProvider = Content.Rulesets.RulesetProvider()
-                        Library = Content.Library
+                        RulesetProvider = Game.Rulesets.RulesetProvider()
+                        Library = Game.Library
                     }
 
                 match Suggestion.get_suggestion ctx with

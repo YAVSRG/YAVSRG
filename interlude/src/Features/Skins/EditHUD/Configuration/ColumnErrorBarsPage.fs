@@ -10,7 +10,7 @@ open Interlude.UI
 type ColumnErrorBarsPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_non_judgements = Setting.simple config.ColumnErrorBarsShowNonJudgements
 
@@ -34,8 +34,8 @@ type ColumnErrorBarsPage() =
     let moving_average_color = Setting.simple config.ColumnErrorBarsMovingAverageColor
 
     member this.SaveChanges() : unit =
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ColumnErrorBarsWidth = width.Value
                 ColumnErrorBarsThickness = thickness.Value
                 ColumnErrorBarsShowNonJudgements = show_non_judgements.Value

@@ -108,7 +108,7 @@ type PositionerContext =
         match this.Selected with
         | Some element ->
             element.ShowMenu(fun () ->
-                this.HudContext <- { this.HudContext with Config = Content.HUD }
+                this.HudContext <- { this.HudContext with Config = Game.HUD }
                 GameThread.defer(fun () -> this.Recreate(element))
             )
         | None -> ()

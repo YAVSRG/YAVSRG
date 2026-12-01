@@ -13,7 +13,7 @@ open Interlude.Features.Play.HUD
 type AccuracyPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let grade_colors = Setting.simple config.AccuracyGradeColors
     let show_name = Setting.simple config.AccuracyShowName
@@ -30,7 +30,7 @@ type AccuracyPage() =
     let alignment = config.AccuracyPosition.TextAlignment
 
     let texture = SpriteCache.Get("accuracy-font")
-    let ruleset = Content.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
 
     let preview =
         { new ElementPreview(config.AccuracyPosition) with
@@ -61,8 +61,8 @@ type AccuracyPage() =
 
     member this.SaveChanges() : unit =
 
-        Content.Skins.SaveHUDConfig(
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 AccuracyGradeColors = grade_colors.Value
                 AccuracyShowName = show_name.Value
 

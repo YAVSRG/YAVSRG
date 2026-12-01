@@ -48,7 +48,7 @@ type PracticeScreen =
 
             scoring <-
                 ScoreProcessor.Create(
-                    Content.Rulesets.GetCurrent(info.ChartMeta),
+                    Game.Rulesets.GetCurrent(info.ChartMeta),
                     liveplay,
                     info.WithMods,
                     SelectedChart.Rate
@@ -113,7 +113,7 @@ type PracticeScreen =
 
             override this.OnExit(next: ScreenType) : unit =
                 base.OnExit(next)
-                Content.Stats.AddPracticeTime(stats_practice_time, stats_notes_hit)
+                Game.Stats.AddPracticeTime(stats_practice_time, stats_notes_hit)
 
             override this.OnBack() : ScreenType option =
                 Song.Resume()

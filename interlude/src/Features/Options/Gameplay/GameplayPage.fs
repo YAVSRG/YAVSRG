@@ -21,7 +21,7 @@ type GameplayPage() =
                         (float32 options.ScrollSpeed.Value * 12.698412f).ToString("F1")
                         (float32 options.ScrollSpeed.Value * 33.9f / 2.38f).ToString("F1")
                         "C"
-                        + (60000.0f * float32 options.ScrollSpeed.Value / Content.NoteskinConfig.DefaultColumnWidth)
+                        + (60000.0f * float32 options.ScrollSpeed.Value / Game.NoteskinConfig.DefaultColumnWidth)
                             .ToString("F0")
                     ]
                     %> "gameplay.scrollspeed.info"

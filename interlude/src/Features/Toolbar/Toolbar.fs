@@ -133,8 +133,8 @@ type Toolbar() =
                     fun () ->
                         if not(Dialog.exists()) then
                             Themes.reload_current()
-                            Content.Skins.Load()
-                            Content.Rulesets.Load()
+                            Game.Skins.Load()
+                            Game.Rulesets.Load()
                             SelectedChart.Recolor()
                             Notifications.Result(%"notification.reload_content")
                 ),
@@ -174,7 +174,7 @@ type Toolbar() =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if Screen.current_type <> ScreenType.SplashScreen then
-            Content.Stats.AddGameTime(elapsed_ms)
+            Game.Stats.AddGameTime(elapsed_ms)
 
         Toolbar.slideout_amount.Update(elapsed_ms)
 

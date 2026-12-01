@@ -49,7 +49,7 @@ type ImportEtternaNoteskinPage(source_path: string, folder_name: string, existin
                                     with err ->
                                         Logging.Error("Error deleting old skin")
 
-                                Content.Skins.Load()
+                                Game.Skins.Load()
                                 options.Noteskin.Set(folder_name)
                                 options.SelectedHUD.Set(folder_name)
                             with err ->

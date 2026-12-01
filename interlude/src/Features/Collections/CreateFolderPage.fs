@@ -21,7 +21,7 @@ type CreateFolderPage(on_create: string * Collection -> unit) =
                 PageButton(
                     %"confirm.yes",
                     (fun () ->
-                        match Content.Collections.CreateFolder(new_name.Value, icon.Value) with
+                        match Game.Collections.CreateFolder(new_name.Value, icon.Value) with
                         | Some folder ->
                             Menu.Back()
                             on_create(new_name.Value, Folder folder)

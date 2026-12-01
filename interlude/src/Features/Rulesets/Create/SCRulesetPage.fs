@@ -13,7 +13,7 @@ type SCRulesetPage() =
     let judge = Setting.simple 4
 
     let create () =
-        Content.Rulesets.Install(SC.create judge.Value) |> ignore
+        Game.Rulesets.Install(SC.create judge.Value) |> ignore
         Menu.Back()
         Menu.Back()
 
