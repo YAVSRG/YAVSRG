@@ -52,17 +52,15 @@ type Score(score_info: ScoreInfo) =
                 Style.click.Play()
                 SelectedChart.Change(score_info.ChartMeta, LibraryContext.None, true)
 
-                SelectedChart.when_loaded
-                    true
-                    (fun _ ->
-                        if
-                            Screen.change_new
-                                (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
-                                ScreenType.Score
-                                Transitions.EnterGameplayNoFadeAudio
-                        then
-                            Menu.Exit()
-                    )
+                SelectedChart.WhenLoadedWithSong(fun _ ->
+                    if
+                        Screen.change_new
+                            (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                            ScreenType.Score
+                            Transitions.EnterGameplayNoFadeAudio
+                    then
+                        Menu.Exit()
+                )
             )
         )
 

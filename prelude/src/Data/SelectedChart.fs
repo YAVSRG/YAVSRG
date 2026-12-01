@@ -354,11 +354,15 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         if WITH_COLORS.IsSome then
             action(create_loaded_chart_info())
 
-    member this.when_loaded (also_require_song: bool) (action: LoadedChartInfo -> unit) : unit =
+    member this.WhenLoaded(action: LoadedChartInfo -> unit, also_require_song: bool) : unit =
         if WITH_COLORS.IsSome then
             action(create_loaded_chart_info())
         else
             on_load_succeeded <- (also_require_song, fun () -> action(create_loaded_chart_info())) :: on_load_succeeded
+
+    member this.WhenLoaded(action: LoadedChartInfo -> unit) : unit = this.WhenLoaded(action, false)
+
+    member this.WhenLoadedWithSong(action: LoadedChartInfo -> unit) : unit = this.WhenLoaded(action, true)
 
     member this.OnChartChangedStarted = chart_change_started.Publish
     member this.OnChartChangeFinished = chart_change_finished.Publish

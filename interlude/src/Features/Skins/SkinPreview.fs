@@ -88,7 +88,7 @@ type SkinPreview(position: Position) as this =
 
     member this.Refresh() : unit =
         SelectedChart.Recolor()
-        SelectedChart.when_loaded false (fun info -> renderer <- create_renderer info)
+        SelectedChart.WhenLoaded(fun info -> renderer <- create_renderer info)
 
     static member RefreshAll() : unit =
         for instance in instances do

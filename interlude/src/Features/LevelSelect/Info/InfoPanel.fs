@@ -37,7 +37,7 @@ type InfoPanel() =
 
             AngledButton(
                 sprintf "%s %s" Icons.EYE %"levelselect.preview",
-                (fun () -> SelectedChart.when_loaded false (fun info -> ChartPreview(info, false).Show())),
+                (fun () -> SelectedChart.WhenLoaded(fun info -> ChartPreview(info, false).Show())),
                 Palette.MAIN_100
             )
                 .Hotkey("preview")

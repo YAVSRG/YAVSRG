@@ -26,7 +26,7 @@ type Patterns(display: Setting<InfoPanelMode>) =
     override this.Init(parent: Widget) : unit =
         base.Init(parent)
         SelectedChart.OnChartChangeFinished.Add(on_chart_update)
-        SelectedChart.when_loaded false on_chart_update
+        SelectedChart.WhenLoaded(on_chart_update)
 
         this.Add(
             AngledButton(%"levelselect.info.details", (fun () -> display.Set(InfoPanelMode.Local)), Palette.MAIN_100)

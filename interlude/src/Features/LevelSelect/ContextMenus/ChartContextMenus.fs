@@ -208,15 +208,13 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         fun () ->
                             Menu.Exit()
 
-                            SelectedChart.when_loaded
-                                true
-                                (fun info ->
-                                    Screen.change_new
-                                        (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
-                                        ScreenType.Practice
-                                        Transitions.Default
-                                    |> ignore
-                                )
+                            SelectedChart.WhenLoadedWithSong(fun info ->
+                                Screen.change_new
+                                    (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
+                                    ScreenType.Practice
+                                    Transitions.Default
+                                |> ignore
+                            )
                     )
                     .Icon(Icons.TARGET)
                     .Hotkey("practice_mode"),

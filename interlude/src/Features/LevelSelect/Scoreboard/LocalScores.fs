@@ -103,18 +103,16 @@ module LocalScores =
             )
         )
 
-        SelectedChart.when_loaded
-            false
-            (fun info ->
-                score_loader.Request(
-                    {
-                        RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
-                        ChartMeta = info.ChartMeta
-                        CurrentChart = info.Chart
-                        ChartSaveData = info.SaveData
-                    }
-                )
+        SelectedChart.WhenLoaded(fun info ->
+            score_loader.Request(
+                {
+                    RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
+                    ChartMeta = info.ChartMeta
+                    CurrentChart = info.Chart
+                    ChartSaveData = info.SaveData
+                }
             )
+        )
 
         Game.Rulesets.OnChanged.Add(fun () ->
             for score_info in local_scores do

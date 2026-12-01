@@ -126,7 +126,7 @@ module LevelSelect =
         | Some next ->
             LevelSelectHistory.append_current()
             SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
-            SelectedChart.when_loaded true (fun info -> play info)
+            SelectedChart.WhenLoadedWithSong(fun info -> play info)
             suggestion_ctx <- Some next.NextContext
             true
         | None ->
@@ -187,52 +187,46 @@ module LevelSelect =
             | None -> true_random_chart()
 
     let choose_this_chart () : unit =
-        SelectedChart.when_loaded
-            true
-            (fun info ->
-                match Network.lobby with
-                | Some lobby ->
-                    if Screen.change ScreenType.Lobby Transitions.Default then
-                        lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.SelectedMods)
-                | None ->
-                    if SelectedChart.Autoplay then
-                        Screen.change_new
-                            (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
-                            ScreenType.Replay
-                            Transitions.EnterGameplayFadeAudio
-                        |> ignore
-                    else
-                        play info
-            )
+        SelectedChart.WhenLoadedWithSong(fun info ->
+            match Network.lobby with
+            | Some lobby ->
+                if Screen.change ScreenType.Lobby Transitions.Default then
+                    lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.SelectedMods)
+            | None ->
+                if SelectedChart.Autoplay then
+                    Screen.change_new
+                        (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
+                        ScreenType.Replay
+                        Transitions.EnterGameplayFadeAudio
+                    |> ignore
+                else
+                    play info
+        )
 
     let challenge_score (score_info: ScoreInfo) : unit =
         SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
-        SelectedChart.when_loaded
-            true
-            (fun info ->
+        SelectedChart.WhenLoadedWithSong(fun info ->
 
-                if
-                    score_info.ChartMeta.Hash = info.ChartMeta.Hash
-                    && Screen.change_new
-                        (fun () -> PlayScreen.Create(info, PacemakerCreationContext.FromScore(score_info)))
-                        ScreenType.Play
-                        Transitions.EnterGameplayFadeAudio
-                then
-                    enter_gameplay info.LibraryContext
-            )
+            if
+                score_info.ChartMeta.Hash = info.ChartMeta.Hash
+                && Screen.change_new
+                    (fun () -> PlayScreen.Create(info, PacemakerCreationContext.FromScore(score_info)))
+                    ScreenType.Play
+                    Transitions.EnterGameplayFadeAudio
+            then
+                enter_gameplay info.LibraryContext
+        )
 
     let watch_replay (score_info: ScoreInfo) : unit =
         SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
-        SelectedChart.when_loaded
-            true
-            (fun info ->
+        SelectedChart.WhenLoadedWithSong(fun info ->
 
-                if score_info.ChartMeta.Hash = info.ChartMeta.Hash then
-                    Screen.change_new
-                        (fun () -> ReplayScreen.Create(info, ReplayMode.Replay(score_info)))
-                        ScreenType.Replay
-                        Transitions.EnterGameplayFadeAudio
-                    |> ignore
-            )
+            if score_info.ChartMeta.Hash = info.ChartMeta.Hash then
+                Screen.change_new
+                    (fun () -> ReplayScreen.Create(info, ReplayMode.Replay(score_info)))
+                    ScreenType.Replay
+                    Transitions.EnterGameplayFadeAudio
+                |> ignore
+        )

@@ -57,17 +57,15 @@ module Replay =
 
         SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
-        SelectedChart.when_loaded
-            true
-            (fun _ ->
-                if
-                    Screen.change_new
-                        (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
-                        ScreenType.Score
-                        Transitions.EnterGameplayNoFadeAudio
-                then
-                    Menu.Exit()
-            )
+        SelectedChart.WhenLoadedWithSong(fun _ ->
+            if
+                Screen.change_new
+                    (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                    ScreenType.Score
+                    Transitions.EnterGameplayNoFadeAudio
+            then
+                Menu.Exit()
+        )
 
     let figure_out_replay (replay: OsuReplay) : unit =
 

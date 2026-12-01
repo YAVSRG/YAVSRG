@@ -111,15 +111,13 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.TARGET,
                     (fun () ->
-                        SelectedChart.when_loaded
-                            true
-                            (fun info ->
-                                Screen.change_new
-                                    (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
-                                    ScreenType.Practice
-                                    Transitions.Default
-                                |> ignore
-                            )
+                        SelectedChart.WhenLoadedWithSong(fun info ->
+                            Screen.change_new
+                                (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
+                                ScreenType.Practice
+                                Transitions.Default
+                            |> ignore
+                        )
                     ),
                     Palette.DARK.O2
                 )
