@@ -31,7 +31,7 @@ type SkinLoader<'Icon> =
 type SkinLibraryDefaults =
     { DefaultNoteskin: Noteskin; DefaultNoteskinMeta: SkinMetadata; DefaultHudMeta: SkinMetadata }
 
-type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDefaults) =
+type SkinLibrary<'Icon>(skin_storage_path: string, skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDefaults) =
 
     let mutable initialised = false
 
@@ -91,8 +91,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
 
         // extract any .isk zips
         for zip in
-            Directory.EnumerateFiles(get_game_folder "Skins")
-            |> Seq.filter(fun p -> Path.GetExtension(p).ToLower() = ".isk") do
+            Directory.EnumerateFiles(skin_storage_path) |> Seq.filter(fun p -> Path.GetExtension(p).ToLower() = ".isk") do
             let target = Path.ChangeExtension(zip, null)
 
             let target =
@@ -114,7 +113,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
                 Logging.Error "Error extracting noteskin '%s': %s" zip err.Message
 
         // migrate old noteskins
-        for source in Directory.EnumerateDirectories(get_game_folder "Skins") do
+        for source in Directory.EnumerateDirectories(skin_storage_path) do
             if NoteskinToSkinMigration.folder_should_migrate source then
                 match NoteskinToSkinMigration.migrate_folder source with
                 | Ok() -> Logging.Info "Migrating noteskin '%s' to new skin format" (Path.GetFileName(source))
@@ -122,7 +121,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
                     Logging.Error "Error migrating noteskin '%s' to new skin format: %O" (Path.GetFileName(source)) err
 
         // load all skins and their parts
-        for source in Directory.EnumerateDirectories(get_game_folder "Skins") |> Seq.where Skin.Exists do
+        for source in Directory.EnumerateDirectories(skin_storage_path) |> Seq.where Skin.Exists do
             let id = Path.GetFileName(source)
 
             if id = DEFAULT_NOTESKIN_ID then
@@ -158,13 +157,13 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
         // fallback HUD
         if not(loaded_skins.ContainsKey(DEFAULT_HUD_FOLDER)) then
             let hud, skin =
-                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, "User"))
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
         elif loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone then
             let hud, skin =
-                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(get_game_folder "Skins", "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, "User"))
 
             loaded_skins.[DEFAULT_HUD_FOLDER].Dispose()
             // todo: small bug where noteskin exists but not hud, on this load skin will not load
@@ -289,8 +288,8 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
                 + "-"
                 + DateTime.Now.ToString("ddMMyyyyHHmmss")
 
-        let target_skin_config = Path.Combine(get_game_folder "Skins", id, "skin.json")
-        let target_noteskin_folder = Path.Combine(get_game_folder "Skins", id, "Noteskin")
+        let target_skin_config = Path.Combine(skin_storage_path, id, "skin.json")
+        let target_noteskin_folder = Path.Combine(skin_storage_path, id, "Noteskin")
 
         defaults.DefaultNoteskin.ExtractToFolder(target_noteskin_folder) |> ignore
 
@@ -344,7 +343,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
                     Directory.Delete(f, true)
 
                     if not(this.HUDExists(id)) then
-                        Directory.Delete(Path.Combine(get_game_folder "Skins", id), true)
+                        Directory.Delete(Path.Combine(skin_storage_path, id), true)
 
                     this.Load()
                     true
@@ -368,7 +367,7 @@ type SkinLibrary<'Icon>(skin_loader: SkinLoader<'Icon>, defaults: SkinLibraryDef
                     Directory.Delete(f, true)
 
                     if not(this.NoteskinExists(id)) then
-                        Directory.Delete(Path.Combine(get_game_folder "Skins", id), true)
+                        Directory.Delete(Path.Combine(skin_storage_path, id), true)
 
                     this.Load()
                     true

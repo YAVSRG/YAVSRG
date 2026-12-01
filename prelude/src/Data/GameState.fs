@@ -20,7 +20,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     let mutable stats: Stats = Unchecked.defaultof<_>
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
-    let skins = SkinLibrary(skin_loader, skin_defaults)
+    let skins = SkinLibrary(get_game_folder("Skins"), skin_loader, skin_defaults)
 
     member this.Init() : unit = skins.Init()
 
