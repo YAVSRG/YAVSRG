@@ -4,7 +4,6 @@ open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.Mods
 open Prelude.Data
 open Interlude
 open Interlude.Options
@@ -43,13 +42,8 @@ module Startup =
         Themes.init()
         Game.Init()
 
-        let options_dep =
-            { new OptionsDependency with
-                override this.HandleKeymodeChange(original_chart_keys: int, mods: ModState) : unit =
-                    options.HandleKeymodeChange(original_chart_keys, mods)
-            }
-
-        SelectedChart <- new SelectedChart(Game, options_dep, FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart <- new SelectedChart(Game, FluxBackgroundLoader(), FluxSongLoader())
+        SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
 
         Screen.init
             [|
@@ -83,9 +77,9 @@ module Startup =
             deinit_once <- true
 
             if deinit_required then
-                Game.Deinit()
                 SelectedChart.CACHE_DATA |> Option.iter(fun cc -> options.CurrentChart.Set(cc.Hash))
                 options.SelectedMods.Set(SelectedChart.SelectedMods)
+                Game.Deinit()
                 Options.deinit()
                 Network.deinit()
                 Printerlude.deinit()

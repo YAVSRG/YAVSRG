@@ -421,20 +421,10 @@ type GameOptions =
             Some loaded_preset.Name
         | None -> None
 
-    static member val private LastSeenKeymode: int option = None with get, set
-
-    member this.HandleKeymodeChange(base_keys: int, mods: ModState) : unit =
-        // todo: push down into Prelude
-        let keys =
-            if mods.ContainsKey("column_swap") then ColumnSwap.keys mods.["column_swap"] else base_keys
-
-        if GameOptions.LastSeenKeymode <> Some keys then
-
-            match this.KeymodePreferredPresets.[keys - 3] with
-            | Some preference -> this.LoadPreset(preference) |> ignore
-            | None -> ()
-
-            GameOptions.LastSeenKeymode <- Some keys
+    member this.HandleKeymodeChange(new_keycount: int) : unit =
+        match this.KeymodePreferredPresets.[new_keycount - 3] with
+        | Some preference -> this.LoadPreset(preference) |> ignore
+        | None -> ()
 
 [<AutoOpen>]
 module StaticOptions =

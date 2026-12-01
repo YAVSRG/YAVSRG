@@ -39,17 +39,12 @@ type SongLoader =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
-type OptionsDependency =
-    // todo: event instead
-    abstract member HandleKeymodeChange: original_chart_keys: int * ModState -> unit
-
 type private LoadRequest =
     | Load of ChartMeta * play_audio: bool * rate: Rate * mods: ModState
     | Update of bool * rate: Rate * mods: ModState
     | Recolor
 
-type SelectedChart
-    (game_state: GameState, options: OptionsDependency, background_loader: BackgroundLoader, song_loader: SongLoader) =
+type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
     let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
     let mutable on_song_load_succeeded: (unit -> unit) list = []
 
@@ -86,6 +81,7 @@ type SelectedChart
             WithColors = WITH_COLORS.Value
         }
 
+    let keymode_changed = Event<int>()
     let chart_change_started = Event<LoadingChartInfo>()
     let chart_change_finished = Event<LoadedChartInfo>()
     let chart_change_failed = Event<unit>()
@@ -235,6 +231,18 @@ type SelectedChart
             mods.Value <- d.Mods.Value
         | _ -> ()
 
+    let mutable last_seen_keymode: int option = None
+
+    let check_keymode_changed (original_keys: int, mods: ModState) : unit =
+        let keys =
+            match mods.TryFind("column_swap") with
+            | Some enabled_data -> ColumnSwap.keys enabled_data
+            | None -> original_keys
+
+        if Some keys <> last_seen_keymode then
+            keymode_changed.Trigger(keys)
+            last_seen_keymode <- Some keys
+
     do
         song_loader.OnLoaded.Add(fun () ->
             for action in on_song_load_succeeded do
@@ -283,7 +291,7 @@ type SelectedChart
 
         this.IfExists(fun info ->
             collections_on_mods_changed info.LibraryContext selected_mods.Value
-            options.HandleKeymodeChange(info.ChartMeta.Keys, selected_mods.Value)
+            check_keymode_changed(info.ChartMeta.Keys, selected_mods.Value)
             trigger_update()
         )
 
@@ -296,7 +304,7 @@ type SelectedChart
             song_loader.SetRate(rate)
 
             collections_on_mods_changed info.LibraryContext mods
-            options.HandleKeymodeChange(info.ChartMeta.Keys, selected_mods.Value)
+            check_keymode_changed(info.ChartMeta.Keys, selected_mods.Value)
 
             trigger_update()
         )
@@ -316,7 +324,7 @@ type SelectedChart
 
         chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = _LIBRARY_CTX })
         collections_on_chart_changed _LIBRARY_CTX rate selected_mods
-        options.HandleKeymodeChange(chart_meta.Keys, selected_mods.Value)
+        check_keymode_changed(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
 
@@ -359,6 +367,8 @@ type SelectedChart
     member this.OnChartUpdateFinished = chart_update_finished.Publish
     // todo: can update and change be combined ultimately into just this event without consequence?
     member this.OnChartUpdateOrChangeFinished = chart_update_or_change_finished.Publish
+
+    member this.OnKeymodeChanged = keymode_changed.Publish
 
     member this.Update() : unit = chart_loader.Join()
 
