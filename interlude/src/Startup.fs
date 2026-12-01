@@ -71,9 +71,7 @@ module Startup =
         | ExternalCrash
 
     let deinit (shutdown_type: ShutdownType) (show_crash_splash: unit -> unit) : unit =
-        if deinit_once then
-            ()
-        else
+        if not deinit_once then
             deinit_once <- true
 
             if deinit_required then
