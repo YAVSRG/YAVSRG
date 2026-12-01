@@ -61,6 +61,28 @@ type SelectedChartTestFramework(library: Library) =
         framework.Rulesets.Load()
         framework, SelectedChart(framework.GameState, framework.BackgroundLoader, framework.SongLoader)
 
+    static member Create(library: Library, chart_hash: string) : _ * SelectedChart =
+        let framework = SelectedChartTestFramework(library)
+        framework.Rulesets.Load()
+
+        let instance =
+            SelectedChart(framework.GameState, framework.BackgroundLoader, framework.SongLoader)
+
+        let mutable second_wait_needed = true
+        instance.OnChartChangeFailed.Add(fun () -> second_wait_needed <- false)
+
+        instance.SelectStartupSong(chart_hash, 1.0f<rate>, Map.empty)
+        instance.WaitOne()
+
+        if second_wait_needed then
+            instance.WaitOne()
+
+        framework.BackgroundLoads.Clear()
+        framework.SongLoads.Clear()
+
+        framework, instance
+
+
 module SelectedChartTests =
 
     let create_empty_library (db: Database) : Library =
@@ -202,7 +224,7 @@ module SelectedChartTests =
     let Change_LoadingStages () =
         let db, conn = InMemoryDatabase.CreateIsolated()
         let library = create_two_song_library(db)
-        let framework, instance = SelectedChartTestFramework.Create(library)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
         let loading_info () : LoadingChartInfo option =
             let mutable result = None
@@ -214,20 +236,13 @@ module SelectedChartTests =
             instance.IfLoaded(fun info -> result <- Some info)
             result
 
-        // Startup song
-        instance.SelectStartupSong(song_a_hash, 1.0f<rate>, Map.empty)
-        instance.WaitOne()
-        instance.WaitOne()
-        Assert.AreEqual(1, framework.SongLoads.Count)
-        Assert.AreEqual(1, framework.BackgroundLoads.Count)
-
         // Immediately after: SelectedChart knows what chart is requested, but not loaded
         instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
         Assert.AreNotEqual(None, loading_info())
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
-        Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(0, framework.SongLoads.Count)
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
@@ -235,8 +250,8 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
-        Assert.AreEqual(2, framework.SongLoads.Count)
-        Assert.AreEqual(2, framework.BackgroundLoads.Count)
+        Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
@@ -244,7 +259,33 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreNotEqual(None, loaded_info())
-        Assert.AreEqual(2, framework.SongLoads.Count)
-        Assert.AreEqual(2, framework.BackgroundLoads.Count)
+        Assert.AreEqual(1, framework.SongLoads.Count)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+
+        conn.Dispose()
+
+    [<Test>]
+    let Change_FailedChartStages () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let mutable failed = false
+        instance.OnChartChangeFailed.Add(fun () -> failed <- true)
+        let chart_meta = library.Charts.GetChartMeta(song_b_hash).Value
+        library.Charts.Delete(chart_meta)
+
+        // Immediately after: Same as normal loading stage
+        instance.Change(chart_meta, LibraryContext.None, true)
+        Assert.AreEqual(Some chart_meta, instance.CACHE_DATA)
+        Assert.AreEqual(None, instance.CHART)
+        Assert.AreEqual(None, instance.SAVE_DATA)
+        Assert.False(failed)
+
+        // Next: Load fails, fail event triggers
+        instance.WaitOne()
+        Assert.True(failed)
+        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+        Assert.AreEqual(None, framework.BackgroundLoads.Latest)
 
         conn.Dispose()

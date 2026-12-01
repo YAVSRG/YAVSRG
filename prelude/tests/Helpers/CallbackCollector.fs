@@ -6,6 +6,8 @@ type CallbackCollector<'T>() =
 
     member this.Add(x: 'T) : unit = events.Add(x)
 
+    member this.Clear() : unit = events.Clear()
+
     member this.Count = events.Count
 
     member this.Latest: 'T =
