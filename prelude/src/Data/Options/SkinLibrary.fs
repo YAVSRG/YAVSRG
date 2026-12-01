@@ -157,13 +157,13 @@ type SkinLibrary<'Icon>(skin_storage_path: string, skin_loader: SkinLoader<'Icon
         // fallback HUD
         if not(loaded_skins.ContainsKey(DEFAULT_HUD_FOLDER)) then
             let hud, skin =
-                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, DEFAULT_HUD_FOLDER))
 
             loaded_skins.Add(DEFAULT_HUD_FOLDER, skin_loader.Create(skin, None, Some hud))
 
         elif loaded_skins.[DEFAULT_HUD_FOLDER].HUD.IsNone then
             let hud, skin =
-                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, "User"))
+                Skin.CreateDefaultWithHUD(defaults.DefaultHudMeta, Path.Combine(skin_storage_path, DEFAULT_HUD_FOLDER))
 
             loaded_skins.[DEFAULT_HUD_FOLDER].Dispose()
             // todo: small bug where noteskin exists but not hud, on this load skin will not load
