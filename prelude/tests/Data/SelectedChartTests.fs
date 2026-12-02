@@ -271,36 +271,22 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let mutable failed = false
-        instance.OnChartChangeFailed.Add(fun () -> failed <- true)
         let chart_meta = library.Charts.GetChartMeta(song_b_hash).Value
         library.Charts.Delete(chart_meta)
+        let fails = instance.OnChartChangeFailed.Collect()
 
         // Immediately after: Same as normal loading stage
         instance.Change(chart_meta, LibraryContext.None, true)
         Assert.AreEqual(Some chart_meta, instance.CACHE_DATA)
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
-        Assert.False(failed)
+        Assert.False(fails.Any())
 
         // Next: Load fails, fail event triggers
         instance.WaitOne()
-        Assert.True(failed)
+        Assert.True(fails.Any())
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
         Assert.AreEqual(None, framework.BackgroundLoads.Latest)
-
-        conn.Dispose()
-
-    [<Test>]
-    let SetRate_RequestsSongRateChange () =
-        let db, conn = InMemoryDatabase.CreateIsolated()
-        let library = create_two_song_library(db)
-        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
-
-        Assert.AreEqual(0, framework.SongRates.Count)
-
-        instance.SetRate(1.25f<rate>)
-        Assert.AreEqual(1, framework.SongRates.Count)
 
         conn.Dispose()
 
@@ -325,5 +311,55 @@ module SelectedChartTests =
         instance.SetRateAndMods(1.25f<rate>, mods)
         Assert.AreEqual(1.25f<rate>, playlist_info.Rate.Value)
         Assert.AreEqual(mods, playlist_info.Mods.Value)
+
+        conn.Dispose()
+
+    [<Test>]
+    let Change_EventsUninterrupted_SongAfter () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_finished = instance.OnChartChangeFinished.Collect()
+
+        let mutable without_song_event = false
+        let mutable with_song_event = false
+
+        Assert.False(changes_started.Any())
+
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
+        instance.WhenLoaded(fun _ -> without_song_event <- true)
+        instance.WhenLoadedWithSong(fun _ -> with_song_event <- true)
+        Assert.True(changes_started.Any())
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event)
+        Assert.False(with_song_event)
+
+        instance.WaitOne()
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event)
+        Assert.False(with_song_event)
+
+        instance.WaitOne()
+        Assert.True(changes_finished.Any())
+        Assert.True(without_song_event)
+        Assert.False(with_song_event)
+
+        framework.FinishLoadingSong()
+        Assert.True(with_song_event)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SetRate_RequestsSongRateChange () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        Assert.AreEqual(0, framework.SongRates.Count)
+
+        instance.SetRate(1.25f<rate>)
+        Assert.AreEqual(1, framework.SongRates.Count)
 
         conn.Dispose()

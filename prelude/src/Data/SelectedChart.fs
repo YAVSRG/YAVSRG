@@ -354,7 +354,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         if WITH_COLORS.IsSome then
             action(create_loaded_chart_info())
 
-    member this.WhenLoaded(action: LoadedChartInfo -> unit, also_require_song: bool) : unit =
+    member private this.WhenLoaded(action: LoadedChartInfo -> unit, also_require_song: bool) : unit =
         if WITH_COLORS.IsSome then
             action(create_loaded_chart_info())
         else
