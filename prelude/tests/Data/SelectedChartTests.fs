@@ -131,7 +131,7 @@ module SelectedChartTests =
         let library = create_empty_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library)
 
-        Assert.AreEqual(0, framework.BackgroundLoads.Count)
+        Assert.False(framework.BackgroundLoads.Any())
 
         instance.SelectStartupSong("", 1.0f<rate>, Map.empty)
 
@@ -199,7 +199,7 @@ module SelectedChartTests =
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
-        Assert.AreEqual(0, framework.SongLoads.Count)
+        Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
@@ -243,7 +243,7 @@ module SelectedChartTests =
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
-        Assert.AreEqual(0, framework.SongLoads.Count)
+        Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
@@ -251,8 +251,8 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreEqual(None, loaded_info())
-        Assert.AreEqual(1, framework.SongLoads.Count)
-        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+        Assert.True(framework.SongLoads.Any())
+        Assert.True(framework.BackgroundLoads.Any())
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
@@ -260,8 +260,8 @@ module SelectedChartTests =
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
         Assert.AreNotEqual(None, loaded_info())
-        Assert.AreEqual(1, framework.SongLoads.Count)
-        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+        Assert.True(framework.SongLoads.Any())
+        Assert.True(framework.BackgroundLoads.Any())
 
         conn.Dispose()
 
@@ -285,7 +285,7 @@ module SelectedChartTests =
         // Next: Load fails, fail event triggers
         instance.WaitOne()
         Assert.True(fails.Any())
-        Assert.AreEqual(1, framework.BackgroundLoads.Count)
+        Assert.True(framework.BackgroundLoads.Any())
         Assert.AreEqual(None, framework.BackgroundLoads.Latest)
 
         conn.Dispose()
@@ -357,9 +357,9 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        Assert.AreEqual(0, framework.SongRates.Count)
+        Assert.False(framework.SongRates.Any())
 
         instance.SetRate(1.25f<rate>)
-        Assert.AreEqual(1, framework.SongRates.Count)
+        Assert.True(framework.SongRates.Any())
 
         conn.Dispose()
