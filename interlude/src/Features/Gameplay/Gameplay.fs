@@ -137,13 +137,6 @@ module Gameplay =
         else
             ImprovementFlags.None, None
 
-    let delete_score (score_info: ScoreInfo) : bool =
-        if Game.UserData.DeleteScore(score_info) then
-            true
-        else
-            Logging.Debug("Couldn't find score matching timestamp to delete")
-            false
-
     let mutable watch_replay: ScoreInfo -> unit = ignore
     let mutable continue_endless_mode: unit -> bool = fun () -> false
     let mutable retry: unit -> unit = ignore

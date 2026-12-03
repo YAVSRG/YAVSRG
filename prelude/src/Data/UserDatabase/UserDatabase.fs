@@ -160,6 +160,7 @@ and UserDatabase =
                     this.ScoreDeletedEvent.Trigger(chart_id, timestamp)
                     true
                 else
+                    Logging.Debug("No score matched timestamp to be deleted")
                     false
             )
 

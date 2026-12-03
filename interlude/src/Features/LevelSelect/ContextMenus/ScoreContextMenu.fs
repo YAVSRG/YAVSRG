@@ -56,7 +56,7 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
         ConfirmPage(
             [ score_info.Shorthand ] %> "misc.confirmdelete",
             fun () ->
-                if Gameplay.delete_score(score_info) then
+                if Game.UserData.DeleteScore(score_info) then
                     Notifications.Result([ score_info.Shorthand ] %> "notification.deleted")
 
                 if is_submenu then
