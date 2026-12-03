@@ -133,6 +133,8 @@ module OnlineScores =
                 }
             )
 
+            state <- State.Loading
+
     do
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             leaderboard_scores.Clear()

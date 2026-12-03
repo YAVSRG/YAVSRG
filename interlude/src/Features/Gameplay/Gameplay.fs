@@ -17,7 +17,6 @@ open Interlude.Options
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
-// todo: push score saved/deleted events down into UserDatabase
 // todo: ideally push everything here down into Prelude
 
 type ScoreScreenInfo =
