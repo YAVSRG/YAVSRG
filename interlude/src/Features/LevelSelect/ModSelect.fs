@@ -114,8 +114,7 @@ type private ModSelectPage(change_rate: Rate -> unit) =
         let update_mod_status (info: LoadedChartInfo) = mod_status <- info.WithMods.Status
         SelectedChart.IfLoaded(update_mod_status)
 
-        let listener =
-            SelectedChart.OnChartUpdateOrChangeFinished.Subscribe(update_mod_status)
+        let listener = SelectedChart.OnChartUpdateFinished.Subscribe(update_mod_status)
 
         this.OnClose(listener.Dispose)
 

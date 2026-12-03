@@ -28,7 +28,14 @@ type NoteSettingsPage() =
 
         Setting.make (fun v -> note_rotations.[k].[i] <- v) (fun () -> note_rotations.[k].[i]) |> Setting.round 1
 
-    let mutable note_colors = data.NoteColors
+    let mutable note_colors =
+        // New object constructed to ensure no reference equality
+        // Reference inequality indicates something could have changed
+        {
+            Style = data.NoteColors.Style
+            Colors = data.NoteColors.Colors
+            UseGlobalColors = data.NoteColors.UseGlobalColors
+        }
 
     let color_picker keycount i =
         let k = if note_colors.UseGlobalColors then 0 else int keycount - 2

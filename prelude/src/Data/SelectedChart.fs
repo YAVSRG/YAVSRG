@@ -12,22 +12,38 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data
 
-type LoadingChartInfo = { ChartMeta: ChartMeta; LibraryContext: LibraryContext }
-
-type LoadedChartInfo =
+type LoadingChartInfo =
     {
         ChartMeta: ChartMeta
         LibraryContext: LibraryContext
 
+        SelectedMods: ModState
+        Rate: Rate
+        ColorConfig: ColorConfig
+    }
+
+type LoadedChartInfo =
+    {
+        // Synchronously known
+        ChartMeta: ChartMeta
+        LibraryContext: LibraryContext
+
+        // vv Recalculated on change of: chart
         Chart: Chart
         SaveData: ChartSaveData
 
+        // vv Recalculated on change of: chart, mods
+        SelectedMods: ModState
         WithMods: ModdedChart
+
+        // vv Recalculated on change of: chart, mods, rate
+        Rate: Rate
         Difficulty: Difficulty
         Patterns: PatternReport
 
+        // vv Recalculated on change of: chart, mods, noteskin colors
+        ColorConfig: ColorConfig
         WithColors: ColoredChart
-        Rate: Rate
     }
 
     member this.ModsApplied = this.WithMods.ModsApplied
@@ -44,9 +60,8 @@ type SongLoader =
     abstract member OnLoaded: IEvent<unit>
 
 type private LoadRequest =
-    | Load of ChartMeta * play_audio: bool * rate: Rate * mods: ModState
-    | Update of bool * rate: Rate * mods: ModState
-    | Recolor
+    | Load of info: LoadingChartInfo * play_audio: bool
+    | Update of info: LoadingChartInfo * current: LoadedChartInfo
 
 type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
 
@@ -57,55 +72,39 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     let rate = Setting.rate 1.0f<rate>
     let selected_mods = Setting.simple Map.empty
 
+    let selection_info () : LoadingChartInfo option =
+        match _CACHE_DATA with
+        | None -> None
+        | Some chart_meta ->
+            Some
+                {
+                    ChartMeta = chart_meta
+                    LibraryContext = _LIBRARY_CTX
+                    Rate = rate.Value
+                    SelectedMods = selected_mods.Value
+                    ColorConfig = game_state.NoteskinConfig.NoteColors
+                }
+
     // Asynchronous data: Loaded in a background thread
-    //  Recalculated on change of: chart
-    let mutable _CHART: Chart option = None
-    let mutable _SAVE_DATA: ChartSaveData option = None
-    //  Recalculated on change of: chart, mods
-    let mutable _WITH_MODS: ModdedChart option = None
-    let mutable PATTERNS: PatternReport option = None
-    //  Recalculated on change of: chart, mods, rate
-    let mutable _DIFFICULTY: Difficulty option = None
-    //  Recalculated on change of: chart, mods, noteskin config
-    let mutable WITH_COLORS: ColoredChart option = None
+    let mutable loaded_info: LoadedChartInfo option = None
 
-    let create_loaded_chart_info () : LoadedChartInfo =
-        {
-            ChartMeta = _CACHE_DATA.Value
-            LibraryContext = _LIBRARY_CTX
-
-            Chart = _CHART.Value
-            SaveData = _SAVE_DATA.Value
-            WithMods = _WITH_MODS.Value
-            Difficulty = _DIFFICULTY.Value
-            Patterns = PATTERNS.Value
-            WithColors = WITH_COLORS.Value
-        }
-
-    let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
-    let mutable on_song_load_succeeded: (unit -> unit) list = []
+    let mutable on_load_succeeded: (bool * (LoadedChartInfo -> unit)) list = []
+    let mutable on_song_load_succeeded: (LoadedChartInfo -> unit) list = []
 
     let keymode_changed = Event<int>()
     let chart_change_started = Event<LoadingChartInfo>()
     let chart_change_finished = Event<LoadedChartInfo>()
     let chart_change_failed = Event<unit>()
-
-    let chart_update_finished = Event<LoadedChartInfo>()
-
-    let chart_update_or_change_finished =
-        let ev = Event<LoadedChartInfo>()
-        chart_update_finished.Publish.Add(ev.Trigger)
-        chart_change_finished.Publish.Add(ev.Trigger)
-        ev
+    let chart_updated = Event<LoadedChartInfo>()
 
     let chart_loader =
         { new CancelQueueSeq<LoadRequest, unit -> unit>() with
             override this.Process(req: LoadRequest) : (unit -> unit) seq =
 
-                let inline handle_load_actions () =
+                let inline handle_load_actions (loaded_info: LoadedChartInfo) =
                     if not song_loader.IsLoading then
                         for _, action in on_load_succeeded do
-                            action()
+                            action(loaded_info)
                     else
                         on_song_load_succeeded <-
                             on_load_succeeded
@@ -113,16 +112,16 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                                 function
                                 | true, action -> Some action
                                 | false, action ->
-                                    action()
+                                    action(loaded_info)
                                     None
                             )
 
                     on_load_succeeded <- []
 
                 match req with
-                | Load(chart_meta, play_audio, rate, mods) ->
+                | Load(info, play_audio) ->
                     seq {
-                        match game_state.Library.Charts.GetChart(chart_meta.Hash) with
+                        match game_state.Library.Charts.GetChart(info.ChartMeta.Hash) with
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
@@ -135,84 +134,108 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                                     chart_change_failed.Trigger()
                         | Ok chart ->
 
-                        background_loader.LoadBackgroundAnyThread(chart_meta.Background.Path)
-                        let save_data = game_state.Library.UserData.GetChartData(chart_meta.Hash)
+                        background_loader.LoadBackgroundAnyThread(info.ChartMeta.Background.Path)
+                        let save_data = game_state.Library.UserData.GetChartData(info.ChartMeta.Hash)
 
-                        yield fun () -> song_loader.LoadSongGameThread(play_audio, chart_meta, chart, save_data, rate)
+                        yield
+                            fun () ->
+                                song_loader.LoadSongGameThread(play_audio, info.ChartMeta, chart, save_data, info.Rate)
                         // if chart is loaded we can safely restart from this point for different rates and mods
 
-                        let with_mods = ModState.apply mods chart
-                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
-                        let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
-                        let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
+                        let with_mods = ModState.apply info.SelectedMods chart
+                        let with_colors = NoteColors.apply info.ColorConfig with_mods
+                        let difficulty = Difficulty.calculate(info.Rate, with_mods.ToNoteData())
+                        let patterns = PatternReport.from_chart(difficulty, with_mods.AsChart)
 
                         yield
                             fun () ->
-                                _CHART <- Some chart
-                                _SAVE_DATA <- Some save_data
-                                _WITH_MODS <- Some with_mods
-                                _DIFFICULTY <- Some rating
-                                PATTERNS <- Some patterns
-                                WITH_COLORS <- Some with_colors
-                                chart_change_finished.Trigger(create_loaded_chart_info())
-                                handle_load_actions()
+                                loaded_info <-
+                                    Some
+                                        {
+                                            ChartMeta = info.ChartMeta
+                                            LibraryContext = info.LibraryContext
+                                            Chart = chart
+                                            SaveData = save_data
+                                            SelectedMods = info.SelectedMods
+                                            WithMods = with_mods
+                                            Rate = info.Rate
+                                            Difficulty = difficulty
+                                            Patterns = patterns
+                                            ColorConfig = info.ColorConfig
+                                            WithColors = with_colors
+                                        }
+
+                                chart_change_finished.Trigger(loaded_info.Value)
+                                chart_updated.Trigger(loaded_info.Value)
+                                handle_load_actions(loaded_info.Value)
                     }
-                | Update(is_interrupted_load, rate, mods) ->
+                | Update(info, existing_data) ->
                     seq {
-                        match _CHART with
-                        | None -> ()
-                        | Some chart ->
+                        assert (info.ChartMeta = existing_data.ChartMeta)
 
-                        let with_mods = ModState.apply mods chart
-                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
-                        let rating = Difficulty.calculate(rate, with_mods.ToNoteData())
-                        let patterns = PatternReport.from_chart(rating, with_mods.AsChart)
+                        let mutable with_mods = existing_data.WithMods
+                        let mutable difficulty = existing_data.Difficulty
+                        let mutable patterns = existing_data.Patterns
+                        let mutable with_colors = existing_data.WithColors
+
+                        let mods_changed = info.SelectedMods <> existing_data.SelectedMods
+                        let rate_changed = info.Rate <> existing_data.Rate
+                        let colors_changed = info.ColorConfig <> existing_data.ColorConfig
+
+                        if mods_changed then
+                            Logging.Debug "Recalculating mods for '%s'" info.ChartMeta.Title
+                            with_mods <- ModState.apply info.SelectedMods existing_data.Chart
+
+                        if mods_changed || rate_changed then
+                            Logging.Debug "Recalculating difficulty, patterns for '%s'" info.ChartMeta.Title
+                            difficulty <- Difficulty.calculate(info.Rate, with_mods.ToNoteData())
+                            patterns <- PatternReport.from_chart(difficulty, with_mods.AsChart)
+
+                        if mods_changed || colors_changed then
+                            Logging.Debug "Recalculating colors for '%s'" info.ChartMeta.Title
+                            with_colors <- NoteColors.apply info.ColorConfig with_mods
 
                         yield
                             fun () ->
-                                _WITH_MODS <- Some with_mods
-                                WITH_COLORS <- Some with_colors
-                                _DIFFICULTY <- Some rating
-                                PATTERNS <- Some patterns
+                                loaded_info <-
+                                    Some
+                                        {
+                                            ChartMeta = existing_data.ChartMeta
+                                            LibraryContext = existing_data.LibraryContext
+                                            Chart = existing_data.Chart
+                                            SaveData = existing_data.SaveData
+                                            SelectedMods = info.SelectedMods
+                                            WithMods = with_mods
+                                            Rate = info.Rate
+                                            Difficulty = difficulty
+                                            Patterns = patterns
+                                            ColorConfig = info.ColorConfig
+                                            WithColors = with_colors
+                                        }
 
-                                if is_interrupted_load then
-                                    chart_change_finished.Trigger(create_loaded_chart_info())
-                                else
-                                    chart_update_finished.Trigger(create_loaded_chart_info())
-
-                                handle_load_actions()
-                    }
-                | Recolor ->
-                    seq {
-                        match _WITH_MODS with
-                        | None -> ()
-                        | Some with_mods ->
-
-                        let with_colors = NoteColors.apply game_state.NoteskinConfig.NoteColors with_mods
-
-                        yield
-                            fun () ->
-                                WITH_COLORS <- Some with_colors
-                                handle_load_actions()
+                                chart_updated.Trigger(loaded_info.Value)
+                                handle_load_actions(loaded_info.Value)
                     }
 
             override this.Handle(action: unit -> unit) : unit = action()
         }
 
     let trigger_update () : unit =
-        if _CHART.IsSome then
-            // todo: this can be wrong: in one instant two things call update()
-            // todo: the second interrupts the first but intended effect overall is update not load
-            let is_interrupted = _WITH_MODS.IsNone
+        if _CACHE_DATA.IsSome then
+            let info: LoadingChartInfo =
+                {
+                    ChartMeta = _CACHE_DATA.Value
+                    LibraryContext = _LIBRARY_CTX
+                    SelectedMods = selected_mods.Value
+                    Rate = rate.Value
+                    ColorConfig = game_state.NoteskinConfig.NoteColors
+                }
 
-            _WITH_MODS <- None
-            _DIFFICULTY <- None
-
-            WITH_COLORS <- None
-
-            chart_loader.Request(Update(is_interrupted, rate.Value, selected_mods.Value))
-        elif _CACHE_DATA.IsSome then
-            chart_loader.Request(Load(_CACHE_DATA.Value, AUTOPLAY_AUDIO, rate.Value, selected_mods.Value))
+            match loaded_info with
+            | Some existing_data ->
+                loaded_info <- None
+                chart_loader.Request(Update(info, existing_data))
+            | None -> chart_loader.Request(Load(info, AUTOPLAY_AUDIO))
 
     let collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
         match library_ctx with
@@ -249,8 +272,11 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     do
         song_loader.OnLoaded.Add(fun () ->
-            for action in on_song_load_succeeded do
-                action()
+            match loaded_info with
+            | Some info ->
+                for action in on_song_load_succeeded do
+                    action(info)
+            | None -> ()
 
             on_song_load_succeeded <- []
         )
@@ -258,13 +284,13 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member val Autoplay = false with get, set
 
     member this.CACHE_DATA = _CACHE_DATA
-    member this.CHART = _CHART
+    member this.CHART = loaded_info |> Option.map _.Chart
     // can be set, certain collection operations will update the context of the selected chart for correctness
     member this.LIBRARY_CTX
         with get (): LibraryContext = _LIBRARY_CTX
         and set (v: LibraryContext) = _LIBRARY_CTX <- v
 
-    member this.SAVE_DATA = _SAVE_DATA
+    member this.SAVE_DATA = loaded_info |> Option.map _.SaveData
 
     member this.Keymode() : Keymode =
         match _CACHE_DATA with
@@ -319,21 +345,16 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         _LIBRARY_CTX <- ctx
         AUTOPLAY_AUDIO <- auto_play_audio
 
-        _CHART <- None
-        _SAVE_DATA <- None
+        loaded_info <- None
+        let info = selection_info().Value
 
-        _WITH_MODS <- None
-        _DIFFICULTY <- None
-
-        WITH_COLORS <- None
-
-        chart_change_started.Trigger({ ChartMeta = chart_meta; LibraryContext = _LIBRARY_CTX })
+        chart_change_started.Trigger(info)
         collections_on_chart_changed _LIBRARY_CTX rate selected_mods
         check_keymode_changed(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
 
-        chart_loader.Request(Load(chart_meta, auto_play_audio, rate.Value, selected_mods.Value))
+        chart_loader.Request(Load(info, auto_play_audio))
 
     member this.Change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool, rate: Rate) : unit =
         this.SetRateNoUpdate(rate)
@@ -345,24 +366,22 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         this.SetModsNoUpdate(mods)
         this.Change(chart_meta, ctx, auto_play_audio, rate)
 
-    member this.Recolor() : unit =
-        if _WITH_MODS.IsSome then
-            WITH_COLORS <- None
-            chart_loader.Request(Recolor)
+    member this.Recolor() : unit = trigger_update()
 
     member this.IfExists(action: LoadingChartInfo -> unit) : unit =
-        if _CACHE_DATA.IsSome then
-            action { ChartMeta = _CACHE_DATA.Value; LibraryContext = _LIBRARY_CTX }
+        match selection_info() with
+        | Some info -> action info
+        | None -> ()
 
     member this.IfLoaded(action: LoadedChartInfo -> unit) : unit =
-        if WITH_COLORS.IsSome then
-            action(create_loaded_chart_info())
+        match loaded_info with
+        | Some info -> action info
+        | None -> ()
 
     member private this.WhenLoaded(action: LoadedChartInfo -> unit, also_require_song: bool) : unit =
-        if WITH_COLORS.IsSome then
-            action(create_loaded_chart_info())
-        else
-            on_load_succeeded <- (also_require_song, fun () -> action(create_loaded_chart_info())) :: on_load_succeeded
+        match loaded_info with
+        | Some info -> action info
+        | None -> on_load_succeeded <- (also_require_song, action) :: on_load_succeeded
 
     member this.WhenLoaded(action: LoadedChartInfo -> unit) : unit = this.WhenLoaded(action, false)
 
@@ -371,12 +390,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.OnChartChangeStarted = chart_change_started.Publish
     member this.OnChartChangeFinished = chart_change_finished.Publish
     member this.OnChartChangeFailed = chart_change_failed.Publish
-
-    // todo: this.OnChartUpdateStarted
-    member this.OnChartUpdateFinished = chart_update_finished.Publish
-    // todo: can update and change be combined ultimately into just this event without consequence?
-    member this.OnChartUpdateOrChangeFinished = chart_update_or_change_finished.Publish
-
+    member this.OnChartUpdateFinished = chart_updated.Publish
     member this.OnKeymodeChanged = keymode_changed.Publish
 
     member this.Update() : unit = chart_loader.Join()
