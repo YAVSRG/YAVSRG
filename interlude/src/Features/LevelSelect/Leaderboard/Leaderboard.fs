@@ -48,7 +48,7 @@ module ScoreSync =
             synced <- false
         )
 
-        OnlineScores.leaderboard_loaded.Add(fun b ->
+        OnlineScores.OnLeaderboardLoaded.Add(fun b ->
             lb <- b
             sync_if_ready()
         )
@@ -70,7 +70,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
     do
         ScoreSync.init()
 
-        OnlineScores.leaderboard_score_loaded.Add(fun score_info ->
+        OnlineScores.OnLeaderboardScoreLoaded.Add(fun score_info ->
             score_info |> OnlineScoreCard |> scores_list.Add
             count <- count + 1
         )
@@ -124,21 +124,22 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
                 %"levelselect.info.leaderboard.empty",
                 Subtitle = %"levelselect.info.leaderboard.empty.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.State = State.Loaded && count = 0),
+                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.Loaded && count = 0),
             EmptyState(
                 Icons.CLOUD_OFF,
                 %"levelselect.info.leaderboard.unavailable",
                 Subtitle = %"levelselect.info.leaderboard.unavailable.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.State = State.NoLeaderboard),
-            EmptyState(Icons.GLOBE, %"misc.offline").Conditional(fun () -> OnlineScores.State = State.Offline)
+                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.NoLeaderboard),
+            EmptyState(Icons.GLOBE, %"misc.offline")
+                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.Offline)
         )
 
         base.Init(parent)
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if load_if_visible then
-            Game.SelectedChart.IfLoaded(OnlineScores.load)
+            Game.SelectedChart.IfLoaded(OnlineScores.Load)
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)

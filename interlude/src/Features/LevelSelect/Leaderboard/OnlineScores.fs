@@ -22,14 +22,14 @@ type LeaderboardNetwork =
     abstract member IsLoggedIn: bool
     abstract member GetOnlineScores: string * (LeaderboardScore array option -> unit) -> Async<unit>
 
-type State =
+type OnlineScoresState =
     | Offline = -2
     | NoLeaderboard = -1
     | Unloaded = 0
     | Loading = 1
     | Loaded = 2
 
-type Request =
+type private OnlineScoresLoadRequest =
     {
         RulesetInfo: RulesetInfo
         ChartMeta: ChartMeta
@@ -43,7 +43,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
     // Can be accessed from the UI thread at any time
     // Contains scores for the current loaded leaderboard, calculated for current ruleset
     let leaderboard_scores: ResizeArray<ScoreInfo> = ResizeArray()
-    let mutable state = State.Unloaded
+    let mutable state = OnlineScoresState.Unloaded
 
     let leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
     let leaderboard_loaded_ev = Event<bool>()
@@ -59,24 +59,24 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
         leaderboard_scores.Add(score_info)
         leaderboard_score_loaded_ev.Trigger(score, score_info)
 
-    let finish_loading (new_state: State) : unit =
+    let finish_loading (new_state: OnlineScoresState) : unit =
         state <- new_state
-        leaderboard_loaded_ev.Trigger(state <> State.NoLeaderboard)
+        leaderboard_loaded_ev.Trigger(state <> OnlineScoresState.NoLeaderboard)
 
     let score_loader =
-        { new Async.CancelQueueSeq<Request, unit -> unit>() with
-            member this.Process(req: Request) : seq<unit -> unit> =
+        { new Async.CancelQueueSeq<OnlineScoresLoadRequest, unit -> unit>() with
+            member this.Process(req: OnlineScoresLoadRequest) : seq<unit -> unit> =
                 seq {
                     let mutable scores: LeaderboardScore array = [||]
-                    let mutable new_state = State.Offline
+                    let mutable new_state = OnlineScoresState.Offline
 
                     leaderboard_network.GetOnlineScores(
                         req.ChartMeta.Hash,
                         function
                         | Some reply ->
-                            new_state <- State.Loaded
+                            new_state <- OnlineScoresState.Loaded
                             scores <- reply
-                        | None -> new_state <- State.NoLeaderboard
+                        | None -> new_state <- OnlineScoresState.NoLeaderboard
                     )
                     |> Async.RunSynchronously
 
@@ -126,7 +126,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
     do
         selected_chart.OnChartChangeStarted.Add(fun _ ->
             leaderboard_scores.Clear()
-            state <- State.Unloaded
+            state <- OnlineScoresState.Unloaded
             score_loader.Cancel()
         )
 
@@ -136,7 +136,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
         )
 
         Gameplay.leaderboard_rank_changed.Add(fun info ->
-            if state = State.Loaded then
+            if state = OnlineScoresState.Loaded then
                 score_loader.Request(
                     {
                         RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
@@ -146,14 +146,13 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
                 )
         )
 
-    member this.leaderboard_score_loaded = leaderboard_score_loaded_ev.Publish
+    member this.OnLeaderboardScoreLoaded = leaderboard_score_loaded_ev.Publish
+    member this.OnLeaderboardLoaded = leaderboard_loaded_ev.Publish
 
-    member this.leaderboard_loaded = leaderboard_loaded_ev.Publish
-
-    member this.load(info: LoadedChartInfo) : unit =
+    member this.Load(info: LoadedChartInfo) : unit =
         if not leaderboard_network.IsLoggedIn then
-            state <- State.Offline
-        elif state = State.Unloaded then
+            state <- OnlineScoresState.Offline
+        elif state = OnlineScoresState.Unloaded then
             score_loader.Request(
                 {
                     RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
@@ -162,10 +161,10 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
                 }
             )
 
-            state <- State.Loading
+            state <- OnlineScoresState.Loading
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
-    member this.State: State = state
+    member this.State: OnlineScoresState = state
     member this.Update() : unit = score_loader.Join()
 
 [<AutoOpen>]
