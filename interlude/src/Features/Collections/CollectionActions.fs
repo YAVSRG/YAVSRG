@@ -31,7 +31,7 @@ module CollectionActions =
         if
             match collection with
             | Folder c -> c.Add(chart_meta)
-            | Playlist p -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.SelectedMods)
+            | Playlist p -> p.Add(chart_meta, Game.SelectedChart.Rate, Game.SelectedChart.SelectedMods)
         then
             collection_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title; name ] %> "collections.added")
@@ -51,8 +51,8 @@ module CollectionActions =
             collection_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title; name ] %> "collections.removed")
 
-            if SelectedChart.LibraryContext.Matches(context) then
-                SelectedChart.LibraryContext <- LibraryContext.None
+            if Game.SelectedChart.LibraryContext.Matches(context) then
+                Game.SelectedChart.LibraryContext <- LibraryContext.None
 
             true
         else
@@ -62,8 +62,8 @@ module CollectionActions =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
             if Game.Collections.GetPlaylist(id).Value.MoveChartUp index then
-                if SelectedChart.LibraryContext.Matches(context) then
-                    SelectedChart.LibraryContext <- LibraryContext.Playlist(index - 1, id, data)
+                if Game.SelectedChart.LibraryContext.Matches(context) then
+                    Game.SelectedChart.LibraryContext <- LibraryContext.Playlist(index - 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true
@@ -75,8 +75,8 @@ module CollectionActions =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
             if Game.Collections.GetPlaylist(id).Value.MoveChartDown index then
-                if SelectedChart.LibraryContext.Matches(context) then
-                    SelectedChart.LibraryContext <- LibraryContext.Playlist(index + 1, id, data)
+                if Game.SelectedChart.LibraryContext.Matches(context) then
+                    Game.SelectedChart.LibraryContext <- LibraryContext.Playlist(index + 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true

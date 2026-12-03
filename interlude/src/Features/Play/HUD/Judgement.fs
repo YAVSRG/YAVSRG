@@ -17,7 +17,7 @@ type Judgement(ctx: HudContext) =
 
     let texture = SpriteCache.Get("judgements")
     let display = ctx.Config.GetJudgementMeterDisplay(ctx.State.Ruleset)
-    let duration = ctx.Config.JudgementMeterDuration * SelectedChart.Rate
+    let duration = ctx.Config.JudgementMeterDuration * Game.SelectedChart.Rate
 
     override this.Init(parent: Widget) : unit =
         ctx.State.Subscribe(fun ev ->
@@ -78,5 +78,5 @@ type Judgement(ctx: HudContext) =
                         (Sprite.fill bounds texture).AsQuad
                         (Color.White.O4a(alpha)).AsQuad
                         (Sprite.pick_texture
-                            (time_ago / ctx.Config.JudgementMeterFrameTime / SelectedChart.Rate |> floor |> int, y)
+                            (time_ago / ctx.Config.JudgementMeterFrameTime / Game.SelectedChart.Rate |> floor |> int, y)
                             texture)

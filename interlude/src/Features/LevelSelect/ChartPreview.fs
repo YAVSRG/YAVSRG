@@ -45,7 +45,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             timeline.Init(this)
 
     let change_chart_listener =
-        SelectedChart.OnChartUpdateFinished.Subscribe(recreate_preview)
+        Game.SelectedChart.OnChartUpdateFinished.Subscribe(recreate_preview)
 
     let unpause_song_on_exit = Song.IsPlaying
 
@@ -113,11 +113,11 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             elif not(Mouse.held Mouse.LEFT) then
                 Song.Resume()
         elif (%%"mirror").Pressed() && can_change_rate_mods() then
-            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
+            Game.SelectedChart.SetMods(ModState.cycle_fd "mirror" Game.SelectedChart.SelectedMods)
             Style.click.Play()
         elif can_change_rate_mods() then
             Gameplay.change_rate_hotkeys(fun v ->
-                SelectedChart.SetRate(SelectedChart.Rate + v)
+                Game.SelectedChart.SetRate(Game.SelectedChart.Rate + v)
                 LevelSelect.refresh_details()
             )
 

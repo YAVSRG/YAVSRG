@@ -48,21 +48,21 @@ type Explosions(keys: int, noteskin: NoteskinConfig, state: PlayState) =
 
     let note_duration =
         if noteskin.NoteExplosionSettings.UseBuiltInAnimation then
-            float32 noteskin.NoteExplosionSettings.Duration * 1.0f<ms / rate> * SelectedChart.Rate
+            float32 noteskin.NoteExplosionSettings.Duration * 1.0f<ms / rate> * Game.SelectedChart.Rate
         else
             float32 noteskin.NoteExplosionSettings.AnimationFrameTime
             * float32 note_explosion.Columns
             * 1.0f<ms / rate>
-            * SelectedChart.Rate
+            * Game.SelectedChart.Rate
 
     let release_duration =
         if noteskin.HoldExplosionSettings.UseBuiltInAnimation then
-            float32 noteskin.HoldExplosionSettings.Duration * 1.0f<ms / rate> * SelectedChart.Rate
+            float32 noteskin.HoldExplosionSettings.Duration * 1.0f<ms / rate> * Game.SelectedChart.Rate
         else
             float32 noteskin.HoldExplosionSettings.AnimationFrameTime
             * float32 release_explosion.Columns
             * 1.0f<ms / rate>
-            * SelectedChart.Rate
+            * Game.SelectedChart.Rate
 
     let EXPLOSION_POOL_SIZE = 10
 
@@ -187,7 +187,7 @@ type Explosions(keys: int, noteskin: NoteskinConfig, state: PlayState) =
 
                 let frame =
                     float32(now - holding_since.[k])
-                    / float32 SelectedChart.Rate
+                    / float32 Game.SelectedChart.Rate
                     / float32 noteskin.HoldExplosionSettings.AnimationFrameTime
                     |> floor
                     |> int
@@ -233,7 +233,7 @@ type Explosions(keys: int, noteskin: NoteskinConfig, state: PlayState) =
 
                     let frame =
                         float32(now - ex.Time)
-                        / float32 SelectedChart.Rate
+                        / float32 Game.SelectedChart.Rate
                         / float32 noteskin.HoldExplosionSettings.AnimationFrameTime
                         |> floor
                         |> int
@@ -285,7 +285,7 @@ type Explosions(keys: int, noteskin: NoteskinConfig, state: PlayState) =
 
                     let frame =
                         float32(now - ex.Time)
-                        / float32 SelectedChart.Rate
+                        / float32 Game.SelectedChart.Rate
                         / float32 noteskin.NoteExplosionSettings.AnimationFrameTime
                         |> floor
                         |> int

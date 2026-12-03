@@ -134,7 +134,7 @@ module OnlineScores =
             )
 
     do
-        SelectedChart.OnChartChangeStarted.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             leaderboard_scores.Clear()
             state <- State.Unloaded
             score_loader.Cancel()
@@ -142,7 +142,7 @@ module OnlineScores =
 
         Game.Rulesets.OnChanged.Add(fun () ->
             for score_info in leaderboard_scores do
-                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
+                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
         )
 
         Gameplay.leaderboard_rank_changed.Add(fun info ->

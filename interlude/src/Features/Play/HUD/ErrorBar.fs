@@ -28,7 +28,7 @@ type ErrorBar(ctx: HudContext) =
 
     let ln_mult = if ctx.Config.TimingDisplayHalfScaleReleases then 0.5f else 1.0f
 
-    let animation_time = ctx.Config.TimingDisplayFadeTime * SelectedChart.Rate
+    let animation_time = ctx.Config.TimingDisplayFadeTime * Game.SelectedChart.Rate
 
     let moving_average_sensitivity =
         ctx.Config.TimingDisplayMovingAverageSensitivity * 0.5f

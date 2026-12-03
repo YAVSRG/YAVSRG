@@ -75,7 +75,7 @@ type PlayfieldSettingsPage() =
 
     let data = Game.NoteskinConfig
 
-    let keymode: Setting<Keymode> = Setting.simple(SelectedChart.Keymode())
+    let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
     let align_anchor = Setting.percentf(fst data.PlayfieldAlignment)
     let align_offset = Setting.percentf(snd data.PlayfieldAlignment)

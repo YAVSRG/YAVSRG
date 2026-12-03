@@ -12,7 +12,7 @@ open Interlude
 type Timeline(with_mods: ModdedChart, on_seek: Time -> unit) =
     inherit StaticWidget(NodeType.None)
 
-    let rate = SelectedChart.RateAsSetting
+    let rate = Game.SelectedChart.RateAsSetting
 
     let HEIGHT = 60.0f
     let LAST_NOTE = with_mods.LastNote

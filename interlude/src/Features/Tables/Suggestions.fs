@@ -112,7 +112,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
     let playtest_suggestion () =
         match suggestion.LocalChart with
         | Some chart_meta ->
-            SelectedChart.Change(chart_meta, LibraryContext.None, true)
+            Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
             Menu.Exit()
         | None ->
 
@@ -126,7 +126,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
                     if still_open then
                         match Game.Charts.GetChartMeta(suggestion.ChartId) with
                         | Some chart_meta ->
-                            SelectedChart.Change(chart_meta, LibraryContext.None, true)
+                            Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
                             Menu.Exit()
                         | None -> ()
                 )

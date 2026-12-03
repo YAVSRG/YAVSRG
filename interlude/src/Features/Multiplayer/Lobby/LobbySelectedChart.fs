@@ -60,7 +60,7 @@ module LobbySelectedChart =
 
         match info_if_selected() with
         | Some _ ->
-            SelectedChart.SetRateAndMods(
+            Game.SelectedChart.SetRateAndMods(
                 chart.Rate,
                 chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
             )
@@ -92,19 +92,25 @@ module LobbySelectedChart =
                                 |> Map.ofArray
                                 |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
 
-                            SelectedChart.Change(newly_installed, LibraryContext.None, true, chart.Rate, valid_mods)
+                            Game.SelectedChart.Change(
+                                newly_installed,
+                                LibraryContext.None,
+                                true,
+                                chart.Rate,
+                                valid_mods
+                            )
                         )
                 )
             | Some chart_meta ->
-                SelectedChart.Change(chart_meta, LibraryContext.None, true)
+                Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
-                SelectedChart.SetRateAndMods(
+                Game.SelectedChart.SetRateAndMods(
                     chart.Rate,
                     chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
                 )
 
     let on_screen_enter (lobby: Lobby) =
-        SelectedChart.IfLoaded(fun info ->
+        Game.SelectedChart.IfLoaded(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
         )
@@ -112,7 +118,7 @@ module LobbySelectedChart =
         attempt_match_lobby_chart(lobby)
 
     do
-        SelectedChart.OnChartChangeFinished.Add(fun info ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
         )

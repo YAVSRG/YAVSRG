@@ -29,7 +29,7 @@ type AccuracyPage() =
     let alignment = config.AccuracyPosition.TextAlignment
 
     let texture = SpriteCache.Get("accuracy-font")
-    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset
 
     let preview =
         { new ElementPreview(config.AccuracyPosition) with

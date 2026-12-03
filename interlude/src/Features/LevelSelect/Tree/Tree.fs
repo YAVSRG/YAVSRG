@@ -23,7 +23,7 @@ module Tree =
     let scroll_fade = Animation.Fade(0.0f)
 
     let private find_selected_chart_in_tree () : unit =
-        match SelectedChart.Selection() with
+        match Game.SelectedChart.Selection() with
         | None -> ()
         | Some selected ->
 
@@ -43,7 +43,7 @@ module Tree =
         |> Seq.tryHead
         |> function
             | Some(ctx, group) ->
-                SelectedChart.LibraryContext <- ctx
+                Game.SelectedChart.LibraryContext <- ctx
                 tree_ctx.SelectedChart <- selected.ChartMeta.Hash
                 tree_ctx.SelectedGroup <- group.Name, group.Context
                 tree_ctx.ExpandedGroup <- tree_ctx.SelectedGroup
@@ -56,7 +56,11 @@ module Tree =
         // fetch groups
         let library_groups =
             let ctx: LibraryViewContext =
-                { Rate = SelectedChart.Rate; RulesetProvider = Game.Rulesets.RulesetProvider(); Library = Game.Library }
+                {
+                    Rate = Game.SelectedChart.Rate
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
+                }
 
             LibraryView.get_groups
                 LevelSelect.filter
@@ -106,7 +110,7 @@ module Tree =
         LevelSelect.on_refresh_all.Add(refresh)
         LevelSelect.on_refresh_details.Add(fun () -> tree_ctx.CacheFlag <- tree_ctx.CacheFlag + 1)
 
-        SelectedChart.OnChartChangeStarted.Add(fun info ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun info ->
             if info.ChartMeta.Hash <> tree_ctx.SelectedChart then
                 find_selected_chart_in_tree()
         )
@@ -214,7 +218,7 @@ module Tree =
         scroll_fade.Update(elapsed_ms)
 
         if (%%"context_menu").Pressed() then
-            match SelectedChart.Selection() with
+            match Game.SelectedChart.Selection() with
             | Some selected ->
                 match tree_ctx.MultiSelection with
                 | Some s -> s.ShowActions()

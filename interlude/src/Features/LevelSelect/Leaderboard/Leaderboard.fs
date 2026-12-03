@@ -19,7 +19,7 @@ module ScoreSync =
         if not synced && lb && local then
 
             let best_eligible_score =
-                match SelectedChart.Info with
+                match Game.SelectedChart.Info with
                 | Some info ->
                     match info.SaveData.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
                     | Some(_, _, timestamp) ->
@@ -42,7 +42,7 @@ module ScoreSync =
             synced <- true
 
     let init () =
-        SelectedChart.OnChartChangeStarted.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             lb <- false
             local <- false
             synced <- false
@@ -76,9 +76,9 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
         )
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))
 
-        SelectedChart.OnChartChangeFinished.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
             count <- 0
             load_if_visible <- true
@@ -139,7 +139,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if load_if_visible then
-            SelectedChart.IfLoaded(OnlineScores.load)
+            Game.SelectedChart.IfLoaded(OnlineScores.load)
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)

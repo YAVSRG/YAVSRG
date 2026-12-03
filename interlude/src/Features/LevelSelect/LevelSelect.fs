@@ -35,7 +35,7 @@ module LevelSelect =
 
                 if not(Transitions.in_progress()) && not(Dialog.exists()) then
                     match Game.Charts.GetChartMeta(imported_charts.[0]) with
-                    | Some chart_meta -> SelectedChart.Change(chart_meta, LibraryContext.None, true)
+                    | Some chart_meta -> Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
                     | None -> ()
         )
 
@@ -53,12 +53,12 @@ module LevelSelect =
         )
 
         CollectionActions.likes_modified.Add(fun () ->
-            match SelectedChart.LibraryContext with
+            match Game.SelectedChart.LibraryContext with
             | LibraryContext.Likes -> refresh_all()
             | _ -> refresh_details()
         )
 
-        SelectedChart.OnChartChangeFailed.Add(fun () ->
+        Game.SelectedChart.OnChartChangeFailed.Add(fun () ->
             Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
         )
 
@@ -102,20 +102,20 @@ module LevelSelect =
             match suggestion_ctx with
             | None ->
                 {
-                    BaseChart = SelectedChart.ChartMeta.Value, SelectedChart.Rate
+                    BaseChart = Game.SelectedChart.ChartMeta.Value, Game.SelectedChart.Rate
                     MinimumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMinRate.Value
                         else
-                            SelectedChart.Rate
+                            Game.SelectedChart.Rate
                     MaximumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMaxRate.Value
                         else
-                            SelectedChart.Rate
+                            Game.SelectedChart.Rate
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
-                    Mods = SelectedChart.SelectedMods
+                    Mods = Game.SelectedChart.SelectedMods
                     RulesetProvider = Game.Rulesets.RulesetProvider()
                     Library = Game.Library
                 }
@@ -124,8 +124,8 @@ module LevelSelect =
         match EndlessModeState.next ctx state with
         | Some next ->
             LevelSelectHistory.append_current()
-            SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
-            SelectedChart.WhenLoadedWithSong(play)
+            Game.SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
+            Game.SelectedChart.WhenLoadedWithSong(play)
             suggestion_ctx <- Some next.NextContext
             true
         | None ->
@@ -147,16 +147,20 @@ module LevelSelect =
     let random_chart () : unit =
         let true_random_chart () =
             let ctx =
-                { Rate = SelectedChart.Rate; RulesetProvider = Game.Rulesets.RulesetProvider(); Library = Game.Library }
+                {
+                    Rate = Game.SelectedChart.Rate
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
+                }
 
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
                 LevelSelectHistory.append_current()
-                SelectedChart.Change(chart_meta, LibraryContext.None, true)
+                Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
             | None -> ()
 
         if not(Transitions.in_progress()) then
-            match SelectedChart.Selection() with
+            match Game.SelectedChart.Selection() with
             | Some selected ->
                 let ctx =
                     {
@@ -181,18 +185,18 @@ module LevelSelect =
                 match Suggestion.get_suggestion ctx with
                 | Some(chart_meta, rate) ->
                     LevelSelectHistory.append_current()
-                    SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
+                    Game.SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
                 | None -> true_random_chart()
             | None -> true_random_chart()
 
     let choose_this_chart () : unit =
-        SelectedChart.WhenLoadedWithSong(fun info ->
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
             match Network.lobby with
             | Some lobby ->
                 if Screen.change ScreenType.Lobby Transitions.Default then
                     lobby.SelectChart(info.ChartMeta, info.Rate, info.SelectedMods)
             | None ->
-                if SelectedChart.Autoplay then
+                if Game.SelectedChart.Autoplay then
                     Screen.change_new
                         (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
                         ScreenType.Replay
@@ -203,9 +207,9 @@ module LevelSelect =
         )
 
     let challenge_score (score_info: ScoreInfo) : unit =
-        SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
+        Game.SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
-        SelectedChart.WhenLoadedWithSong(fun info ->
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
 
             if
                 score_info.ChartMeta.Hash = info.ChartMeta.Hash
@@ -218,9 +222,9 @@ module LevelSelect =
         )
 
     let watch_replay (score_info: ScoreInfo) : unit =
-        SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
+        Game.SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
 
-        SelectedChart.WhenLoadedWithSong(fun info ->
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
 
             if score_info.ChartMeta.Hash = info.ChartMeta.Hash then
                 Screen.change_new

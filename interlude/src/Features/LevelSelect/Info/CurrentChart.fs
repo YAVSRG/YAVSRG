@@ -14,7 +14,7 @@ type CurrentChart() =
         Render.rect (this.Bounds.ShrinkX(10.0f).ShrinkT(10.0f)) Colors.shadow_2.O2
 
         let title_text =
-            match SelectedChart.ChartMeta with
+            match Game.SelectedChart.ChartMeta with
             | None -> %"jukebox.no_chart_selected"
             | Some c -> c.Title
 
@@ -27,7 +27,7 @@ type CurrentChart() =
         )
 
         let diff_text =
-            match SelectedChart.ChartMeta with
+            match Game.SelectedChart.ChartMeta with
             | None -> "--"
             | Some c -> if c.Audio.IsAbsolute then Icons.LINK + " " + c.OriginString else c.OriginString
 

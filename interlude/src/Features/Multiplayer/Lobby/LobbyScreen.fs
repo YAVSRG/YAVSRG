@@ -63,7 +63,7 @@ type LobbyUI(lobby: Lobby) =
             LobbyPlayerList(lobby).Position(Position.SlicePercentL(0.4f).Shrink(50.0f, 100.0f)),
             AngledButton(
                 sprintf "%s %s" Icons.EYE (%"levelselect.preview"),
-                (fun () -> SelectedChart.IfLoaded(fun info -> ChartPreview(info, true).Show())),
+                (fun () -> Game.SelectedChart.IfLoaded(fun info -> ChartPreview(info, true).Show())),
                 Palette.MAIN_100
             )
                 .LeanLeft(false)
@@ -93,7 +93,7 @@ type LobbyUI(lobby: Lobby) =
 
         lobby.OnGameStart.Add(fun () ->
             if Screen.current_type = ScreenType.Lobby && lobby.ReadyStatus = ReadyFlag.Play then
-                SelectedChart.IfLoaded(fun info ->
+                Game.SelectedChart.IfLoaded(fun info ->
                     if
                         Screen.change_new
                             (fun () -> MultiplayerScreen.Create(info, lobby))
@@ -107,7 +107,7 @@ type LobbyUI(lobby: Lobby) =
 
         lobby.OnPlayerStatusChanged.Add(fun (username, status) ->
             if status = LobbyPlayerStatus.Playing then
-                SelectedChart.IfLoaded(fun info ->
+                Game.SelectedChart.IfLoaded(fun info ->
 
                     let replay_source: NetworkReplaySource = NetworkReplaySource()
 

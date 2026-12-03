@@ -65,7 +65,7 @@ type private TreeContext =
     }
 
     member this.IsSelected(chart_meta: ChartMeta, library_ctx: LibraryContext) : bool =
-        this.SelectedChart = chart_meta.Hash && SelectedChart.LibraryContext.Matches(library_ctx)
+        this.SelectedChart = chart_meta.Hash && Game.SelectedChart.LibraryContext.Matches(library_ctx)
 
     member this.IsMultiSelected(chart_meta: ChartMeta, library_ctx: LibraryContext) : bool =
         match this.MultiSelection with
@@ -85,7 +85,7 @@ type private TreeContext =
         (chart_meta: ChartMeta, library_ctx: LibraryContext, group_name: string, group_ctx: LibraryGroupContext)
         : unit =
         if not(Transitions.in_progress()) then
-            SelectedChart.Change(chart_meta, library_ctx, true)
+            Game.SelectedChart.Change(chart_meta, library_ctx, true)
             Selection.clear()
             this.SelectedChart <- chart_meta.Hash
             this.ExpandedGroup <- group_name, group_ctx

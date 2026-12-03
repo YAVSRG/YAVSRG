@@ -42,7 +42,7 @@ type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield
             let draw_press (k, now: ChartTime, start: ChartTime, finish: ChartTime) =
                 let y t =
                     options.HitPosition.Value
-                    + (t - now) * (options.ScrollSpeed.Value / SelectedChart.Rate)
+                    + (t - now) * (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
                     + playfield.ColumnWidth * 0.5f
 
                 Rect
@@ -62,7 +62,8 @@ type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield
             while replay_frames.Length - 1 > seek && replay_frames.[seek + 1].Time < now - 100.0f<ms> do
                 seek <- seek + 1
 
-            let until_time = now + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.Rate)
+            let until_time =
+                now + 1080.0f / (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
 
             let mutable peek = seek
             let replay_frame = replay_frames.[peek]

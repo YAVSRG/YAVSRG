@@ -18,7 +18,7 @@ type InfoPanel() =
 
         let change_rate (change_rate_by: Rate) : unit =
             if not(Transitions.in_progress()) then
-                SelectedChart.SetRate(SelectedChart.Rate + change_rate_by)
+                Game.SelectedChart.SetRate(Game.SelectedChart.Rate + change_rate_by)
                 LevelSelect.refresh_details()
 
         let main_display =
@@ -37,7 +37,7 @@ type InfoPanel() =
 
             AngledButton(
                 sprintf "%s %s" Icons.EYE %"levelselect.preview",
-                (fun () -> SelectedChart.WhenLoaded(fun info -> ChartPreview(info, false).Show())),
+                (fun () -> Game.SelectedChart.WhenLoaded(fun info -> ChartPreview(info, false).Show())),
                 Palette.MAIN_100
             )
                 .Hotkey("preview")

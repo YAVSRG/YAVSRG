@@ -30,7 +30,6 @@ module Startup =
         Printerlude.init(instance)
         StatsSync.init()
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
-        SelectedChart <- Game.SelectedChart
         Mounts.init()
         Network.init()
         DiscordRPC.init()
@@ -57,7 +56,7 @@ module Startup =
 
         Gameplay.watch_replay <- LevelSelect.watch_replay
         Gameplay.continue_endless_mode <- LevelSelect.continue_endless_mode
-        Gameplay.retry <- fun () -> SelectedChart.IfLoaded(LevelSelect.play)
+        Gameplay.retry <- fun () -> Game.SelectedChart.IfLoaded(LevelSelect.play)
 
         SkinHotReload.init SelectSkinsPage EditNoteskin.EditNoteskinPage
 
@@ -73,7 +72,7 @@ module Startup =
             deinit_once <- true
 
             if deinit_required then
-                match SelectedChart.Selection() with
+                match Game.SelectedChart.Selection() with
                 | None -> ()
                 | Some selected ->
                     options.CurrentChart.Set(selected.ChartMeta.Hash)

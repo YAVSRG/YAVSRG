@@ -139,7 +139,7 @@ type ProgressPie(ctx: HudContext) =
 
             match ctx.Config.ProgressMeterLabel with
             | ProgressPieLabel.Countdown ->
-                let time_left = (duration - now) / SelectedChart.Rate |> max 0.0f<ms / rate>
+                let time_left = (duration - now) / Game.SelectedChart.Rate |> max 0.0f<ms / rate>
 
                 ProgressPie.draw_countdown_centered(
                     font_texture,
@@ -165,7 +165,7 @@ type ProgressPie(ctx: HudContext) =
             let text =
                 match ctx.Config.ProgressMeterLabel with
                 | ProgressPieLabel.Countdown ->
-                    let time_left = (duration - now) / SelectedChart.Rate |> max 0.0f<ms / rate>
+                    let time_left = (duration - now) / Game.SelectedChart.Rate |> max 0.0f<ms / rate>
                     ProgressPie.fmt_time_left time_left
                 | ProgressPieLabel.Percentage -> sprintf "%.0f%%" (percent * 100.0f)
                 | _ -> ""

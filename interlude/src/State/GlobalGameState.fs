@@ -27,5 +27,3 @@ module GlobalGameState =
             }
 
         GameState<Sprite>(skin_loader, skin_defaults)
-
-    let mutable SelectedChart = Unchecked.defaultof<SelectedChart>

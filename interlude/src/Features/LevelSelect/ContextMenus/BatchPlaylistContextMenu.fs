@@ -54,7 +54,7 @@ type BatchPlaylistContextMenu(playlist: string, charts: (ChartMeta * LibraryCont
                     for chart_meta, ctx in charts do
                         match ctx with
                         | LibraryContext.Playlist(_, _, data) -> p.Add(chart_meta, data.Rate.Value, data.Mods.Value)
-                        | _ -> p.Add(chart_meta, SelectedChart.Rate, SelectedChart.SelectedMods)
+                        | _ -> p.Add(chart_meta, Game.SelectedChart.Rate, Game.SelectedChart.SelectedMods)
                         |> ignore
                 | Folder f ->
                     for chart_meta, _ in charts do

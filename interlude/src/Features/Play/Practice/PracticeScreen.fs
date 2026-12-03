@@ -29,7 +29,7 @@ type PracticeScreen =
         let mutable stats_notes_hit = 0
 
         let last_allowed_practice_point =
-            info.WithMods.LastNote - 5.0f<ms> - SongPlayer.LEADIN_TIME * SelectedChart.Rate
+            info.WithMods.LastNote - 5.0f<ms> - SongPlayer.LEADIN_TIME * Game.SelectedChart.Rate
 
         let state: PracticeState =
             {
@@ -51,11 +51,11 @@ type PracticeScreen =
                     Game.Rulesets.GetCurrent(info.ChartMeta),
                     liveplay,
                     info.WithMods,
-                    SelectedChart.Rate
+                    Game.SelectedChart.Rate
                 )
 
             let ignore_notes_before_time: Time =
-                state.PracticePoint.Value + UNPAUSE_NOTE_LEADWAY * SelectedChart.Rate
+                state.PracticePoint.Value + UNPAUSE_NOTE_LEADWAY * Game.SelectedChart.Rate
 
             scoring.IgnoreNotesBefore(ignore_notes_before_time)
 
@@ -160,7 +160,7 @@ type PracticeScreen =
                         resume this
                     else
                         Gameplay.change_rate_hotkeys(fun change_by ->
-                            SelectedChart.SetRate(SelectedChart.Rate + change_by)
+                            Game.SelectedChart.SetRate(Game.SelectedChart.Rate + change_by)
                         )
 
                 elif (%%"exit").Pressed() then

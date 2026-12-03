@@ -131,7 +131,7 @@ type PacemakerState =
 
         let inline create_from_lamp (pacemaker_settings: PacemakerSettings) : PacemakerState =
             let personal_best_lamp =
-                Bests.ruleset_best_above ruleset_hash _.Lamp SelectedChart.Rate info.SaveData.PersonalBests
+                Bests.ruleset_best_above ruleset_hash _.Lamp Game.SelectedChart.Rate info.SaveData.PersonalBests
 
             let inline should_use_personal_best (best_lamp: int) : bool =
                 pacemaker_settings.PersonalBest = PacemakerPersonalBestMode.Always

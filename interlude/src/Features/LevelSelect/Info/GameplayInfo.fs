@@ -40,8 +40,8 @@ module GameplayInfo =
             |> fun (x, y) -> sprintf "%i:%02i" x y
 
     let init () : unit =
-        SelectedChart.OnChartUpdateFinished.Add(refresh)
-        SelectedChart.IfLoaded(refresh)
+        Game.SelectedChart.OnChartUpdateFinished.Add(refresh)
+        Game.SelectedChart.IfLoaded(refresh)
 
 type GameplayInfo() =
     inherit Container(NodeType.None)
@@ -82,8 +82,8 @@ type GameplayInfo() =
     static member HEIGHT = 230.0f
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.OnChartUpdateFinished.Add(refresh)
-        SelectedChart.IfLoaded(refresh)
+        Game.SelectedChart.OnChartUpdateFinished.Add(refresh)
+        Game.SelectedChart.IfLoaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))
 
@@ -92,7 +92,10 @@ type GameplayInfo() =
     override this.Draw() : unit =
 
         let play_info = this.Bounds.SliceT(90.0f, 40.0f).ShrinkX(15.0f)
-        let mod_string_ap = mod_string + (if SelectedChart.Autoplay then ", AP" else "")
+
+        let mod_string_ap =
+            mod_string + (if Game.SelectedChart.Autoplay then ", AP" else "")
+
         Text.fill_b(Style.font, mod_string_ap, play_info, Colors.text, Alignment.LEFT)
         Text.fill_b(Style.font, last_played(), play_info, Colors.text, Alignment.RIGHT)
 
@@ -111,7 +114,7 @@ type GameplayInfo() =
 
         Text.fill_b(
             Style.font,
-            (match SelectedChart.ChartMeta with
+            (match Game.SelectedChart.ChartMeta with
              | Some chart_meta -> chart_meta.DifficultyName
              | None -> ""),
             chart_info.SlicePercentL(0.5f),

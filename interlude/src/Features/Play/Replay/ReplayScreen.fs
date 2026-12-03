@@ -82,7 +82,7 @@ type ReplayScreen =
 
             override this.OnExit p =
                 base.OnExit(p)
-                Song.SetRate(SelectedChart.Rate)
+                Song.SetRate(Game.SelectedChart.Rate)
                 Toolbar.show_cursor()
                 Song.Resume()
 

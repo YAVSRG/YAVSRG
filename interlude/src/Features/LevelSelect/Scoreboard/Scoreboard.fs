@@ -38,8 +38,8 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     let filterer () : LocalScoreCard -> bool =
         match filter.Value with
-        | Filter.CurrentRate -> (fun a -> a.Data.Rate = SelectedChart.Rate)
-        | Filter.CurrentMods -> (fun a -> a.Data.Mods = SelectedChart.SelectedMods)
+        | Filter.CurrentRate -> (fun a -> a.Data.Rate = Game.SelectedChart.Rate)
+        | Filter.CurrentMods -> (fun a -> a.Data.Mods = Game.SelectedChart.SelectedMods)
         | _ -> K true
 
     let scores_list =
@@ -74,18 +74,18 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         scores_list.Sort <- sorter()
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.OnChartChangeStarted.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             scores_list.Iter(fun s -> s.FadeOut())
             loading <- true
         )
 
-        SelectedChart.OnChartChangeFinished.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
             count <- 0
         )
 
         Game.Rulesets.OnChanged.Add(fun _ -> GameThread.defer(fun () -> scores_list.Sort <- sorter()))
-        SelectedChart.OnChartUpdateFinished.Add(fun _ -> refresh_filter())
+        Game.SelectedChart.OnChartUpdateFinished.Add(fun _ -> refresh_filter())
 
         Gameplay.score_deleted.Add(fun timestamp ->
             scores_list.Iter(fun sc ->

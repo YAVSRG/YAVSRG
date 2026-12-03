@@ -111,7 +111,7 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.TARGET,
                     (fun () ->
-                        SelectedChart.WhenLoadedWithSong(fun info ->
+                        Game.SelectedChart.WhenLoadedWithSong(fun info ->
                             Screen.change_new
                                 (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
                                 ScreenType.Practice
@@ -149,7 +149,7 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.LIST,
                     (fun () ->
-                        SelectedChart.IfLoaded(fun info ->
+                        Game.SelectedChart.IfLoaded(fun info ->
                             ChartContextMenu(info.ChartMeta, info.LibraryContext).Show()
                         )
                     ),

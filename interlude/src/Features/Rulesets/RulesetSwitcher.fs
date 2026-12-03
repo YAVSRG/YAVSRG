@@ -78,7 +78,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
         )
 
     let switch_to_native_ruleset () =
-        match SelectedChart.ChartMeta with
+        match Game.SelectedChart.ChartMeta with
         | Some chart_meta ->
             if Game.Rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
                 Style.click.Play()
@@ -89,7 +89,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
     override this.Init(parent: Widget) : unit =
         this.Add(
             AngledButton(
-                (fun () -> Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset.Name),
+                (fun () -> Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset.Name),
                 (fun () -> this.ToggleDropdown()),
                 Palette.MAIN_100
             )
@@ -107,7 +107,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
         let show_native_hint =
             dropdown_wrapper.Active
             && (
-                match SelectedChart.ChartMeta with
+                match Game.SelectedChart.ChartMeta with
                 | Some chart_meta -> not chart_meta.Origins.IsEmpty
                 | _ -> false
             )

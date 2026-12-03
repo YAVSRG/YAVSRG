@@ -65,7 +65,7 @@ type DifficultyOverlay(chart: ModdedChart, playfield: Playfield, difficulty: Dif
     let draw_row (now: Time) (index: int) =
         let centre =
             options.HitPosition.Value
-            + (chart.Notes.[index].Time - now) * (options.ScrollSpeed.Value / SelectedChart.Rate)
+            + (chart.Notes.[index].Time - now) * (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
             + playfield.ColumnWidth * 0.5f
             |> scroll_direction_pos playfield.Bounds.Bottom
 
@@ -240,7 +240,8 @@ type DifficultyOverlay(chart: ModdedChart, playfield: Playfield, difficulty: Dif
         while chart.Notes.Length - 1 > seek && chart.Notes.[seek + 1].Time < now - 100.0f<ms> do
             seek <- seek + 1
 
-        let until_time = now + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.Rate)
+        let until_time =
+            now + 1080.0f / (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
 
         let mutable peek = seek
 

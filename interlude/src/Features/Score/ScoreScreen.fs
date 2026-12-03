@@ -36,7 +36,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         ref(ScoreScreenStats.calculate score_info.Scoring ScoreGraphSettings.column_filter)
 
     let previous_personal_bests =
-        match SelectedChart.Info with
+        match Game.SelectedChart.Info with
         | Some info when
             info.ChartMeta = score_info.ChartMeta
             && info.SaveData.PersonalBests.ContainsKey(score_info.RulesetInfo.Hash)
@@ -106,7 +106,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         DiscordRPC.in_menus(%"discord_status.score_screen")
 
     override this.OnExit(_: ScreenType) : unit =
-        score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
+        score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
         (graph :> System.IDisposable).Dispose()
         on_ruleset_changed.Dispose()
         Toolbar.show()

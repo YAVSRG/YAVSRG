@@ -153,7 +153,7 @@ type JudgementCounterPage() =
     let show_ratio = Setting.simple config.JudgementCounterShowRatio
 
     let show_labels = Setting.simple config.JudgementCounterShowLabels
-    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let display: int option array =

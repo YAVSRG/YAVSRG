@@ -53,7 +53,7 @@ type ScoreChartContextMenu(score_info: ScoreInfo) =
                     PageButton(
                         %"chart.change_offset",
                         fun () ->
-                            match SelectedChart.Info with
+                            match Game.SelectedChart.Info with
                             | None -> ()
                             | Some info ->
                                 LocalOffsetPage(

@@ -19,7 +19,7 @@ module Printerlude =
     module private Utils =
 
         let chart_info () =
-            match SelectedChart.Info with
+            match Game.SelectedChart.Info with
             | None -> failwith "Select a chart"
             | Some info ->
                 Logging.Debug "%A" info.ChartMeta
@@ -45,7 +45,7 @@ module Printerlude =
         let toggle_experiments (b: bool) = options.EnableExperiments.Value <- b
 
         let difficulty (io: IOContext) =
-            SelectedChart.IfLoaded(fun info ->
+            Game.SelectedChart.IfLoaded(fun info ->
                 let d = info.Difficulty
                 sprintf "Local: %f" d.Overall |> io.WriteLine
                 sprintf "Cached: %f" info.ChartMeta.Rating |> io.WriteLine

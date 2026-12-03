@@ -21,7 +21,7 @@ type private ColumnSwapPage() =
     member this.TrySaveChanges() : unit =
         match ColumnSwap.parse columns_setting.Value with
         | Ok columns ->
-            SelectedChart.SetMods(ModState.cycle_column_swap "column_swap" columns SelectedChart.SelectedMods)
+            Game.SelectedChart.SetMods(ModState.cycle_column_swap "column_swap" columns Game.SelectedChart.SelectedMods)
         | Error reason -> Notifications.Error(reason)
 
     override this.Content() : Widget =
@@ -112,9 +112,9 @@ type private ModSelectPage(change_rate: Rate -> unit) =
     override this.Content() : Widget =
         let mutable mod_status = ModStatus.Ranked
         let update_mod_status (info: LoadedChartInfo) = mod_status <- info.WithMods.Status
-        SelectedChart.IfLoaded(update_mod_status)
+        Game.SelectedChart.IfLoaded(update_mod_status)
 
-        let listener = SelectedChart.OnChartUpdateFinished.Subscribe(update_mod_status)
+        let listener = Game.SelectedChart.OnChartUpdateFinished.Subscribe(update_mod_status)
 
         this.OnClose(listener.Dispose)
 
@@ -126,8 +126,8 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                 .With(
                     ModSelector(
                         "auto",
-                        (fun _ -> if SelectedChart.Autoplay then Some 0 else None),
-                        (fun _ -> SelectedChart.Autoplay <- not SelectedChart.Autoplay)
+                        (fun _ -> if Game.SelectedChart.Autoplay then Some 0 else None),
+                        (fun _ -> Game.SelectedChart.Autoplay <- not Game.SelectedChart.Autoplay)
                     )
                 )
                 .With(
@@ -137,22 +137,30 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                                 ModSelector(
                                     id,
                                     (fun _ ->
-                                        if SelectedChart.SelectedMods.ContainsKey(id) then
-                                            Some SelectedChart.SelectedMods.[id]
+                                        if Game.SelectedChart.SelectedMods.ContainsKey(id) then
+                                            Some Game.SelectedChart.SelectedMods.[id]
                                         else
                                             None
                                     ),
                                     (fun _ ->
-                                        if id = "column_swap" && not(SelectedChart.SelectedMods.ContainsKey(id)) then
+                                        if
+                                            id = "column_swap" && not(Game.SelectedChart.SelectedMods.ContainsKey(id))
+                                        then
                                             ColumnSwapPage().Show()
                                         else
-                                            SelectedChart.SetMods(ModState.cycle_fd id SelectedChart.SelectedMods)
+                                            Game.SelectedChart.SetMods(
+                                                ModState.cycle_fd id Game.SelectedChart.SelectedMods
+                                            )
                                     ),
                                     (fun _ ->
-                                        if id = "column_swap" && not(SelectedChart.SelectedMods.ContainsKey(id)) then
+                                        if
+                                            id = "column_swap" && not(Game.SelectedChart.SelectedMods.ContainsKey(id))
+                                        then
                                             ColumnSwapPage().Show()
                                         else
-                                            SelectedChart.SetMods(ModState.cycle_bk id SelectedChart.SelectedMods)
+                                            Game.SelectedChart.SetMods(
+                                                ModState.cycle_bk id Game.SelectedChart.SelectedMods
+                                            )
                                     )
                                 )
                     }
@@ -170,7 +178,7 @@ type private ModSelectPage(change_rate: Rate -> unit) =
                 PageSetting(
                     %"gameplay.rate",
                     Slider(
-                        SelectedChart.RateAsSetting
+                        Game.SelectedChart.RateAsSetting
                         |> Setting.map id (fun v -> round(v / 0.05f<rate>) * 0.05f<rate>)
                         |> Setting.uom,
                         Format = sprintf "%.02fx"
@@ -224,14 +232,14 @@ type private ModSelectPage(change_rate: Rate -> unit) =
         base.Update(elapsed_ms, moved)
 
         if (%%"autoplay").Pressed() then
-            SelectedChart.Autoplay <- not SelectedChart.Autoplay
+            Game.SelectedChart.Autoplay <- not Game.SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
-            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
+            Game.SelectedChart.SetMods(ModState.cycle_fd "mirror" Game.SelectedChart.SelectedMods)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
-            SelectedChart.Autoplay <- false
-            SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
+            Game.SelectedChart.Autoplay <- false
+            Game.SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
             Style.click.Play()
         elif (%%"mods").Pressed() then
             Menu.Back()
@@ -253,14 +261,14 @@ type ModSelect(change_rate: Rate -> unit) =
         base.Update(elapsed_ms, moved)
 
         if (%%"autoplay").Pressed() then
-            SelectedChart.Autoplay <- not SelectedChart.Autoplay
+            Game.SelectedChart.Autoplay <- not Game.SelectedChart.Autoplay
             Style.click.Play()
         elif (%%"mirror").Pressed() then
-            SelectedChart.SetMods(ModState.cycle_fd "mirror" SelectedChart.SelectedMods)
+            Game.SelectedChart.SetMods(ModState.cycle_fd "mirror" Game.SelectedChart.SelectedMods)
             Style.click.Play()
         elif (%%"reset_mods").Pressed() then
-            SelectedChart.Autoplay <- false
-            SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
+            Game.SelectedChart.Autoplay <- false
+            Game.SelectedChart.SetRateAndMods(1.0f<rate>, Map.empty)
             Style.click.Play()
         else
             Gameplay.change_rate_hotkeys change_rate

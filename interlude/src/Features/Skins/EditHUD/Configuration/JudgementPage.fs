@@ -116,7 +116,7 @@ type JudgementPage() =
     let use_texture = Setting.simple config.JudgementMeterUseTexture
 
     let texture = SpriteCache.Get("judgements")
-    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let judgement_display =

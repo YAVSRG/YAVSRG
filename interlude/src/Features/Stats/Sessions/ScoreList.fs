@@ -50,9 +50,9 @@ type Score(score_info: ScoreInfo) =
         Container(
             NodeType.Button(fun () ->
                 Style.click.Play()
-                SelectedChart.Change(score_info.ChartMeta, LibraryContext.None, true)
+                Game.SelectedChart.Change(score_info.ChartMeta, LibraryContext.None, true)
 
-                SelectedChart.WhenLoadedWithSong(fun _ ->
+                Game.SelectedChart.WhenLoadedWithSong(fun _ ->
                     if
                         Screen.change_new
                             (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))

@@ -19,7 +19,7 @@ type NoteSettingsPage() =
     let note_animation_time =
         data.AnimationFrameTime |> Setting.bounded(10.0f<ms / rate>, 1000.0f<ms / rate>) |> Setting.roundf_uom 2
 
-    let keymode: Setting<Keymode> = Setting.simple(SelectedChart.Keymode())
+    let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
     let note_rotations = data.Rotations
 

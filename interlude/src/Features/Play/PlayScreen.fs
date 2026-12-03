@@ -34,7 +34,7 @@ type PlayScreen =
         let liveplay = GameplayReplaySource first_note
 
         let scoring =
-            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, SelectedChart.Rate)
+            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, Game.SelectedChart.Rate)
 
         let binds = options.GameplayBinds.[info.WithMods.Keys - 3]
         let mutable key_state = Bitmask.Empty
@@ -84,7 +84,7 @@ type PlayScreen =
         let give_up () =
             let is_giving_up_play =
                 not (liveplay :> ReplaySource).Finished
-                && (Song.Time - first_note) / SelectedChart.Rate > 15000f<ms / rate>
+                && (Song.Time - first_note) / Game.SelectedChart.Rate > 15000f<ms / rate>
 
             if is_giving_up_play then
                 liveplay.Finish()
@@ -222,7 +222,7 @@ type PlayScreen =
                 DiscordRPC.playing_timed(
                     %"discord_status.play",
                     info.ChartMeta.Title,
-                    info.ChartMeta.Length / SelectedChart.Rate
+                    info.ChartMeta.Length / Game.SelectedChart.Rate
                 )
 
             override this.OnExit(next: ScreenType) : unit =

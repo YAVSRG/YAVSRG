@@ -55,9 +55,9 @@ module Replay =
                 PlayedBy = ScorePlayedBy.Username(played_by)
             }
 
-        SelectedChart.Change(chart_meta, LibraryContext.None, true)
+        Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
-        SelectedChart.WhenLoadedWithSong(fun _ ->
+        Game.SelectedChart.WhenLoadedWithSong(fun _ ->
             if
                 Screen.change_new
                     (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
@@ -101,7 +101,7 @@ module Replay =
         // Strategy 2: Ask the user some details then assume it's the chart they have selected
         Logging.Info "No chart in the database matched MD5 hash '%s' for dropped replay" replay.BeatmapHash
 
-        match SelectedChart.Info with
+        match Game.SelectedChart.Info with
         | Some info ->
             Menu.Exit()
             ImportReplayPage(replay, info.Chart, show_replay replay.Player info.ChartMeta info.Chart).Show()

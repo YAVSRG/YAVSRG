@@ -187,12 +187,12 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     .Icon(Icons.SHUFFLE)
             )
 
-        if Some chart_meta = SelectedChart.ChartMeta then
+        if Some chart_meta = Game.SelectedChart.ChartMeta then
             content.Add(
                 PageButton(
                     %"chart.change_offset",
                     fun () ->
-                        match SelectedChart.Info with
+                        match Game.SelectedChart.Info with
                         | None -> ()
                         | Some info ->
                             LocalOffsetPage(
@@ -208,7 +208,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         fun () ->
                             Menu.Exit()
 
-                            SelectedChart.WhenLoadedWithSong(fun info ->
+                            Game.SelectedChart.WhenLoadedWithSong(fun info ->
                                 Screen.change_new
                                     (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
                                     ScreenType.Practice
@@ -222,7 +222,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     .Once(
                         %"chart.export_osz",
                         fun () ->
-                            SelectedChart.IfLoaded(fun info ->
+                            Game.SelectedChart.IfLoaded(fun info ->
                                 OsuExportOptionsPage(
                                     %"chart.export_osz",
                                     info.WithMods.ModsApplied,
@@ -244,7 +244,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         ConfirmPage(
                             %"chart.delete_background.confirm",
                             fun () ->
-                                if Some chart_meta = SelectedChart.ChartMeta then
+                                if Some chart_meta = Game.SelectedChart.ChartMeta then
                                     Background.load(None)
 
                                 Game.Charts.DeleteBackground(chart_meta)
