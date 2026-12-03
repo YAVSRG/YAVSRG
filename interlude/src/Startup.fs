@@ -26,10 +26,11 @@ module Startup =
     let mutable private deinit_once = false
 
     let loading_screen_init (instance: int) : unit =
-        Game.LoadData()
+        Game.LoadData(options.CurrentChart.Value, options.SelectedMods.Value, FluxBackgroundLoader(), FluxSongLoader())
         Printerlude.init(instance)
         StatsSync.init()
-        SelectedChart.SelectStartupSong(options.CurrentChart.Value, 1.0f<rate>, options.SelectedMods.Value)
+        Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
+        SelectedChart <- Game.SelectedChart
         Mounts.init()
         Network.init()
         DiscordRPC.init()
@@ -41,9 +42,6 @@ module Startup =
         Options.init()
         Themes.init()
         Game.Init()
-
-        SelectedChart <- new SelectedChart(Game, FluxBackgroundLoader(), FluxSongLoader())
-        SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
 
         Screen.init
             [|

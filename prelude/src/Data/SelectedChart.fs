@@ -4,13 +4,13 @@ open Percyqaz.Common
 open Percyqaz.Common.Async
 open Prelude
 open Prelude.Charts
+open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Calculator
 open Prelude.Calculator.Patterns
 open Prelude.Skins.Noteskins
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Prelude.Data
 
 type SelectedChartInfo =
     {
@@ -58,6 +58,11 @@ type SongLoader =
     abstract member SetRate: Rate -> unit
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
+
+type GameState =
+    abstract member Library: Library
+    abstract member Rulesets: RulesetLibrary
+    abstract member NoteskinConfig: NoteskinConfig
 
 type private LoadRequest =
     | Load of selected: SelectedChartInfo * play_audio: bool

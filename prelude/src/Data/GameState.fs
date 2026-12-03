@@ -1,6 +1,7 @@
 namespace Prelude.Data
 
 open Prelude
+open Prelude.Mods
 open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
@@ -10,32 +11,34 @@ open Prelude.Data.Options
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 
-type GameState =
-    abstract member Library: Library
-    abstract member Rulesets: RulesetLibrary
-    abstract member NoteskinConfig: NoteskinConfig
-
 type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>
     let mutable stats: Stats = Unchecked.defaultof<_>
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
     let skins = SkinLibrary(get_game_folder("Skins"), skin_loader, skin_defaults)
+    let mutable selected_chart: SelectedChart = Unchecked.defaultof<_>
+    let mutable initialised = false
 
     member this.Init() : unit = skins.Init()
 
-    member this.LoadData() : unit =
+    member this.LoadData
+        (chart_hash: string, selected_mods: ModState, background_loader: BackgroundLoader, song_loader: SongLoader)
+        : unit =
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
+        selected_chart <- SelectedChart(this :> GameState, background_loader, song_loader)
+        selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
+        initialised <- true
 
     member this.Deinit() : unit =
-        if not(isNull(stats :> obj)) then
+        if initialised then
             stats.Save()
-
-        if not(isNull(library :> obj)) then
             library.Save()
+
+    member this.Initialised = initialised
 
     member this.Library: Library = library
     member this.UserData: UserDatabase = library.UserData
@@ -52,6 +55,8 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.NoteskinMeta: SkinMetadata = skins.CurrentNoteskinMeta
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
+
+    member this.SelectedChart = selected_chart
 
     interface GameState with
         member this.Library = this.Library

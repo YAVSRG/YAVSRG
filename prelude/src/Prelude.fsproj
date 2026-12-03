@@ -196,8 +196,8 @@
     <Compile Include="Data\Maintenance\RecalculatePersonalBestsTask.fs" />
     <Compile Include="Data\Exports\OsuExport.fs" />
     <Compile Include="Data\Exports\Exports.fs" />
-    <Compile Include="Data\GameState.fs" />
     <Compile Include="Data\SelectedChart.fs" />
+    <Compile Include="Data\GameState.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FParsec" Version="1.1.1" />
