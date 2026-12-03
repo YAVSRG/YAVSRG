@@ -51,12 +51,12 @@ module Printerlude =
             SelectedChart.IfLoaded(fun info ->
                 let d = info.Difficulty
                 sprintf "Local: %f" d.Overall |> io.WriteLine
-                sprintf "Cached: %f" SelectedChart.CACHE_DATA.Value.Rating |> io.WriteLine
+                sprintf "Cached: %f" info.ChartMeta.Rating |> io.WriteLine
 
                 for acc = 90 to 100 do
                     let a = float32 acc / 100.0f
 
-                    Performance.accuracy_to_rating(a, SelectedChart.Rate, SelectedChart.CHART.Value.ToNoteData(), d)
+                    Performance.accuracy_to_rating(a, info.Rate, info.Chart.ToNoteData(), d)
                     |> sprintf "PR for %i%% %.2f" acc
                     |> io.WriteLine
             )

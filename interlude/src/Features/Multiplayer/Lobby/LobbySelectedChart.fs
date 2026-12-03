@@ -1,7 +1,5 @@
 namespace Interlude.Features.Multiplayer
 
-open Interlude
-open Interlude.Features.LevelSelect
 open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
@@ -11,10 +9,11 @@ open Prelude
 open Prelude.Mods
 open Prelude.Data.Library
 open Prelude.Data
+open Interlude
 open Interlude.Web.Shared
 open Interlude.Content
 open Interlude.UI
-open Interlude
+open Interlude.Features.LevelSelect
 open Interlude.Features.Collections
 open Interlude.Features.Online
 open Interlude.Features.Play.Spectate
@@ -179,7 +178,7 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some _ -> ModState.format(SelectedChart.Rate, SelectedChart.SelectedMods)
+                | Some info -> ModState.format(info.Rate, info.SelectedMods)
                 | None -> ""
             )
                 .Align(Alignment.LEFT)

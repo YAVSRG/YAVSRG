@@ -12,7 +12,7 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data
 
-type LoadingChartInfo =
+type SelectedChartInfo =
     {
         ChartMeta: ChartMeta
         LibraryContext: LibraryContext
@@ -60,30 +60,17 @@ type SongLoader =
     abstract member OnLoaded: IEvent<unit>
 
 type private LoadRequest =
-    | Load of info: LoadingChartInfo * play_audio: bool
-    | Update of info: LoadingChartInfo * current: LoadedChartInfo
+    | Load of info: SelectedChartInfo * play_audio: bool
+    | Update of info: SelectedChartInfo * current: LoadedChartInfo
 
 type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
 
     // Synchronous data: Known instantly after user's choice
-    let mutable _CACHE_DATA: ChartMeta option = None
-    let mutable _LIBRARY_CTX = LibraryContext.None
-    let mutable AUTOPLAY_AUDIO: bool = false
+    let mutable selected_chart_meta: ChartMeta option = None
+    let mutable library_ctx = LibraryContext.None
+    let mutable auto_play_audio: bool = false
     let rate = Setting.rate 1.0f<rate>
     let selected_mods = Setting.simple Map.empty
-
-    let selection_info () : LoadingChartInfo option =
-        match _CACHE_DATA with
-        | None -> None
-        | Some chart_meta ->
-            Some
-                {
-                    ChartMeta = chart_meta
-                    LibraryContext = _LIBRARY_CTX
-                    Rate = rate.Value
-                    SelectedMods = selected_mods.Value
-                    ColorConfig = game_state.NoteskinConfig.NoteColors
-                }
 
     // Asynchronous data: Loaded in a background thread
     let mutable loaded_info: LoadedChartInfo option = None
@@ -92,7 +79,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     let mutable on_song_load_succeeded: (LoadedChartInfo -> unit) list = []
 
     let keymode_changed = Event<int>()
-    let chart_change_started = Event<LoadingChartInfo>()
+    let chart_change_started = Event<SelectedChartInfo>()
     let chart_change_finished = Event<LoadedChartInfo>()
     let chart_change_failed = Event<unit>()
     let chart_updated = Event<LoadedChartInfo>()
@@ -221,11 +208,11 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         }
 
     let trigger_update () : unit =
-        if _CACHE_DATA.IsSome then
-            let info: LoadingChartInfo =
+        if selected_chart_meta.IsSome then
+            let info: SelectedChartInfo =
                 {
-                    ChartMeta = _CACHE_DATA.Value
-                    LibraryContext = _LIBRARY_CTX
+                    ChartMeta = selected_chart_meta.Value
+                    LibraryContext = library_ctx
                     SelectedMods = selected_mods.Value
                     Rate = rate.Value
                     ColorConfig = game_state.NoteskinConfig.NoteColors
@@ -235,7 +222,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
             | Some existing_data ->
                 loaded_info <- None
                 chart_loader.Request(Update(info, existing_data))
-            | None -> chart_loader.Request(Load(info, AUTOPLAY_AUDIO))
+            | None -> chart_loader.Request(Load(info, auto_play_audio))
 
     let collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
         match library_ctx with
@@ -270,6 +257,19 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
             keymode_changed.Trigger(keys)
             last_seen_keymode <- Some keys
 
+    let selection_info () : SelectedChartInfo option =
+        match selected_chart_meta with
+        | None -> None
+        | Some chart_meta ->
+            Some
+                {
+                    ChartMeta = chart_meta
+                    LibraryContext = library_ctx
+                    Rate = rate.Value
+                    SelectedMods = selected_mods.Value
+                    ColorConfig = game_state.NoteskinConfig.NoteColors
+                }
+
     do
         song_loader.OnLoaded.Add(fun () ->
             match loaded_info with
@@ -283,17 +283,18 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     member val Autoplay = false with get, set
 
-    member this.CACHE_DATA = _CACHE_DATA
+    member this.CACHE_DATA = selected_chart_meta
+
     member this.CHART = loaded_info |> Option.map _.Chart
     // can be set, certain collection operations will update the context of the selected chart for correctness
     member this.LIBRARY_CTX
-        with get (): LibraryContext = _LIBRARY_CTX
-        and set (v: LibraryContext) = _LIBRARY_CTX <- v
+        with get (): LibraryContext = library_ctx
+        and set (v: LibraryContext) = library_ctx <- v
 
     member this.SAVE_DATA = loaded_info |> Option.map _.SaveData
 
     member this.Keymode() : Keymode =
-        match _CACHE_DATA with
+        match selected_chart_meta with
         | Some chart_meta -> chart_meta.Keys |> enum
         | None -> Keymode.``4K``
 
@@ -307,11 +308,12 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.SetRate(new_rate: Rate) : unit =
         this.SetRateNoUpdate(new_rate)
 
-        this.IfExists(fun info ->
+        match selection_info() with
+        | None -> ()
+        | Some info ->
             collections_on_rate_changed info.LibraryContext rate.Value
             song_loader.SetRate(rate.Value)
             trigger_update()
-        )
 
     member this.RateAsSetting: Setting.Bounded<Rate> =
         Setting.make this.SetRate this.get_Rate |> Setting.bound(LOWEST_SUPPORTED_RATE, HIGHEST_SUPPORTED_RATE)
@@ -319,17 +321,20 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.SetMods(new_mods: ModState) : unit =
         this.SetModsNoUpdate(new_mods)
 
-        this.IfExists(fun info ->
+        match selection_info() with
+        | None -> ()
+        | Some info ->
             collections_on_mods_changed info.LibraryContext selected_mods.Value
             check_keymode_changed(info.ChartMeta.Keys, selected_mods.Value)
             trigger_update()
-        )
 
     member this.SetRateAndMods(rate: Rate, mods: ModState) : unit =
         this.SetRateNoUpdate(rate)
         this.SetModsNoUpdate(mods)
 
-        this.IfExists(fun info ->
+        match selection_info() with
+        | None -> ()
+        | Some info ->
             collections_on_rate_changed info.LibraryContext rate
             song_loader.SetRate(rate)
 
@@ -337,19 +342,18 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
             check_keymode_changed(info.ChartMeta.Keys, selected_mods.Value)
 
             trigger_update()
-        )
 
-    member this.Change(chart_meta: ChartMeta, ctx: LibraryContext, auto_play_audio: bool) : unit =
+    member this.Change(chart_meta: ChartMeta, ctx: LibraryContext, _auto_play_audio: bool) : unit =
         // todo: show a one-time warning if chart loading takes over 1 second
-        _CACHE_DATA <- Some chart_meta
-        _LIBRARY_CTX <- ctx
-        AUTOPLAY_AUDIO <- auto_play_audio
+        selected_chart_meta <- Some chart_meta
+        library_ctx <- ctx
+        auto_play_audio <- _auto_play_audio
 
         loaded_info <- None
         let info = selection_info().Value
 
         chart_change_started.Trigger(info)
-        collections_on_chart_changed _LIBRARY_CTX rate selected_mods
+        collections_on_chart_changed library_ctx rate selected_mods
         check_keymode_changed(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
@@ -368,10 +372,9 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     member this.Recolor() : unit = trigger_update()
 
-    member this.IfExists(action: LoadingChartInfo -> unit) : unit =
-        match selection_info() with
-        | Some info -> action info
-        | None -> ()
+    member this.Selected() : SelectedChartInfo option = selection_info()
+
+    member this.Info: LoadedChartInfo option = loaded_info
 
     member this.IfLoaded(action: LoadedChartInfo -> unit) : unit =
         match loaded_info with

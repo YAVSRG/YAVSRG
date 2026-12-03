@@ -18,7 +18,6 @@ open Interlude.Features.Play.Spectate
 open Interlude.Features.Online
 open Interlude.Features.LevelSelect
 open Interlude.Features.Rulesets
-open Interlude
 
 type LobbySettingsPage(lobby: Lobby) =
     inherit Page()
@@ -117,7 +116,7 @@ type LobbyUI(lobby: Lobby) =
                             Game.Rulesets.GetCurrent(info.ChartMeta),
                             replay_source,
                             info.WithMods,
-                            SelectedChart.Rate
+                            info.Rate
                         )
 
                     let replay_info =
@@ -140,7 +139,7 @@ type LobbyUI(lobby: Lobby) =
 
                                         PlayedBy = ScorePlayedBy.Username(username)
                                         TimePlayed = Timestamp.now()
-                                        Rate = SelectedChart.Rate
+                                        Rate = info.Rate
 
                                         Replay = replay
                                         Scoring = scoring

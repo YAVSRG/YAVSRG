@@ -121,8 +121,8 @@ module SelectedChartTests =
         Assert.AreEqual(1.0f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
 
-        instance.IfExists(fun arg -> Assert.Fail(sprintf "this should not fire: %A" arg))
-        instance.IfLoaded(fun arg -> Assert.Fail(sprintf "this should not fire: %A" arg))
+        Assert.AreEqual(None, instance.Selected())
+        Assert.AreEqual(None, instance.Info)
 
         conn.Dispose()
 
@@ -182,41 +182,31 @@ module SelectedChartTests =
         let library = create_one_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library)
 
-        let loading_info () : LoadingChartInfo option =
-            let mutable result = None
-            instance.IfExists(fun info -> result <- Some info)
-            result
-
-        let loaded_info () : LoadedChartInfo option =
-            let mutable result = None
-            instance.IfLoaded(fun info -> result <- Some info)
-            result
-
-        Assert.AreEqual(None, loading_info())
+        Assert.AreEqual(None, instance.Selected())
 
         // Immediately after: SelectedChart knows what chart is requested, but not loaded
         instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
-        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(None, instance.Info)
         Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
-        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(None, instance.Info)
         Assert.AreEqual(1, framework.SongLoads.Count)
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
-        Assert.AreNotEqual(None, loaded_info())
+        Assert.AreNotEqual(None, instance.Info)
         Assert.AreEqual(1, framework.SongLoads.Count)
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
 
@@ -228,39 +218,29 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let loading_info () : LoadingChartInfo option =
-            let mutable result = None
-            instance.IfExists(fun info -> result <- Some info)
-            result
-
-        let loaded_info () : LoadedChartInfo option =
-            let mutable result = None
-            instance.IfLoaded(fun info -> result <- Some info)
-            result
-
         // Immediately after: SelectedChart knows what chart is requested, but not loaded
         instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreEqual(None, instance.CHART)
         Assert.AreEqual(None, instance.SAVE_DATA)
-        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(None, instance.Info)
         Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
-        Assert.AreEqual(None, loaded_info())
+        Assert.AreEqual(None, instance.Info)
         Assert.True(framework.SongLoads.Any())
         Assert.True(framework.BackgroundLoads.Any())
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
-        Assert.AreNotEqual(None, loading_info())
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreNotEqual(None, instance.CHART)
         Assert.AreNotEqual(None, instance.SAVE_DATA)
-        Assert.AreNotEqual(None, loaded_info())
+        Assert.AreNotEqual(None, instance.Info)
         Assert.True(framework.SongLoads.Any())
         Assert.True(framework.BackgroundLoads.Any())
 

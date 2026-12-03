@@ -26,10 +26,7 @@ type GameplayInfoBoxes() =
         ruleset_info <- Game.Rulesets.GetCurrent(info.ChartMeta)
 
         specific_patterns <-
-            info.Patterns.ImportantClusters
-            |> Seq.truncate 2
-            |> Seq.map(_.Format(SelectedChart.Rate))
-            |> String.concat ", "
+            info.Patterns.ImportantClusters |> Seq.truncate 2 |> Seq.map(_.Format(info.Rate)) |> String.concat ", "
 
     override this.Init(parent: Widget) : unit =
         SelectedChart.OnChartUpdateFinished.Add(refresh)

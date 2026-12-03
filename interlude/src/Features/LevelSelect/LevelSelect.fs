@@ -126,7 +126,7 @@ module LevelSelect =
         | Some next ->
             LevelSelectHistory.append_current()
             SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
-            SelectedChart.WhenLoadedWithSong(fun info -> play info)
+            SelectedChart.WhenLoadedWithSong(play)
             suggestion_ctx <- Some next.NextContext
             true
         | None ->
@@ -191,7 +191,7 @@ module LevelSelect =
             match Network.lobby with
             | Some lobby ->
                 if Screen.change ScreenType.Lobby Transitions.Default then
-                    lobby.SelectChart(info.ChartMeta, SelectedChart.Rate, SelectedChart.SelectedMods)
+                    lobby.SelectChart(info.ChartMeta, info.Rate, info.SelectedMods)
             | None ->
                 if SelectedChart.Autoplay then
                     Screen.change_new

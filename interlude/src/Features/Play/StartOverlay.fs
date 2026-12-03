@@ -13,7 +13,7 @@ open Interlude.UI
 type StartOverlay(info: LoadedChartInfo, pacemaker_desc: string, on_ready: unit -> unit) =
     inherit StaticWidget(NodeType.None)
 
-    let mod_string = ModState.format(SelectedChart.Rate, info.WithColors.ModsApplied)
+    let mod_string = ModState.format(info.Rate, info.WithColors.ModsApplied)
 
     let BG_SCALE = 0.35f
 

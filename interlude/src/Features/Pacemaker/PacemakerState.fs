@@ -9,7 +9,6 @@ open Prelude.Data
 open Prelude.Data.UserDatabase
 open Interlude
 open Interlude.Options
-open Interlude
 open Interlude.UI
 
 [<RequireQualifiedAccess>]
@@ -107,7 +106,7 @@ type PacemakerState =
 
         let inline create_from_accuracy (pacemaker_settings: PacemakerSettings) : PacemakerState =
             let personal_best_accuracy =
-                Bests.ruleset_best_above ruleset_hash _.Accuracy SelectedChart.Rate info.SaveData.PersonalBests
+                Bests.ruleset_best_above ruleset_hash _.Accuracy info.Rate info.SaveData.PersonalBests
 
             let inline should_use_personal_best (best_accuracy: float) : bool =
                 pacemaker_settings.PersonalBest = PacemakerPersonalBestMode.Always

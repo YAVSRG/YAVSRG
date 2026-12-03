@@ -22,8 +22,7 @@ module EditHUDScreen =
         let replay = WavyAutoplay.CreateReplay(info.WithColors)
         let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
-        let scoring =
-            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.Rate)
+        let scoring = ScoreProcessor.Create(ruleset, replay, info.WithColors, info.Rate)
 
         let mutable time = -Time.infinity
 
