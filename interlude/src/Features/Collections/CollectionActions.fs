@@ -52,7 +52,7 @@ module CollectionActions =
             Notifications.Result([ chart_meta.Title; name ] %> "collections.removed")
 
             if Some chart_meta = SelectedChart.CACHE_DATA then
-                SelectedChart.LIBRARY_CTX <- LibraryContext.None
+                SelectedChart.LibraryContext <- LibraryContext.None
 
             true
         else
@@ -62,8 +62,8 @@ module CollectionActions =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
             if Game.Collections.GetPlaylist(id).Value.MoveChartUp index then
-                if SelectedChart.LIBRARY_CTX.Matches(context) then
-                    SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index - 1, id, data)
+                if SelectedChart.LibraryContext.Matches(context) then
+                    SelectedChart.LibraryContext <- LibraryContext.Playlist(index - 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true
@@ -75,8 +75,8 @@ module CollectionActions =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
             if Game.Collections.GetPlaylist(id).Value.MoveChartDown index then
-                if SelectedChart.LIBRARY_CTX.Matches(context) then
-                    SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index + 1, id, data)
+                if SelectedChart.LibraryContext.Matches(context) then
+                    SelectedChart.LibraryContext <- LibraryContext.Playlist(index + 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true

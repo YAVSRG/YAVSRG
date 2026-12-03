@@ -68,9 +68,9 @@ type LibraryViewControls() =
 
         if SelectedChart.CACHE_DATA.IsSome then
             if (%%"move_up_in_playlist").Pressed() then
-                CollectionActions.reorder_up SelectedChart.LIBRARY_CTX |> ignore // todo: play sound effect
+                CollectionActions.reorder_up SelectedChart.LibraryContext |> ignore // todo: play sound effect
             elif (%%"move_down_in_playlist").Pressed() then
-                CollectionActions.reorder_down SelectedChart.LIBRARY_CTX |> ignore
+                CollectionActions.reorder_down SelectedChart.LibraryContext |> ignore
             elif (%%"like").Pressed() then
                 CollectionActions.toggle_liked SelectedChart.CACHE_DATA.Value
 

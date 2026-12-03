@@ -65,7 +65,7 @@ type private TreeContext =
     }
 
     member this.IsSelected(chart_meta: ChartMeta, library_ctx: LibraryContext) : bool =
-        this.SelectedChart = chart_meta.Hash && SelectedChart.LIBRARY_CTX.Matches(library_ctx)
+        this.SelectedChart = chart_meta.Hash && SelectedChart.LibraryContext.Matches(library_ctx)
 
     member this.IsMultiSelected(chart_meta: ChartMeta, library_ctx: LibraryContext) : bool =
         match this.MultiSelection with

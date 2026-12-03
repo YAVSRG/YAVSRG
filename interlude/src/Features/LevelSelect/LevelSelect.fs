@@ -54,7 +54,7 @@ module LevelSelect =
         )
 
         CollectionActions.likes_modified.Add(fun () ->
-            match SelectedChart.LIBRARY_CTX with
+            match SelectedChart.LibraryContext with
             | LibraryContext.Likes -> refresh_all()
             | _ -> refresh_details()
         )

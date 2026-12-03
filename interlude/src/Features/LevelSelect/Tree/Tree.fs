@@ -31,18 +31,20 @@ module Tree =
         seq {
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = chart_meta.Hash && chart.Context.Matches(SelectedChart.LIBRARY_CTX) then
+                    if chart.Chart.Hash = chart_meta.Hash && chart.Context.Matches(SelectedChart.LibraryContext) then
                         yield chart.Context, group
 
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = chart_meta.Hash && chart.Context.SoftMatches(SelectedChart.LIBRARY_CTX) then
+                    if
+                        chart.Chart.Hash = chart_meta.Hash && chart.Context.SoftMatches(SelectedChart.LibraryContext)
+                    then
                         yield chart.Context, group
         }
         |> Seq.tryHead
         |> function
             | Some(ctx, group) ->
-                SelectedChart.LIBRARY_CTX <- ctx
+                SelectedChart.LibraryContext <- ctx
                 tree_ctx.SelectedChart <- chart_meta.Hash
                 tree_ctx.SelectedGroup <- group.Name, group.Context
                 tree_ctx.ExpandedGroup <- tree_ctx.SelectedGroup
@@ -218,7 +220,7 @@ module Tree =
             | None ->
 
             match SelectedChart.CACHE_DATA with
-            | Some chart_meta -> ChartContextMenu(chart_meta, SelectedChart.LIBRARY_CTX).Show()
+            | Some chart_meta -> ChartContextMenu(chart_meta, SelectedChart.LibraryContext).Show()
             | _ -> ()
         elif (%%"clear_multi_select").Pressed() then
             tree_ctx.MultiSelection <- None
