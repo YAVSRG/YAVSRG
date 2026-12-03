@@ -3,10 +3,10 @@ namespace Interlude.Features.Score
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Collections
 open Interlude.Features.Export
 
@@ -53,14 +53,14 @@ type ScoreChartContextMenu(score_info: ScoreInfo) =
                     PageButton(
                         %"chart.change_offset",
                         fun () ->
-                            match SelectedChart.CHART, SelectedChart.SAVE_DATA with
-                            | Some chart, Some save_data ->
+                            match Game.SelectedChart.Info with
+                            | None -> ()
+                            | Some info ->
                                 LocalOffsetPage(
-                                    LocalOffset.get_recent_suggestion chart save_data,
-                                    LocalOffset.offset_setting save_data
+                                    LocalOffset.get_recent_suggestion info.Chart info.SaveData,
+                                    LocalOffset.offset_setting info.SaveData
                                 )
                                     .Show()
-                            | _ -> ()
                     )
                         .Icon(Icons.SPEAKER),
                     PageButton(
@@ -71,7 +71,7 @@ type ScoreChartContextMenu(score_info: ScoreInfo) =
 
                             ConfirmPage(
                                 [ chart_name ] %> "misc.confirmdelete",
-                                fun () -> Content.Charts.Delete(score_info.ChartMeta)
+                                fun () -> Game.Charts.Delete(score_info.ChartMeta)
                             )
                                 .Show()
                     )

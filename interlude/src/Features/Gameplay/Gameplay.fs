@@ -1,6 +1,7 @@
 namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
+open Percyqaz.Flux.Input
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Mods
@@ -8,15 +9,16 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
 open Prelude.Calculator
+open Prelude.Data
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
-open Interlude.Content
+open Interlude
 open Interlude.Options
-open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
-// todo: consider making 'Gameplay' folder into some kind of State management folder, outside of Features
+// todo: push score saved/deleted events down into UserDatabase
+// todo: ideally push everything here down into Prelude
 
 module Gameplay =
 
@@ -72,7 +74,7 @@ module Gameplay =
 
             PlayedBy = ScorePlayedBy.You
             TimePlayed = Timestamp.now()
-            Rate = SelectedChart.rate.Value
+            Rate = info.Rate
 
             Replay = replay
             Scoring = scoring
@@ -109,15 +111,15 @@ module Gameplay =
 
                 let xp_gain =
                     if quit_out then
-                        Content.Stats.HandleQuit()
+                        Game.Stats.HandleQuit()
                     else
-                        Content.Stats.HandleScore(standardised_score, improvement_flags)
+                        Game.Stats.HandleScore(standardised_score, improvement_flags)
 
                 if
                     (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out)
                     && (not options.OnlySaveNewRecords.Value || improvement_flags <> ImprovementFlags.None)
                 then
-                    Content.UserData.SaveScore(score_info)
+                    Game.UserData.SaveScore(score_info)
                     score_saved_ev.Trigger(score_info)
                     save_data.PersonalBests <- Map.add score_info.RulesetInfo.Hash new_bests save_data.PersonalBests
 
@@ -129,12 +131,12 @@ module Gameplay =
 
                         save_data.PersonalBests <- Map.add SC_J4.Hash new_standard_bests save_data.PersonalBests
 
-                    Content.UserData.SaveChanges()
+                    Game.UserData.SaveChanges()
 
                 improvement_flags, Some xp_gain
 
             elif (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out) then
-                Content.UserData.SaveScore(score_info)
+                Game.UserData.SaveScore(score_info)
                 score_saved_ev.Trigger(score_info)
                 ImprovementFlags.None, None
 
@@ -143,13 +145,32 @@ module Gameplay =
         else
             ImprovementFlags.None, None
 
-    let delete_score (score_info: ScoreInfo) : unit =
-        if Content.UserData.DeleteScore(score_info) then
+    let delete_score (score_info: ScoreInfo) : bool =
+        if Game.UserData.DeleteScore(score_info) then
             score_deleted_ev.Trigger(score_info.TimePlayed)
-            Notifications.Result(Icons.TRASH, [ score_info.Shorthand ] %> "notification.deleted")
+            true
         else
             Logging.Debug("Couldn't find score matching timestamp to delete")
+            false
 
     let mutable watch_replay: ScoreInfo -> unit = ignore
     let mutable continue_endless_mode: unit -> bool = fun () -> false
     let mutable retry: unit -> unit = ignore
+
+    let change_rate_hotkeys (change_rate_by: Rate -> unit) =
+        if (%%"uprate_small").Pressed() then
+            change_rate_by(0.01f<rate>)
+        elif (%%"uprate_half").Pressed() then
+            change_rate_by(0.05f<rate>)
+        elif (%%"uprate_big").Pressed() then
+            change_rate_by(0.25f<rate>)
+        elif (%%"uprate").Pressed() then
+            change_rate_by(0.1f<rate>)
+        elif (%%"downrate_small").Pressed() then
+            change_rate_by(-0.01f<rate>)
+        elif (%%"downrate_half").Pressed() then
+            change_rate_by(-0.05f<rate>)
+        elif (%%"downrate_big").Pressed() then
+            change_rate_by(-0.25f<rate>)
+        elif (%%"downrate").Pressed() then
+            change_rate_by(-0.1f<rate>)

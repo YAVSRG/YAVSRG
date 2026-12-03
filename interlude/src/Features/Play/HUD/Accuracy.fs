@@ -64,7 +64,7 @@ type Accuracy(ctx: HudContext) =
                 Color.White
         )
 
-    let font_texture = Content.Texture("accuracy-font")
+    let font_texture = SpriteCache.Get("accuracy-font")
 
     let alignment = ctx.Config.AccuracyPosition.TextAlignment
 

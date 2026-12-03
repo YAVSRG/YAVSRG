@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Prelude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.LevelSelect
 
 type Jukebox() =
@@ -59,7 +59,7 @@ type Jukebox() =
         base.Draw()
 
         let song_title =
-            match SelectedChart.CACHE_DATA with
+            match Game.SelectedChart.ChartMeta with
             | Some chart_meta -> chart_meta.Artist + " - " + chart_meta.Title
             | None -> %"jukebox.no_chart_selected"
 

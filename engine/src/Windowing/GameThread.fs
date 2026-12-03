@@ -34,9 +34,6 @@ module GameThread =
     let defer (action: unit -> unit) : unit = ACTION_QUEUE.Defer(action)
     let on_game_thread (action: unit -> unit) : unit = ACTION_QUEUE.EnsureCurrent(action)
 
-    let private after_init_ev = Event<unit>()
-    let after_init = after_init_ev.Publish
-
     (*
         Timer variables
     *)
@@ -224,7 +221,6 @@ module GameThread =
 
         FrameTimeStrategies.VBlankThread.start total_frame_timer
 
-        after_init_ev.Trigger()
         fps_timer.Start()
 
         Input.begin_frame_events()

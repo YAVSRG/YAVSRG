@@ -20,7 +20,7 @@ type ColumnLighting(keys: int, ns: NoteskinConfig, state: PlayState) =
                 anim
             )
 
-    let sprite = Content.Texture("receptorlighting")
+    let sprite = SpriteCache.Get("receptorlighting")
 
     let column_spacing = ns.KeymodeColumnSpacing(keys)
     let column_width = ns.KeymodeColumnWidth(keys)

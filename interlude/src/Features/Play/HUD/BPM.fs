@@ -2,7 +2,7 @@ namespace Interlude.Features.Play.HUD
 
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type BPM(ctx: HudContext) =
@@ -15,7 +15,7 @@ type BPM(ctx: HudContext) =
     override this.Init(parent: Widget) : unit =
         this.Add(
             Text(fun () ->
-                let ms_per_beat = bpms.[i].Data.MsPerBeat / SelectedChart.rate.Value in
+                let ms_per_beat = bpms.[i].Data.MsPerBeat / Game.SelectedChart.Rate in
                 sprintf "%.0f BPM" (MS_PER_MINUTE / ms_per_beat)
             )
                 .Color(Colors.text_subheading)

@@ -4,8 +4,8 @@ open System.IO
 open Percyqaz.Common
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Import
 
@@ -23,7 +23,7 @@ module Mounts =
                         Logging.Info "Checking for new %s songs to import.." name
 
                         mount
-                            .ImportNewCharts(Content.Library)
+                            .ImportNewCharts(Game.Library)
                             .Track(TaskContext(sprintf "%s: %s" name %"mount.importall"))
                             .WithCallback(fun (_: Result<_, _>) -> ())
                             .Queue(import_queue)
@@ -50,13 +50,12 @@ module Mounts =
 
     let import_osu_scores (osu_mount: MountedChartSource, notify_start: bool) : unit =
 
-        ImportOsuScoresTask(Path.GetDirectoryName(osu_mount.SourceFolder), Content.Library)
+        ImportOsuScoresTask(Path.GetDirectoryName(osu_mount.SourceFolder), Game.Library)
             .Track(BackgroundTaskTracking.add %"mount.import_osu_scores")
             .WithCallback(
                 function
                 | Ok result ->
                     Notifications.Task(
-                        Icons.FOLDER_PLUS,
                         %"notification.score_import_success",
                         [ result.NewScores.ToString(); result.Maps.ToString() ]
                         %> "notification.score_import_success.body"
@@ -66,4 +65,4 @@ module Mounts =
             .Queue(general_task_queue)
 
         if notify_start then
-            Notifications.System(Icons.ALERT_OCTAGON, %"notification.score_import_queued")
+            Notifications.System(%"notification.score_import_queued")

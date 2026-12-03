@@ -4,13 +4,13 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type ColumnErrorBarsWindowPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let windows_opacity =
         config.ColumnErrorBarsWindowsOpacity |> Setting.bounded(0.0f, 0.6f)
@@ -19,11 +19,12 @@ type ColumnErrorBarsWindowPage() =
         config.ColumnErrorBarsLogSensitivity |> Setting.bounded(0.0f, 1.0f)
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ColumnErrorBarsWindowsOpacity = windows_opacity.Value
                 ColumnErrorBarsLogSensitivity = log_scale_sensitivity.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

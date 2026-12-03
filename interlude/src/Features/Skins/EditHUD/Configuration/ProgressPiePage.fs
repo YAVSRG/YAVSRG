@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Play.HUD
@@ -12,7 +13,7 @@ open Interlude.Features.Play.HUD
 type ProgressPiePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let pos = Setting.simple config.ProgressMeterPosition
 
@@ -31,7 +32,7 @@ type ProgressPiePage() =
     let font_percent_spacing =
         config.ProgressMeterPercentExtraSpacing |> Setting.bounded(-1.0f, 1.0f)
 
-    let font_texture = Content.Texture("progress-meter-font")
+    let font_texture = SpriteCache.Get("progress-meter-font")
 
     let preview =
         { new ElementPreview(pos.Value) with
@@ -81,8 +82,8 @@ type ProgressPiePage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ProgressMeterLabel = label.Value
                 ProgressMeterColor = color.Value
                 ProgressMeterBackgroundColor = background_color.Value
@@ -93,6 +94,7 @@ type ProgressPiePage() =
                 ProgressMeterColonExtraSpacing = font_colon_spacing.Value
                 ProgressMeterPercentExtraSpacing = font_percent_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

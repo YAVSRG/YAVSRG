@@ -1,10 +1,10 @@
 namespace Interlude.Features.Skins.EditHUD
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
+open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Play.HUD
@@ -12,7 +12,7 @@ open Interlude.Features.Play.HUD
 type AccuracyPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let grade_colors = Setting.simple config.AccuracyGradeColors
     let show_name = Setting.simple config.AccuracyShowName
@@ -28,8 +28,8 @@ type AccuracyPage() =
 
     let alignment = config.AccuracyPosition.TextAlignment
 
-    let texture = Content.Texture("accuracy-font")
-    let ruleset = rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let texture = SpriteCache.Get("accuracy-font")
+    let ruleset = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset
 
     let preview =
         { new ElementPreview(config.AccuracyPosition) with
@@ -60,8 +60,8 @@ type AccuracyPage() =
 
     member this.SaveChanges() : unit =
 
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 AccuracyGradeColors = grade_colors.Value
                 AccuracyShowName = show_name.Value
 
@@ -70,6 +70,7 @@ type AccuracyPage() =
                 AccuracyDotExtraSpacing = font_dot_spacing.Value
                 AccuracyPercentExtraSpacing = font_percent_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

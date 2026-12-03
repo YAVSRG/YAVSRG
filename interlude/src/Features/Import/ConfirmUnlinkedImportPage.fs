@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Imports
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Prelude.Formats.Conversions
 
 type ConfirmUnlinkedImportPage(path: string) =
@@ -16,13 +16,10 @@ type ConfirmUnlinkedImportPage(path: string) =
         match result with
         | Ok result ->
             Notifications.Task(
-                Icons.CHECK,
                 %"notification.import_success",
                 [ result.ConvertedCharts.ToString(); result.SkippedCharts.Length.ToString() ]
                 %> "notification.import_success.body"
             )
-
-            Content.TriggerChartAdded(result.FirstConvertedChart)
         | Error reason -> Notifications.Error(%"notification.import_failed", reason)
 
     let info =
@@ -40,7 +37,7 @@ type ConfirmUnlinkedImportPage(path: string) =
                     .Once(
                         %"unlinkedsongsimport.confirm",
                         fun () ->
-                            FileSystemImportTask(path, Content.Library)
+                            FileSystemImportTask(path, Game.Library)
                                 .Track(BackgroundTaskTracking.add(Path.GetFileName(path)))
                                 .WithCallback(
                                     function

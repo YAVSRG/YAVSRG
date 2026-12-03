@@ -6,18 +6,18 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type Judgement(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)
     let mutable tier = 0
     let mutable time = -Time.infinity
 
-    let texture = Content.Texture("judgements")
+    let texture = SpriteCache.Get("judgements")
     let display = ctx.Config.GetJudgementMeterDisplay(ctx.State.Ruleset)
-    let duration = ctx.Config.JudgementMeterDuration * SelectedChart.rate.Value
+    let duration = ctx.Config.JudgementMeterDuration * Game.SelectedChart.Rate
 
     override this.Init(parent: Widget) : unit =
         ctx.State.Subscribe(fun ev ->
@@ -78,5 +78,5 @@ type Judgement(ctx: HudContext) =
                         (Sprite.fill bounds texture).AsQuad
                         (Color.White.O4a(alpha)).AsQuad
                         (Sprite.pick_texture
-                            (time_ago / ctx.Config.JudgementMeterFrameTime / SelectedChart.rate.Value |> floor |> int, y)
+                            (time_ago / ctx.Config.JudgementMeterFrameTime / Game.SelectedChart.Rate |> floor |> int, y)
                             texture)

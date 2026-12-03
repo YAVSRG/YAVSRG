@@ -4,23 +4,22 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
-open Interlude.Content
-open Interlude.Options
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins
 
 type NoteSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     let use_rotation = Setting.simple data.UseRotation
 
     let note_animation_time =
         data.AnimationFrameTime |> Setting.bounded(10.0f<ms / rate>, 1000.0f<ms / rate>) |> Setting.roundf_uom 2
 
-    let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+    let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
     let note_rotations = data.Rotations
 
@@ -29,7 +28,14 @@ type NoteSettingsPage() =
 
         Setting.make (fun v -> note_rotations.[k].[i] <- v) (fun () -> note_rotations.[k].[i]) |> Setting.round 1
 
-    let mutable note_colors = data.NoteColors
+    let mutable note_colors =
+        // New object constructed to ensure no reference equality
+        // Reference inequality indicates something could have changed
+        {
+            Style = data.NoteColors.Style
+            Colors = data.NoteColors.Colors
+            UseGlobalColors = data.NoteColors.UseGlobalColors
+        }
 
     let color_picker keycount i =
         let k = if note_colors.UseGlobalColors then 0 else int keycount - 2
@@ -70,13 +76,14 @@ type NoteSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 AnimationFrameTime = note_animation_time.Value
                 NoteColors = note_colors
                 Rotations = note_rotations
                 UseRotation = use_rotation.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

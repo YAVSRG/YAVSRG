@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
 open Interlude.UI
+open Interlude
 
 type WifeRulesetPage() =
     inherit Page()
@@ -13,7 +13,7 @@ type WifeRulesetPage() =
     let judge = Setting.simple 4
 
     let create () =
-        rulesets.Install(Wife3.create judge.Value) |> ignore
+        Game.Rulesets.Install(Wife3.create judge.Value) |> ignore
         Menu.Back()
         Menu.Back()
 

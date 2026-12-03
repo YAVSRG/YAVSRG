@@ -5,10 +5,11 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
+open Prelude.Data
 open Interlude.UI
-open Interlude.Content
+open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type SkinPreview(position: Position) as this =
@@ -20,8 +21,7 @@ type SkinPreview(position: Position) as this =
 
     let create_renderer (info: LoadedChartInfo) =
         let state, recreate_scoring = PlayState.Dummy(info)
-        let noteskin_config = Content.NoteskinConfig
-        let playfield = Playfield(info.WithColors, state, noteskin_config, false)
+        let playfield = Playfield(info.WithColors, state, false)
 
         playfield.Add(LanecoverOverReceptors())
         let overlay_items = Container(NodeType.None)
@@ -31,7 +31,7 @@ type SkinPreview(position: Position) as this =
                 Screen = overlay_items
                 Playfield = playfield
                 State = state
-                Config = Content.HUD
+                Config = Game.HUD
                 Inner = HudContextInner.Play
             }
 
@@ -74,7 +74,7 @@ type SkinPreview(position: Position) as this =
         instances <- this :: instances
         fbo.Unbind()
 
-        SelectedChart.if_loaded(fun info -> renderer <- create_renderer info)
+        Game.SelectedChart.IfLoaded(fun info -> renderer <- create_renderer info)
 
         this.Add(
             bounds_placeholder.With(
@@ -87,8 +87,8 @@ type SkinPreview(position: Position) as this =
     member this.PreviewBounds = bounds_placeholder.Bounds
 
     member this.Refresh() : unit =
-        SelectedChart.recolor()
-        SelectedChart.when_loaded false (fun info -> renderer <- create_renderer info)
+        Game.SelectedChart.Recolor()
+        Game.SelectedChart.WhenLoaded(fun info -> renderer <- create_renderer info)
 
     static member RefreshAll() : unit =
         for instance in instances do

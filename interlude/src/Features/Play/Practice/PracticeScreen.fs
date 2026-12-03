@@ -7,9 +7,10 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Prelude.Data
+open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
@@ -28,7 +29,7 @@ type PracticeScreen =
         let mutable stats_notes_hit = 0
 
         let last_allowed_practice_point =
-            info.WithMods.LastNote - 5.0f<ms> - SongPlayer.LEADIN_TIME * SelectedChart.rate.Value
+            info.WithMods.LastNote - 5.0f<ms> - SongPlayer.LEADIN_TIME * Game.SelectedChart.Rate
 
         let state: PracticeState =
             {
@@ -47,14 +48,14 @@ type PracticeScreen =
 
             scoring <-
                 ScoreProcessor.Create(
-                    rulesets.GetCurrent(info.ChartMeta),
+                    Game.Rulesets.GetCurrent(info.ChartMeta),
                     liveplay,
                     info.WithMods,
-                    SelectedChart.rate.Value
+                    Game.SelectedChart.Rate
                 )
 
             let ignore_notes_before_time: Time =
-                state.PracticePoint.Value + UNPAUSE_NOTE_LEADWAY * SelectedChart.rate.Value
+                state.PracticePoint.Value + UNPAUSE_NOTE_LEADWAY * Game.SelectedChart.Rate
 
             scoring.IgnoreNotesBefore(ignore_notes_before_time)
 
@@ -112,7 +113,7 @@ type PracticeScreen =
 
             override this.OnExit(next: ScreenType) : unit =
                 base.OnExit(next)
-                Content.Stats.AddPracticeTime(stats_practice_time, stats_notes_hit)
+                Game.Stats.AddPracticeTime(stats_practice_time, stats_notes_hit)
 
             override this.OnBack() : ScreenType option =
                 Song.Resume()
@@ -158,8 +159,8 @@ type PracticeScreen =
                     if (%%"pause").Pressed() then
                         resume this
                     else
-                        SelectedChart.change_rate_hotkeys(fun change_by ->
-                            SelectedChart.rate.Value <- SelectedChart.rate.Value + change_by
+                        Gameplay.change_rate_hotkeys(fun change_by ->
+                            Game.SelectedChart.SetRate(Game.SelectedChart.Rate + change_by)
                         )
 
                 elif (%%"exit").Pressed() then

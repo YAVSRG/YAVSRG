@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Skins.Conversions.Osu
 open Interlude.UI
 open Interlude.Options
-open Interlude.Content
+open Interlude
 
 type ImportOsuNoteskinPage(osu_skin_conversion: OsuSkinConversion, folder_name: string, existing_folder: string option)
     =
@@ -61,9 +61,9 @@ type ImportOsuNoteskinPage(osu_skin_conversion: OsuSkinConversion, folder_name: 
                                     with err ->
                                         Logging.Error("Error deleting old skin")
 
-                                Skins.load()
-                                Skins.selected_noteskin_id.Set(folder_name)
-                                Skins.selected_hud_id.Set(folder_name)
+                                Game.Skins.Load()
+                                options.Noteskin.Set(folder_name)
+                                options.SelectedHUD.Set(folder_name)
                             with err ->
                                 Logging.Error "Error while converting to skin: %O" err
 

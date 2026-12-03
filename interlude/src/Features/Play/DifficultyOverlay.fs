@@ -8,8 +8,8 @@ open Prelude
 open Prelude.Charts
 open Prelude.Mods
 open Prelude.Calculator
+open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 type DifficultyGraph =
@@ -65,7 +65,7 @@ type DifficultyOverlay(chart: ModdedChart, playfield: Playfield, difficulty: Dif
     let draw_row (now: Time) (index: int) =
         let centre =
             options.HitPosition.Value
-            + (chart.Notes.[index].Time - now) * (options.ScrollSpeed.Value / SelectedChart.rate.Value)
+            + (chart.Notes.[index].Time - now) * (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
             + playfield.ColumnWidth * 0.5f
             |> scroll_direction_pos playfield.Bounds.Bottom
 
@@ -241,7 +241,7 @@ type DifficultyOverlay(chart: ModdedChart, playfield: Playfield, difficulty: Dif
             seek <- seek + 1
 
         let until_time =
-            now + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.rate.Value)
+            now + 1080.0f / (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
 
         let mutable peek = seek
 

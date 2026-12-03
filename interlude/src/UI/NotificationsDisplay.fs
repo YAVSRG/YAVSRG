@@ -20,8 +20,15 @@ type DisplayedNotification =
         }
 
     static member FromNotification(notification: Notification) : DisplayedNotification =
+        let icon =
+            match notification.Type with
+            | NotificationType.Task
+            | NotificationType.Result _ -> Icons.CHECK
+            | NotificationType.Error -> Icons.X
+            | NotificationType.System -> Icons.ALERT_OCTAGON
+
         let body =
-            Callout.Small.Icon(notification.Icon).Title(notification.Title).Body(notification.Description)
+            Callout.Small.Icon(icon).Title(notification.Title).Body(notification.Description)
 
         let color =
             match notification.Type with

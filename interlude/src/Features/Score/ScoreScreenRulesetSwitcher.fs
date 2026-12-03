@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Data.Options
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Rulesets
 
@@ -26,16 +26,11 @@ type ScoreScreenRulesetSwitcher
         )
 
     let switch_to_native_ruleset () =
-        match rulesets.GetNativeRuleset(score_info.ChartMeta.Origins) with
+        match Game.Rulesets.GetNativeRuleset(score_info.ChartMeta.Origins) with
         | Some ruleset_info ->
             set_ruleset_direct(ruleset_info)
             Style.click.Play()
-        | None ->
-            Notifications.System(
-                Icons.HELP_CIRCLE,
-                %"notification.no_native_ruleset.title",
-                %"notification.no_native_ruleset.body"
-            )
+        | None -> Notifications.System(%"notification.no_native_ruleset.title", %"notification.no_native_ruleset.body")
 
     override this.Init(parent: Widget) : unit =
         this.Add(

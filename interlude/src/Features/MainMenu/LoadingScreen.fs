@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Online
@@ -53,7 +53,7 @@ type LoadingScreen(post_init_thunk: unit -> unit) =
 
         match prev with
         | ScreenType.SplashScreen ->
-            animation.Add(Animation.Action(fun () -> Sounds.get("hello").Play()))
+            animation.Add(Animation.Action(fun () -> LoadedSoundEffects.get("hello").Play()))
             animation.Add(Animation.Delay(100.0))
             animation.Add(Animation.Action(fun () -> Screen.logo.MoveCenter()))
             animation.Add(Animation.Delay(900.0))

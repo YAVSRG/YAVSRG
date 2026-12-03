@@ -8,9 +8,8 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data.Imports
 open Prelude.Data.OsuClientInterop
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Score
 
 type ImportReplayPage(replay: OsuScoreDatabase_Score, chart: Chart, show_replay: Score -> unit) =
@@ -52,29 +51,27 @@ module Replay =
 
     let show_replay (played_by: string) (chart_meta: ChartMeta) (chart: Chart) (score: Score) : unit =
         let score_info =
-            { ScoreInfo.CreateFromScore(chart_meta, chart, rulesets.GetCurrent(chart_meta), score) with
+            { ScoreInfo.CreateFromScore(chart_meta, chart, Game.Rulesets.GetCurrent(chart_meta), score) with
                 PlayedBy = ScorePlayedBy.Username(played_by)
             }
 
-        SelectedChart.change(chart_meta, LibraryContext.None, true)
+        Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
-        SelectedChart.when_loaded
-            true
-            (fun _ ->
-                if
-                    Screen.change_new
-                        (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
-                        ScreenType.Score
-                        Transitions.EnterGameplayNoFadeAudio
-                then
-                    Menu.Exit()
-            )
+        Game.SelectedChart.WhenLoadedWithSong(fun _ ->
+            if
+                Screen.change_new
+                    (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                    ScreenType.Score
+                    Transitions.EnterGameplayNoFadeAudio
+            then
+                Menu.Exit()
+        )
 
     let figure_out_replay (replay: OsuReplay) : unit =
 
         // Strategy 1: Scan chart database for a chart that was imported from this .osu's md5
         let database_match =
-            Content.Charts.Entries
+            Game.Charts.Entries
             |> Seq.tryPick(fun chart_meta ->
                 match
                     chart_meta.Origins
@@ -87,7 +84,7 @@ module Replay =
                 with
                 | None -> None
                 | Some(rate, first_note) ->
-                    match Content.Charts.GetChart(chart_meta.Hash) with
+                    match Game.Charts.GetChart(chart_meta.Hash) with
                     | Error reason ->
                         Logging.Error "Failed to load chart matching replay: %s" reason
                         None
@@ -104,8 +101,8 @@ module Replay =
         // Strategy 2: Ask the user some details then assume it's the chart they have selected
         Logging.Info "No chart in the database matched MD5 hash '%s' for dropped replay" replay.BeatmapHash
 
-        match SelectedChart.CACHE_DATA, SelectedChart.CHART with
-        | Some chart_meta, Some chart ->
+        match Game.SelectedChart.Info with
+        | Some info ->
             Menu.Exit()
-            ImportReplayPage(replay, chart, show_replay replay.Player chart_meta chart).Show()
+            ImportReplayPage(replay, info.Chart, show_replay replay.Player info.ChartMeta info.Chart).Show()
         | _ -> ()

@@ -1,4 +1,4 @@
-﻿namespace Interlude.UI
+namespace Interlude.UI
 
 open System
 open System.IO
@@ -10,6 +10,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.Content
 open Interlude.UI
 
@@ -40,7 +41,6 @@ module Toolbar =
         ImageServices.save_image_jpg.Request((img, path), img.Dispose)
 
         Notifications.Result(
-            Icons.IMAGE,
             %"notification.screenshot",
             id,
             %"notification.screenshot.open_folder",
@@ -192,6 +192,10 @@ module Screen =
 
             toolbar.Update(elapsed_ms, moved)
             animations.Update(elapsed_ms)
+
+            if Game.Initialised then
+                Game.SelectedChart.Update()
+
             logo.Update(elapsed_ms, moved)
             screen_container.Update(elapsed_ms, moved)
 
@@ -230,9 +234,9 @@ module Screen =
                     let x, y = Mouse.pos()
 
                     Render.sprite
-                        (Rect.FromSize(x, y, Content.ThemeConfig.CursorSize, Content.ThemeConfig.CursorSize))
+                        (Rect.FromSize(x, y, Themes.current_config.CursorSize, Themes.current_config.CursorSize))
                         (Palette.color(255, 1.0f, 0.5f))
-                        (Content.Texture("cursor"))
+                        (SpriteCache.Get("cursor"))
 
             perf.Draw()
 

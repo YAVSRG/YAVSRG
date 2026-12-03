@@ -1,13 +1,13 @@
 namespace Interlude.Features.Rulesets
 
-open Interlude.Features.Gameplay
+open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.Options
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Rulesets.Edit
@@ -16,8 +16,8 @@ type SelectRulesetPage() =
     inherit Page()
 
     let container = FlowContainer.Vertical<Widget>(PAGE_ITEM_HEIGHT)
-    let mutable selected = rulesets.Selected
-    let update_selected () = selected <- rulesets.Selected
+    let mutable selected = Game.Rulesets.Selected
+    let update_selected () = selected <- Game.Rulesets.Selected
 
     let listed_ruleset (id: string, ruleset_info: RulesetInfo) : Widget =
 
@@ -34,7 +34,10 @@ type SelectRulesetPage() =
             Button(
                 Icons.PIE_CHART,
                 fun () ->
-                    CompareRulesetsPage(rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset, ruleset_info.Ruleset)
+                    CompareRulesetsPage(
+                        Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset,
+                        ruleset_info.Ruleset
+                    )
                         .Show()
             )
                 .Disabled(fun () -> selected = FileId(id))
@@ -42,7 +45,7 @@ type SelectRulesetPage() =
 
         let edit_action =
             Button(Icons.EDIT, fun () -> RulesetEditorPage(id, ruleset_info.Ruleset).Show())
-                .Disabled(not(rulesets.CanUpdate(id)))
+                .Disabled(not(Game.Rulesets.CanUpdate(id)))
 
         let copy_action =
             Button(
@@ -51,7 +54,7 @@ type SelectRulesetPage() =
                     ConfirmPage(
                         [ ruleset_info.Ruleset.Name ] %> "rulesets.confirm_copy",
                         fun () ->
-                            rulesets.Install(
+                            Game.Rulesets.Install(
                                 { ruleset_info.Ruleset.Clone() with Name = ruleset_info.Ruleset.Name + " (Copy)" }
                             )
                             |> ignore
@@ -66,13 +69,13 @@ type SelectRulesetPage() =
                     ConfirmPage(
                         [ ruleset_info.Ruleset.Name ] %> "rulesets.confirm_delete",
                         fun () ->
-                            if rulesets.Delete(id) then
+                            if Game.Rulesets.Delete(id) then
                                 update_selected()
                     )
                         .Show()
                 )
             )
-                .Disabled(not(rulesets.CanDelete(id)))
+                .Disabled(not(Game.Rulesets.CanDelete(id)))
                 .TextColor(Colors.red_accent)
 
         NavigationContainer
@@ -101,7 +104,7 @@ type SelectRulesetPage() =
                 Dummy(),
                 automatic_osu()
             )
-            .Add(rulesets.ToList() |> Seq.map listed_ruleset)
+            .Add(Game.Rulesets.ToList() |> Seq.map listed_ruleset)
 
         if container.Focused then
             container.Focus(false)
@@ -116,7 +119,7 @@ type SelectRulesetPage() =
         if (%%"reload_content").Pressed() then
             Style.notify_system.Play()
             Menu.Back()
-            rulesets.Load()
+            Game.Rulesets.Load()
             SelectRulesetPage().Show()
 
     override this.Title = sprintf "%s %s" Icons.SLIDERS (%"rulesets")

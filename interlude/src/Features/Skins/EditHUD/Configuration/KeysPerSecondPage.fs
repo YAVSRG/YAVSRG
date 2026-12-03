@@ -3,25 +3,26 @@ namespace Interlude.Features.Skins.EditHUD
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type KeysPerSecondPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_average = Setting.simple config.KeysPerSecondMeterShowAverage
     let show_max = Setting.simple config.KeysPerSecondMeterShowMax
     let show_total = Setting.simple config.KeysPerSecondMeterShowTotal
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 KeysPerSecondMeterShowAverage = show_average.Value
                 KeysPerSecondMeterShowMax = show_max.Value
                 KeysPerSecondMeterShowTotal = show_total.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

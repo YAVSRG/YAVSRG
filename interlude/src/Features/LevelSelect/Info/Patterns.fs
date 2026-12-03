@@ -7,8 +7,9 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Calculator.Patterns
 open Prelude.Calculator
+open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 type Patterns(display: Setting<InfoPanelMode>) =
     inherit Container(NodeType.None)
@@ -24,8 +25,8 @@ type Patterns(display: Setting<InfoPanelMode>) =
 
     override this.Init(parent: Widget) : unit =
         base.Init(parent)
-        SelectedChart.on_chart_change_finished.Add(on_chart_update)
-        SelectedChart.when_loaded false on_chart_update
+        Game.SelectedChart.OnChartChangeFinished.Add(on_chart_update)
+        Game.SelectedChart.WhenLoaded(on_chart_update)
 
         this.Add(
             AngledButton(%"levelselect.info.details", (fun () -> display.Set(InfoPanelMode.Local)), Palette.MAIN_100)
@@ -58,9 +59,9 @@ type Patterns(display: Setting<InfoPanelMode>) =
             Text.fill_b(
                 Style.font,
                 (if entry.Mixed then
-                     sprintf "~%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.rate.Value) entry.Rating
+                     sprintf "~%.0f BPM / %.2f*" (float32 entry.BPM * Game.SelectedChart.Rate) entry.Rating
                  else
-                     sprintf "%.0f BPM / %.2f*" (float32 entry.BPM * SelectedChart.rate.Value) entry.Rating),
+                     sprintf "%.0f BPM / %.2f*" (float32 entry.BPM * Game.SelectedChart.Rate) entry.Rating),
                 b.SliceB(30.0f).SliceL(TEXT_WIDTH),
                 Colors.text_subheading,
                 Alignment.LEFT
@@ -82,7 +83,7 @@ type Patterns(display: Setting<InfoPanelMode>) =
             Render.rect (b.SliceR(5.0f).SliceT(20.0f).Translate(0.0f, 10.0f)) Colors.white
 
             let density_color (nps: float32</ rate>) =
-                nps * 2.0f * SelectedChart.rate.Value |> Difficulty.color
+                nps * 2.0f * Game.SelectedChart.Rate |> Difficulty.color
 
             let bar_scale = Math.Clamp((entry.Amount / duration), 0.02f, 1.0f)
 

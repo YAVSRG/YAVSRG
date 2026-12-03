@@ -79,10 +79,11 @@ module FileSystemImports =
                     | _ -> None
                 )
 
+            library.Charts.Import(charts)
+
             return
                 {
                     ConvertedCharts = success_count
-                    FirstConvertedChart = library.Charts.Import(charts) |> Array.tryHead
                     SkippedCharts =
                         filtered
                         |> List.choose(

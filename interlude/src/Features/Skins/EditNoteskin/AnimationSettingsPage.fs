@@ -6,16 +6,17 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Skins.Noteskins
+open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins
 
 type ReceptorColorPicker(color: Setting<int>) =
     inherit Container(NodeType.Leaf)
 
-    let sprite = Content.Texture("receptor")
+    let sprite = SpriteCache.Get("receptor")
     let n = sprite.Rows / 2
 
     let fd () =
@@ -72,7 +73,7 @@ type ReceptorColorPicker(color: Setting<int>) =
 type ColumnLightColorPicker(color: Setting<int>) =
     inherit Container(NodeType.Leaf)
 
-    let sprite = Content.Texture("receptorlighting")
+    let sprite = SpriteCache.Get("receptorlighting")
     let n = sprite.Rows
 
     let fd () =
@@ -129,17 +130,17 @@ type ColumnLightColorPicker(color: Setting<int>) =
 type AnimationSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     (* Preview *)
 
-    let note = Content.Texture("note")
-    let noteexplosion = Content.Texture("noteexplosion")
-    let holdexplosion = Content.Texture("holdexplosion")
-    let releaseexplosion = Content.Texture("releaseexplosion")
-    let receptor = Content.Texture("receptor")
-    let judgementline = Content.Texture("judgementline")
-    let columnlighting = Content.Texture("receptorlighting")
+    let note = SpriteCache.Get("note")
+    let noteexplosion = SpriteCache.Get("noteexplosion")
+    let holdexplosion = SpriteCache.Get("holdexplosion")
+    let releaseexplosion = SpriteCache.Get("releaseexplosion")
+    let receptor = SpriteCache.Get("receptor")
+    let judgementline = SpriteCache.Get("judgementline")
+    let columnlighting = SpriteCache.Get("receptorlighting")
 
     let mutable holding = false
     let test_events = Animation.Counter(1000.0)
@@ -172,7 +173,7 @@ type AnimationSettingsPage() =
 
     let receptors_tab =
 
-        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+        let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
         let receptor_colors = data.ReceptorColors
 
@@ -264,7 +265,7 @@ type AnimationSettingsPage() =
 
     let column_light_tab =
 
-        let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+        let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
         let column_light_colors = data.ColumnLightColors
 
@@ -472,8 +473,8 @@ type AnimationSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 NotesUnderReceptors = notes_under_receptors.Value
 
                 UseReceptors = enable_receptors.Value
@@ -511,6 +512,7 @@ type AnimationSettingsPage() =
                         ExpandAmount = explosion_expand_hold.Value
                     }
             }
+        )
 
     override this.Content() : Widget =
         let preview =

@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Mods
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type private PracticeToolsPage(state: PracticeState) =
@@ -157,7 +157,7 @@ type PracticeControls(state: PracticeState, with_mods: ModdedChart, on_seek: Tim
             SyncSuggestionControls(state).Position(Position.ShrinkT(160.0f))
 
             ,
-            Text(fun () -> sprintf "%s %.2fx" Icons.FAST_FORWARD SelectedChart.rate.Value)
+            Text(fun () -> sprintf "%s %.2fx" Icons.FAST_FORWARD Game.SelectedChart.Rate)
                 .Align(Alignment.RIGHT)
                 .Position(Position.SliceT(90.0f).ShrinkX(25.0f).TranslateY(10.0f)),
             Text(sprintf "%s: %O/%O" (%"replay.change_playback_rate") (%%"uprate") (%%"downrate"))
@@ -174,7 +174,7 @@ type PracticeControls(state: PracticeState, with_mods: ModdedChart, on_seek: Tim
                 .Position(Position.SliceT(210.0f, 50.0f).ShrinkX(25.0f))
 
             ,
-            Timeline(with_mods, on_seek, SelectedChart.rate)
+            Timeline(with_mods, on_seek)
         )
 
         base.Init(parent)

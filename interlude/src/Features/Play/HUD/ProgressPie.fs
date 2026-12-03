@@ -5,8 +5,8 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 module ProgressPie =
@@ -122,7 +122,7 @@ type ProgressPie(ctx: HudContext) =
         let chart = ctx.State.WithColors
         chart.LastNote - chart.FirstNote
 
-    let font_texture = Content.Texture("progress-meter-font")
+    let font_texture = SpriteCache.Get("progress-meter-font")
 
     override this.Draw() : unit =
         let now = ctx.State.CurrentChartTime()
@@ -139,7 +139,7 @@ type ProgressPie(ctx: HudContext) =
 
             match ctx.Config.ProgressMeterLabel with
             | ProgressPieLabel.Countdown ->
-                let time_left = (duration - now) / SelectedChart.rate.Value |> max 0.0f<ms / rate>
+                let time_left = (duration - now) / Game.SelectedChart.Rate |> max 0.0f<ms / rate>
 
                 ProgressPie.draw_countdown_centered(
                     font_texture,
@@ -165,7 +165,7 @@ type ProgressPie(ctx: HudContext) =
             let text =
                 match ctx.Config.ProgressMeterLabel with
                 | ProgressPieLabel.Countdown ->
-                    let time_left = (duration - now) / SelectedChart.rate.Value |> max 0.0f<ms / rate>
+                    let time_left = (duration - now) / Game.SelectedChart.Rate |> max 0.0f<ms / rate>
                     ProgressPie.fmt_time_left time_left
                 | ProgressPieLabel.Percentage -> sprintf "%.0f%%" (percent * 100.0f)
                 | _ -> ""

@@ -3,13 +3,13 @@ namespace Interlude.Features.Skins.EditHUD
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type EarlyLatePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let duration =
         config.EarlyLateMeterDuration |> Setting.bounded(100.0f<ms / rate>, 2000.0f<ms / rate>)
@@ -25,8 +25,8 @@ type EarlyLatePage() =
     let late_color = Setting.simple config.EarlyLateMeterLateColor
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 EarlyLateMeterDuration = duration.Value
                 EarlyLateMeterUseTexture = use_texture.Value
                 EarlyLateMeterEarlyText = early_text.Value
@@ -34,6 +34,7 @@ type EarlyLatePage() =
                 EarlyLateMeterLateText = late_text.Value
                 EarlyLateMeterLateColor = late_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

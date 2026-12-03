@@ -10,9 +10,9 @@ open Prelude.Data.Options
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Score
 open Interlude.Features.Collections
 
@@ -50,19 +50,17 @@ type Score(score_info: ScoreInfo) =
         Container(
             NodeType.Button(fun () ->
                 Style.click.Play()
-                SelectedChart.change(score_info.ChartMeta, LibraryContext.None, true)
+                Game.SelectedChart.Change(score_info.ChartMeta, LibraryContext.None, true)
 
-                SelectedChart.when_loaded
-                    true
-                    (fun _ ->
-                        if
-                            Screen.change_new
-                                (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
-                                ScreenType.Score
-                                Transitions.EnterGameplayNoFadeAudio
-                        then
-                            Menu.Exit()
-                    )
+                Game.SelectedChart.WhenLoadedWithSong(fun _ ->
+                    if
+                        Screen.change_new
+                            (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                            ScreenType.Score
+                            Transitions.EnterGameplayNoFadeAudio
+                    then
+                        Menu.Exit()
+                )
             )
         )
 
@@ -178,10 +176,10 @@ module private ScoreList =
         { new Async.CancelQueueSeq<int64 * int64 * RulesetProvider * (Widget -> unit) * (unit -> unit), unit -> unit>() with
             member this.Process((start_time, end_time, ruleset_provider, callback, callback_when_done)) =
                 seq {
-                    for chart_hash, score in Content.UserData.GetScoresInTimeRange(start_time, end_time) do
-                        match Content.Charts.TryGetCachedChartMeta(chart_hash) with
+                    for chart_hash, score in Game.UserData.GetScoresInTimeRange(start_time, end_time) do
+                        match Game.Charts.TryGetCachedChartMeta(chart_hash) with
                         | Some chart_meta ->
-                            match Content.Charts.GetChart(chart_hash) with
+                            match Game.Charts.GetChart(chart_hash) with
                             | Ok chart ->
                                 let ruleset_info = ruleset_provider(chart_meta)
                                 let score_info = ScoreInfo.CreateFromScore(chart_meta, chart, ruleset_info, score)
@@ -239,7 +237,7 @@ type ScoreList(start_time: int64, end_time: int64) =
         ScoreList.loader.Request(
             (start_time,
              end_time,
-             rulesets.RulesetProvider(),
+             Game.Rulesets.RulesetProvider(),
              (fun s ->
                  has_scores <- true
                  scores.Add(s)

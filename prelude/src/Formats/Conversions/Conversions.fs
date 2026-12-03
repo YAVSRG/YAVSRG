@@ -51,16 +51,14 @@ type SkippedConversion =
 type ConversionResult =
     {
         ConvertedCharts: int
-        FirstConvertedChart: string option
         SkippedCharts: SkippedConversion list
     }
 
-    static member Empty = { ConvertedCharts = 0; FirstConvertedChart = None; SkippedCharts = [] }
+    static member Empty = { ConvertedCharts = 0; SkippedCharts = [] }
 
     member this.CombineWith(other: ConversionResult) : ConversionResult =
         {
             ConvertedCharts = this.ConvertedCharts + other.ConvertedCharts
-            FirstConvertedChart = this.FirstConvertedChart |> Option.orElse other.FirstConvertedChart
             SkippedCharts = this.SkippedCharts @ other.SkippedCharts
         }
 
@@ -82,7 +80,6 @@ type ConversionResult =
         {
             ConversionResult.ConvertedCharts = 0
             SkippedCharts = [ { SkippedConversion.OriginalPath = path; Reason = reason } ]
-            FirstConvertedChart = None
         }
 
 exception ConversionSkipException of Reason: string

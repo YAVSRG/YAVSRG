@@ -7,12 +7,9 @@ open Percyqaz.Common
 open Percyqaz.Shell
 open Percyqaz.Shell.Shell
 open Percyqaz.Flux.Windowing
-open Prelude.Data.Stats
-open Prelude.Data.Library
 open Prelude.Calculator
 open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
 open Interlude.Features.Online
 
 module Printerlude =
@@ -22,12 +19,12 @@ module Printerlude =
     module private Utils =
 
         let chart_info () =
-            match SelectedChart.CACHE_DATA with
+            match Game.SelectedChart.Info with
             | None -> failwith "Select a chart"
-            | Some c ->
-                Logging.Debug "%A" c
-                Logging.Debug "Hash: %s" c.Hash
-                Logging.Debug "SVs: %i" SelectedChart.CHART.Value.SV.Length
+            | Some info ->
+                Logging.Debug "%A" info.ChartMeta
+                Logging.Debug "Hash: %s" info.ChartMeta.Hash
+                Logging.Debug "SVs: %i" info.Chart.SV.Length
 
         let show_version (io: IOContext) =
             io.WriteLine(sprintf "You are running %s" Updates.version)
@@ -48,23 +45,18 @@ module Printerlude =
         let toggle_experiments (b: bool) = options.EnableExperiments.Value <- b
 
         let difficulty (io: IOContext) =
-            match SelectedChart.DIFFICULTY with
-            | Some d ->
+            Game.SelectedChart.IfLoaded(fun info ->
+                let d = info.Difficulty
                 sprintf "Local: %f" d.Overall |> io.WriteLine
-                sprintf "Cached: %f" SelectedChart.CACHE_DATA.Value.Rating |> io.WriteLine
+                sprintf "Cached: %f" info.ChartMeta.Rating |> io.WriteLine
 
                 for acc = 90 to 100 do
                     let a = float32 acc / 100.0f
 
-                    Performance.accuracy_to_rating(
-                        a,
-                        SelectedChart.rate.Value,
-                        SelectedChart.CHART.Value.ToNoteData(),
-                        d
-                    )
+                    Performance.accuracy_to_rating(a, info.Rate, info.Chart.ToNoteData(), d)
                     |> sprintf "PR for %i%% %.2f" acc
                     |> io.WriteLine
-            | None -> ()
+            )
 
         let register_commands (ctx: ShellContext) =
             ctx

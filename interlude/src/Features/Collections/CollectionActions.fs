@@ -3,9 +3,8 @@ namespace Interlude.Features.Collections
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 module CollectionActions =
 
@@ -16,27 +15,26 @@ module CollectionActions =
     let likes_modified = likes_modified_ev.Publish
 
     let is_liked (chart_meta: ChartMeta) : bool =
-        Content.Library.Collections.IsLiked(chart_meta.Hash)
+        Game.Library.Collections.IsLiked(chart_meta.Hash)
 
     let toggle_liked (chart_meta: ChartMeta) : unit =
         if is_liked chart_meta then
-            Content.Library.Collections.Unlike(chart_meta.Hash)
+            Game.Library.Collections.Unlike(chart_meta.Hash)
             likes_modified_ev.Trigger()
-            Notifications.Result(Icons.FOLDER_MINUS, [ chart_meta.Title ] %> "collections.unliked")
+            Notifications.Result([ chart_meta.Title ] %> "collections.unliked")
         else
-            Content.Library.Collections.Like(chart_meta.Hash)
+            Game.Library.Collections.Like(chart_meta.Hash)
             likes_modified_ev.Trigger()
-            Notifications.Result(Icons.HEART, [ chart_meta.Title ] %> "collections.liked")
+            Notifications.Result([ chart_meta.Title ] %> "collections.liked")
 
     let add_to (name: string, collection: Collection, chart_meta: ChartMeta) : bool =
         if
             match collection with
             | Folder c -> c.Add(chart_meta)
-            | Playlist p -> p.Add(chart_meta, SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+            | Playlist p -> p.Add(chart_meta, Game.SelectedChart.Rate, Game.SelectedChart.SelectedMods)
         then
             collection_modified_ev.Trigger()
-
-            Notifications.Result(Icons.FOLDER_PLUS, [ chart_meta.Title; name ] %> "collections.added")
+            Notifications.Result([ chart_meta.Title; name ] %> "collections.added")
             true
         else
             false
@@ -51,11 +49,10 @@ module CollectionActions =
                 | _ -> p.RemoveSingle(chart_meta)
         then
             collection_modified_ev.Trigger()
+            Notifications.Result([ chart_meta.Title; name ] %> "collections.removed")
 
-            Notifications.Result(Icons.FOLDER_MINUS, [ chart_meta.Title; name ] %> "collections.removed")
-
-            if Some chart_meta = SelectedChart.CACHE_DATA then
-                SelectedChart.LIBRARY_CTX <- LibraryContext.None
+            if Game.SelectedChart.LibraryContext.Matches(context) then
+                Game.SelectedChart.LibraryContext <- LibraryContext.None
 
             true
         else
@@ -64,9 +61,9 @@ module CollectionActions =
     let reorder_up (context: LibraryContext) : bool =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
-            if Content.Collections.GetPlaylist(id).Value.MoveChartUp index then
-                if SelectedChart.LIBRARY_CTX.Matches(context) then
-                    SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index - 1, id, data)
+            if Game.Collections.GetPlaylist(id).Value.MoveChartUp index then
+                if Game.SelectedChart.LibraryContext.Matches(context) then
+                    Game.SelectedChart.LibraryContext <- LibraryContext.Playlist(index - 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true
@@ -77,9 +74,9 @@ module CollectionActions =
     let reorder_down (context: LibraryContext) : bool =
         match context with
         | LibraryContext.Playlist(index, id, data) ->
-            if Content.Collections.GetPlaylist(id).Value.MoveChartDown index then
-                if SelectedChart.LIBRARY_CTX.Matches(context) then
-                    SelectedChart.LIBRARY_CTX <- LibraryContext.Playlist(index + 1, id, data)
+            if Game.Collections.GetPlaylist(id).Value.MoveChartDown index then
+                if Game.SelectedChart.LibraryContext.Matches(context) then
+                    Game.SelectedChart.LibraryContext <- LibraryContext.Playlist(index + 1, id, data)
 
                 collection_modified_ev.Trigger()
                 true

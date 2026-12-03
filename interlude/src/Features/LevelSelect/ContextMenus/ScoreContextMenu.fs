@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Interlude.UI
+open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
 
@@ -35,11 +36,11 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
                 PageButton(
                     %"score.use_mods",
                     fun () ->
-                        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
+                        Game.SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
                         Menu.Back()
                 )
                     .Icon(Icons.ZAP)
-                    .Disabled(score_info.Rate = SelectedChart.rate.Value && score_info.Mods = Map.empty)
+                    .Disabled(score_info.Rate = Game.SelectedChart.Rate && score_info.Mods = Map.empty)
                     .Pos(4),
                 PageButton(%"score.delete", fun () -> ScoreContextMenu.ConfirmDeleteScore(score_info, true))
                     .TextColor(Colors.red_accent)
@@ -52,11 +53,11 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
     override this.Title = score_info.Shorthand
 
     static member ConfirmDeleteScore(score_info: ScoreInfo, is_submenu: bool) : unit =
-
         ConfirmPage(
             [ score_info.Shorthand ] %> "misc.confirmdelete",
             fun () ->
-                Gameplay.delete_score score_info
+                if Gameplay.delete_score(score_info) then
+                    Notifications.Result([ score_info.Shorthand ] %> "notification.deleted")
 
                 if is_submenu then
                     Menu.Back()

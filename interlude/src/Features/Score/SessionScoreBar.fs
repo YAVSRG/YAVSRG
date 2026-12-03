@@ -4,13 +4,13 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Stats
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type SessionScoreBar(xp_gain: SessionXPGain) =
     inherit StaticWidget(NodeType.None)
 
-    let xp_now = Content.Stats.GetCurrentSession().SessionScore
+    let xp_now = Game.Stats.GetCurrentSession().SessionScore
     let xp_before = xp_now - xp_gain.Total
 
     let xp_display = Animation.Fade(float32 xp_before)

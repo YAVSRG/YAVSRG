@@ -46,6 +46,7 @@ type ColoredChart =
     member this.ToNoteData() : NoteData = this.Source.ToNoteData()
 
 [<Json.AutoCodec(false)>]
+[<ReferenceEquality>]
 type ColorConfig =
     {
         Style: ColorScheme

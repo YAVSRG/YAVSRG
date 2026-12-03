@@ -6,10 +6,11 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Prelude.Data
 open Interlude.Options
 open Interlude.UI
-open Interlude.Content
-open Interlude.Features.Gameplay
+open Interlude
+open Interlude
 open Interlude.Features.Online
 open Interlude.Features.Play
 open Interlude.Features.Pacemaker
@@ -19,10 +20,9 @@ module EditHUDScreen =
     let rec edit_hud_screen (info: LoadedChartInfo, on_exit: unit -> unit) =
 
         let replay = WavyAutoplay.CreateReplay(info.WithColors)
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
-        let scoring =
-            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+        let scoring = ScoreProcessor.Create(ruleset, replay, info.WithColors, info.Rate)
 
         let mutable time = -Time.infinity
 
@@ -33,7 +33,7 @@ module EditHUDScreen =
 
         let hot_reload () =
             if not(Transitions.in_progress()) then
-                Skins.reload_current_hud()
+                Game.Skins.ReloadCurrentHUD()
 
                 Screen.change_new (fun () -> edit_hud_screen(info, on_exit)) ScreenType.EditHud Transitions.Instant
                 |> ignore

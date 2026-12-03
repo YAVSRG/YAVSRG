@@ -6,10 +6,11 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.Data
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
@@ -28,12 +29,12 @@ type PlayScreen =
 
     static member Create(info: LoadedChartInfo, pacemaker_ctx: PacemakerCreationContext) : Screen =
 
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote
         let liveplay = GameplayReplaySource first_note
 
         let scoring =
-            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, Game.SelectedChart.Rate)
 
         let binds = options.GameplayBinds.[info.WithMods.Keys - 3]
         let mutable key_state = Bitmask.Empty
@@ -83,7 +84,7 @@ type PlayScreen =
         let give_up () =
             let is_giving_up_play =
                 not (liveplay :> ReplaySource).Finished
-                && (Song.Time - first_note) / SelectedChart.rate.Value > 15000f<ms / rate>
+                && (Song.Time - first_note) / Game.SelectedChart.Rate > 15000f<ms / rate>
 
             if is_giving_up_play then
                 liveplay.Finish()
@@ -208,7 +209,7 @@ type PlayScreen =
                 start_overlay.Init(this)
 
             override this.OnEnter(previous: ScreenType) : unit =
-                Content.Stats.StartOrContinueSession()
+                Game.Stats.StartOrContinueSession()
                 info.SaveData.LastPlayed <- Timestamp.now()
                 Toolbar.hide_cursor()
 
@@ -221,15 +222,14 @@ type PlayScreen =
                 DiscordRPC.playing_timed(
                     %"discord_status.play",
                     info.ChartMeta.Title,
-                    info.ChartMeta.Length / SelectedChart.rate.Value
+                    info.ChartMeta.Length / Game.SelectedChart.Rate
                 )
 
             override this.OnExit(next: ScreenType) : unit =
                 match stats_exit_reason with
-                | ExitReason.Complete ->
-                    Content.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
-                | ExitReason.Retry -> Content.Stats.RetryPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
-                | ExitReason.Quit -> Content.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Complete -> Game.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Retry -> Game.Stats.RetryPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                | ExitReason.Quit -> Game.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
 
                 if not offset_manually_changed then
                     LocalOffset.automatic this.State info.SaveData options.AutoCalibrateOffset.Value

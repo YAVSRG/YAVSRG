@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type CreateFolderPage(on_create: string * Collection -> unit) =
@@ -21,14 +21,13 @@ type CreateFolderPage(on_create: string * Collection -> unit) =
                 PageButton(
                     %"confirm.yes",
                     (fun () ->
-                        match Content.Collections.CreateFolder(new_name.Value, icon.Value) with
+                        match Game.Collections.CreateFolder(new_name.Value, icon.Value) with
                         | Some folder ->
                             Menu.Back()
                             on_create(new_name.Value, Folder folder)
                             CollectionActions.collection_modified_ev.Trigger()
                         | None ->
-                            Notifications.Result(
-                                Icons.X,
+                            Notifications.Error(
                                 %"notification.collection_create_failed.title",
                                 %"notification.collection_create_failed.body"
                             )

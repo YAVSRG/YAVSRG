@@ -5,8 +5,8 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.Imports
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Import
 
 type private CreateMountPage(game: MountedGameType, path: string, setting: Setting<MountedChartSource option>) =
@@ -37,7 +37,7 @@ type private CreateMountPage(game: MountedGameType, path: string, setting: Setti
         setting.Value <- Some mount
 
         mount
-            .ImportAllCharts(Content.Library)
+            .ImportAllCharts(Game.Library)
             .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.importall"))
             .WithCallback(fun result ->
                 FileDrop.conversion_result_callback(result)
@@ -47,7 +47,7 @@ type private CreateMountPage(game: MountedGameType, path: string, setting: Setti
             )
             .Queue(import_queue)
 
-        Notifications.Result(Icons.FOLDER_PLUS, %"notification.import_queued")
+        Notifications.Result(%"notification.import_queued")
         Menu.Back()
 
     override this.Content() : Widget =

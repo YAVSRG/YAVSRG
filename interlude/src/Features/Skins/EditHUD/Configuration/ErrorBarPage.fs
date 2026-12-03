@@ -4,13 +4,13 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type ErrorBarPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_non_judgements = Setting.simple config.TimingDisplayShowNonJudgements
 
@@ -33,8 +33,8 @@ type ErrorBarPage() =
 
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 TimingDisplayShowNonJudgements = show_non_judgements.Value
                 TimingDisplayThickness = thickness.Value
                 TimingDisplayReleasesExtraHeight = release_thickness.Value
@@ -44,6 +44,7 @@ type ErrorBarPage() =
                 TimingDisplayMovingAverageSensitivity = moving_average_sensitivity.Value
                 TimingDisplayMovingAverageColor = moving_average_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
+open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 
@@ -18,9 +19,9 @@ module ScoreSync =
         if not synced && lb && local then
 
             let best_eligible_score =
-                match SelectedChart.SAVE_DATA with
-                | Some data ->
-                    match data.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
+                match Game.SelectedChart.Info with
+                | Some info ->
+                    match info.SaveData.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
                     | Some(_, _, timestamp) ->
                         match LocalScores.local_scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
                         | Some local_score when not local_score.ImportedFromOsu -> Some(local_score, timestamp)
@@ -41,7 +42,7 @@ module ScoreSync =
             synced <- true
 
     let init () =
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             lb <- false
             local <- false
             synced <- false
@@ -75,9 +76,9 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
         )
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_change_started.Add(fun _ -> scores_list.Iter(_.FadeOut()))
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))
 
-        SelectedChart.on_chart_change_finished.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
             count <- 0
             load_if_visible <- true
@@ -138,7 +139,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if load_if_visible then
-            SelectedChart.if_loaded OnlineScores.load
+            Game.SelectedChart.IfLoaded(OnlineScores.load)
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)

@@ -1,20 +1,20 @@
 namespace Interlude.Features.Skins.EditHUD
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
+open Interlude
 open Interlude.UI
+open Interlude.Content
 open Interlude.Features.Play.HUD
 
 type private DisplayPicker(ruleset: Ruleset, i: int, data: int option array) =
     inherit Container(NodeType.Leaf)
 
-    let texture = Content.Texture("judgement-counter-judgements")
+    let texture = SpriteCache.Get("judgement-counter-judgements")
 
     let fd () =
         data.[i] <-
@@ -124,9 +124,9 @@ type private JudgementCounterDisplayPage(use_texture: Setting<bool>, display: in
 type JudgementCounterPage() =
     inherit Page()
 
-    let config = Content.HUD
-    let texture = Content.Texture("judgement-counter-judgements")
-    let font_texture = Content.Texture("judgement-counter-font")
+    let config = Game.HUD
+    let texture = SpriteCache.Get("judgement-counter-judgements")
+    let font_texture = SpriteCache.Get("judgement-counter-font")
 
     let pos = Setting.simple config.JudgementCounterPosition
 
@@ -153,7 +153,7 @@ type JudgementCounterPage() =
     let show_ratio = Setting.simple config.JudgementCounterShowRatio
 
     let show_labels = Setting.simple config.JudgementCounterShowLabels
-    let ruleset = rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let display: int option array =
@@ -255,8 +255,8 @@ type JudgementCounterPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 JudgementCounterFadeTime = animation_time.Value
                 JudgementCounterPopAmount = pop_amount.Value
                 JudgementCounterOpacity = opacity.Value
@@ -269,8 +269,9 @@ type JudgementCounterPage() =
                 JudgementCounterShowRatio = show_ratio.Value
 
                 JudgementCounterShowLabels = show_labels.Value
-                JudgementCounterCustomDisplay = Content.HUD.JudgementCounterCustomDisplay.Add(JUDGEMENT_COUNT, display)
+                JudgementCounterCustomDisplay = Game.HUD.JudgementCounterCustomDisplay.Add(JUDGEMENT_COUNT, display)
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

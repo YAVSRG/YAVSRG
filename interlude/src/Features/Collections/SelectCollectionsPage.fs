@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type SelectCollectionsPage
@@ -23,7 +23,7 @@ type SelectCollectionsPage
     let refresh () =
         grid.Clear()
 
-        for name, collection in Content.Collections.List do
+        for name, collection in Game.Collections.List do
             match collection with
             | Folder f ->
                 grid.Add(

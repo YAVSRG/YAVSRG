@@ -4,23 +4,24 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type ColumnErrorBarsGuidePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_guide = Setting.simple config.ColumnErrorBarsShowGuide
     let guide_thickness = Setting.percentf config.ColumnErrorBarsGuideThickness
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ColumnErrorBarsShowGuide = show_guide.Value
                 ColumnErrorBarsGuideThickness = guide_thickness.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

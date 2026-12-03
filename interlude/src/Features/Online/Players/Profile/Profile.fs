@@ -178,7 +178,7 @@ type private Profile(ctx: PlayerListContext) =
                     %"online.players.profile.invite_to_lobby",
                     (fun () ->
                         Network.lobby.Value.InvitePlayer(data.Username)
-                        Notifications.Result(Icons.SEND, %"notification.lobby_invite_sent", data.Username)
+                        Notifications.Result(%"notification.lobby_invite_sent", data.Username)
                     )
                 )
                     .Icon(Icons.SEND)

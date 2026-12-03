@@ -1,20 +1,18 @@
 namespace Interlude.Features.LevelSelect
 
-open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
+open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Pacemaker
 open Interlude.Features.Play
 open Interlude.Features.Play.Replay
 open Interlude.Features.Online
 open Interlude.Features.Collections
-open Interlude.Features.Gameplay
 
 module LevelSelect =
 
@@ -22,25 +20,28 @@ module LevelSelect =
     let private refresh_details_event = Event<unit>()
 
     let refresh_all () =
-        GameThread.defer refresh_all_event.Trigger
+        refresh_all_event.Trigger.DeferGameThread()
 
     let refresh_details () =
-        GameThread.defer refresh_details_event.Trigger
+        refresh_details_event.Trigger.DeferGameThread()
 
     let on_refresh_all = refresh_all_event.Publish
     let on_refresh_details = refresh_details_event.Publish
 
     do
-        Content.OnChartAdded.Add(fun hash ->
+        Game.Charts.OnChartsAdded.AddGameThread(fun imported_charts ->
             if Screen.current_type = ScreenType.LevelSelect then
                 refresh_all()
 
-                match hash with
-                | Some imported_chart when not(Transitions.in_progress()) && not(Dialog.exists()) ->
-                    match Content.Charts.GetChartMeta(imported_chart) with
-                    | Some chart_meta -> SelectedChart.change(chart_meta, LibraryContext.None, true)
+                if not(Transitions.in_progress()) && not(Dialog.exists()) then
+                    match Game.Charts.GetChartMeta(imported_charts.[0]) with
+                    | Some chart_meta -> Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
                     | None -> ()
-                | _ -> ()
+        )
+
+        Game.Charts.OnChartsRemoved.AddGameThread(fun () ->
+            if Screen.current_type = ScreenType.LevelSelect then
+                refresh_all()
         )
 
         CollectionActions.collection_modified.Add(fun () ->
@@ -52,9 +53,13 @@ module LevelSelect =
         )
 
         CollectionActions.likes_modified.Add(fun () ->
-            match SelectedChart.LIBRARY_CTX with
+            match Game.SelectedChart.LibraryContext with
             | LibraryContext.Likes -> refresh_all()
             | _ -> refresh_details()
+        )
+
+        Game.SelectedChart.OnChartChangeFailed.Add(fun () ->
+            Notifications.Error(%"notification.chart_load_failed.title", %"notification.chart_load_failed.body")
         )
 
     let mutable filter: LibrarySearch = LibrarySearch.Empty
@@ -65,9 +70,9 @@ module LevelSelect =
     let private enter_gameplay (ctx: LibraryContext) : unit =
         match ctx with
         | LibraryContext.Playlist(index, playlist_id, _) ->
-            match Content.Library.Collections.GetPlaylist(playlist_id) with
+            match Game.Library.Collections.GetPlaylist(playlist_id) with
             | Some playlist ->
-                EndlessModeState.queue_playlist (index + 1) playlist_id playlist Content.Library filter state
+                EndlessModeState.queue_playlist (index + 1) playlist_id playlist Game.Library filter state
             | None -> ()
         | _ -> ()
 
@@ -97,44 +102,42 @@ module LevelSelect =
             match suggestion_ctx with
             | None ->
                 {
-                    BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.rate.Value
+                    BaseChart = Game.SelectedChart.ChartMeta.Value, Game.SelectedChart.Rate
                     MinimumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMinRate.Value
                         else
-                            SelectedChart.rate.Value
+                            Game.SelectedChart.Rate
                     MaximumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMaxRate.Value
                         else
-                            SelectedChart.rate.Value
+                            Game.SelectedChart.Rate
                     OnlyNewCharts = options.SuggestionsOnlyNew.Value
                     Filter = filter.WithoutSearchTerms
-                    Mods = SelectedChart.selected_mods.Value
-                    RulesetProvider = rulesets.RulesetProvider()
-                    Library = Content.Library
+                    Mods = Game.SelectedChart.SelectedMods
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
                 }
             | Some ctx -> ctx
 
         match EndlessModeState.next ctx state with
         | Some next ->
             LevelSelectHistory.append_current()
-            SelectedChart._rate.Set(next.Rate)
-            SelectedChart._selected_mods.Set(next.Mods)
-            SelectedChart.change(next.ChartMeta, next.LibraryContext, false)
-            SelectedChart.when_loaded true (fun info -> play info)
+            Game.SelectedChart.Change(next.ChartMeta, next.LibraryContext, false, next.Rate, next.Mods)
+            Game.SelectedChart.WhenLoadedWithSong(play)
             suggestion_ctx <- Some next.NextContext
             true
         | None ->
-            Notifications.Result(Icons.ALERT_CIRCLE, %"notification.suggestion_failed", "")
+            Notifications.Error(%"notification.suggestion_failed", "")
             false
 
     let start_playlist (playlist_id: string, playlist: Playlist) : unit =
-        EndlessModeState.queue_playlist 0 playlist_id playlist Content.Library filter state
+        EndlessModeState.queue_playlist 0 playlist_id playlist Game.Library filter state
         continue_endless_mode() |> ignore
 
     let start_playlist_shuffled (playlist_id: string, playlist: Playlist) : unit =
-        EndlessModeState.queue_shuffled_playlist playlist_id playlist Content.Library filter state
+        EndlessModeState.queue_shuffled_playlist playlist_id playlist Game.Library filter state
         continue_endless_mode() |> ignore
 
     let exit_gameplay () : unit =
@@ -145,96 +148,88 @@ module LevelSelect =
         let true_random_chart () =
             let ctx =
                 {
-                    Rate = SelectedChart.rate.Value
-                    RulesetProvider = rulesets.RulesetProvider()
-                    Library = Content.Library
+                    Rate = Game.SelectedChart.Rate
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
                 }
 
             match Suggestion.get_random filter.Filter ctx with
             | Some chart_meta ->
                 LevelSelectHistory.append_current()
-                SelectedChart.change(chart_meta, LibraryContext.None, true)
+                Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
             | None -> ()
 
         if not(Transitions.in_progress()) then
-            if SelectedChart.DIFFICULTY.IsSome then
+            match Game.SelectedChart.Selection() with
+            | Some selected ->
                 let ctx =
                     {
-                        BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.rate.Value
+                        BaseChart = selected.ChartMeta, selected.Rate
                         MinimumRate =
                             if options.SuggestionsEnableRates.Value then
                                 options.SuggestionsMinRate.Value
                             else
-                                SelectedChart.rate.Value
+                                selected.Rate
                         MaximumRate =
                             if options.SuggestionsEnableRates.Value then
                                 options.SuggestionsMaxRate.Value
                             else
-                                SelectedChart.rate.Value
+                                selected.Rate
                         OnlyNewCharts = false
                         Filter = filter
-                        Mods = SelectedChart.selected_mods.Value
-                        RulesetProvider = rulesets.RulesetProvider()
-                        Library = Content.Library
+                        Mods = selected.SelectedMods
+                        RulesetProvider = Game.Rulesets.RulesetProvider()
+                        Library = Game.Library
                     }
 
                 match Suggestion.get_suggestion ctx with
                 | Some(chart_meta, rate) ->
                     LevelSelectHistory.append_current()
-                    SelectedChart._rate.Value <- rate
-                    SelectedChart.change(chart_meta, LibraryContext.None, true)
+                    Game.SelectedChart.Change(chart_meta, LibraryContext.None, true, rate)
                 | None -> true_random_chart()
-            else
-                true_random_chart()
+            | None -> true_random_chart()
 
     let choose_this_chart () : unit =
-        SelectedChart.when_loaded
-            true
-            (fun info ->
-
-                match Network.lobby with
-                | Some lobby ->
-                    if Screen.change ScreenType.Lobby Transitions.Default then
-                        lobby.SelectChart(info.ChartMeta, SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
-                | None ->
-                    if SelectedChart.autoplay then
-                        Screen.change_new
-                            (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
-                            ScreenType.Replay
-                            Transitions.EnterGameplayFadeAudio
-                        |> ignore
-                    else
-                        play info
-            )
-
-    let challenge_score (score_info: ScoreInfo) : unit =
-        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
-
-        SelectedChart.when_loaded
-            true
-            (fun info ->
-
-                if
-                    score_info.ChartMeta.Hash = info.ChartMeta.Hash
-                    && Screen.change_new
-                        (fun () -> PlayScreen.Create(info, PacemakerCreationContext.FromScore(score_info)))
-                        ScreenType.Play
-                        Transitions.EnterGameplayFadeAudio
-                then
-                    enter_gameplay info.LibraryContext
-            )
-
-    let watch_replay (score_info: ScoreInfo) : unit =
-        SelectedChart.set_rate_and_mods(score_info.Rate, score_info.Mods)
-
-        SelectedChart.when_loaded
-            true
-            (fun info ->
-
-                if score_info.ChartMeta.Hash = info.ChartMeta.Hash then
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
+            match Network.lobby with
+            | Some lobby ->
+                if Screen.change ScreenType.Lobby Transitions.Default then
+                    lobby.SelectChart(info.ChartMeta, info.Rate, info.SelectedMods)
+            | None ->
+                if Game.SelectedChart.Autoplay then
                     Screen.change_new
-                        (fun () -> ReplayScreen.Create(info, ReplayMode.Replay(score_info)))
+                        (fun () -> ReplayScreen.Create(info, ReplayMode.Auto))
                         ScreenType.Replay
                         Transitions.EnterGameplayFadeAudio
                     |> ignore
-            )
+                else
+                    play info
+        )
+
+    let challenge_score (score_info: ScoreInfo) : unit =
+        Game.SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
+
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
+
+            if
+                score_info.ChartMeta.Hash = info.ChartMeta.Hash
+                && Screen.change_new
+                    (fun () -> PlayScreen.Create(info, PacemakerCreationContext.FromScore(score_info)))
+                    ScreenType.Play
+                    Transitions.EnterGameplayFadeAudio
+            then
+                enter_gameplay info.LibraryContext
+        )
+
+    let watch_replay (score_info: ScoreInfo) : unit =
+        Game.SelectedChart.SetRateAndMods(score_info.Rate, score_info.Mods)
+
+        Game.SelectedChart.WhenLoadedWithSong(fun info ->
+
+            if score_info.ChartMeta.Hash = info.ChartMeta.Hash then
+                Screen.change_new
+                    (fun () -> ReplayScreen.Create(info, ReplayMode.Replay(score_info)))
+                    ScreenType.Replay
+                    Transitions.EnterGameplayFadeAudio
+                |> ignore
+        )

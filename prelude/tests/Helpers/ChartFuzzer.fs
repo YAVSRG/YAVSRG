@@ -106,3 +106,31 @@ type ChartFuzzer =
             SV = sv
             Notes = notes
         }
+
+    static member GenerateImportChart(keys: int, seed: int) : ImportChart =
+        let chart = ChartFuzzer.Generate(keys, seed)
+        let id = sprintf "%ik-%i" keys seed
+
+        let header: ChartImportHeader =
+            {
+                Title = $"{id}-title"
+                TitleNative = None
+                Artist = $"{id}-artist"
+                ArtistNative = None
+                Creator = $"{id}-creator"
+                DiffName = $"{id}-difficulty"
+                Subtitle = None
+                Source = None
+                Tags = []
+                PreviewTime = 2000.0f<ms>
+                Origins = Set.empty
+                BackgroundFile = ImportAsset.Link("C:/example_background_path.png")
+                AudioFile = ImportAsset.Link("C:/example_audio_path.mp3")
+            }
+
+        {
+            Header = header
+            Chart = chart
+            LoadedFromPath = ""
+            PackName = "test_pack_name"
+        }

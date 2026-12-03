@@ -3,13 +3,13 @@ namespace Interlude.Features.Skins.EditHUD
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type InputMeterPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let scroll_speed =
         Setting.bounded (0.5f<rate / ms>, 3.0f<rate / ms>) config.InputMeterScrollSpeed
@@ -32,8 +32,8 @@ type InputMeterPage() =
     let keybind_color = Setting.simple config.InputMeterKeybindColor
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 InputMeterScrollSpeed = scroll_speed.Value
                 InputMeterKeyFadeTime = key_fade_time.Value
                 InputMeterKeyColor = key_color.Value
@@ -46,6 +46,7 @@ type InputMeterPage() =
                 InputMeterShowKeybinds = show_keybinds.Value
                 InputMeterKeybindColor = keybind_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

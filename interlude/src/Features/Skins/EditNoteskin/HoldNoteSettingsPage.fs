@@ -5,6 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
+open Interlude
 open Interlude.Content
 open Interlude.Options
 open Interlude.UI
@@ -13,7 +14,7 @@ open Interlude.Features.Skins
 type HoldNoteSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
     let hold_note_trim =
         data.HoldNoteTrim |> Setting.bounded(-1.0f, 2.0f) |> Setting.roundf 2
@@ -23,20 +24,21 @@ type HoldNoteSettingsPage() =
     let flip_hold_tail = Setting.simple data.FlipHoldTail
     let dropped_color = Setting.simple data.DroppedHoldColor
 
-    let head = Content.Texture("holdhead")
-    let body = Content.Texture("holdbody")
-    let tail = Content.Texture("holdtail")
+    let head = SpriteCache.Get("holdhead")
+    let body = SpriteCache.Get("holdbody")
+    let tail = SpriteCache.Get("holdtail")
     let animation = Animation.Counter(float data.AnimationFrameTime)
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 HoldNoteTrim = hold_note_trim.Value
                 MinimumHoldNoteLength = minimum_hold_note_length.Value
                 UseHoldTailTexture = use_tail_texture.Value
                 FlipHoldTail = flip_hold_tail.Value
                 DroppedHoldColor = dropped_color.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

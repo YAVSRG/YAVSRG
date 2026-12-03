@@ -7,9 +7,9 @@ open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Online
 
 #nowarn "3370"
@@ -36,9 +36,12 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         ref(ScoreScreenStats.calculate score_info.Scoring ScoreGraphSettings.column_filter)
 
     let previous_personal_bests =
-        match SelectedChart.SAVE_DATA with
-        | Some d when d.PersonalBests.ContainsKey(score_info.RulesetInfo.Hash) ->
-            Some d.PersonalBests.[score_info.RulesetInfo.Hash]
+        match Game.SelectedChart.Info with
+        | Some info when
+            info.ChartMeta = score_info.ChartMeta
+            && info.SaveData.PersonalBests.ContainsKey(score_info.RulesetInfo.Hash)
+            ->
+            Some info.SaveData.PersonalBests.[score_info.RulesetInfo.Hash]
         | _ -> None
         |> ref
 
@@ -59,7 +62,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         previous_personal_bests := None
         graph.Refresh()
 
-    let on_ruleset_changed = rulesets.OnChanged.Subscribe(fun _ -> refresh())
+    let on_ruleset_changed = Game.Rulesets.OnChanged.Subscribe(fun _ -> refresh())
 
     let bottom_info =
         BottomBanner(score_info, played_just_now, graph, refresh).Position(Position.SlicePercentB(0.35f))
@@ -103,7 +106,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         DiscordRPC.in_menus(%"discord_status.score_screen")
 
     override this.OnExit(_: ScreenType) : unit =
-        score_info.RulesetInfo <- rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+        score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
         (graph :> System.IDisposable).Dispose()
         on_ruleset_changed.Dispose()
         Toolbar.show()

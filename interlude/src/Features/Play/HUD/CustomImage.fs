@@ -12,7 +12,7 @@ type CustomImage(ctx: HudContext) =
 
     let animation = Animation.Counter(float ctx.Config.CustomImageFrameTime)
 
-    let texture = Content.Texture("custom-image")
+    let texture = SpriteCache.Get("custom-image")
 
     override this.Draw() : unit =
         Render.tex_quad

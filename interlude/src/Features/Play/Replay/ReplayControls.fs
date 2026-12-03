@@ -7,6 +7,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Common
 open Prelude
 open Prelude.Mods
+open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 
@@ -28,10 +29,10 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
                 fun v ->
 
                     if fixed_scroll_speed.Value then
-                        SelectedChart.rate.Set(v)
-                        setting.Set(SelectedChart.rate.Value)
+                        Game.SelectedChart.SetRate(v)
+                        setting.Set(Game.SelectedChart.Rate)
                     else
-                        SelectedChart.rate.Set(rate)
+                        Game.SelectedChart.SetRate(rate)
                         Song.SetRate(v)
                         setting.Set(v)
 
@@ -75,7 +76,7 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
                 .Align(Alignment.RIGHT)
                 .Position(Position.SliceT(50.0f).ShrinkX(25.0f).TranslateY(210.0f)),
 
-            Timeline(with_mods, on_seek, SelectedChart.rate)
+            Timeline(with_mods, on_seek)
         )
 
         base.Init(parent)
@@ -134,4 +135,4 @@ type private ReplayControls(with_mods: ModdedChart, is_auto: bool, rate: Rate, o
         elif (%%"right").Pressed() then
             Song.Seek(Song.Time + ARROW_SEEK_INCREMENT * rate |> min with_mods.LastNote)
         else
-            SelectedChart.change_rate_hotkeys(fun change_by -> playback_speed.Value <- playback_speed.Value + change_by)
+            Gameplay.change_rate_hotkeys(fun change_by -> playback_speed.Value <- playback_speed.Value + change_by)

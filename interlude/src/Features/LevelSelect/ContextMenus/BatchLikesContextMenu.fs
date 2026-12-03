@@ -5,9 +5,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Collections
 
 type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
@@ -17,7 +16,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
         ConfirmPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_delete",
             fun () ->
-                Content.Charts.Delete(charts |> Seq.map fst)
+                Game.Charts.Delete(charts |> Seq.map fst)
                 LevelSelect.refresh_all()
 
                 Menu.Back()
@@ -28,7 +27,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
         ConfirmPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_unlike",
             fun () ->
-                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Content.Library.Collections.Unlike
+                charts |> Seq.map(fst >> _.Hash) |> Seq.iter Game.Library.Collections.Unlike
                 LevelSelect.refresh_all()
 
                 Menu.Back()
@@ -43,7 +42,7 @@ type BatchLikesContextMenu(charts: (ChartMeta * LibraryContext) seq) =
                     for chart_meta, ctx in charts do
                         match ctx with
                         | LibraryContext.Playlist(_, _, data) -> p.Add(chart_meta, data.Rate.Value, data.Mods.Value)
-                        | _ -> p.Add(chart_meta, SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+                        | _ -> p.Add(chart_meta, Game.SelectedChart.Rate, Game.SelectedChart.SelectedMods)
                         |> ignore
                 | Folder f ->
                     for chart_meta, _ in charts do

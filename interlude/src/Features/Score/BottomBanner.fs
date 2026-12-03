@@ -5,7 +5,6 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Interlude
-open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.Collections
@@ -61,9 +60,9 @@ type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGrap
                         .Position(Position.GridX(3, 4, 30.0f)),
 
                     ScoreScreenRulesetSwitcher(
-                        Setting.simple rulesets.Selected
+                        Setting.simple Game.Rulesets.Selected
                         |> Setting.trigger(fun selection ->
-                            score_info.RulesetInfo <- rulesets.Get(score_info.ChartMeta, selection)
+                            score_info.RulesetInfo <- Game.Rulesets.Get(score_info.ChartMeta, selection)
                             refresh()
                         ),
                         (fun ruleset ->

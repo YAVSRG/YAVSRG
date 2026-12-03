@@ -9,7 +9,8 @@ open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Prelude.Data
+open Interlude
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
@@ -48,7 +49,7 @@ module OnlineScores =
     let private load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
         // if so, set it to that ruleset on the main thread
-        let current_ruleset = rulesets.GetCurrent(score_info.ChartMeta)
+        let current_ruleset = Game.Rulesets.GetCurrent(score_info.ChartMeta)
 
         if score_info.RulesetInfo <> current_ruleset then
             score_info.RulesetInfo <- current_ruleset
@@ -126,29 +127,29 @@ module OnlineScores =
         elif state = State.Unloaded then
             score_loader.Request(
                 {
-                    RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
+                    RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
                     ChartMeta = info.ChartMeta
                     CurrentChart = info.Chart
                 }
             )
 
     do
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             leaderboard_scores.Clear()
             state <- State.Unloaded
             score_loader.Cancel()
         )
 
-        rulesets.OnChanged.Add(fun () ->
+        Game.Rulesets.OnChanged.Add(fun () ->
             for score_info in leaderboard_scores do
-                score_info.RulesetInfo <- rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
         )
 
         Gameplay.leaderboard_rank_changed.Add(fun info ->
             if state = State.Loaded then
                 score_loader.Request(
                     {
-                        RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
+                        RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
                         ChartMeta = info.ChartMeta
                         CurrentChart = info.Chart
                     }

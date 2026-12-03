@@ -5,7 +5,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
-open Interlude.Content
+open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Tables.Browser
@@ -23,7 +23,7 @@ type SelectTablePage(refresh_table_view: unit -> unit) =
             Dummy()
         )
 
-        for e in Tables.list() do
+        for e in Game.Tables.List() do
             container.Add(
                 PageButton(
                     e.Info.Name,
@@ -36,13 +36,13 @@ type SelectTablePage(refresh_table_view: unit -> unit) =
                         GameThread.defer refresh
                 )
                     .TextColor(fun () ->
-                        match Content.Table with
+                        match Game.Tables.Current with
                         | Some t when t.Info.Name = e.Info.Name -> Colors.text_pink_2
                         | _ -> Colors.text
                     )
             )
 
-        match Content.Table with
+        match Game.Tables.Current with
         | Some table ->
             container.Add(Dummy(), PageButton(%"table.suggestions", (fun () -> SuggestionsPage(table).Show())))
         | None -> ()

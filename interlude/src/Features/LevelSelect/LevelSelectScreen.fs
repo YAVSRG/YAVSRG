@@ -7,9 +7,9 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Play
@@ -30,7 +30,7 @@ type LevelSelectScreen() =
 
         LevelSelect.on_refresh_all.Add(Tree.refresh)
 
-        rulesets.OnChanged.Add(fun _ ->
+        Game.Rulesets.OnChanged.Add(fun _ ->
             match options.ChartGroupMode.Value with
             | "grade"
             | "lamp" -> LevelSelect.refresh_all()
@@ -75,7 +75,9 @@ type LevelSelectScreen() =
                     )
                     .WithConditional(
                         (fun () ->
-                            search_text.Value = "" && options.ChartGroupMode.Value = "level" && Content.Table.IsNone
+                            search_text.Value = ""
+                            && options.ChartGroupMode.Value = "level"
+                            && Game.Tables.Current.IsNone
                         ),
                         EmptyState(Icons.SIDEBAR, %"levelselect.empty.no_table")
                     )
@@ -109,15 +111,13 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.TARGET,
                     (fun () ->
-                        SelectedChart.when_loaded
-                            true
-                            (fun info ->
-                                Screen.change_new
-                                    (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
-                                    ScreenType.Practice
-                                    Transitions.Default
-                                |> ignore
-                            )
+                        Game.SelectedChart.WhenLoadedWithSong(fun info ->
+                            Screen.change_new
+                                (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
+                                ScreenType.Practice
+                                Transitions.Default
+                            |> ignore
+                        )
                     ),
                     Palette.DARK.O2
                 )
@@ -149,7 +149,7 @@ type LevelSelectScreen() =
                 AngledButton(
                     Icons.LIST,
                     (fun () ->
-                        SelectedChart.if_loaded(fun info ->
+                        Game.SelectedChart.IfLoaded(fun info ->
                             ChartContextMenu(info.ChartMeta, info.LibraryContext).Show()
                         )
                     ),

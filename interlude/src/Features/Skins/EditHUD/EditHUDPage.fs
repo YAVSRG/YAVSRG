@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Skins
 open Prelude.Skins.HudLayouts
@@ -12,9 +12,9 @@ open Prelude.Skins.HudLayouts
 type EditHUDPage(ctx: PositionerContext) =
     inherit Page()
 
-    let hud_id = Skins.selected_hud_id.Value
-    let hud = Skins.current_hud
-    let meta = Content.HUDMeta
+    let hud_id = Game.Skins.SelectedHUD
+    let hud = Game.Skins.CurrentHUD
+    let meta = Game.HUDMeta
 
     let name = Setting.simple meta.Name
     let author = Setting.simple meta.Author
@@ -36,7 +36,7 @@ type EditHUDPage(ctx: PositionerContext) =
                 PageButton(
                     %"skins.export",
                     fun () ->
-                        if not(Skins.export_skin hud_id) then
+                        if not(Game.Skins.Export(hud_id)) then
                             Notifications.Error(
                                 %"notification.export_skin_failure.title",
                                 %"notification.export_skin_failure.body"
@@ -45,7 +45,7 @@ type EditHUDPage(ctx: PositionerContext) =
                     .Icon(Icons.UPLOAD)
                     .Help(Help.Info("skins.export"))
                     .Pos(8, 2, PageWidth.Full),
-                PageButton(%"skins.open_folder", fun () -> Skins.open_hud_folder hud_id |> ignore)
+                PageButton(%"skins.open_folder", fun () -> Game.Skins.OpenHUDFolder(hud_id) |> ignore)
                     .Icon(Icons.FOLDER)
                     .Pos(10, 2, PageWidth.Full),
                 PageButton(
@@ -54,7 +54,7 @@ type EditHUDPage(ctx: PositionerContext) =
                         ConfirmPage(
                             [ meta.Name ] %> "hud.delete.confirm",
                             fun () ->
-                                if Skins.delete_hud hud_id then
+                                if Game.Skins.DeleteHUD(hud_id) then
                                     Menu.Back()
                         )
                             .Show()
@@ -92,13 +92,14 @@ type EditHUDPage(ctx: PositionerContext) =
         problems_tab.Refresh()
 
     member this.SaveChanges() : unit =
-        Skins.save_skin_meta
-            hud_id
+        Game.Skins.SaveSkinMeta(
+            hud_id,
             {
                 Name = name.Value.Trim()
                 Author = author.Value.Trim()
                 Editor = let e = editor.Value.Trim() in if e = "" then None else Some e
             }
+        )
 
         ctx.CreateAll()
 

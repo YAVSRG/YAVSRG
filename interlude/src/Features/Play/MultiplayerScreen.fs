@@ -10,8 +10,9 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Data.UserDatabase
+open Prelude.Data
+open Interlude
 open Interlude.Options
-open Interlude.Content
 open Interlude.UI
 open Interlude.Web.Shared
 open Interlude.Features.Pacemaker
@@ -23,12 +24,12 @@ type MultiplayerScreen =
 
     static member Create(info: LoadedChartInfo, lobby: Lobby) : Screen =
 
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote
         let liveplay = GameplayReplaySource first_note
 
         let scoring =
-            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, liveplay, info.WithMods, Game.SelectedChart.Rate)
 
         let binds = options.GameplayBinds.[info.WithMods.Keys - 3]
         let mutable key_state = Bitmask.Empty
@@ -70,7 +71,7 @@ type MultiplayerScreen =
 
                             PlayedBy = ScorePlayedBy.You
                             TimePlayed = Timestamp.now()
-                            Rate = SelectedChart.rate.Value
+                            Rate = Game.SelectedChart.Rate
 
                             Replay = replay
                             Scoring = scoring
@@ -96,7 +97,7 @@ type MultiplayerScreen =
         let give_up () =
             let is_giving_up_play =
                 not (liveplay :> ReplaySource).Finished
-                && (Song.Time - first_note) / SelectedChart.rate.Value > 15000f<ms / rate>
+                && (Song.Time - first_note) / Game.SelectedChart.Rate > 15000f<ms / rate>
 
             quit_out_early <- true
 
@@ -156,7 +157,7 @@ type MultiplayerScreen =
                 base.Init(parent)
 
             override this.OnEnter(previous: ScreenType) : unit =
-                Content.Stats.StartOrContinueSession()
+                Game.Stats.StartOrContinueSession()
                 info.SaveData.LastPlayed <- Timestamp.now()
                 Toolbar.hide_cursor()
 
@@ -165,14 +166,14 @@ type MultiplayerScreen =
                 DiscordRPC.playing_timed(
                     %"discord_status.play_multiplayer",
                     info.ChartMeta.Title,
-                    info.ChartMeta.Length / SelectedChart.rate.Value
+                    info.ChartMeta.Length / Game.SelectedChart.Rate
                 )
 
             override this.OnExit(next: ScreenType) : unit =
                 if quit_out_early then
-                    Content.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                    Game.Stats.QuitOutOfPlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
                 else
-                    Content.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
+                    Game.Stats.CompletePlay(info.WithMods.Keys, stats_play_time, stats_notes_hit)
 
                 LocalOffset.automatic this.State info.SaveData options.AutoCalibrateOffset.Value
 

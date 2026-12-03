@@ -5,7 +5,7 @@ open Prelude
 open Prelude.Data.Imports
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Import
 
@@ -17,14 +17,13 @@ type private EditMountPage
     let import_on_startup = Setting.simple mount.ImportOnStartup
     let mutable queued_import = 0
 
-    let linked_chart_count = mount.FindLinkedCharts(Content.Charts) |> Seq.length
+    let linked_chart_count = mount.FindLinkedCharts(Game.Charts) |> Seq.length
 
     let delete () : unit =
         setting.Value <- None
         queued_import <- -1
-        mount.DeleteLinkedCharts(Content.Charts)
-        Content.TriggerChartAdded(None)
-        Notifications.Result(Icons.TRASH, %"notification.mount_deleted", linked_chart_count.ToString())
+        mount.DeleteLinkedCharts(Game.Charts)
+        Notifications.Result(%"notification.mount_deleted", linked_chart_count.ToString())
         Menu.Back()
 
     member this.SaveChangesAndImport() : unit =
@@ -35,14 +34,14 @@ type private EditMountPage
 
         if queued_import = 1 then
             setting.Value.Value
-                .ImportNewCharts(Content.Library)
+                .ImportNewCharts(Game.Library)
                 .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.import"))
                 .WithCallback(FileDrop.conversion_result_callback)
                 .Queue(import_queue)
 
         elif queued_import = 2 then
             setting.Value.Value
-                .ImportAllCharts(Content.Library)
+                .ImportAllCharts(Game.Library)
                 .Track(BackgroundTaskTracking.add(sprintf "%O: %s" game %"mount.importall"))
                 .WithCallback(FileDrop.conversion_result_callback)
                 .Queue(import_queue)
@@ -75,7 +74,7 @@ type private EditMountPage
                         %"mount.import",
                         fun () ->
                             queued_import <- 1
-                            Notifications.Result(Icons.FOLDER_PLUS, %"notification.import_queued")
+                            Notifications.Result(%"notification.import_queued")
                     )
                     .Help(Help.Info("mount.import"))
                     .Pos(9),
@@ -84,7 +83,7 @@ type private EditMountPage
                         %"mount.importall",
                         fun () ->
                             queued_import <- 2
-                            Notifications.Result(Icons.FOLDER_PLUS, %"notification.import_queued")
+                            Notifications.Result(%"notification.import_queued")
                     )
                     .Help(Help.Info("mount.importall"))
                     .Pos(11),

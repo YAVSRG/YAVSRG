@@ -6,7 +6,7 @@ open Prelude.Charts
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 [<RequireQualifiedAccess>]
@@ -76,7 +76,7 @@ module PracticeState =
             let local_audio_offset = LocalOffset.offset_setting state.SaveData
 
             if options.AudioVolume.Value > 0.0 then
-                local_audio_offset.Value - mean * SelectedChart.rate.Value
+                local_audio_offset.Value - mean * Game.SelectedChart.Rate
             else
                 local_audio_offset.Value
 

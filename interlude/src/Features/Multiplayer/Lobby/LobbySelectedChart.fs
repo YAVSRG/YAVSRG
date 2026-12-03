@@ -6,12 +6,14 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Library
 open Prelude.Mods
+open Prelude.Data.Library
+open Prelude.Data
+open Interlude
 open Interlude.Web.Shared
 open Interlude.Content
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude.Features.LevelSelect
 open Interlude.Features.Collections
 open Interlude.Features.Online
 open Interlude.Features.Play.Spectate
@@ -58,18 +60,18 @@ module LobbySelectedChart =
 
         match info_if_selected() with
         | Some _ ->
-            SelectedChart.set_rate_and_mods(
+            Game.SelectedChart.SetRateAndMods(
                 chart.Rate,
                 chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
             )
         | None ->
-            match Content.Charts.GetChartMeta(chart.Hash) with
+            match Game.Charts.GetChartMeta(chart.Hash) with
             | None ->
                 is_loading <- true
                 Logging.Debug("Multiplayer chart not found, downloading")
 
                 Backbeat.download_missing_chart.Request(
-                    (chart.Hash, "Multiplayer"),
+                    (Game.Charts, chart.Hash, "Multiplayer"),
                     function
                     | false ->
                         Logging.Debug("Multiplayer chart not found on the server either")
@@ -81,30 +83,34 @@ module LobbySelectedChart =
                             %"notification.multiplayer_chart_not_found.body"
                         )
                     | true ->
-                        let newly_installed = Content.Charts.GetChartMeta(chart.Hash).Value
-                        Notifications.Task(Icons.DOWNLOAD, %"notification.install_song", newly_installed.Title)
+                        let newly_installed = Game.Charts.GetChartMeta(chart.Hash).Value
+                        Notifications.Task(%"notification.install_song", newly_installed.Title)
 
                         GameThread.defer(fun () ->
-                            SelectedChart.change(newly_installed, LibraryContext.None, true)
-                            SelectedChart.rate.Set(chart.Rate)
-
-                            SelectedChart.selected_mods.Set(
+                            let valid_mods =
                                 chart.Mods
                                 |> Map.ofArray
                                 |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
+
+                            Game.SelectedChart.Change(
+                                newly_installed,
+                                LibraryContext.None,
+                                true,
+                                chart.Rate,
+                                valid_mods
                             )
                         )
                 )
             | Some chart_meta ->
-                SelectedChart.change(chart_meta, LibraryContext.None, true)
+                Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
 
-                SelectedChart.set_rate_and_mods(
+                Game.SelectedChart.SetRateAndMods(
                     chart.Rate,
                     chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
                 )
 
     let on_screen_enter (lobby: Lobby) =
-        SelectedChart.if_loaded(fun info ->
+        Game.SelectedChart.IfLoaded(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
         )
@@ -112,12 +118,12 @@ module LobbySelectedChart =
         attempt_match_lobby_chart(lobby)
 
     do
-        SelectedChart.on_chart_change_finished.Add(fun info ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
         )
 
-        Content.OnChartAdded.Add(fun _ ->
+        Game.Charts.OnChartsAdded.AddGameThread(fun _ ->
             match Network.lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then
@@ -164,28 +170,28 @@ type LobbySelectedChart(lobby: Lobby) =
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.DurationString
+                | Some _ -> Icons.CLOCK + " " + GameplayInfo.duration
                 | None -> ""
             )
                 .Align(Alignment.CENTER)
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.BpmString
+                | Some _ -> Icons.MUSIC + " " + GameplayInfo.bpm
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)
                 .Position(Position.ShrinkT(100.0f).SliceT(60.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some _ -> ModState.format(SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+                | Some info -> ModState.format(info.Rate, info.SelectedMods)
                 | None -> ""
             )
                 .Align(Alignment.LEFT)
                 .Position(Position.ShrinkT(160.0f).SliceT(40.0f)),
             Text(fun () ->
                 match LobbySelectedChart.info_if_selected() with
-                | Some info -> info.NotecountsString
+                | Some _ -> GameplayInfo.notecounts
                 | None -> ""
             )
                 .Align(Alignment.RIGHT)

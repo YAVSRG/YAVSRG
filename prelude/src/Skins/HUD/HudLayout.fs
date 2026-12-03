@@ -18,8 +18,6 @@ type HudLayout(storage) as this =
         and get () = config
 
     override this.ReloadFromDisk() : unit =
-        base.ReloadFromDisk()
-
         config <-
             match this.TryGetJson<HudConfig>(true, "hud.json") with
             | Some data -> data // todo: data.Validate method

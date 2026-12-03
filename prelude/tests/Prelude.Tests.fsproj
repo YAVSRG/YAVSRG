@@ -49,6 +49,7 @@
     <Compile Include="Helpers\VirtualClock.fs" />
     <Compile Include="Helpers\VirtualNoteskinBuilder.fs" />
     <Compile Include="Helpers\VirtualOsuSkinFileSystem.fs" />
+    <Compile Include="Helpers\CallbackCollector.fs" />
     <Compile Include="Shared\BitmaskTests.fs" />
     <Compile Include="Shared\LocalisationTests.fs" />
     <Compile Include="Charts\ChartTests.fs" />
@@ -91,6 +92,7 @@
     <Compile Include="Data\Stats\StatsHelpersTests.fs" />
     <Compile Include="Data\Stats\StatsTests.fs" />
     <Compile Include="Data\Imports\RateFilteringTests.fs" />
+    <Compile Include="Data\SelectedChartTests.fs" />
     <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>

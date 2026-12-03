@@ -8,14 +8,14 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type RecentActivityGrid(selected: Setting<(DateOnly * Session) option>) =
     inherit Container(NodeType.Leaf)
 
     let session_dates =
-        Content.Stats.GetPreviousSessions()
+        Game.Stats.GetPreviousSessions()
         |> Map.map(fun _ sessions ->
             let day_playtime_hours = (sessions |> List.sumBy _.PlayTime) / 3600_000.0
 

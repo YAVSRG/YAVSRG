@@ -8,6 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
 open Interlude.UI
+open Interlude
 open Interlude.Features.Play
 
 type PositionerContext =
@@ -107,7 +108,7 @@ type PositionerContext =
         match this.Selected with
         | Some element ->
             element.ShowMenu(fun () ->
-                this.HudContext <- { this.HudContext with Config = Interlude.Content.Content.HUD }
+                this.HudContext <- { this.HudContext with Config = Game.HUD }
                 GameThread.defer(fun () -> this.Recreate(element))
             )
         | None -> ()
@@ -141,7 +142,6 @@ type PositionerContext =
             this.Recreate(element)
 
         Notifications.Result(
-            Icons.REPEAT,
             %"hud.horiontal_flip_all.success",
             [ (%%"hud_flip_horizontal_all").ToString() ] %> "hud.horizontal_flip_all.undo_hint"
         )
@@ -152,7 +152,6 @@ type PositionerContext =
             this.Recreate(element)
 
         Notifications.Result(
-            Icons.REPEAT,
             %"hud.vertical_flip_all.success",
             [ (%%"hud_flip_horizontal_all").ToString() ] %> "hud.vertical_flip_all.undo_hint"
         )

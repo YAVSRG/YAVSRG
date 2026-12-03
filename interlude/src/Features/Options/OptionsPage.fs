@@ -4,6 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Interlude.UI
+open Interlude
 open Interlude.Content
 open Interlude.Features.Skins
 
@@ -87,9 +88,9 @@ type OptionsPage() =
                     fun () ->
                         Menu.Exit()
                         Themes.reload_current()
-                        Skins.load()
-                        rulesets.Load()
-                        Notifications.Result(Icons.CHECK, %"notification.reload_content")
+                        Game.Skins.Load()
+                        Game.Rulesets.Load()
+                        Notifications.Result(%"notification.reload_content")
                         OptionsPage().Show()
                         SkinPreview.RefreshAll()
                 )

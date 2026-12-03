@@ -63,9 +63,6 @@ module Audio =
         Bass.GlobalSampleVolume <- int(fx_volume * MAX_VOLUME) |> max 0
         Bass.GlobalStreamVolume <- int(song_volume * MAX_VOLUME) |> max 0
 
-    let private current_device_changed_ev = Event<unit>()
-    let current_device_changed = current_device_changed_ev.Publish
-
     let NO_AUDIO_DEVICE = 0
     let FIRST_REAL_DEVICE = if OperatingSystem.IsLinux() then 2 else 1
 
@@ -142,7 +139,7 @@ module Audio =
                     Logging.Critical "Initialising with no sound also failed: %O" Bass.LastError
 
             Song.Current.ChangeToCurrentDevice()
-            current_device_changed_ev.Trigger()
+            LoadedSoundEffects.device_changed()
 
         with err ->
             Logging.Error "Unhandled exception switching to audio device %i: %O" index err

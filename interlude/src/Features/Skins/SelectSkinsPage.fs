@@ -7,13 +7,13 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Skins
-open Interlude.Content
+open Interlude
 open Interlude.Features.Online
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Import
 open Interlude.Features.Import.Osu
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins.EditNoteskin
 open Interlude.Features.Skins.EditHUD
 open Interlude.Features.Skins.Browser
@@ -24,7 +24,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
             NodeType.Button(fun _ ->
                 Style.click.Play()
 
-                if Skins.selected_noteskin_id.Value <> id then
+                if Game.Skins.SelectedNoteskin <> id then
                     options.Noteskin.Set(id)
                     on_switch()
                 else
@@ -37,7 +37,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
         | Some e -> [ meta.Author; e ] %> "skins.credit.edited"
         | None -> [ meta.Author ] %> "skins.credit"
 
-    member this.IsCurrent = Skins.selected_noteskin_id.Value = id
+    member this.IsCurrent = Game.Skins.SelectedNoteskin = id
 
     override this.Init(parent: Widget) : unit =
         this.Add(
@@ -69,7 +69,7 @@ type private NoteskinButton(id: string, meta: SkinMetadata, on_switch: unit -> u
             MouseListener().Button(this)
         )
 
-        match Skins.get_icon id with
+        match Game.Skins.GetIcon(id) with
         | Some sprite -> this.Add(Image(sprite).Position(Position.SliceL(70.0f).Shrink(Style.PADDING)))
         | None -> ()
 
@@ -93,7 +93,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
             NodeType.Button(fun _ ->
                 Style.click.Play()
 
-                if Skins.selected_hud_id.Value <> id then
+                if Game.Skins.SelectedHUD <> id then
                     options.SelectedHUD.Set(id)
                     on_switch()
                 else
@@ -106,7 +106,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
         | Some e -> [ meta.Author; e ] %> "skins.credit.edited"
         | None -> [ meta.Author ] %> "skins.credit"
 
-    member this.IsCurrent = Skins.selected_hud_id.Value = id
+    member this.IsCurrent = Game.Skins.SelectedHUD = id
 
     override this.Init(parent: Widget) : unit =
         this.Add(
@@ -138,7 +138,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
             MouseListener().Button(this)
         )
 
-        match Skins.get_icon id with
+        match Game.Skins.GetIcon(id) with
         | Some sprite -> this.Add(Image(sprite).Position(Position.SliceL(70.0f).Shrink(Style.PADDING)))
         | None -> ()
 
@@ -159,7 +159,7 @@ type private HUDButton(id: string, meta: SkinMetadata, on_switch: unit -> unit, 
 module SkinActions =
 
     let edit_hud (on_exit: unit -> unit) : unit =
-        SelectedChart.if_loaded(fun info ->
+        Game.SelectedChart.IfLoaded(fun info ->
             if
                 Screen.change_new
                     (fun () -> EditHUDScreen.edit_hud_screen(info, on_exit))
@@ -170,14 +170,14 @@ module SkinActions =
         )
 
     let edit_or_extract_noteskin () : unit =
-        let noteskin = Content.Noteskin
+        let noteskin = Game.Noteskin
 
         if noteskin.IsEmbedded then
             ConfirmPage(
                 %"skins.confirm_extract_default",
                 (fun () ->
                     if
-                        Skins.create_user_noteskin_from_default(
+                        Game.Skins.CreateUserNoteskinFromDefault(
                             if Network.credentials.Username <> "" then Some Network.credentials.Username else None
                         )
                     then
@@ -217,7 +217,7 @@ type SelectSkinsPage() =
 
         noteskin_grid.Clear()
 
-        for id, _, meta in Skins.list_noteskins() do
+        for id, _, meta in Game.Skins.AvailableNoteskins() do
             let nb =
                 NoteskinButton(id, meta, preview.Refresh, SkinActions.edit_or_extract_noteskin)
 
@@ -228,7 +228,7 @@ type SelectSkinsPage() =
 
         hud_grid.Clear()
 
-        for id, _, meta in Skins.list_huds() do
+        for id, _, meta in Game.Skins.AvailableHUDs() do
             let hb =
                 HUDButton(id, meta, preview.Refresh, fun () -> SkinActions.edit_hud(fun () -> SelectSkinsPage().Show()))
 
@@ -278,7 +278,7 @@ type SelectSkinsPage() =
                         .Color(Colors.text_subheading)
                         .Align(Alignment.LEFT)
                         .Position(Position.SlicePercentL(0.5f).SliceT(PAGE_ITEM_HEIGHT * 0.65f)),
-                    Text(fun () -> Content.NoteskinMeta.Name)
+                    Text(fun () -> Game.NoteskinMeta.Name)
                         .Color(Colors.text)
                         .Align(Alignment.LEFT)
                         .Position(
@@ -288,7 +288,7 @@ type SelectSkinsPage() =
                         .Color(Colors.text_subheading)
                         .Align(Alignment.LEFT)
                         .Position(Position.SlicePercentR(0.5f).SliceT(PAGE_ITEM_HEIGHT * 0.65f)),
-                    Text(fun () -> Content.HUDMeta.Name)
+                    Text(fun () -> Game.HUDMeta.Name)
                         .Color(Colors.text)
                         .Align(Alignment.LEFT)
                         .Position(

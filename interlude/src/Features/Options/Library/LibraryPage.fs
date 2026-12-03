@@ -5,7 +5,7 @@ open Prelude
 open Prelude.Data.Library
 open Prelude.Data.Imports
 open Prelude.Data.Maintenance
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Import
 open Interlude.Features.Collections
@@ -17,39 +17,30 @@ open Interlude.Features.Rulesets
 module LibraryActions =
 
     let recalculate_pbs () : unit =
-        let rulesets = rulesets.ToList() |> Seq.map snd |> Array.ofSeq
+        let rulesets = Game.Rulesets.ToList() |> Seq.map snd |> Array.ofSeq
 
-        RecalculatePersonalBestsTask(Content.Library, rulesets, false)
+        RecalculatePersonalBestsTask(Game.Library, rulesets, false)
             .Track(BackgroundTaskTracking.add %"library.recalculate_personal_bests")
-            .WithCallback(fun () ->
-                Notifications.System(Icons.ALERT_OCTAGON, %"notification.score_recalculation_complete.title")
-            )
+            .WithCallback(fun () -> Notifications.System(%"notification.score_recalculation_complete.title"))
             .Queue(general_task_queue)
 
         Notifications.System(
-            Icons.ALERT_OCTAGON,
             %"notification.score_recalculation_started.title",
             %"notification.score_recalculation_started.body"
         )
 
     let recalculate_patterns () : unit =
-        RecalculatePatternsTask(Content.Charts)
+        RecalculatePatternsTask(Game.Charts)
             .Track(BackgroundTaskTracking.add %"library.recache_patterns")
-            .WithCallback(fun () ->
-                Notifications.System(Icons.ALERT_OCTAGON, %"notification.pattern_cache_complete.title")
-            )
+            .WithCallback(fun () -> Notifications.System(%"notification.pattern_cache_complete.title"))
             .Queue(general_task_queue)
 
-        Notifications.System(
-            Icons.ALERT_OCTAGON,
-            %"notification.pattern_cache_started.title",
-            %"notification.pattern_cache_started.body"
-        )
+        Notifications.System(%"notification.pattern_cache_started.title", %"notification.pattern_cache_started.body")
 
     let vacuum () : unit =
-        VacuumTask(true, Content.Charts)
+        VacuumTask(true, Game.Charts)
             .Track(BackgroundTaskTracking.add %"library.vacuum")
-            .WithCallback(fun () -> Notifications.System(Icons.ALERT_OCTAGON, %"notification.vacuum_complete.title"))
+            .WithCallback(fun () -> Notifications.System(%"notification.vacuum_complete.title"))
             .Queue(general_task_queue)
 
 type LibraryPage() =
@@ -101,7 +92,7 @@ type LibraryPage() =
                     LibraryPage.RecachePatterns().Pos(11, 2, PageWidth.Full),
                     LibraryPage.RecalculateScores().Pos(13, 2, PageWidth.Full),
                     LibraryPage.Vacuum().Pos(15, 2, PageWidth.Full),
-                    Text([ Content.Library.Charts.Entries.Count.ToString() ] %> "library.chart_count")
+                    Text([ Game.Library.Charts.Entries.Count.ToString() ] %> "library.chart_count")
                         .Align(Alignment.LEFT)
                         .TextPos(21),
                     Text(%"library.import_in_progress_hint")

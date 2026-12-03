@@ -8,9 +8,10 @@ open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Charts
 open Prelude.Skins.Noteskins
+open Interlude
 open Interlude.Content
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 
 [<Struct>]
 type private HoldRenderState =
@@ -18,13 +19,14 @@ type private HoldRenderState =
     | HeadOnscreen of pos: float32 * index: int
     | NoHold
 
-type Playfield(chart: ColoredChart, state: PlayState, noteskin_config: NoteskinConfig, vanishing_notes: bool) =
+type Playfield(chart: ColoredChart, state: PlayState, vanishing_notes: bool) =
     inherit Container(NodeType.None)
 
     let NEGATIVE_SV_ROW_COUNT = 150
 
     let keys = chart.Keys
 
+    let noteskin_config = Game.Skins.CurrentNoteskin.Config
     let column_width = noteskin_config.KeymodeColumnWidth(keys)
     let column_spacing = noteskin_config.KeymodeColumnSpacing(keys)
 
@@ -46,14 +48,14 @@ type Playfield(chart: ColoredChart, state: PlayState, noteskin_config: NoteskinC
     let fill_column_gaps = noteskin_config.FillColumnGaps
     let receptor_colors = noteskin_config.ReceptorColors.[keys - 3]
 
-    let receptor = Content.Texture("receptor")
-    let judgement_line = Content.Texture("judgementline")
-    let holdtail = Content.Texture("holdtail")
-    let holdhead = Content.Texture("holdhead")
-    let holdbody = Content.Texture("holdbody")
-    let note = Content.Texture("note")
-    let stage_left = Content.Texture("stageleft")
-    let stage_right = Content.Texture("stageright")
+    let receptor = SpriteCache.Get("receptor")
+    let judgement_line = SpriteCache.Get("judgementline")
+    let holdtail = SpriteCache.Get("holdtail")
+    let holdhead = SpriteCache.Get("holdhead")
+    let holdbody = SpriteCache.Get("holdbody")
+    let note = SpriteCache.Get("note")
+    let stage_left = SpriteCache.Get("stageleft")
+    let stage_right = SpriteCache.Get("stageright")
     let animation = Animation.Counter(float noteskin_config.AnimationFrameTime)
     let receptor_aspect_ratio = receptor.AspectRatio
 
@@ -230,7 +232,7 @@ type Playfield(chart: ColoredChart, state: PlayState, noteskin_config: NoteskinC
     member private this.DrawNotes(hitposition: float32) : unit =
         let { Rect.Left = left; Top = top; Bottom = bottom } = this.Bounds
 
-        let scroll_speed_scaled = options.ScrollSpeed.Value / SelectedChart.rate.Value
+        let scroll_speed_scaled = options.ScrollSpeed.Value / Game.SelectedChart.Rate
         let playfield_height = bottom - top + max 0.0f holdnote_trim
 
         let inline draw_note (key: int, pos: float32, color: int) : unit =

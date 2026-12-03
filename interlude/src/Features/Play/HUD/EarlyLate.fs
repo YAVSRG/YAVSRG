@@ -6,17 +6,17 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type EarlyLate(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)
-    let duration = ctx.Config.EarlyLateMeterDuration * SelectedChart.rate.Value
+    let duration = ctx.Config.EarlyLateMeterDuration * Game.SelectedChart.Rate
     let mutable early = false
     let mutable time = -Time.infinity
 
-    let texture = Content.Texture("early-late")
+    let texture = SpriteCache.Get("early-late")
 
     override this.Init(parent: Widget) : unit =
         ctx.State.Subscribe(fun ev ->
@@ -59,7 +59,7 @@ type EarlyLate(ctx: HudContext) =
                         (Sprite.fill this.Bounds texture).AsQuad
                         (Color.White.O4a(opacity).AsQuad)
                         (Sprite.pick_texture
-                            (time_ago / ctx.Config.EarlyLateMeterFrameTime / SelectedChart.rate.Value |> floor |> int,
+                            (time_ago / ctx.Config.EarlyLateMeterFrameTime / Game.SelectedChart.Rate |> floor |> int,
                              if early then 0 else 1)
                             texture)
                 else
@@ -69,8 +69,8 @@ type EarlyLate(ctx: HudContext) =
                         (if early then ctx.Config.EarlyLateMeterEarlyText else ctx.Config.EarlyLateMeterLateText),
                         this.Bounds,
                         (if early then
-                             (ctx.Config.EarlyLateMeterEarlyColor.O4a(opacity))
+                             ctx.Config.EarlyLateMeterEarlyColor.O4a(opacity)
                          else
-                             (ctx.Config.EarlyLateMeterLateColor.O4a(opacity))),
+                             ctx.Config.EarlyLateMeterLateColor.O4a(opacity)),
                         Alignment.CENTER
                     )

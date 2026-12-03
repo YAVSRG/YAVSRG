@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude.Data.UserDatabase
 open Prelude.Data.Stats
-open Interlude.Content
+open Interlude
 
 #nowarn "40"
 
@@ -14,7 +14,7 @@ type SessionsTab() =
     inherit Container(NodeType.Leaf)
 
     let session_panel =
-        SwapContainer(SessionPanel.CreateCurrent(Content.Stats.GetCurrentSession()))
+        SwapContainer(SessionPanel.CreateCurrent(Game.Stats.GetCurrentSession()))
 
     let rec selected_session: Setting<(DateOnly * Session) option> =
         Setting.simple None
@@ -22,7 +22,7 @@ type SessionsTab() =
             session_panel.Current <-
                 match v with
                 | Some(date, session) ->
-                    let sessions_today = Content.Stats.GetPreviousSessionsForDate(date)
+                    let sessions_today = Game.Stats.GetPreviousSessionsForDate(date)
 
                     SessionPanel.CreatePrevious(
                         session,
@@ -32,18 +32,18 @@ type SessionsTab() =
                         cycle_session_bk
                     )
                     :> Widget
-                | None -> SessionPanel.CreateCurrent(Content.Stats.GetCurrentSession())
+                | None -> SessionPanel.CreateCurrent(Game.Stats.GetCurrentSession())
         )
 
     and cycle_session_fd () =
         match selected_session.Value with
-        | Some(date, session) -> selected_session.Value <- Content.Stats.TryGetNextSession(date, session)
-        | None -> selected_session.Value <- Content.Stats.TryGetEarliestSession()
+        | Some(date, session) -> selected_session.Value <- Game.Stats.TryGetNextSession(date, session)
+        | None -> selected_session.Value <- Game.Stats.TryGetEarliestSession()
 
     and cycle_session_bk () =
         match selected_session.Value with
-        | Some(date, session) -> selected_session.Value <- Content.Stats.TryGetPreviousSession(date, session)
-        | None -> selected_session.Value <- Content.Stats.TryGetLatestSession()
+        | Some(date, session) -> selected_session.Value <- Game.Stats.TryGetPreviousSession(date, session)
+        | None -> selected_session.Value <- Game.Stats.TryGetLatestSession()
 
     and activity: RecentActivityGrid = RecentActivityGrid(selected_session)
 
@@ -54,17 +54,17 @@ type SessionsTab() =
             SessionTime(
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().GameTime
+                    | None -> Game.Stats.GetCurrentSession().GameTime
                     | Some(_, a) -> a.GameTime
                 ),
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PlayTime
+                    | None -> Game.Stats.GetCurrentSession().PlayTime
                     | Some(_, a) -> a.PlayTime
                 ),
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PracticeTime
+                    | None -> Game.Stats.GetCurrentSession().PracticeTime
                     | Some(_, a) -> a.PracticeTime
                 )
             )
@@ -73,22 +73,22 @@ type SessionsTab() =
             PlayCount(
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PlaysStarted
+                    | None -> Game.Stats.GetCurrentSession().PlaysStarted
                     | Some(_, a) -> a.PlaysStarted
                 ),
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PlaysCompleted
+                    | None -> Game.Stats.GetCurrentSession().PlaysCompleted
                     | Some(_, a) -> a.PlaysCompleted
                 ),
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PlaysRetried
+                    | None -> Game.Stats.GetCurrentSession().PlaysRetried
                     | Some(_, a) -> a.PlaysRetried
                 ),
                 (fun () ->
                     match selected_session.Value with
-                    | None -> Content.Stats.GetCurrentSession().PlaysQuit
+                    | None -> Game.Stats.GetCurrentSession().PlaysQuit
                     | Some(_, a) -> a.PlaysQuit
                 )
             )
@@ -109,4 +109,4 @@ type SessionsTab() =
                 cycle_session_fd()
 
     member this.ShowSessionForDate(date: DateOnly) : unit =
-        selected_session.Value <- Some(date, Content.Stats.GetPreviousSessionsForDate(date).[0])
+        selected_session.Value <- Some(date, Game.Stats.GetPreviousSessionsForDate(date).[0])

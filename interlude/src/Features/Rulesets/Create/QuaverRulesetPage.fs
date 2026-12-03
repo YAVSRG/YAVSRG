@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
 open Interlude.UI
+open Interlude
 
 type QuaverRulesetPage() =
     inherit Page()
@@ -13,7 +13,7 @@ type QuaverRulesetPage() =
     let judgement = Setting.simple Quaver.Standard
 
     let create () =
-        rulesets.Install(Quaver.create judgement.Value) |> ignore
+        Game.Rulesets.Install(Quaver.create judgement.Value) |> ignore
         Menu.Back()
         Menu.Back()
 

@@ -4,11 +4,12 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
+open Prelude.Mods
+open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Gameplay
 open Interlude.Features.Play
-open Prelude.Mods
 
 type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
     inherit Dialog()
@@ -19,9 +20,9 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
     let mutable last_time = -Time.infinity
 
     let mutable playfield =
-        Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
+        Playfield(info.WithColors, playstate, false).With(LanecoverOverReceptors())
 
-    let mutable timeline = Timeline(info.WithMods, Song.Seek, SelectedChart.rate)
+    let mutable timeline = Timeline(info.WithMods, Song.Seek)
 
     let mutable difficulty_overlay =
         DifficultyOverlay(info.WithMods, playfield, info.Difficulty, playstate)
@@ -33,10 +34,10 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
         playstate <- _playstate
         recreate_scoring <- _recreate_scoring
 
-        playfield <- Playfield(info.WithColors, playstate, Content.NoteskinConfig, false).With(LanecoverOverReceptors())
+        playfield <- Playfield(info.WithColors, playstate, false).With(LanecoverOverReceptors())
 
         difficulty_overlay <- DifficultyOverlay(info.WithMods, playfield, info.Difficulty, playstate)
-        timeline <- Timeline(info.WithMods, Song.Seek, SelectedChart.rate)
+        timeline <- Timeline(info.WithMods, Song.Seek)
 
         if this.Initialised then
             difficulty_overlay.Init(this)
@@ -44,7 +45,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             timeline.Init(this)
 
     let change_chart_listener =
-        SelectedChart.on_chart_update_or_change_finished.Subscribe(recreate_preview)
+        Game.SelectedChart.OnChartUpdated.Subscribe(recreate_preview)
 
     let unpause_song_on_exit = Song.IsPlaying
 
@@ -112,11 +113,11 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             elif not(Mouse.held Mouse.LEFT) then
                 Song.Resume()
         elif (%%"mirror").Pressed() && can_change_rate_mods() then
-            SelectedChart.selected_mods.Set(ModState.cycle_fd "mirror" SelectedChart.selected_mods.Value)
+            Game.SelectedChart.SetMods(ModState.cycle_fd "mirror" Game.SelectedChart.SelectedMods)
             Style.click.Play()
         elif can_change_rate_mods() then
-            SelectedChart.change_rate_hotkeys(fun v ->
-                SelectedChart.rate.Set(SelectedChart.rate.Value + v)
+            Gameplay.change_rate_hotkeys(fun v ->
+                Game.SelectedChart.SetRate(Game.SelectedChart.Rate + v)
                 LevelSelect.refresh_details()
             )
 

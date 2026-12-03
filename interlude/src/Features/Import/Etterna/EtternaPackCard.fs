@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Library
 open Prelude.Data.Imports
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Import
 open Prelude.Formats.Conversions
@@ -37,7 +37,7 @@ type EtternaPackCard(data: EtternaOnlinePack) as this =
         if status <> Downloading then
             progress <- 0.0f
 
-            DownloadEtternaPackTask(data.name, data.download, Content.Library)
+            DownloadEtternaPackTask(data.name, data.download, Game.Library)
                 .Track(
                     BackgroundTaskTracking.add(data.name).SubscribeDownloadProgress(fun percent -> progress <- percent)
                 )
@@ -45,7 +45,6 @@ type EtternaPackCard(data: EtternaOnlinePack) as this =
                     function
                     | Ok(result: ConversionResult) ->
                         Notifications.Task(
-                            Icons.DOWNLOAD,
                             %"notification.install_pack",
                             [
                                 data.name
@@ -55,7 +54,6 @@ type EtternaPackCard(data: EtternaOnlinePack) as this =
                             %> "notification.install_pack.body"
                         )
 
-                        Content.TriggerChartAdded(result.FirstConvertedChart)
                         progress <- 1.0f
                         status <- Installed
                     | Error reason ->

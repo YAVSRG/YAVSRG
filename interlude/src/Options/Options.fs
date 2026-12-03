@@ -11,18 +11,9 @@ open Prelude
 open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Data.Imports
+open Interlude
 open Interlude.Content
-open Interlude.Resources
-
-type Keymode =
-    | ``3K`` = 3
-    | ``4K`` = 4
-    | ``5K`` = 5
-    | ``6K`` = 6
-    | ``7K`` = 7
-    | ``8K`` = 8
-    | ``9K`` = 9
-    | ``10K`` = 10
+open Interlude.Options
 
 [<Json.AutoCodec>]
 [<RequireQualifiedAccess>]
@@ -163,10 +154,8 @@ type GameOptions =
         MenusMuffleSong: Setting<bool>
         AudioCrossfadeEnabled: Setting<bool>
 
-
         ScrollSpeed: Setting.Bounded<float32<rate / ms>>
         HitPosition: Setting.Bounded<float32>
-        HitLighting: Setting<bool>
         Upscroll: Setting<bool>
         BackgroundDim: Setting.Bounded<float32>
         LaneCover: LanecoverOptions
@@ -240,13 +229,12 @@ type GameOptions =
 
             ScrollSpeed = 2.05f<rate / ms> |> Setting.bounded(0.5f<rate / ms>, 5.0f<rate / ms>) |> Setting.roundf_uom 2
             HitPosition = 0.0f |> Setting.bounded(-300.0f, 600.0f)
-            HitLighting = Setting.simple false
             Upscroll = Setting.simple false
             BackgroundDim = Setting.percentf 0.5f
             LaneCover = LanecoverOptions.Default
-            Noteskin = Skins.selected_noteskin_id
-            SelectedHUD = Skins.selected_hud_id
-            Ruleset = Setting.make rulesets.Select rulesets.get_Selected
+            Noteskin = Setting.make Game.Skins.SelectNoteskin Game.Skins.get_SelectedNoteskin
+            SelectedHUD = Setting.make Game.Skins.SelectHUD Game.Skins.get_SelectedHUD
+            Ruleset = Setting.make Game.Rulesets.Select Game.Rulesets.get_Selected
             AutomaticOsuOD = 8.0f |> Setting.bounded(0.0f, 10.0f)
 
             Pacemaker = Dictionary<string, PacemakerSettings>()
@@ -270,7 +258,7 @@ type GameOptions =
             TreeShowTimestamps = Setting.simple false
             TreeAlwaysShowCollections = Setting.simple false
             TreeShowNativeText = Setting.simple false
-            Table = Tables.selected_id
+            Table = Game.Tables.SelectedId
             SuggestionsMinRate = Setting.rate 1.0f<rate>
             SuggestionsMaxRate = Setting.rate 1.5f<rate>
             SuggestionsEnableRates = Setting.simple true
@@ -370,6 +358,74 @@ type GameOptions =
 
         this.Pacemaker.[pacemaker_options_key] <- options
 
+    member this.CreatePreset(name: string) : Preset =
+        {
+            Name = name
+            Mode = PresetMode.Autosave
+
+            VisualOffset = this.VisualOffset.Value
+            ScrollSpeed = this.ScrollSpeed.Value
+            HitPosition = this.HitPosition.Value
+            Upscroll = this.Upscroll.Value
+            LaneCover = this.LaneCover.ToPreset
+            Noteskin = this.Noteskin.Value
+            HUD = this.SelectedHUD.Value
+        }
+
+    member this.UpdatePreset(preset: Preset) : Preset =
+        { preset with
+            VisualOffset = this.VisualOffset.Value
+            ScrollSpeed = this.ScrollSpeed.Value
+            HitPosition = this.HitPosition.Value
+            Upscroll = this.Upscroll.Value
+            LaneCover = this.LaneCover.ToPreset
+            Noteskin = this.Noteskin.Value
+            HUD = this.SelectedHUD.Value
+        }
+
+    member this.GetPreset(id: int) : Setting<Preset option> =
+        [| this.Preset1; this.Preset2; this.Preset3 |].[id - 1]
+
+    member this.LoadPreset(id: int) : string option =
+        match this.SelectedPreset.Value with
+        | None -> ()
+        | Some i ->
+            let setting = this.GetPreset(i)
+
+            match setting.Value with
+            | Some preset when preset.Mode = PresetMode.Autosave -> setting.Set(Some(this.UpdatePreset(preset)))
+            | _ -> ()
+
+        match this.GetPreset(id).Value with
+        | Some loaded_preset ->
+            this.SelectedPreset.Value <- Some id
+
+            this.VisualOffset.Set(loaded_preset.VisualOffset)
+            this.ScrollSpeed.Set(loaded_preset.ScrollSpeed)
+            this.HitPosition.Set(loaded_preset.HitPosition)
+            this.Upscroll.Set(loaded_preset.Upscroll)
+            this.LaneCover.LoadPreset(loaded_preset.LaneCover)
+
+            if Game.Skins.NoteskinExists(loaded_preset.Noteskin) then
+                this.Noteskin.Set(loaded_preset.Noteskin)
+            else
+                Logging.Debug
+                    "Noteskin '%s' used in this preset has been renamed or isn't available"
+                    loaded_preset.Noteskin
+
+            if Game.Skins.HUDExists(loaded_preset.HUD) then
+                this.SelectedHUD.Set(loaded_preset.HUD)
+            else
+                Logging.Debug "HUD '%O' used in this preset has been renamed or isn't available" loaded_preset.HUD
+
+            Some loaded_preset.Name
+        | None -> None
+
+    member this.HandleKeymodeChange(new_keycount: int) : unit =
+        match this.KeymodePreferredPresets.[new_keycount - 3] with
+        | Some preference -> this.LoadPreset(preference) |> ignore
+        | None -> ()
+
 [<AutoOpen>]
 module StaticOptions =
 
@@ -379,9 +435,6 @@ module StaticOptions =
 module Options =
 
     let private CONFIG_PATH = Path.GetFullPath("config.json")
-
-    let EMBEDDED_LOCALES: Map<string, string> = Map.ofList [ "en_GB", "English" ]
-    let mutable available_locales = Set.empty<string>
 
     let load_window_config (instance: int) () : WindowOptions =
         // Register decoding rules for Percyqaz.Flux config
@@ -400,45 +453,10 @@ module Options =
 
         config.ToOptions
 
-    open System.Diagnostics
-
     let init () : unit =
         options <- load_important_json_file "Options" (Path.Combine(get_game_folder "Data", "options.json")) true
         options <- { options with Hotkeys = Hotkeys.init options.Hotkeys }
-
-        let detect_locales () =
-            let locale_dir_path =
-                Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), "Locale")
-
-            let locales =
-                try
-                    Directory.GetFiles(locale_dir_path)
-                with :? DirectoryNotFoundException ->
-                    [||]
-                |> Seq.where(fun x -> Path.GetExtension(x).ToLower() = ".txt")
-                |> Seq.map(fun x -> Path.GetFileNameWithoutExtension(x))
-
-            available_locales <- Set.union (Set.ofSeq EMBEDDED_LOCALES.Keys) (Set.ofSeq locales)
-            Logging.Debug "%i available locales" available_locales.Count
-
-        let get_locale_file (id: string) =
-            let locale_path =
-                Path.Combine(
-                    Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName),
-                    "Locale",
-                    id + ".txt"
-                )
-
-            if EMBEDDED_LOCALES.ContainsKey(id) then
-                EmbeddedResource.GetLocale(id) |> Some
-            elif File.Exists(locale_path) then
-                File.OpenRead(locale_path) :> Stream |> Some
-            else
-                Logging.Error "Locale not found '%s': It is not built in and there is no file @ %s" id locale_path
-                None
-
-        Localisation.init(options.Language.Value, get_locale_file)
-        detect_locales()
+        Localisation.init(options.Language.Value)
 
     let deinit () : unit =
         try

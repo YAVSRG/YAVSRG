@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Content
 open Interlude.UI
+open Interlude
 
 type SCRulesetPage() =
     inherit Page()
@@ -13,7 +13,7 @@ type SCRulesetPage() =
     let judge = Setting.simple 4
 
     let create () =
-        rulesets.Install(SC.create judge.Value) |> ignore
+        Game.Rulesets.Install(SC.create judge.Value) |> ignore
         Menu.Back()
         Menu.Back()
 

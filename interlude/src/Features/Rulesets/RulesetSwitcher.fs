@@ -1,6 +1,5 @@
 namespace Interlude.Features.Rulesets
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
@@ -9,8 +8,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Options
 open Prelude.Gameplay.Rulesets
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Options
 
 module RulesetSwitcher =
@@ -18,7 +17,7 @@ module RulesetSwitcher =
     let make_dropdown (setting: Setting<RulesetSelection>) (w: DropdownWrapper) =
 
         let get_ruleset_groups () =
-            let rulesets = rulesets.ToList()
+            let rulesets = Game.Rulesets.ToList()
             let remove_bracket = System.Text.RegularExpressions.Regex("\\(.+?\\)")
 
             rulesets
@@ -79,22 +78,18 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
         )
 
     let switch_to_native_ruleset () =
-        match SelectedChart.CACHE_DATA with
+        match Game.SelectedChart.ChartMeta with
         | Some chart_meta ->
-            if rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
+            if Game.Rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
                 Style.click.Play()
             else
-                Notifications.System(
-                    Icons.HELP_CIRCLE,
-                    %"notification.no_native_ruleset.title",
-                    %"notification.no_native_ruleset.body"
-                )
+                Notifications.System(%"notification.no_native_ruleset.title", %"notification.no_native_ruleset.body")
         | None -> ()
 
     override this.Init(parent: Widget) : unit =
         this.Add(
             AngledButton(
-                (fun () -> rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset.Name),
+                (fun () -> Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta).Ruleset.Name),
                 (fun () -> this.ToggleDropdown()),
                 Palette.MAIN_100
             )
@@ -111,8 +106,11 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
 
         let show_native_hint =
             dropdown_wrapper.Active
-            && SelectedChart.CACHE_DATA.IsSome
-            && not SelectedChart.CACHE_DATA.Value.Origins.IsEmpty
+            && (
+                match Game.SelectedChart.ChartMeta with
+                | Some chart_meta -> not chart_meta.Origins.IsEmpty
+                | _ -> false
+            )
 
         if show_native_hint then
             Text.draw_aligned_b(

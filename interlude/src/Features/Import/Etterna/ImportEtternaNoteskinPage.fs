@@ -6,7 +6,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Conversions.Stepmania
 open Interlude.UI
-open Interlude.Content
+open Interlude
+open Interlude.Options
 
 type ImportEtternaNoteskinPage(source_path: string, folder_name: string, existing_folder: string option) =
     inherit Page()
@@ -48,9 +49,9 @@ type ImportEtternaNoteskinPage(source_path: string, folder_name: string, existin
                                     with err ->
                                         Logging.Error("Error deleting old skin")
 
-                                Skins.load()
-                                Skins.selected_noteskin_id.Set(folder_name)
-                                Skins.selected_hud_id.Set(folder_name)
+                                Game.Skins.Load()
+                                options.Noteskin.Set(folder_name)
+                                options.SelectedHUD.Set(folder_name)
                             with err ->
                                 Logging.Error "Error while converting to skin: %O" err
 

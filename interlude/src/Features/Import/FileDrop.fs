@@ -10,8 +10,8 @@ open Prelude.Data.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu
+open Interlude
 open Interlude.UI
-open Interlude.Content
 open Interlude.Features.Import.Etterna
 open Interlude.Features.Import.Osu
 
@@ -21,13 +21,10 @@ module FileDrop =
         match result with
         | Ok result ->
             Notifications.Task(
-                Icons.CHECK,
                 %"notification.import_success",
                 [ result.ConvertedCharts.ToString(); result.SkippedCharts.Length.ToString() ]
                 %> "notification.import_success.body"
             )
-
-            Content.TriggerChartAdded(result.FirstConvertedChart)
         | Error reason -> Notifications.Error(%"notification.import_failed", reason)
 
     let import_stepmania_noteskin (path: string) : unit =
@@ -35,7 +32,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Skins.list_noteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
 
         ImportEtternaNoteskinPage(path, id + timestamp, existing_id).Show()
 
@@ -43,7 +40,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Skins.list_noteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind _.StartsWith(id)
 
         ImportOsuNoteskinPage(conversion, id + timestamp, existing_id).Show()
 
@@ -80,13 +77,13 @@ module FileDrop =
         | InterludeSkinArchive ->
             try
                 File.Copy(path, Path.Combine(get_game_folder "Skins", Path.GetFileName(path)))
-                Skins.load()
+                Game.Skins.Load()
             with err ->
                 Logging.Error "Error moving/importing dropped skin: %O" err
 
         | _ when Path.GetExtension(path).ToLower() = ".ruleset" ->
-            if rulesets.Install(path).IsSome then
-                Notifications.Result(Icons.CHECK, %"notification.install_ruleset")
+            if Game.Rulesets.Install(path).IsSome then
+                Notifications.Result(%"notification.install_ruleset")
             else
                 Notifications.Error(%"notification.install_ruleset_failed")
 
@@ -109,7 +106,7 @@ module FileDrop =
                 Menu.Exit()
                 ConfirmUnlinkedImportPage(path).Show()
             else
-                FileSystemImportTask(path, Content.Library)
+                FileSystemImportTask(path, Game.Library)
                     .Track(BackgroundTaskTracking.add(Path.GetFileName(path)))
                     .WithCallback(
                         function

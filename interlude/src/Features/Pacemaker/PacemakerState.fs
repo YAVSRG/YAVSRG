@@ -5,10 +5,10 @@ open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
+open Prelude.Data
 open Prelude.Data.UserDatabase
+open Interlude
 open Interlude.Options
-open Interlude.Content
-open Interlude.Features.Gameplay
 open Interlude.UI
 
 [<RequireQualifiedAccess>]
@@ -94,7 +94,7 @@ type PacemakerState =
 
     static member Create(info: LoadedChartInfo, ctx: PacemakerCreationContext) : PacemakerState =
 
-        let ruleset_info = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset_info = Game.Rulesets.GetCurrent(info.ChartMeta)
         let ruleset = ruleset_info.Ruleset
         let ruleset_hash = ruleset_info.Hash
 
@@ -106,7 +106,7 @@ type PacemakerState =
 
         let inline create_from_accuracy (pacemaker_settings: PacemakerSettings) : PacemakerState =
             let personal_best_accuracy =
-                Bests.ruleset_best_above ruleset_hash _.Accuracy SelectedChart.rate.Value info.SaveData.PersonalBests
+                Bests.ruleset_best_above ruleset_hash _.Accuracy info.Rate info.SaveData.PersonalBests
 
             let inline should_use_personal_best (best_accuracy: float) : bool =
                 pacemaker_settings.PersonalBest = PacemakerPersonalBestMode.Always
@@ -131,7 +131,7 @@ type PacemakerState =
 
         let inline create_from_lamp (pacemaker_settings: PacemakerSettings) : PacemakerState =
             let personal_best_lamp =
-                Bests.ruleset_best_above ruleset_hash _.Lamp SelectedChart.rate.Value info.SaveData.PersonalBests
+                Bests.ruleset_best_above ruleset_hash _.Lamp Game.SelectedChart.Rate info.SaveData.PersonalBests
 
             let inline should_use_personal_best (best_lamp: int) : bool =
                 pacemaker_settings.PersonalBest = PacemakerPersonalBestMode.Always

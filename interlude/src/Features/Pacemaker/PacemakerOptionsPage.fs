@@ -1,17 +1,17 @@
 namespace Interlude.Features.Pacemaker
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
+open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Content
+open Interlude
 
 type PacemakerOptionsPage() =
     inherit Page()
 
-    let ruleset_info = rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+    let ruleset_info = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
 
     let existing = options.GetPacemakerOptions()
 

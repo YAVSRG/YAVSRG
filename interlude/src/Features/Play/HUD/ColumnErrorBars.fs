@@ -7,7 +7,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type ColumnErrorBars(ctx: HudContext) =
@@ -20,7 +20,7 @@ type ColumnErrorBars(ctx: HudContext) =
 
     let mutable last_seen_time = -Time.infinity
 
-    let animation_time = ctx.Config.ColumnErrorBarsFadeTime * SelectedChart.rate.Value
+    let animation_time = ctx.Config.ColumnErrorBarsFadeTime * Game.SelectedChart.Rate
 
     let moving_average_sensitivity =
         ctx.Config.ColumnErrorBarsMovingAverageSensitivity * 0.5f

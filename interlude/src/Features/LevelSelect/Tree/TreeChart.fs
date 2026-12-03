@@ -7,10 +7,10 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Collections
 
 [<Struct>]
@@ -36,7 +36,7 @@ type private TreeChart
 
     member this.UpdateCachedInfo() : unit =
 
-        let ruleset_info = rulesets.GetCurrent(chart_meta)
+        let ruleset_info = Game.Rulesets.GetCurrent(chart_meta)
         let ruleset = ruleset_info.Ruleset
         let ruleset_hash = ruleset_info.Hash
 
@@ -87,14 +87,14 @@ type private TreeChart
         last_cached_flag <- tree_ctx.CacheFlag
 
         if chart_save_data.IsNone then
-            chart_save_data <- Some(Content.UserData.GetChartData(chart_meta.Hash))
+            chart_save_data <- Some(Game.UserData.GetChartData(chart_meta.Hash))
 
         match chart_save_data with
         | Some d when d.PersonalBests.ContainsKey(ruleset_hash) ->
             let rate =
                 match library_ctx with
                 | LibraryContext.Playlist(_, _, d) -> d.Rate.Value
-                | _ -> SelectedChart.rate.Value
+                | _ -> Game.SelectedChart.Rate
 
             personal_bests <- Some d.PersonalBests.[ruleset_hash]
 

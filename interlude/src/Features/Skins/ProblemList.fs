@@ -7,7 +7,7 @@ open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
 open Interlude.UI
-open Interlude.Content
+open Interlude
 
 type ProblemCard =
 
@@ -60,7 +60,7 @@ type ProblemList =
                 noteskin,
                 problems_list,
                 fun () ->
-                    Skins.reload_current_noteskin()
+                    Game.Skins.ReloadCurrentNoteskin()
                     GameThread.defer refresh
             )
 
@@ -84,7 +84,7 @@ type ProblemList =
                 hud,
                 problems_list,
                 fun () ->
-                    Skins.reload_current_hud()
+                    Game.Skins.ReloadCurrentHUD()
                     GameThread.defer refresh
             )
 

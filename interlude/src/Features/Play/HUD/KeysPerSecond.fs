@@ -5,8 +5,8 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Features.Play
-open Interlude.Features.Gameplay
 
 type KeysPerSecond(ctx: HudContext) =
     inherit StaticWidget(NodeType.None)
@@ -62,7 +62,7 @@ type KeysPerSecond(ctx: HudContext) =
     let split_a, split_b = if shown_extras = 3 then 0.4f, 0.65f else 0.5f, 0.5f
 
     let update_kps () =
-        let rate = SelectedChart.rate.Value
+        let rate = Game.SelectedChart.Rate
         let TWO_SECONDS = 2000.0f<ms / rate> * rate
 
         let recent_events = ctx.State.Scoring.EnumerateRecentFrames()

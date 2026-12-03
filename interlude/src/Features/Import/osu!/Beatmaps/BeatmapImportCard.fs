@@ -6,7 +6,7 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Imports
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Import
 open Prelude.Formats.Conversions
@@ -35,7 +35,7 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
         if status = NotDownloaded || status = DownloadFailed then
             progress <- 0.0f
 
-            DownloadOsuSetTask(sprintf "https://catboy.best/d/%in" data.id, Content.Library)
+            DownloadOsuSetTask(sprintf "https://catboy.best/d/%in" data.id, Game.Library)
                 .Track(
                     BackgroundTaskTracking.add(data.title).SubscribeDownloadProgress(fun percent -> progress <- percent)
                 )
@@ -43,7 +43,6 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
                     function
                     | Ok(result: ConversionResult) ->
                         Notifications.Task(
-                            Icons.DOWNLOAD,
                             %"notification.install_song",
                             [
                                 data.title
@@ -53,7 +52,6 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
                             %> "notification.install_song.body"
                         )
 
-                        Content.TriggerChartAdded(result.FirstConvertedChart)
                         progress <- 1.0f
                         status <- Installed
                     | Error reason ->

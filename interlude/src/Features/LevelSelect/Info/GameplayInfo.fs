@@ -5,9 +5,43 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Calculator
+open Prelude.Charts
 open Prelude.Mods
+open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+
+module GameplayInfo =
+
+    let mutable notecounts = ""
+    let mutable bpm = "120"
+    let mutable duration = "0:00"
+
+    let refresh (info: LoadedChartInfo) =
+        // todo: this should be part of ChartMeta(.Patterns) so it doesn't need to calculate every time and lag spike on main thread
+        let notes, lnotes = Chart.notecount info.WithMods
+
+        let hold_count =
+            let pc = (100.0f * float32 lnotes / float32 notes)
+
+            let lnotes_suffix =
+                if lnotes <> 1 then %"levelselect.holds" else %"levelselect.hold"
+
+            if pc < 0.5f then sprintf "%i %s" lnotes lnotes_suffix else sprintf "%i %s (%.0f%%)" lnotes lnotes_suffix pc
+
+        notecounts <- sprintf "%iK | %i %s | %s" info.WithMods.Keys notes %"levelselect.notes" hold_count
+
+        bpm <- float32 info.ChartMeta.BPM * float32 info.Rate |> round |> int |> sprintf "%i"
+
+        duration <-
+            info.ChartMeta.Length
+            |> fun x -> x / info.Rate
+            |> fun x -> (x / 1000.0f / 60.0f |> int, (x / 1000f |> int) % 60)
+            |> fun (x, y) -> sprintf "%i:%02i" x y
+
+    let init () : unit =
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
+        Game.SelectedChart.IfLoaded(refresh)
 
 type GameplayInfo() =
     inherit Container(NodeType.None)
@@ -15,14 +49,14 @@ type GameplayInfo() =
     let never_played = %"levelselect.last_played.never"
 
     let mutable rating = 0.0f
-    let mutable notecounts = ""
     let mutable last_played = K never_played
     let mutable mod_string = "--"
     let mutable mod_status = ModStatus.Ranked
 
+    do GameplayInfo.init()
+
     let refresh (info: LoadedChartInfo) =
         rating <- info.Difficulty.Overall
-        notecounts <- info.NotecountsString
 
         last_played <-
             let mutable ts = info.SaveData.LastPlayed
@@ -42,14 +76,14 @@ type GameplayInfo() =
 
                 t
 
-        mod_string <- ModState.format(SelectedChart.rate.Value, SelectedChart.selected_mods.Value)
+        mod_string <- ModState.format(info.Rate, info.SelectedMods)
         mod_status <- info.WithMods.Status
 
     static member HEIGHT = 230.0f
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
-        SelectedChart.if_loaded refresh
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
+        Game.SelectedChart.IfLoaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))
 
@@ -58,7 +92,10 @@ type GameplayInfo() =
     override this.Draw() : unit =
 
         let play_info = this.Bounds.SliceT(90.0f, 40.0f).ShrinkX(15.0f)
-        let mod_string_ap = mod_string + (if SelectedChart.autoplay then ", AP" else "")
+
+        let mod_string_ap =
+            mod_string + (if Game.SelectedChart.Autoplay then ", AP" else "")
+
         Text.fill_b(Style.font, mod_string_ap, play_info, Colors.text, Alignment.LEFT)
         Text.fill_b(Style.font, last_played(), play_info, Colors.text, Alignment.RIGHT)
 
@@ -77,7 +114,7 @@ type GameplayInfo() =
 
         Text.fill_b(
             Style.font,
-            (match SelectedChart.CACHE_DATA with
+            (match Game.SelectedChart.ChartMeta with
              | Some chart_meta -> chart_meta.DifficultyName
              | None -> ""),
             chart_info.SlicePercentL(0.5f),
@@ -85,7 +122,7 @@ type GameplayInfo() =
             Alignment.LEFT
         )
 
-        Text.fill_b(Style.font, notecounts, chart_info, Colors.text_subheading, Alignment.RIGHT)
+        Text.fill_b(Style.font, GameplayInfo.notecounts, chart_info, Colors.text_subheading, Alignment.RIGHT)
 
         let three_icon_infos = this.Bounds.SliceT(155.0f, 70.0f).ShrinkX(15.0f)
 
@@ -97,7 +134,20 @@ type GameplayInfo() =
             Alignment.LEFT
         )
 
-        Text.fill_b(Style.font, SelectedChart.FMT_BPM, three_icon_infos, Colors.text, Alignment.CENTER)
-        Text.fill_b(Style.font, SelectedChart.FMT_DURATION, three_icon_infos, Colors.text, Alignment.RIGHT)
+        Text.fill_b(
+            Style.font,
+            sprintf "%s %s" Icons.MUSIC GameplayInfo.bpm,
+            three_icon_infos,
+            Colors.text,
+            Alignment.CENTER
+        )
+
+        Text.fill_b(
+            Style.font,
+            sprintf "%s %s" Icons.CLOCK GameplayInfo.duration,
+            three_icon_infos,
+            Colors.text,
+            Alignment.RIGHT
+        )
 
         base.Draw()

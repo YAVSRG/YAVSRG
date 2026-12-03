@@ -9,7 +9,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.Web.Shared
 open Interlude.UI
 open Interlude.Options
@@ -18,7 +18,6 @@ open Interlude.Features.Play.Spectate
 open Interlude.Features.Online
 open Interlude.Features.LevelSelect
 open Interlude.Features.Rulesets
-open Interlude.Features.Gameplay
 
 type LobbySettingsPage(lobby: Lobby) =
     inherit Page()
@@ -64,7 +63,7 @@ type LobbyUI(lobby: Lobby) =
             LobbyPlayerList(lobby).Position(Position.SlicePercentL(0.4f).Shrink(50.0f, 100.0f)),
             AngledButton(
                 sprintf "%s %s" Icons.EYE (%"levelselect.preview"),
-                (fun () -> SelectedChart.if_loaded(fun info -> ChartPreview(info, true).Show())),
+                (fun () -> Game.SelectedChart.IfLoaded(fun info -> ChartPreview(info, true).Show())),
                 Palette.MAIN_100
             )
                 .LeanLeft(false)
@@ -94,7 +93,7 @@ type LobbyUI(lobby: Lobby) =
 
         lobby.OnGameStart.Add(fun () ->
             if Screen.current_type = ScreenType.Lobby && lobby.ReadyStatus = ReadyFlag.Play then
-                SelectedChart.if_loaded(fun info ->
+                Game.SelectedChart.IfLoaded(fun info ->
                     if
                         Screen.change_new
                             (fun () -> MultiplayerScreen.Create(info, lobby))
@@ -108,16 +107,16 @@ type LobbyUI(lobby: Lobby) =
 
         lobby.OnPlayerStatusChanged.Add(fun (username, status) ->
             if status = LobbyPlayerStatus.Playing then
-                SelectedChart.if_loaded(fun info ->
+                Game.SelectedChart.IfLoaded(fun info ->
 
                     let replay_source: NetworkReplaySource = NetworkReplaySource()
 
                     let scoring =
                         ScoreProcessor.Create(
-                            rulesets.GetCurrent(info.ChartMeta),
+                            Game.Rulesets.GetCurrent(info.ChartMeta),
                             replay_source,
                             info.WithMods,
-                            SelectedChart.rate.Value
+                            info.Rate
                         )
 
                     let replay_info =
@@ -140,7 +139,7 @@ type LobbyUI(lobby: Lobby) =
 
                                         PlayedBy = ScorePlayedBy.Username(username)
                                         TimePlayed = Timestamp.now()
-                                        Rate = SelectedChart.rate.Value
+                                        Rate = info.Rate
 
                                         Replay = replay
                                         Scoring = scoring

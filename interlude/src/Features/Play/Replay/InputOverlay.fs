@@ -7,7 +7,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Interlude.Options
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield: Playfield) =
@@ -42,7 +42,7 @@ type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield
             let draw_press (k, now: ChartTime, start: ChartTime, finish: ChartTime) =
                 let y t =
                     options.HitPosition.Value
-                    + (t - now) * (options.ScrollSpeed.Value / SelectedChart.rate.Value)
+                    + (t - now) * (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
                     + playfield.ColumnWidth * 0.5f
 
                 Rect
@@ -63,7 +63,7 @@ type private InputOverlay(keys: int, replay: Replay, state: PlayState, playfield
                 seek <- seek + 1
 
             let until_time =
-                now + 1080.0f / (options.ScrollSpeed.Value / SelectedChart.rate.Value)
+                now + 1080.0f / (options.ScrollSpeed.Value / Game.SelectedChart.Rate)
 
             let mutable peek = seek
             let replay_frame = replay_frames.[peek]

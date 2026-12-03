@@ -103,6 +103,7 @@ module TextureFileName =
     let to_loose (texture_id: string) (column: int, row: int) : string =
         sprintf "%s-%i-%i.png" texture_id row column
 
+[<AbstractClass>]
 type Storage(storage: StorageType) =
 
     member this.Source: StorageType = storage
@@ -113,7 +114,6 @@ type Storage(storage: StorageType) =
         | _ -> false
 
     abstract member ReloadFromDisk: unit -> unit
-    default this.ReloadFromDisk() = ()
 
     /// Returns stream for requested file, or None if that file doesn't exist
     /// Can throw exceptions for other IO errors

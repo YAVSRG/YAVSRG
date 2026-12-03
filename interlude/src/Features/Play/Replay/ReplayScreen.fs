@@ -8,9 +8,10 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Prelude.Data
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Pacemaker
 open Interlude.Features.Online
 open Interlude.Features.Score
@@ -28,15 +29,12 @@ type ReplayScreen =
         let replay_data, is_auto, rate, is_failed =
             match mode with
             | ReplayMode.Auto ->
-                StoredReplaySource(Autoplay.CreateReplay(info.WithColors)) :> ReplaySource,
-                true,
-                SelectedChart.rate.Value,
-                false
+                StoredReplaySource(Autoplay.CreateReplay(info.WithColors)) :> ReplaySource, true, info.Rate, false
             | ReplayMode.Replay score_info ->
                 StoredReplaySource(score_info.Replay), false, score_info.Rate, score_info.IsFailed
 
         let LAST_NOTE = info.WithColors.LastNote
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
         let replay_ended_fade = Animation.Fade(0.0f)
 
@@ -79,12 +77,12 @@ type ReplayScreen =
 
             override this.OnEnter p =
                 Song.SetRate(rate)
-                DiscordRPC.playing(%"discord_status.replay", SelectedChart.CACHE_DATA.Value.Title)
+                DiscordRPC.playing(%"discord_status.replay", info.ChartMeta.Title)
                 base.OnEnter(p)
 
             override this.OnExit p =
                 base.OnExit(p)
-                Song.SetRate(SelectedChart.rate.Value)
+                Song.SetRate(Game.SelectedChart.Rate)
                 Toolbar.show_cursor()
                 Song.Resume()
 

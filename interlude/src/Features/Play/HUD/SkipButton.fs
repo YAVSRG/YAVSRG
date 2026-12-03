@@ -5,15 +5,15 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
-open Interlude.Features.Gameplay
 open Interlude.Features.Play
 
 type SkipButton(ctx: HudContext) =
     inherit Container(NodeType.None)
 
-    let SKIP_THRESHOLD = 1500.0f<ms / rate> * SelectedChart.rate.Value
-    let SKIP_DISTANCE = 1000.0f<ms / rate> * SelectedChart.rate.Value
+    let SKIP_THRESHOLD = 1500.0f<ms / rate> * Game.SelectedChart.Rate
+    let SKIP_DISTANCE = 1000.0f<ms / rate> * Game.SelectedChart.Rate
 
     let text = [ (%%"skip").ToString() ] %> "play.skiphint"
     let mutable active = true
@@ -26,7 +26,7 @@ type SkipButton(ctx: HudContext) =
             let hi = 1.0f - lo
 
             this.Add(
-                Image(Content.Texture("skip-button-bg"), StretchToFill = false)
+                Image(SpriteCache.Get("skip-button-bg"), StretchToFill = false)
                     .Position(
                         {
                             Left = (lo - 0.5f + background.AlignmentX) %+ 0.0f

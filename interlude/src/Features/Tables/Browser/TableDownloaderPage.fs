@@ -6,7 +6,6 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
 open Interlude.Web.Shared.Requests
-open Interlude.Content
 open Interlude.UI
 
 open TableDownloader

@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
+open Interlude
 open Interlude.UI
-open Interlude.Content
 
 type RulesetEditorPage(id: string, original: Ruleset) =
     inherit Page()
@@ -40,7 +40,7 @@ type RulesetEditorPage(id: string, original: Ruleset) =
             | _ -> true
 
         if not has_error then
-            rulesets.Update(id, { ruleset.Value with Name = name.Value.Trim() }) |> ignore
+            Game.Rulesets.Update(id, { ruleset.Value with Name = name.Value.Trim() }) |> ignore
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChangesIfValid)

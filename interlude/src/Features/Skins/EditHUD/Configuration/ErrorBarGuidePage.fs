@@ -4,23 +4,24 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type ErrorBarGuidePage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let show_guide = Setting.simple config.TimingDisplayShowGuide
     let guide_thickness = Setting.percentf config.TimingDisplayGuideThickness
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 TimingDisplayShowGuide = show_guide.Value
                 TimingDisplayGuideThickness = guide_thickness.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

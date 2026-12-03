@@ -7,7 +7,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Skins.HudLayouts
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Play
 
 [<Struct>]
@@ -28,7 +28,7 @@ type ErrorBar(ctx: HudContext) =
 
     let ln_mult = if ctx.Config.TimingDisplayHalfScaleReleases then 0.5f else 1.0f
 
-    let animation_time = ctx.Config.TimingDisplayFadeTime * SelectedChart.rate.Value
+    let animation_time = ctx.Config.TimingDisplayFadeTime * Game.SelectedChart.Rate
 
     let moving_average_sensitivity =
         ctx.Config.TimingDisplayMovingAverageSensitivity * 0.5f

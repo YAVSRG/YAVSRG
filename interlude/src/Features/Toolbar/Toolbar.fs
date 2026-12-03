@@ -5,12 +5,12 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Content
-open Interlude.UI
 open Interlude
+open Interlude.UI
+open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Import
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Stats
 open Interlude.Features.Wiki
 open Interlude.Features.OptionsMenu
@@ -32,11 +32,11 @@ type Toolbar() =
             .Position(Position.ShrinkY(HEIGHT))
             .Conditional(fun () -> Screen.current_type <> ScreenType.EditHud)
 
-    let load_preset (i: int) : unit =
-        match Presets.load i with
+    let load_preset (id: int) : unit =
+        match options.LoadPreset(id) with
         | Some success_name ->
-            SelectedChart.recolor()
-            Notifications.Result(Icons.ALERT_OCTAGON, %"notification.preset_loaded", success_name)
+            Game.SelectedChart.Recolor()
+            Notifications.Result(%"notification.preset_loaded", success_name)
         | None -> ()
 
     let draw_waveform (bounds: Rect) : unit =
@@ -133,10 +133,10 @@ type Toolbar() =
                     fun () ->
                         if not(Dialog.exists()) then
                             Themes.reload_current()
-                            Skins.load()
-                            rulesets.Load()
-                            SelectedChart.recolor()
-                            Notifications.Result(Icons.CHECK, %"notification.reload_content")
+                            Game.Skins.Load()
+                            Game.Rulesets.Load()
+                            Game.SelectedChart.Recolor()
+                            Notifications.Result(%"notification.reload_content")
                 ),
 
                 HotkeyListener("preset1", fun () -> load_preset 1),
@@ -174,7 +174,7 @@ type Toolbar() =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if Screen.current_type <> ScreenType.SplashScreen then
-            Content.Stats.AddGameTime(elapsed_ms)
+            Game.Stats.AddGameTime(elapsed_ms)
 
         Toolbar.slideout_amount.Update(elapsed_ms)
 

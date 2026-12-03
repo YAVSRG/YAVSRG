@@ -22,7 +22,7 @@ module Themes =
 
     let mutable private initialised = false
     let private loaded = Dictionary<string, Theme>()
-    let mutable current = DEFAULT
+    let mutable private current = DEFAULT
     let mutable current_config = current.Config
     let private _selected_id = Setting.simple DEFAULT_ID
 
@@ -54,7 +54,7 @@ module Themes =
         let available_textures = ResizeArray()
 
         for id in Theme.TEXTURES do
-            Sprites.remove id
+            SpriteCache.Remove(id)
 
             match current.GetTexture(id) with
             | TextureOk(img, columns, rows) ->
@@ -77,17 +77,17 @@ module Themes =
             Sprite.upload_many "THEME" true LinearSampling (available_textures.ToArray())
 
         for id, sprite in sprites do
-            Sprites.add true id sprite
+            sprite.CacheWithId(id, true)
 
         for id in missing_textures do
-            Sprites.add true id (Texture.create_default_sprite atlas)
+            Texture.create_default_sprite(atlas).CacheWithId(id, true)
 
         for id in Theme.SOUNDS do
             match current.GetSound(id) with
-            | Some stream -> SoundEffect.FromStream(id, stream) |> Sounds.add id
+            | Some stream -> SoundEffect.FromStream(id, stream) |> LoadedSoundEffects.add id
             | None ->
                 match loaded.["*default"].GetSound id with
-                | Some stream -> SoundEffect.FromStream(id, stream) |> Sounds.add id
+                | Some stream -> SoundEffect.FromStream(id, stream) |> LoadedSoundEffects.add id
                 | None -> failwithf "Failed to load sound '%s' from *default" id
 
         if current_config.AlwaysUseDefaultAccentColor then
@@ -104,16 +104,16 @@ module Themes =
 
         Style.font <- Fonts.create current_config.Font SpriteFontOptions.Default
 
-        Style.click <- Sounds.get "click"
-        Style.hover <- Sounds.get "hover"
-        Style.text_close <- Sounds.get "text-close"
-        Style.text_open <- Sounds.get "text-open"
-        Style.key <- Sounds.get "key"
+        Style.click <- LoadedSoundEffects.get "click"
+        Style.hover <- LoadedSoundEffects.get "hover"
+        Style.text_close <- LoadedSoundEffects.get "text-close"
+        Style.text_open <- LoadedSoundEffects.get "text-open"
+        Style.key <- LoadedSoundEffects.get "key"
 
-        Style.notify_error <- Sounds.get "notify-error"
-        Style.notify_info <- Sounds.get "notify-info"
-        Style.notify_system <- Sounds.get "notify-system"
-        Style.notify_task <- Sounds.get "notify-task"
+        Style.notify_error <- LoadedSoundEffects.get "notify-error"
+        Style.notify_info <- LoadedSoundEffects.get "notify-info"
+        Style.notify_system <- LoadedSoundEffects.get "notify-system"
+        Style.notify_task <- LoadedSoundEffects.get "notify-task"
 
     /// Reloads the theme config, all textures, sounds, fonts from the currently active theme
     let reload_current () =

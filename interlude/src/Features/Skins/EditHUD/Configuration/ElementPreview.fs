@@ -4,20 +4,20 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
-open Interlude.Features.Gameplay
+open Interlude
+open Interlude
 open Interlude.UI
 
 [<AbstractClass>]
 type ElementPreview(position: HudPosition) =
     inherit StaticWidget(NodeType.None)
 
-    let keycount = int(SelectedChart.keymode())
+    let keycount = int(Game.SelectedChart.Keymode())
 
     let width, height =
         let container =
             if position.RelativeToPlayfield then
-                let cfg = Content.NoteskinConfig
+                let cfg = Game.NoteskinConfig
 
                 let width =
                     (cfg.KeymodeColumnWidth(keycount) * float32 keycount + Array.sum(cfg.KeymodeColumnSpacing(keycount)))

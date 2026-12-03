@@ -5,8 +5,9 @@ open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Interlude.Content
-open Interlude.Features.Gameplay
+open Prelude.Data
+open Interlude
+open Interlude
 open Interlude.Features.Pacemaker
 
 type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreProcessor, current_time: unit -> Time) =
@@ -52,10 +53,10 @@ type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreP
 
     static member Dummy(info: LoadedChartInfo) : PlayState * (unit -> unit) =
         let replay = Autoplay.CreateReplay(info.WithColors)
-        let ruleset = rulesets.GetCurrent(info.ChartMeta)
+        let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
 
         let scoring =
-            ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+            ScoreProcessor.Create(ruleset, replay, info.WithColors, Game.SelectedChart.Rate)
 
         let state = PlayState(info, PacemakerState.None, scoring, Song.get_TimeWithOffset)
 
@@ -63,7 +64,7 @@ type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreP
 
         let reset () =
             let recreated =
-                ScoreProcessor.Create(ruleset, replay, info.WithColors, SelectedChart.rate.Value)
+                ScoreProcessor.Create(ruleset, replay, info.WithColors, Game.SelectedChart.Rate)
 
             recreated.Update(state.CurrentChartTime())
             state.ChangeScoring(recreated)

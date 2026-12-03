@@ -4,10 +4,10 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Features.Rulesets
+open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude.Features.Rulesets
 
 type InfoPanel() =
     inherit Container(NodeType.None)
@@ -18,7 +18,7 @@ type InfoPanel() =
 
         let change_rate (change_rate_by: Rate) : unit =
             if not(Transitions.in_progress()) then
-                SelectedChart.rate.Value <- SelectedChart.rate.Value + change_rate_by
+                Game.SelectedChart.SetRate(Game.SelectedChart.Rate + change_rate_by)
                 LevelSelect.refresh_details()
 
         let main_display =
@@ -37,7 +37,7 @@ type InfoPanel() =
 
             AngledButton(
                 sprintf "%s %s" Icons.EYE %"levelselect.preview",
-                (fun () -> SelectedChart.when_loaded false (fun info -> ChartPreview(info, false).Show())),
+                (fun () -> Game.SelectedChart.WhenLoaded(fun info -> ChartPreview(info, false).Show())),
                 Palette.MAIN_100
             )
                 .Hotkey("preview")

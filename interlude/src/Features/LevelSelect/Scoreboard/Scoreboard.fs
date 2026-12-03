@@ -5,7 +5,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Options
 open Interlude.Features.Gameplay
@@ -38,8 +38,8 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     let filterer () : LocalScoreCard -> bool =
         match filter.Value with
-        | Filter.CurrentRate -> (fun a -> a.Data.Rate = SelectedChart.rate.Value)
-        | Filter.CurrentMods -> (fun a -> a.Data.Mods = SelectedChart.selected_mods.Value)
+        | Filter.CurrentRate -> (fun a -> a.Data.Rate = Game.SelectedChart.Rate)
+        | Filter.CurrentMods -> (fun a -> a.Data.Mods = Game.SelectedChart.SelectedMods)
         | _ -> K true
 
     let scores_list =
@@ -74,18 +74,18 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         scores_list.Sort <- sorter()
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_change_started.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
             scores_list.Iter(fun s -> s.FadeOut())
             loading <- true
         )
 
-        SelectedChart.on_chart_change_finished.Add(fun _ ->
+        Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
             count <- 0
         )
 
-        rulesets.OnChanged.Add(fun _ -> GameThread.defer(fun () -> scores_list.Sort <- sorter()))
-        SelectedChart.on_chart_update_finished.Add(fun _ -> refresh_filter())
+        Game.Rulesets.OnChanged.Add(fun _ -> GameThread.defer(fun () -> scores_list.Sort <- sorter()))
+        Game.SelectedChart.OnChartUpdated.Add(fun _ -> refresh_filter())
 
         Gameplay.score_deleted.Add(fun timestamp ->
             scores_list.Iter(fun sc ->

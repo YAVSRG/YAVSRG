@@ -4,9 +4,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.ChartDatabase
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Online
 open Interlude.Features.Collections
 open Interlude.Features.Play
@@ -16,7 +15,7 @@ type ChartDeleteMenu(chart_meta: ChartMeta, context: LibraryContext, is_submenu:
     inherit Page()
 
     let delete_from_everywhere () =
-        Content.Charts.Delete(chart_meta)
+        Game.Charts.Delete(chart_meta)
         LevelSelect.refresh_all()
 
         if is_submenu then
@@ -30,7 +29,7 @@ type ChartDeleteMenu(chart_meta: ChartMeta, context: LibraryContext, is_submenu:
                     | LibraryContext.Pack pack_name when chart_meta.Packs.Count > 1 ->
 
                         let delete_from_pack () =
-                            Content.Charts.RemoveFromPack(chart_meta, pack_name)
+                            Game.Charts.RemoveFromPack(chart_meta, pack_name)
                             LevelSelect.refresh_all()
 
                             if is_submenu then
@@ -137,12 +136,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     [ name ] %> "chart.remove_from_collection",
                     fun () ->
                         if
-                            CollectionActions.remove_from(
-                                name,
-                                Content.Collections.Get(name).Value,
-                                chart_meta,
-                                context
-                            )
+                            CollectionActions.remove_from(name, Game.Collections.Get(name).Value, chart_meta, context)
                         then
                             Menu.Back()
                 )
@@ -165,19 +159,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         if CollectionActions.reorder_down context then
                             Menu.Back()
                 )
-                    .Disabled(index + 1 = Content.Collections.GetPlaylist(name).Value.Charts.Count)
+                    .Disabled(index + 1 = Game.Collections.GetPlaylist(name).Value.Charts.Count)
                     .Icon(Icons.ARROW_DOWN_CIRCLE)
                     .Hotkey("move_down_in_playlist"),
                 PageButton(
                     [ name ] %> "chart.remove_from_collection",
                     fun () ->
                         if
-                            CollectionActions.remove_from(
-                                name,
-                                Content.Collections.Get(name).Value,
-                                chart_meta,
-                                context
-                            )
+                            CollectionActions.remove_from(name, Game.Collections.Get(name).Value, chart_meta, context)
                         then
                             Menu.Back()
                 )
@@ -185,32 +174,32 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                 PageButton
                     .Once(
                         %"playlist.play",
-                        fun () -> LevelSelect.start_playlist(name, Content.Collections.GetPlaylist(name).Value)
+                        fun () -> LevelSelect.start_playlist(name, Game.Collections.GetPlaylist(name).Value)
                     )
                     .Disabled(Network.lobby.IsSome)
                     .Icon(Icons.PLAY),
                 PageButton
                     .Once(
                         %"playlist.play_shuffled",
-                        fun () -> LevelSelect.start_playlist_shuffled(name, Content.Collections.GetPlaylist(name).Value)
+                        fun () -> LevelSelect.start_playlist_shuffled(name, Game.Collections.GetPlaylist(name).Value)
                     )
                     .Disabled(Network.lobby.IsSome)
                     .Icon(Icons.SHUFFLE)
             )
 
-        if Some chart_meta = SelectedChart.CACHE_DATA then
+        if Some chart_meta = Game.SelectedChart.ChartMeta then
             content.Add(
                 PageButton(
                     %"chart.change_offset",
                     fun () ->
-                        match SelectedChart.CHART, SelectedChart.SAVE_DATA with
-                        | Some chart, Some save_data ->
+                        match Game.SelectedChart.Info with
+                        | None -> ()
+                        | Some info ->
                             LocalOffsetPage(
-                                LocalOffset.get_recent_suggestion chart save_data,
-                                LocalOffset.offset_setting save_data
+                                LocalOffset.get_recent_suggestion info.Chart info.SaveData,
+                                LocalOffset.offset_setting info.SaveData
                             )
                                 .Show()
-                        | _ -> ()
                 )
                     .Icon(Icons.SPEAKER),
                 PageButton
@@ -219,15 +208,13 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         fun () ->
                             Menu.Exit()
 
-                            SelectedChart.when_loaded
-                                true
-                                (fun info ->
-                                    Screen.change_new
-                                        (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
-                                        ScreenType.Practice
-                                        Transitions.Default
-                                    |> ignore
-                                )
+                            Game.SelectedChart.WhenLoadedWithSong(fun info ->
+                                Screen.change_new
+                                    (fun () -> PracticeScreen.Create(info, 0.0f<ms>))
+                                    ScreenType.Practice
+                                    Transitions.Default
+                                |> ignore
+                            )
                     )
                     .Icon(Icons.TARGET)
                     .Hotkey("practice_mode"),
@@ -235,17 +222,16 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     .Once(
                         %"chart.export_osz",
                         fun () ->
-                            match SelectedChart.CHART, SelectedChart.WITH_MODS with
-                            | Some c, Some m ->
+                            Game.SelectedChart.IfLoaded(fun info ->
                                 OsuExportOptionsPage(
                                     %"chart.export_osz",
-                                    m.ModsApplied,
+                                    info.WithMods.ModsApplied,
                                     function
-                                    | true -> OsuExport.export_chart_with_mods m chart_meta
-                                    | false -> OsuExport.export_chart_without_mods c chart_meta
+                                    | true -> OsuExport.export_chart_with_mods info.WithMods chart_meta
+                                    | false -> OsuExport.export_chart_without_mods info.Chart chart_meta
                                 )
                                     .Show()
-                            | _ -> ()
+                            )
                     )
                     .Icon(Icons.UPLOAD)
             )
@@ -258,10 +244,10 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         ConfirmPage(
                             %"chart.delete_background.confirm",
                             fun () ->
-                                if Some chart_meta = SelectedChart.CACHE_DATA then
+                                if Some chart_meta = Game.SelectedChart.ChartMeta then
                                     Background.load(None)
 
-                                Content.Charts.DeleteBackground(chart_meta)
+                                Game.Charts.DeleteBackground(chart_meta)
                                 LevelSelect.refresh_all()
                                 Menu.Back()
                         )

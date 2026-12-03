@@ -32,29 +32,27 @@ type Skin(storage) as this =
         and get () = meta
 
     override this.ReloadFromDisk() : unit =
-        base.ReloadFromDisk()
-
-        meta <-
-            match this.TryGetJson<SkinMetadata>(true, "skin.json") with
-            | Some data -> data
-            | _ -> failwith "skin.json was missing or didn't load properly"
-
-    member this.GetIcon() : TextureLoadResult =
-        this.LoadTexture("note", { IsRequired = false; MustBeSquare = true; MaxGridSize = (16, 32) }, "Noteskin")
+        match storage with
+        | Folder _ ->
+            meta <-
+                match this.TryGetJson<SkinMetadata>(true, "skin.json") with
+                | Some data -> data
+                | _ -> failwith "skin.json was missing or didn't load properly"
+        | _ -> ()
 
     member this.NoteskinFolder() : string option =
         match storage with
         | Folder path ->
             let noteskin_path = Path.Combine(path, "Noteskin")
             if Noteskin.Exists(noteskin_path) then Some noteskin_path else None
-        | _ -> failwith "impossible"
+        | _ -> None
 
     member this.HudFolder() : string option =
         match storage with
         | Folder path ->
             let hud_path = Path.Combine(path, "HUD")
             if HudLayout.Exists(hud_path) then Some hud_path else None
-        | _ -> failwith "impossible"
+        | _ -> None
 
     static member Exists(path: string) : bool =
         Directory.Exists(path) && File.Exists(Path.Combine(path, "skin.json"))
@@ -65,8 +63,13 @@ type Skin(storage) as this =
         with err ->
             Error err
 
+    static member CreateVirtual(meta: SkinMetadata) : Skin =
+        let skin = new Skin(StorageType.Embedded(Unchecked.defaultof<_>))
+        skin.Metadata <- meta
+        skin
+
     /// Call to create default User folder with HUD data
-    static member CreateDefault (default_skin_meta: SkinMetadata) (path: string) : HudLayout * Skin =
+    static member CreateDefaultWithHUD(default_skin_meta: SkinMetadata, path: string) : HudLayout * Skin =
         let hud_path = Path.Combine(path, "HUD")
 
         if not(Directory.Exists(hud_path)) then

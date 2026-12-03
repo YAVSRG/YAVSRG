@@ -7,7 +7,7 @@ open Prelude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Skins
-open Interlude.Features.Gameplay
+open Interlude
 
 module Presets =
 
@@ -16,23 +16,23 @@ module Presets =
         | None -> true
         | Some i when preset_id = i -> false
         | Some i ->
-            match (Presets.get i).Value with
+            match options.GetPreset(i).Value with
             | Some p -> p.Mode <> PresetMode.Autosave
             | None -> true
 
     let load_and_edit (preset_id: int, setting: Setting<Preset option>) : unit =
-        match Presets.load preset_id with
+        match options.LoadPreset(preset_id) with
         | Some _ ->
             SkinPreview.RefreshAll()
             GameThread.defer(EditPresetPage(preset_id, setting).Show)
         | None -> ()
 
     let load (preset_id: int, _: Setting<Preset option>) : unit =
-        match Presets.load preset_id with
+        match options.LoadPreset(preset_id) with
         | Some name ->
-            SelectedChart.recolor()
+            Game.SelectedChart.Recolor()
             SkinPreview.RefreshAll()
-            Notifications.Result(Icons.ALERT_OCTAGON, %"notification.preset_loaded", name)
+            Notifications.Result(%"notification.preset_loaded", name)
         | None -> ()
 
     let confirm_if_needed (action: int * Setting<Preset option> -> unit) : int * Setting<Preset option> -> unit =
@@ -75,15 +75,15 @@ type PresetControls =
                 match setting.Value with
                 | None ->
                     let name = [ preset_id.ToString() ] %> "gameplay.preset.default_name"
-                    setting.Value <- Presets.create name |> Some
-                    Notifications.Result(Icons.ALERT_OCTAGON, %"notification.preset_saved", name)
+                    setting.Value <- options.CreatePreset(name) |> Some
+                    Notifications.Result(%"notification.preset_saved", name)
                 | Some existing ->
                     ConfirmPage(
                         [ existing.Name ] %> "gameplay.preset.save.prompt",
                         fun () ->
-                            setting.Value <- Presets.save existing |> Some
+                            setting.Value <- options.UpdatePreset(existing) |> Some
 
-                            Notifications.Result(Icons.ALERT_OCTAGON, %"notification.preset_saved", existing.Name)
+                            Notifications.Result(%"notification.preset_saved", existing.Name)
                     )
                         .Show()
             )

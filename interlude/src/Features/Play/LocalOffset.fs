@@ -9,8 +9,8 @@ open Prelude
 open Prelude.Charts
 open Prelude.Data.UserDatabase
 open Prelude.Gameplay.Scoring
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 
 module LocalOffset =
 
@@ -33,7 +33,7 @@ module LocalOffset =
                 count <- count + 1.0f
             | _ -> ()
 
-        let mean = sum / count * SelectedChart.rate.Value
+        let mean = sum / count * Game.SelectedChart.Rate
 
         if count < 10.0f then
             match latest_suggestion with

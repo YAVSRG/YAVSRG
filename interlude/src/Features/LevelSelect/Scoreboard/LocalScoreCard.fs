@@ -10,7 +10,7 @@ open Prelude.Calculator
 open Prelude.Data.UserDatabase
 open Interlude.UI
 open Interlude.Features.Score
-open Interlude.Features.Gameplay
+open Interlude
 
 type private LocalScoreCard(score_info: ScoreInfo) =
     inherit
@@ -58,8 +58,8 @@ type private LocalScoreCard(score_info: ScoreInfo) =
         Render.rect (bounds.BorderB(Style.PADDING)) border_color
 
         let mod_text =
-            if score_info.Rate > SelectedChart.rate.Value then Icons.CHEVRONS_UP + "" + mod_string
-            elif score_info.Rate < SelectedChart.rate.Value then Icons.CHEVRONS_DOWN + "" + mod_string
+            if score_info.Rate > Game.SelectedChart.Rate then Icons.CHEVRONS_UP + "" + mod_string
+            elif score_info.Rate < Game.SelectedChart.Rate then Icons.CHEVRONS_DOWN + "" + mod_string
             else mod_string
 
         if this.Focused then

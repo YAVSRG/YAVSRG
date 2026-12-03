@@ -5,8 +5,8 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
+open Interlude
 open Interlude.Web.Shared.Requests
-open Interlude.Content
 open Interlude.UI
 
 [<RequireQualifiedAccess>]
@@ -51,7 +51,7 @@ type TableCard(online_table: Tables.List.Table) as this =
             MouseListener().Button(this)
         )
 
-        existing <- Tables.by_id online_table.Id
+        existing <- Game.Tables.ById(online_table.Id)
 
         status <-
             match existing with
@@ -87,8 +87,8 @@ type TableCard(online_table: Tables.List.Table) as this =
                                     |> List.ofArray
                             }
 
-                        Tables.install_or_update table
-                        Tables.selected_id.Value <- Some table.Id
+                        Game.Tables.InstallOrUpdate(table)
+                        Game.Tables.SelectedId.Value <- Some table.Id
                         status <- TableStatus.Installed
                         existing <- Some table
                         TableDownloaderPage.OpenAfterInstall(table, charts)
@@ -100,7 +100,7 @@ type TableCard(online_table: Tables.List.Table) as this =
             )
         | TableStatus.Installing -> ()
         | TableStatus.Installed ->
-            Tables.selected_id.Value <- Some existing.Value.Id
+            Game.Tables.SelectedId.Value <- Some existing.Value.Id
             TableDownloaderPage.LoadOrOpen(existing.Value)
 
 type TableBrowserPage() =

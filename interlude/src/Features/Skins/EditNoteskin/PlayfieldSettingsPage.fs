@@ -6,10 +6,9 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Skins.Noteskins
-open Interlude.Content
-open Interlude.Options
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
+open Interlude
 open Interlude.Features.Skins
 
 type SpacingPicker(spacing: Setting.Bounded<float32>) =
@@ -74,9 +73,9 @@ type SpacingPicker(spacing: Setting.Bounded<float32>) =
 type PlayfieldSettingsPage() =
     inherit Page()
 
-    let data = Content.NoteskinConfig
+    let data = Game.NoteskinConfig
 
-    let keymode: Setting<Keymode> = Setting.simple(SelectedChart.keymode())
+    let keymode: Setting<Keymode> = Setting.simple(Game.SelectedChart.Keymode())
 
     let align_anchor = Setting.percentf(fst data.PlayfieldAlignment)
     let align_offset = Setting.percentf(snd data.PlayfieldAlignment)
@@ -136,8 +135,8 @@ type PlayfieldSettingsPage() =
             )
 
     member this.SaveChanges() : unit =
-        Skins.save_noteskin_config
-            { Content.NoteskinConfig with
+        Game.Skins.SaveNoteskinConfig(
+            { Game.NoteskinConfig with
                 UseKeymodeSpecificColumnWidth = use_specific_column_widths.Value
                 ColumnWidth = column_width.Value
                 KeymodeSpecificColumnWidth = column_widths
@@ -148,6 +147,7 @@ type PlayfieldSettingsPage() =
                 UseAdvancedColumnSpacing = use_advanced_column_spacing.Value
                 EnableStageTextures = use_stage_textures.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

@@ -6,9 +6,8 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.Library
-open Interlude.Content
+open Interlude
 open Interlude.Options
-open Interlude.Features.Gameplay
 
 module Tree =
 
@@ -24,26 +23,28 @@ module Tree =
     let scroll_fade = Animation.Fade(0.0f)
 
     let private find_selected_chart_in_tree () : unit =
-        match SelectedChart.CACHE_DATA with
+        match Game.SelectedChart.Selection() with
         | None -> ()
-        | Some chart_meta ->
+        | Some selected ->
 
         seq {
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = chart_meta.Hash && chart.Context.Matches(SelectedChart.LIBRARY_CTX) then
+                    if chart.Chart.Hash = selected.ChartMeta.Hash && chart.Context.Matches(selected.LibraryContext) then
                         yield chart.Context, group
 
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = chart_meta.Hash && chart.Context.SoftMatches(SelectedChart.LIBRARY_CTX) then
+                    if
+                        chart.Chart.Hash = selected.ChartMeta.Hash && chart.Context.SoftMatches(selected.LibraryContext)
+                    then
                         yield chart.Context, group
         }
         |> Seq.tryHead
         |> function
             | Some(ctx, group) ->
-                SelectedChart.LIBRARY_CTX <- ctx
-                tree_ctx.SelectedChart <- chart_meta.Hash
+                Game.SelectedChart.LibraryContext <- ctx
+                tree_ctx.SelectedChart <- selected.ChartMeta.Hash
                 tree_ctx.SelectedGroup <- group.Name, group.Context
                 tree_ctx.ExpandedGroup <- tree_ctx.SelectedGroup
                 tree_ctx.ScrollTo <- ScrollTo.Chart
@@ -56,9 +57,9 @@ module Tree =
         let library_groups =
             let ctx: LibraryViewContext =
                 {
-                    Rate = SelectedChart.rate.Value
-                    RulesetProvider = rulesets.RulesetProvider()
-                    Library = Content.Library
+                    Rate = Game.SelectedChart.Rate
+                    RulesetProvider = Game.Rulesets.RulesetProvider()
+                    Library = Game.Library
                 }
 
             LibraryView.get_groups
@@ -68,7 +69,7 @@ module Tree =
                 LibrarySorting.modes.[options.ChartSortMode.Value]
                 options.ChartSortReverse.Value
                 options.TreeAlwaysShowCollections.Value
-                Content.Table
+                Game.Tables.Current
                 ctx
             |> Seq.toArray
 
@@ -109,7 +110,7 @@ module Tree =
         LevelSelect.on_refresh_all.Add(refresh)
         LevelSelect.on_refresh_details.Add(fun () -> tree_ctx.CacheFlag <- tree_ctx.CacheFlag + 1)
 
-        SelectedChart.on_chart_change_started.Add(fun info ->
+        Game.SelectedChart.OnChartChangeStarted.Add(fun info ->
             if info.ChartMeta.Hash <> tree_ctx.SelectedChart then
                 find_selected_chart_in_tree()
         )
@@ -216,13 +217,12 @@ module Tree =
         tree_ctx.ScrollPosition.Update(elapsed_ms)
         scroll_fade.Update(elapsed_ms)
 
-        if (%%"context_menu").Pressed() && SelectedChart.CACHE_DATA.IsSome then
-            match tree_ctx.MultiSelection with
-            | Some s -> s.ShowActions()
-            | None ->
-
-            match SelectedChart.CACHE_DATA with
-            | Some chart_meta -> ChartContextMenu(chart_meta, SelectedChart.LIBRARY_CTX).Show()
+        if (%%"context_menu").Pressed() then
+            match Game.SelectedChart.Selection() with
+            | Some selected ->
+                match tree_ctx.MultiSelection with
+                | Some s -> s.ShowActions()
+                | None -> ChartContextMenu(selected.ChartMeta, selected.LibraryContext).Show()
             | _ -> ()
         elif (%%"clear_multi_select").Pressed() then
             tree_ctx.MultiSelection <- None

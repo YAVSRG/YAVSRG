@@ -4,6 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
+open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.Play.HUD
@@ -11,7 +12,7 @@ open Interlude.Features.Play.HUD
 type ComboPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let lamp_colors = Setting.simple config.ComboLampColors
 
@@ -22,7 +23,7 @@ type ComboPage() =
     let use_font = Setting.simple config.ComboUseFont
     let font_spacing = config.ComboFontSpacing |> Setting.bounded(-1.0f, 1.0f)
 
-    let texture = Content.Texture("combo-font")
+    let texture = SpriteCache.Get("combo-font")
 
     let preview =
         { new ElementPreview(config.ComboPosition) with
@@ -34,14 +35,15 @@ type ComboPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 ComboLampColors = lamp_colors.Value
                 ComboPop = pop_amount.Value
                 ComboGrowth = growth_amount.Value
                 ComboUseFont = use_font.Value
                 ComboFontSpacing = font_spacing.Value
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

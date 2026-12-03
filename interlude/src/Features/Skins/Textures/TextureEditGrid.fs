@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
+open Interlude
 open Interlude.Content
 open Interlude.UI
 
@@ -18,8 +19,8 @@ module TextureEditorExtensions =
 
         member this.Reload() : unit =
             match this with
-            | :? Noteskin as _ -> Skins.reload_current_noteskin()
-            | :? HudLayout as _ -> Skins.reload_current_hud()
+            | :? Noteskin as _ -> Game.Skins.ReloadCurrentNoteskin()
+            | :? HudLayout as _ -> Game.Skins.ReloadCurrentHUD()
             | _ -> failwith "Unrecognised storage object (maybe a theme)"
 
         member this.GetTextureRules(texture_id: string) : TextureRules =
@@ -92,7 +93,7 @@ type TextureEditGrid(source: Storage, texture_id: string) as this =
     let mutable items: NavigationContainer.Grid = Unchecked.defaultof<_>
 
     member this.Refresh() : unit =
-        sprite <- Content.Texture(texture_id)
+        sprite <- SpriteCache.Get(texture_id)
 
         if sprite.Columns <> selected.Length || sprite.Rows <> selected.[0].Length then
             selected <- Array.init sprite.Columns (fun _ -> Array.zeroCreate sprite.Rows)

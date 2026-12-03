@@ -8,7 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Interlude
 open Interlude.Resources
-open Interlude.Content
+open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Wiki
@@ -126,18 +126,14 @@ type MainMenuScreen() =
 
     override this.OnEnter(prev: ScreenType) : unit =
         if Updates.update_available then
-            Notifications.System(
-                Icons.ALERT_OCTAGON,
-                %"notification.update_available.title",
-                %"notification.update_available.body"
-            )
+            Notifications.System(%"notification.update_available.title", %"notification.update_available.body")
 
         if prev = ScreenType.SplashScreen then
 
-            if Data.Maintenance.RecalculatePatternsTask.RecalculationNeeded(Content.Charts) then
+            if Data.Maintenance.RecalculatePatternsTask.RecalculationNeeded(Game.Charts) then
                 Library.LibraryActions.recalculate_patterns()
 
-            if Content.Stats.NotesHit = 0 then
+            if Game.Stats.NotesHit = 0 then
                 // todo: quick start wizard instead
                 WikiBrowserPage.Show()
 

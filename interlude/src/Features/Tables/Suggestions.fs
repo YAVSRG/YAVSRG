@@ -7,10 +7,10 @@ open Prelude.Backbeat
 open Prelude.Backbeat.Archive
 open Prelude.Data.Library
 open Prelude
-open Interlude.Content
+open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.Online
+open Interlude.Content
 open Interlude.Web.Shared.Requests
 
 type SuggestChartPage(table: Table, chart_id: string) =
@@ -22,13 +22,12 @@ type SuggestChartPage(table: Table, chart_id: string) =
                     { ChartId = chart_id; TableId = table.Id; Level = level },
                     function
                     | Some Tables.Suggestions.Vote.Response.Ok ->
-                        Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.send_success.title")
+                        Notifications.Result(%"notification.suggestion.send_success.title")
                     | Some Tables.Suggestions.Vote.Response.OkDetailsRequired ->
                         // todo: send backbeat addition request with suggestion
-                        Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.send_success.title")
+                        Notifications.Result(%"notification.suggestion.send_success.title")
                     | Some Tables.Suggestions.Vote.Response.Rejected ->
-                        Notifications.Result(
-                            Icons.X_CIRCLE,
+                        Notifications.Error(
                             %"notification.suggestion.rejected.title",
                             %"notification.suggestion.rejected.body"
                         )
@@ -79,7 +78,7 @@ type RejectSuggestionPage(table: Table, suggestion: Suggestion) =
             : Tables.Suggestions.Reject.Request),
             function
             | Some true ->
-                Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.rejected.title")
+                Notifications.Error(%"notification.suggestion.rejected.title")
                 Menu.Back()
                 Menu.Back()
             | _ -> Notifications.Error(%"notification.suggestion.server_error.title")
@@ -102,7 +101,7 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
         Tables.Suggestions.Accept.post(
             ({ TableId = table.Id; ChartId = suggestion.ChartId; Level = level }: Tables.Suggestions.Accept.Request),
             function
-            | Some true -> Notifications.Result(Icons.FOLDER_PLUS, %"notification.suggestion.apply_success.title")
+            | Some true -> Notifications.Result(%"notification.suggestion.apply_success.title")
             | _ -> Notifications.Error(%"notification.suggestion.server_error.title")
         )
 
@@ -113,21 +112,21 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
     let playtest_suggestion () =
         match suggestion.LocalChart with
         | Some chart_meta ->
-            SelectedChart.change(chart_meta, LibraryContext.None, true)
+            Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
             Menu.Exit()
         | None ->
 
         Backbeat.download_missing_chart.Request(
-            (suggestion.ChartId, table.Id),
+            (Game.Charts, suggestion.ChartId, table.Id),
             function
             | true ->
-                Notifications.Task(Icons.DOWNLOAD, %"notification.install_song")
+                Notifications.Task(%"notification.install_song")
 
                 GameThread.defer(fun () ->
                     if still_open then
-                        match Content.Charts.GetChartMeta(suggestion.ChartId) with
+                        match Game.Charts.GetChartMeta(suggestion.ChartId) with
                         | Some chart_meta ->
-                            SelectedChart.change(chart_meta, LibraryContext.None, true)
+                            Game.SelectedChart.Change(chart_meta, LibraryContext.None, true)
                             Menu.Exit()
                         | None -> ()
                 )
@@ -250,7 +249,7 @@ type SuggestionsList(table: Table) =
                             ChartId = server_suggestion.ChartId
                             Votes = server_suggestion.Votes
                             BackbeatInfo = server_suggestion.BackbeatInfo
-                            LocalChart = Content.Charts.GetChartMeta(server_suggestion.ChartId)
+                            LocalChart = Game.Charts.GetChartMeta(server_suggestion.ChartId)
                         }
 
                     fc.Add(

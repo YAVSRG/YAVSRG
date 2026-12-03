@@ -6,13 +6,13 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
-open Interlude.Content
+open Interlude
 open Interlude.UI
 
 type SkipButtonPage() =
     inherit Page()
 
-    let config = Content.HUD
+    let config = Game.HUD
 
     let use_background = Setting.simple config.SkipButtonBackground.Enable
 
@@ -31,8 +31,8 @@ type SkipButtonPage() =
         }
 
     member this.SaveChanges() : unit =
-        Skins.save_hud_config
-            { Content.HUD with
+        Game.Skins.SaveHUDConfig(
+            { Game.HUD with
                 SkipButtonBackground =
                     {
                         Enable = use_background.Value
@@ -41,6 +41,7 @@ type SkipButtonPage() =
                         AlignmentY = background_offset_y.Value
                     }
             }
+        )
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

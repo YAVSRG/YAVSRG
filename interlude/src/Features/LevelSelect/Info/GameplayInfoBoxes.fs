@@ -7,8 +7,8 @@ open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
-open Interlude.Content
-open Interlude.Features.Gameplay
+open Prelude.Data
+open Interlude
 
 type GameplayInfoBoxes() =
     inherit Container(NodeType.None)
@@ -23,17 +23,14 @@ type GameplayInfoBoxes() =
     let refresh (info: LoadedChartInfo) =
         save_data <- Some info.SaveData
         category <- info.Patterns.Category
-        ruleset_info <- rulesets.GetCurrent(info.ChartMeta)
+        ruleset_info <- Game.Rulesets.GetCurrent(info.ChartMeta)
 
         specific_patterns <-
-            info.Patterns.ImportantClusters
-            |> Seq.truncate 2
-            |> Seq.map(_.Format(SelectedChart.rate.Value))
-            |> String.concat ", "
+            info.Patterns.ImportantClusters |> Seq.truncate 2 |> Seq.map(_.Format(info.Rate)) |> String.concat ", "
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.on_chart_update_or_change_finished.Add(refresh)
-        SelectedChart.if_loaded refresh
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
+        Game.SelectedChart.IfLoaded(refresh)
         base.Init(parent)
 
     override this.Draw() : unit =
@@ -43,25 +40,25 @@ type GameplayInfoBoxes() =
             let pbs = save_data.PersonalBests.[ruleset_info.Hash]
 
             let accuracy =
-                match pbs.Accuracy |> PersonalBests.get_best_above SelectedChart.rate.Value with
+                match pbs.Accuracy |> PersonalBests.get_best_above Game.SelectedChart.Rate with
                 | Some(acc, rate, timestamp) ->
                     let grade = Grade.calculate ruleset_info.Ruleset.Grades acc
                     let color = ruleset_info.Ruleset.GradeColor(grade)
                     Some(acc, rate, timestamp, color)
                 | None ->
 
-                match pbs.Accuracy |> PersonalBests.get_best_below SelectedChart.rate.Value with
+                match pbs.Accuracy |> PersonalBests.get_best_below Game.SelectedChart.Rate with
                 | Some(acc, rate, timestamp) -> Some(acc, rate, timestamp, Colors.white.O2)
                 | None -> None
 
             let lamp =
-                match pbs.Lamp |> PersonalBests.get_best_above SelectedChart.rate.Value with
+                match pbs.Lamp |> PersonalBests.get_best_above Game.SelectedChart.Rate with
                 | Some(lamp, rate, timestamp) ->
                     let color = ruleset_info.Ruleset.LampColor(lamp)
                     Some(lamp, rate, timestamp, color)
                 | None ->
 
-                match pbs.Lamp |> PersonalBests.get_best_below SelectedChart.rate.Value with
+                match pbs.Lamp |> PersonalBests.get_best_below Game.SelectedChart.Rate with
                 | Some(lamp, rate, timestamp) -> Some(lamp, rate, timestamp, Colors.white.O2)
                 | None -> None
 
