@@ -52,6 +52,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     // Layer 1: Known instantly after user's choice
     let mutable _CACHE_DATA: ChartMeta option = None
     let mutable _LIBRARY_CTX = LibraryContext.None
+    let mutable AUTOPLAY_AUDIO: bool = false
 
     // Layer 2: Database data - Gets loaded async after layer 1 changed
     let mutable _CHART: Chart option = None
@@ -210,6 +211,8 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
             WITH_COLORS <- None
 
             chart_loader.Request(Update(is_interrupted, rate.Value, selected_mods.Value))
+        elif _CACHE_DATA.IsSome then
+            chart_loader.Request(Load(_CACHE_DATA.Value, AUTOPLAY_AUDIO, rate.Value, selected_mods.Value))
 
     let collections_on_rate_changed (library_ctx: LibraryContext) (v: Rate) : unit =
         match library_ctx with
@@ -314,6 +317,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         // todo: show a one-time warning if chart loading takes over 1 second
         _CACHE_DATA <- Some chart_meta
         _LIBRARY_CTX <- ctx
+        AUTOPLAY_AUDIO <- auto_play_audio
 
         _CHART <- None
         _SAVE_DATA <- None
