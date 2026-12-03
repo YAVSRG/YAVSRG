@@ -401,7 +401,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.OnChartChangeStarted = chart_change_started.Publish
     member this.OnChartChangeFinished = chart_change_finished.Publish
     member this.OnChartChangeFailed = chart_change_failed.Publish
-    member this.OnChartUpdateFinished = chart_updated.Publish
+    member this.OnChartUpdated = chart_updated.Publish
     member this.OnKeymodeChanged = keymode_changed.Publish
 
     member this.Update() : unit = chart_loader.Join()

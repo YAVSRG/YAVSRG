@@ -40,7 +40,7 @@ module GameplayInfo =
             |> fun (x, y) -> sprintf "%i:%02i" x y
 
     let init () : unit =
-        Game.SelectedChart.OnChartUpdateFinished.Add(refresh)
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
         Game.SelectedChart.IfLoaded(refresh)
 
 type GameplayInfo() =
@@ -82,7 +82,7 @@ type GameplayInfo() =
     static member HEIGHT = 230.0f
 
     override this.Init(parent: Widget) : unit =
-        Game.SelectedChart.OnChartUpdateFinished.Add(refresh)
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
         Game.SelectedChart.IfLoaded(refresh)
 
         this.Add(GameplayInfoBoxes().Position(Position.SliceT(100.0f).Shrink(10.0f)))

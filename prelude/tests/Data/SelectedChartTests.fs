@@ -289,7 +289,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
-        let updates = instance.OnChartUpdateFinished.Collect()
+        let updates = instance.OnChartUpdated.Collect()
 
         let mutable without_song_event = false
         let mutable with_song_event = false
@@ -330,7 +330,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
-        let updates = instance.OnChartUpdateFinished.Collect()
+        let updates = instance.OnChartUpdated.Collect()
 
         let mutable without_song_event = false
         let mutable with_song_event = false
@@ -369,7 +369,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
-        let updates = instance.OnChartUpdateFinished.Collect()
+        let updates = instance.OnChartUpdated.Collect()
 
         let mutable without_song_event = None
         let mutable with_song_event = None
@@ -415,7 +415,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
-        let updates = instance.OnChartUpdateFinished.Collect()
+        let updates = instance.OnChartUpdated.Collect()
 
         let mutable without_song_event = None
         let mutable with_song_event = None
@@ -460,7 +460,7 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let updates = instance.OnChartUpdateFinished.Collect()
+        let updates = instance.OnChartUpdated.Collect()
 
         Assert.False(framework.SongRates.Any())
         Assert.False(instance.Info.Value.Rate = 1.3f<rate>)

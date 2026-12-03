@@ -85,7 +85,7 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         )
 
         Game.Rulesets.OnChanged.Add(fun _ -> GameThread.defer(fun () -> scores_list.Sort <- sorter()))
-        Game.SelectedChart.OnChartUpdateFinished.Add(fun _ -> refresh_filter())
+        Game.SelectedChart.OnChartUpdated.Add(fun _ -> refresh_filter())
 
         Gameplay.score_deleted.Add(fun timestamp ->
             scores_list.Iter(fun sc ->

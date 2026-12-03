@@ -38,7 +38,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
             stats.Save()
             library.Save()
 
-    member this.Initialised = initialised
+    member this.Initialised: bool = initialised
 
     member this.Library: Library = library
     member this.UserData: UserDatabase = library.UserData
@@ -56,7 +56,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
 
-    member this.SelectedChart = selected_chart
+    member this.SelectedChart: SelectedChart = selected_chart
 
     interface GameState with
         member this.Library = this.Library

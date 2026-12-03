@@ -29,7 +29,7 @@ type GameplayInfoBoxes() =
             info.Patterns.ImportantClusters |> Seq.truncate 2 |> Seq.map(_.Format(info.Rate)) |> String.concat ", "
 
     override this.Init(parent: Widget) : unit =
-        Game.SelectedChart.OnChartUpdateFinished.Add(refresh)
+        Game.SelectedChart.OnChartUpdated.Add(refresh)
         Game.SelectedChart.IfLoaded(refresh)
         base.Init(parent)
 

@@ -45,7 +45,7 @@ type ChartPreview(info: LoadedChartInfo, multiplayer_lobby: bool) as this =
             timeline.Init(this)
 
     let change_chart_listener =
-        Game.SelectedChart.OnChartUpdateFinished.Subscribe(recreate_preview)
+        Game.SelectedChart.OnChartUpdated.Subscribe(recreate_preview)
 
     let unpause_song_on_exit = Song.IsPlaying
 
