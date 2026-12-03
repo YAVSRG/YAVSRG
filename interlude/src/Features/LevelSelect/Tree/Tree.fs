@@ -23,26 +23,28 @@ module Tree =
     let scroll_fade = Animation.Fade(0.0f)
 
     let private find_selected_chart_in_tree () : unit =
-        match SelectedChart.Selected() with
+        match SelectedChart.Selection() with
         | None -> ()
-        | Some info ->
+        | Some selected ->
 
         seq {
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = info.ChartMeta.Hash && chart.Context.Matches(info.LibraryContext) then
+                    if chart.Chart.Hash = selected.ChartMeta.Hash && chart.Context.Matches(selected.LibraryContext) then
                         yield chart.Context, group
 
             for group in groups do
                 for chart in group.Items do
-                    if chart.Chart.Hash = info.ChartMeta.Hash && chart.Context.SoftMatches(info.LibraryContext) then
+                    if
+                        chart.Chart.Hash = selected.ChartMeta.Hash && chart.Context.SoftMatches(selected.LibraryContext)
+                    then
                         yield chart.Context, group
         }
         |> Seq.tryHead
         |> function
             | Some(ctx, group) ->
                 SelectedChart.LibraryContext <- ctx
-                tree_ctx.SelectedChart <- info.ChartMeta.Hash
+                tree_ctx.SelectedChart <- selected.ChartMeta.Hash
                 tree_ctx.SelectedGroup <- group.Name, group.Context
                 tree_ctx.ExpandedGroup <- tree_ctx.SelectedGroup
                 tree_ctx.ScrollTo <- ScrollTo.Chart
@@ -212,11 +214,11 @@ module Tree =
         scroll_fade.Update(elapsed_ms)
 
         if (%%"context_menu").Pressed() then
-            match SelectedChart.Selected() with
-            | Some info ->
+            match SelectedChart.Selection() with
+            | Some selected ->
                 match tree_ctx.MultiSelection with
                 | Some s -> s.ShowActions()
-                | None -> ChartContextMenu(info.ChartMeta, info.LibraryContext).Show()
+                | None -> ChartContextMenu(selected.ChartMeta, selected.LibraryContext).Show()
             | _ -> ()
         elif (%%"clear_multi_select").Pressed() then
             tree_ctx.MultiSelection <- None

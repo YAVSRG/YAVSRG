@@ -116,7 +116,7 @@ module SelectedChartTests =
         let library = create_empty_library(db)
         let _, instance = SelectedChartTestFramework.Create(library)
 
-        Assert.AreEqual(None, instance.Selected())
+        Assert.AreEqual(None, instance.Selection())
         Assert.AreEqual(false, instance.Autoplay)
         Assert.AreEqual(1.0f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
@@ -134,7 +134,7 @@ module SelectedChartTests =
 
         instance.SelectStartupSong("", 1.0f<rate>, Map.empty)
 
-        Assert.AreEqual(None, instance.Selected())
+        Assert.AreEqual(None, instance.Selection())
         Assert.AreEqual(false, instance.Autoplay)
         Assert.AreEqual(1.0f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
@@ -168,7 +168,7 @@ module SelectedChartTests =
 
         instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
 
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreEqual(1.1f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
 
@@ -180,24 +180,24 @@ module SelectedChartTests =
         let library = create_one_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library)
 
-        Assert.AreEqual(None, instance.Selected())
+        Assert.AreEqual(None, instance.Selection())
 
         // Immediately after: SelectedChart knows what chart is requested, but not loaded
         instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreEqual(None, instance.Info)
         Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreEqual(None, instance.Info)
         Assert.AreEqual(1, framework.SongLoads.Count)
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreNotEqual(None, instance.Info)
         Assert.AreEqual(1, framework.SongLoads.Count)
         Assert.AreEqual(1, framework.BackgroundLoads.Count)
@@ -212,20 +212,20 @@ module SelectedChartTests =
 
         // Immediately after: SelectedChart knows what chart is requested, but not loaded
         instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreEqual(None, instance.Info)
         Assert.False(framework.SongLoads.Any())
 
         // Next: background thread loads Chart + SaveData, loads song
         instance.WaitOne()
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreEqual(None, instance.Info)
         Assert.True(framework.SongLoads.Any())
         Assert.True(framework.BackgroundLoads.Any())
 
         // Next: background thread loads everything else, making LoadedInfo available
         instance.WaitOne()
-        Assert.AreNotEqual(None, instance.Selected())
+        Assert.AreNotEqual(None, instance.Selection())
         Assert.AreNotEqual(None, instance.Info)
         Assert.True(framework.SongLoads.Any())
         Assert.True(framework.BackgroundLoads.Any())
@@ -244,7 +244,7 @@ module SelectedChartTests =
 
         // Immediately after: Same as normal loading stage
         instance.Change(chart_meta, LibraryContext.None, true)
-        Assert.AreEqual(Some chart_meta, instance.Selected() |> Option.map _.ChartMeta)
+        Assert.AreEqual(Some chart_meta, instance.Selection() |> Option.map _.ChartMeta)
         Assert.AreEqual(None, instance.Info)
         Assert.False(fails.Any())
 

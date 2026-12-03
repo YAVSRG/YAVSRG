@@ -156,18 +156,24 @@ module LevelSelect =
             | None -> ()
 
         if not(Transitions.in_progress()) then
-            match SelectedChart.Selected() with
-            | Some info ->
+            match SelectedChart.Selection() with
+            | Some selected ->
                 let ctx =
                     {
-                        BaseChart = info.ChartMeta, info.Rate
+                        BaseChart = selected.ChartMeta, selected.Rate
                         MinimumRate =
-                            if options.SuggestionsEnableRates.Value then options.SuggestionsMinRate.Value else info.Rate
+                            if options.SuggestionsEnableRates.Value then
+                                options.SuggestionsMinRate.Value
+                            else
+                                selected.Rate
                         MaximumRate =
-                            if options.SuggestionsEnableRates.Value then options.SuggestionsMaxRate.Value else info.Rate
+                            if options.SuggestionsEnableRates.Value then
+                                options.SuggestionsMaxRate.Value
+                            else
+                                selected.Rate
                         OnlyNewCharts = false
                         Filter = filter
-                        Mods = info.SelectedMods
+                        Mods = selected.SelectedMods
                         RulesetProvider = Game.Rulesets.RulesetProvider()
                         Library = Game.Library
                     }

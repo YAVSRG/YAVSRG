@@ -75,11 +75,11 @@ module Startup =
             deinit_once <- true
 
             if deinit_required then
-                match SelectedChart.Selected() with
+                match SelectedChart.Selection() with
                 | None -> ()
-                | Some info ->
-                    options.CurrentChart.Set(info.ChartMeta.Hash)
-                    options.SelectedMods.Set(info.SelectedMods)
+                | Some selected ->
+                    options.CurrentChart.Set(selected.ChartMeta.Hash)
+                    options.SelectedMods.Set(selected.SelectedMods)
 
                 Game.Deinit()
                 Options.deinit()
