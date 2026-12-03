@@ -6,6 +6,7 @@ open Prelude.Charts
 
 type Difficulty =
     {
+        Rate: Rate
         NoteDifficulty: NoteDifficulty array array
         Strains: RowStrain array
         Variety: float32 array
@@ -51,6 +52,7 @@ module Difficulty =
         let physical = weighted_overall_difficulty (physical_data |> Seq.map _.StrainV1Notes |> Seq.concat |> Seq.filter (fun x -> x > 0.0f))
 
         {
+            Rate = rate
             NoteDifficulty = note_difficulty
             Strains = physical_data
             Variety = variety

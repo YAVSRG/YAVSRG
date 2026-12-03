@@ -77,6 +77,7 @@ type SelectedChartTestFramework(library: Library) =
 
         if second_wait_needed then
             instance.WaitOne()
+            framework.FinishLoadingSong()
 
         framework.BackgroundLoads.Clear()
         framework.SongLoads.Clear()
@@ -348,6 +349,83 @@ module SelectedChartTests =
 
         framework.FinishLoadingSong()
         Assert.True(with_song_event)
+
+        conn.Dispose()
+
+    [<Test>]
+    let Change_EventsUninterrupted_SongBefore () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_finished = instance.OnChartChangeFinished.Collect()
+
+        let mutable without_song_event = false
+        let mutable with_song_event = false
+
+        Assert.False(changes_started.Any())
+
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
+        instance.WhenLoaded(fun _ -> without_song_event <- true)
+        instance.WhenLoadedWithSong(fun _ -> with_song_event <- true)
+        Assert.True(changes_started.Any())
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event)
+        Assert.False(with_song_event)
+
+        instance.WaitOne()
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event)
+        Assert.False(with_song_event)
+        framework.FinishLoadingSong()
+
+        instance.WaitOne()
+        Assert.True(changes_finished.Any())
+        Assert.True(without_song_event)
+        Assert.True(with_song_event)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SetRate_EventsInterrupted_Immediate () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_finished = instance.OnChartChangeFinished.Collect()
+
+        let mutable without_song_event = None
+        let mutable with_song_event = None
+
+        Assert.False(changes_started.Any())
+
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
+        instance.WhenLoaded(fun info -> without_song_event <- Some info)
+        instance.WhenLoadedWithSong(fun info -> with_song_event <- Some info)
+        Assert.True(changes_started.Any())
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+
+        instance.SetRate(1.25f<rate>)
+        Assert.True(changes_started.Any())
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+
+        instance.WaitOne()
+        Assert.False(changes_finished.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+        framework.FinishLoadingSong()
+
+        instance.WaitOne()
+        Assert.True(changes_finished.Any())
+        Assert.True(without_song_event.IsSome)
+        Assert.True(with_song_event.IsSome)
+        Assert.True(with_song_event.Value.Difficulty.Rate = 1.25f<rate>)
 
         conn.Dispose()
 
