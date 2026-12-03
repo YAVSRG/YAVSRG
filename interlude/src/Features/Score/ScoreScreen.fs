@@ -36,9 +36,12 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
         ref(ScoreScreenStats.calculate score_info.Scoring ScoreGraphSettings.column_filter)
 
     let previous_personal_bests =
-        match SelectedChart.SAVE_DATA with
-        | Some d when d.PersonalBests.ContainsKey(score_info.RulesetInfo.Hash) ->
-            Some d.PersonalBests.[score_info.RulesetInfo.Hash]
+        match SelectedChart.Info with
+        | Some info when
+            info.ChartMeta = score_info.ChartMeta
+            && info.SaveData.PersonalBests.ContainsKey(score_info.RulesetInfo.Hash)
+            ->
+            Some info.SaveData.PersonalBests.[score_info.RulesetInfo.Hash]
         | _ -> None
         |> ref
 

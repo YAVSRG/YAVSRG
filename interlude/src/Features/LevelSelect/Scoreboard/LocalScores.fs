@@ -58,13 +58,13 @@ module LocalScores =
                         | Some b -> fst(Bests.update score_info b)
                     )
 
-        match new_bests, SelectedChart.SAVE_DATA with
-        | Some new_bests, Some save_data ->
-            let old_bests = save_data.PersonalBests
+        match new_bests, SelectedChart.Info with
+        | Some new_bests, Some info ->
+            let old_bests = info.SaveData.PersonalBests
             let new_bests = Map.add ruleset_info.Hash new_bests old_bests
 
             if new_bests <> old_bests then
-                save_data.PersonalBests <- new_bests
+                info.SaveData.PersonalBests <- new_bests
                 LevelSelect.refresh_details()
         | _ -> ()
 

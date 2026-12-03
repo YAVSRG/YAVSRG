@@ -7,12 +7,9 @@ open Percyqaz.Common
 open Percyqaz.Shell
 open Percyqaz.Shell.Shell
 open Percyqaz.Flux.Windowing
-open Prelude.Data.Stats
-open Prelude.Data.Library
 open Prelude.Calculator
 open Interlude
 open Interlude.Options
-open Interlude
 open Interlude.Features.Online
 
 module Printerlude =
@@ -22,12 +19,12 @@ module Printerlude =
     module private Utils =
 
         let chart_info () =
-            match SelectedChart.CACHE_DATA with
+            match SelectedChart.Info with
             | None -> failwith "Select a chart"
-            | Some c ->
-                Logging.Debug "%A" c
-                Logging.Debug "Hash: %s" c.Hash
-                Logging.Debug "SVs: %i" SelectedChart.CHART.Value.SV.Length
+            | Some info ->
+                Logging.Debug "%A" info.ChartMeta
+                Logging.Debug "Hash: %s" info.ChartMeta.Hash
+                Logging.Debug "SVs: %i" info.Chart.SV.Length
 
         let show_version (io: IOContext) =
             io.WriteLine(sprintf "You are running %s" Updates.version)

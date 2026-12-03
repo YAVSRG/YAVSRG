@@ -192,14 +192,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                 PageButton(
                     %"chart.change_offset",
                     fun () ->
-                        match SelectedChart.CHART, SelectedChart.SAVE_DATA with
-                        | Some chart, Some save_data ->
+                        match SelectedChart.Info with
+                        | None -> ()
+                        | Some info ->
                             LocalOffsetPage(
-                                LocalOffset.get_recent_suggestion chart save_data,
-                                LocalOffset.offset_setting save_data
+                                LocalOffset.get_recent_suggestion info.Chart info.SaveData,
+                                LocalOffset.offset_setting info.SaveData
                             )
                                 .Show()
-                        | _ -> ()
                 )
                     .Icon(Icons.SPEAKER),
                 PageButton

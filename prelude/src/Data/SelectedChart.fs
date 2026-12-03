@@ -285,13 +285,10 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     member this.CACHE_DATA = selected_chart_meta
 
-    member this.CHART = loaded_info |> Option.map _.Chart
     // can be set, certain collection operations will update the context of the selected chart for correctness
     member this.LIBRARY_CTX
         with get (): LibraryContext = library_ctx
         and set (v: LibraryContext) = library_ctx <- v
-
-    member this.SAVE_DATA = loaded_info |> Option.map _.SaveData
 
     member this.Keymode() : Keymode =
         match selected_chart_meta with
