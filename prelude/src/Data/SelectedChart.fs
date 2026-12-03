@@ -46,27 +46,25 @@ type private LoadRequest =
     | Recolor
 
 type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
-    let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
-    let mutable on_song_load_succeeded: (unit -> unit) list = []
 
-    // Layer 1: Known instantly after user's choice
+    // Synchronous data: Known instantly after user's choice
     let mutable _CACHE_DATA: ChartMeta option = None
     let mutable _LIBRARY_CTX = LibraryContext.None
     let mutable AUTOPLAY_AUDIO: bool = false
-
-    // Layer 2: Database data - Gets loaded async after layer 1 changed
-    let mutable _CHART: Chart option = None
-    let mutable _SAVE_DATA: ChartSaveData option = None
-
-    // Layer 3: Calculations based on the chart - Gets loaded async after layer 2, refreshes when rate and mods changed
-    let mutable _WITH_MODS: ModdedChart option = None
-    let mutable _DIFFICULTY: Difficulty option = None
-    let mutable PATTERNS: PatternReport option = None
-    // Layer 3b: Can refresh individually when noteskin settings updated
-    let mutable WITH_COLORS: ColoredChart option = None
-
     let rate = Setting.rate 1.0f<rate>
     let selected_mods = Setting.simple Map.empty
+
+    // Asynchronous data: Loaded in a background thread
+    //  Recalculated on change of: chart
+    let mutable _CHART: Chart option = None
+    let mutable _SAVE_DATA: ChartSaveData option = None
+    //  Recalculated on change of: chart, mods
+    let mutable _WITH_MODS: ModdedChart option = None
+    let mutable PATTERNS: PatternReport option = None
+    //  Recalculated on change of: chart, mods, rate
+    let mutable _DIFFICULTY: Difficulty option = None
+    //  Recalculated on change of: chart, mods, noteskin config
+    let mutable WITH_COLORS: ColoredChart option = None
 
     let create_loaded_chart_info () : LoadedChartInfo =
         {
@@ -75,13 +73,14 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
             Chart = _CHART.Value
             SaveData = _SAVE_DATA.Value
-
             WithMods = _WITH_MODS.Value
             Difficulty = _DIFFICULTY.Value
             Patterns = PATTERNS.Value
-
             WithColors = WITH_COLORS.Value
         }
+
+    let mutable on_load_succeeded: (bool * (unit -> unit)) list = []
+    let mutable on_song_load_succeeded: (unit -> unit) list = []
 
     let keymode_changed = Event<int>()
     let chart_change_started = Event<LoadingChartInfo>()
@@ -136,11 +135,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                         background_loader.LoadBackgroundAnyThread(chart_meta.Background.Path)
                         let save_data = game_state.Library.UserData.GetChartData(chart_meta.Hash)
 
-                        yield
-                            fun () ->
-                                _CHART <- Some chart
-                                _SAVE_DATA <- Some save_data
-                                song_loader.LoadSongGameThread(play_audio, chart_meta, chart, save_data, rate)
+                        yield fun () -> song_loader.LoadSongGameThread(play_audio, chart_meta, chart, save_data, rate)
                         // if chart is loaded we can safely restart from this point for different rates and mods
 
                         let with_mods = ModState.apply mods chart
@@ -150,10 +145,12 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
                         yield
                             fun () ->
+                                _CHART <- Some chart
+                                _SAVE_DATA <- Some save_data
                                 _WITH_MODS <- Some with_mods
-                                WITH_COLORS <- Some with_colors
                                 _DIFFICULTY <- Some rating
                                 PATTERNS <- Some patterns
+                                WITH_COLORS <- Some with_colors
                                 chart_change_finished.Trigger(create_loaded_chart_info())
                                 handle_load_actions()
                     }
