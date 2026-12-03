@@ -437,13 +437,13 @@ module SelectedChartTests =
         Assert.False(updates.Any())
         Assert.False(without_song_event.IsSome)
         Assert.False(with_song_event.IsSome)
-        framework.FinishLoadingSong()
 
         instance.WaitOne()
         Assert.False(changes_finished.Any())
         Assert.False(updates.Any())
         Assert.False(without_song_event.IsSome)
         Assert.False(with_song_event.IsSome)
+        framework.FinishLoadingSong()
 
         instance.WaitOne()
         Assert.True(changes_finished.Any())
