@@ -6,7 +6,6 @@ open Prelude.Data.Stats
 open Interlude.Web.Shared.Requests
 open Interlude
 open Interlude.Features.Online
-open Interlude.Features.Gameplay
 
 module StatsSync =
 
@@ -36,5 +35,5 @@ module StatsSync =
         )
 
     let init () =
-        Gameplay.score_saved.Add(fun _ -> upload_online_stats())
+        Game.UserData.OnScoreSaved.Add(fun _ -> upload_online_stats())
         NetworkEvents.successful_login.Add(fun _ -> sync_online_stats())

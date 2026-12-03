@@ -84,7 +84,13 @@ and UserDatabase =
             ChangedBreakpoints: ChangeTracker<ChartTime list>
             ChangedPersonalBests: ChangeTracker<Map<string, Bests>>
             FastLoaded: bool
+            ScoreSavedEvent: Event<ScoreInfo>
+            ScoreDeletedEvent: Event<string * int64>
         }
+
+    member this.OnScoreSaved = this.ScoreSavedEvent.Publish
+
+    member this.OnScoreDeleted = this.ScoreDeletedEvent.Publish
 
     member this.TryGetCachedChartData(chart_id: string) : ChartSaveData option =
         lock
@@ -128,7 +134,6 @@ and UserDatabase =
         lock
             this.LockObject
             (fun () ->
-
                 DbScores.save chart_id score this.Database
 
                 match this.TryGetCachedChartData(chart_id) with
@@ -136,14 +141,14 @@ and UserDatabase =
                 | Some existing_data -> existing_data.Scores <- score :: existing_data.Scores
             )
 
-    member this.SaveScore(score_info: ScoreInfo) : unit =
+    member this.SaveUserScore(score_info: ScoreInfo) : unit =
         this.SaveScore(score_info.ChartMeta.Hash, score_info.ToScore())
+        this.ScoreSavedEvent.Trigger(score_info)
 
     member this.DeleteScore(chart_id: string, timestamp: int64) : bool =
         lock
             this.LockObject
             (fun () ->
-
                 let inline remove_score_from_cache () =
                     match this.TryGetCachedChartData(chart_id) with
                     | None -> ()
@@ -152,6 +157,7 @@ and UserDatabase =
 
                 if DbScores.delete_by_timestamp chart_id timestamp this.Database > 0 then
                     remove_score_from_cache()
+                    this.ScoreDeletedEvent.Trigger(chart_id, timestamp)
                     true
                 else
                     false
@@ -205,6 +211,8 @@ and UserDatabase =
                 ChangedBreakpoints = ChangeTracker.Empty
                 ChangedPersonalBests = ChangeTracker.Empty
                 FastLoaded = true
+                ScoreSavedEvent = Event<ScoreInfo>()
+                ScoreDeletedEvent = Event<string * int64>()
             }
 
         fast_load_charts(user_db)
@@ -226,4 +234,6 @@ and UserDatabase =
             ChangedBreakpoints = ChangeTracker.Empty
             ChangedPersonalBests = ChangeTracker.Empty
             FastLoaded = false
+            ScoreSavedEvent = Event<ScoreInfo>()
+            ScoreDeletedEvent = Event<string * int64>()
         }

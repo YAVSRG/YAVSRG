@@ -7,7 +7,6 @@ open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Interlude
-open Interlude.Features.Gameplay
 
 module LocalScores =
 
@@ -119,8 +118,11 @@ module LocalScores =
                 score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
         )
 
-        Gameplay.score_saved.Add(load_score)
+        Game.UserData.OnScoreSaved.Add(fun score_info ->
+            // todo: this assumes scores set are always for the current chart - remove this assumption?
+            load_score(score_info)
+        )
 
-        Gameplay.score_deleted.Add(fun timestamp ->
+        Game.UserData.OnScoreDeleted.Add(fun (_, timestamp) ->
             local_scores.RemoveAll(fun score_info -> score_info.TimePlayed = timestamp) |> ignore
         )

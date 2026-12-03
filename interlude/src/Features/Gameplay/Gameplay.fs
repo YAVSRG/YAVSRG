@@ -22,12 +22,6 @@ open Interlude.Web.Shared.Requests
 
 module Gameplay =
 
-    let private score_saved_ev = Event<ScoreInfo>()
-    let score_saved = score_saved_ev.Publish
-
-    let private score_deleted_ev = Event<int64>()
-    let score_deleted = score_deleted_ev.Publish
-
     let private leaderboard_rank_changed_ev = Event<ScoreInfo>()
     let leaderboard_rank_changed = leaderboard_rank_changed_ev.Publish
 
@@ -119,8 +113,7 @@ module Gameplay =
                     (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out)
                     && (not options.OnlySaveNewRecords.Value || improvement_flags <> ImprovementFlags.None)
                 then
-                    Game.UserData.SaveScore(score_info)
-                    score_saved_ev.Trigger(score_info)
+                    Game.UserData.SaveUserScore(score_info)
                     save_data.PersonalBests <- Map.add score_info.RulesetInfo.Hash new_bests save_data.PersonalBests
 
                     if score_info.RulesetInfo.Hash <> SC_J4.Hash then
@@ -136,8 +129,7 @@ module Gameplay =
                 improvement_flags, Some xp_gain
 
             elif (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out) then
-                Game.UserData.SaveScore(score_info)
-                score_saved_ev.Trigger(score_info)
+                Game.UserData.SaveUserScore(score_info)
                 ImprovementFlags.None, None
 
             else
@@ -147,7 +139,6 @@ module Gameplay =
 
     let delete_score (score_info: ScoreInfo) : bool =
         if Game.UserData.DeleteScore(score_info) then
-            score_deleted_ev.Trigger(score_info.TimePlayed)
             true
         else
             Logging.Debug("Couldn't find score matching timestamp to delete")
