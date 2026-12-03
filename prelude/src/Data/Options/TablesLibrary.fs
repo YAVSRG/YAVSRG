@@ -1,4 +1,4 @@
-﻿namespace Prelude.Data.Options
+namespace Prelude.Data.Options
 
 open System.IO
 open System.Collections.Generic
