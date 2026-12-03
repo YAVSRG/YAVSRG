@@ -4,6 +4,9 @@ open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
+open Prelude.Charts
+open Prelude.Data.ChartDatabase
+open Prelude.Data.UserDatabase
 open Prelude.Data
 open Interlude
 open Interlude.Options
@@ -19,6 +22,41 @@ open Interlude.Features.Toolbar
 open Interlude.Features.Online
 open Interlude.Features.Stats
 open Interlude.Features.Skins
+
+type FluxSongLoader() =
+
+    interface SongLoader with
+        override this.LoadSongGameThread
+            (play_audio: bool, chart_meta: ChartMeta, chart: Chart, save_data: ChartSaveData, rate: Rate)
+            : unit =
+            let after_load =
+                if play_audio then
+                    if Screen.current_type = ScreenType.MainMenu then
+                        SongLoadAction.PlayFromBeginning
+                    else
+                        SongLoadAction.PlayFromPreview
+                else
+                    SongLoadAction.Wait
+
+            Song.LoadSong(
+                {
+                    Path = chart_meta.Audio.Path
+                    AfterLoad = after_load
+                    PreviewPoint = chart_meta.PreviewTime
+                    LastNote = chart.LastNote
+                    LocalOffset = save_data.Offset
+                },
+                rate
+            )
+
+        override this.SetRate(rate: Rate) : unit = Song.SetRate(rate)
+
+        override this.IsLoading = Song.IsLoading
+        override this.OnLoaded = Song.OnLoaded
+
+type FluxBackgroundLoader() =
+    interface BackgroundLoader with
+        override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
 
 module Startup =
 
