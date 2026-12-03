@@ -33,8 +33,8 @@ module ScoreSync =
             | None -> ()
             | Some(local_score, timestamp) ->
                 let leaderboard_has_room =
-                    OnlineScores.leaderboard_scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
-                    && OnlineScores.leaderboard_scores.Count < 20
+                    OnlineScores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
+                    && OnlineScores.Scores.Count < 20
 
                 if leaderboard_has_room then
                     Gameplay.upload_score local_score
@@ -124,15 +124,14 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
                 %"levelselect.info.leaderboard.empty",
                 Subtitle = %"levelselect.info.leaderboard.empty.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.state = OnlineScores.State.Loaded && count = 0),
+                .Conditional(fun () -> OnlineScores.State = State.Loaded && count = 0),
             EmptyState(
                 Icons.CLOUD_OFF,
                 %"levelselect.info.leaderboard.unavailable",
                 Subtitle = %"levelselect.info.leaderboard.unavailable.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.state = OnlineScores.State.NoLeaderboard),
-            EmptyState(Icons.GLOBE, %"misc.offline")
-                .Conditional(fun () -> OnlineScores.state = OnlineScores.State.Offline)
+                .Conditional(fun () -> OnlineScores.State = State.NoLeaderboard),
+            EmptyState(Icons.GLOBE, %"misc.offline").Conditional(fun () -> OnlineScores.State = State.Offline)
         )
 
         base.Init(parent)
@@ -143,4 +142,4 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)
-        OnlineScores.score_loader.Join()
+        OnlineScores.Update()

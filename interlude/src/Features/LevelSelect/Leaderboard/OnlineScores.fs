@@ -1,8 +1,10 @@
 namespace Interlude.Features.LevelSelect
 
+open Interlude.Features.Online
 open Percyqaz.Common
 open Prelude.Charts
 open Prelude.Calculator
+open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
@@ -12,41 +14,41 @@ open Prelude.Data.Library
 open Prelude.Data
 open Interlude
 open Interlude.Features.Gameplay
-open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
 type LeaderboardScore = Charts.Scores.Leaderboard.Score
 
-module OnlineScores =
+type LeaderboardNetwork =
+    abstract member IsLoggedIn: bool
+    abstract member GetOnlineScores: string * (LeaderboardScore array option -> unit) -> Async<unit>
 
-    type State =
-        | Offline = -2
-        | NoLeaderboard = -1
-        | Unloaded = 0
-        | Loading = 1
-        | Loaded = 2
+type State =
+    | Offline = -2
+    | NoLeaderboard = -1
+    | Unloaded = 0
+    | Loading = 1
+    | Loaded = 2
 
-    type Request =
-        {
-            RulesetInfo: RulesetInfo
-            ChartMeta: ChartMeta
-            CurrentChart: Chart
-        }
+type Request =
+    {
+        RulesetInfo: RulesetInfo
+        ChartMeta: ChartMeta
+        CurrentChart: Chart
+    }
 
-        override this.ToString() : string = "<leaderboard loader>"
+    override this.ToString() : string = "<leaderboard loader>"
+
+type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leaderboard_network: LeaderboardNetwork) =
 
     // Can be accessed from the UI thread at any time
     // Contains scores for the current loaded leaderboard, calculated for current ruleset
     let leaderboard_scores: ResizeArray<ScoreInfo> = ResizeArray()
     let mutable state = State.Unloaded
 
-    let private leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
-    let leaderboard_score_loaded = leaderboard_score_loaded_ev.Publish
+    let leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
+    let leaderboard_loaded_ev = Event<bool>()
 
-    let private leaderboard_loaded_ev = Event<bool>()
-    let leaderboard_loaded = leaderboard_loaded_ev.Publish
-
-    let private load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
+    let load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
         // if so, set it to that ruleset on the main thread
         let current_ruleset = Game.Rulesets.GetCurrent(score_info.ChartMeta)
@@ -57,7 +59,7 @@ module OnlineScores =
         leaderboard_scores.Add(score_info)
         leaderboard_score_loaded_ev.Trigger(score, score_info)
 
-    let private finish_loading (new_state: State) : unit =
+    let finish_loading (new_state: State) : unit =
         state <- new_state
         leaderboard_loaded_ev.Trigger(state <> State.NoLeaderboard)
 
@@ -68,12 +70,12 @@ module OnlineScores =
                     let mutable scores: LeaderboardScore array = [||]
                     let mutable new_state = State.Offline
 
-                    Charts.Scores.Leaderboard.get_async(
+                    leaderboard_network.GetOnlineScores(
                         req.ChartMeta.Hash,
                         function
                         | Some reply ->
                             new_state <- State.Loaded
-                            scores <- reply.Scores
+                            scores <- reply
                         | None -> new_state <- State.NoLeaderboard
                     )
                     |> Async.RunSynchronously
@@ -121,8 +123,35 @@ module OnlineScores =
             member this.Handle(action: unit -> unit) : unit = action()
         }
 
-    let load (info: LoadedChartInfo) : unit =
-        if Network.status <> Network.Status.LoggedIn then
+    do
+        selected_chart.OnChartChangeStarted.Add(fun _ ->
+            leaderboard_scores.Clear()
+            state <- State.Unloaded
+            score_loader.Cancel()
+        )
+
+        rulesets.OnChanged.Add(fun () ->
+            for score_info in leaderboard_scores do
+                score_info.RulesetInfo <- rulesets.GetCurrent(selected_chart.ChartMeta)
+        )
+
+        Gameplay.leaderboard_rank_changed.Add(fun info ->
+            if state = State.Loaded then
+                score_loader.Request(
+                    {
+                        RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
+                        ChartMeta = info.ChartMeta
+                        CurrentChart = info.Chart
+                    }
+                )
+        )
+
+    member this.leaderboard_score_loaded = leaderboard_score_loaded_ev.Publish
+
+    member this.leaderboard_loaded = leaderboard_loaded_ev.Publish
+
+    member this.load(info: LoadedChartInfo) : unit =
+        if not leaderboard_network.IsLoggedIn then
             state <- State.Offline
         elif state = State.Unloaded then
             score_loader.Request(
@@ -135,25 +164,20 @@ module OnlineScores =
 
             state <- State.Loading
 
-    do
-        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
-            leaderboard_scores.Clear()
-            state <- State.Unloaded
-            score_loader.Cancel()
-        )
+    member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
+    member this.State: State = state
+    member this.Update() : unit = score_loader.Join()
 
-        Game.Rulesets.OnChanged.Add(fun () ->
-            for score_info in leaderboard_scores do
-                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
-        )
+[<AutoOpen>]
+module DonkeyBridge =
 
-        Gameplay.leaderboard_rank_changed.Add(fun info ->
-            if state = State.Loaded then
-                score_loader.Request(
-                    {
-                        RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
-                        ChartMeta = info.ChartMeta
-                        CurrentChart = info.Chart
-                    }
-                )
-        )
+    let OnlineScores =
+        let network =
+            { new LeaderboardNetwork with
+                member this.IsLoggedIn = Network.status = Network.Status.LoggedIn
+
+                member this.GetOnlineScores(chart_id: string, callback: _ array option -> unit) : Async<unit> =
+                    Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
+            }
+
+        OnlineScores(Game.SelectedChart, Game.Rulesets, network)
