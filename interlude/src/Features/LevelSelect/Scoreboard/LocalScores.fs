@@ -75,7 +75,7 @@ module LocalScores =
                 seq {
                     for score in req.ChartSaveData.Scores do
                         let score_info =
-                            ScoreInfo.CreateFromScore(req.ChartMeta, req.CurrentChart, req.RulesetInfo, score)
+                            ScoreInfo.FromScore(req.ChartMeta, req.CurrentChart, req.RulesetInfo, score)
 
                         yield fun () -> load_score score_info
 

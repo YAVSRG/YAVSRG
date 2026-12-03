@@ -102,7 +102,7 @@ type PlayScreen =
                                     ((liveplay :> ReplaySource).GetFullReplay())
                                     true
 
-                            ScoreScreen(score_info, Gameplay.set_score true score_info info.SaveData, true)
+                            ScoreScreen(Gameplay.set_score true score_info info.SaveData)
                         )
                         ScreenType.Score
                         Transitions.LeaveGameplay
@@ -135,7 +135,7 @@ type PlayScreen =
                                     ((liveplay :> ReplaySource).GetFullReplay())
                                     true
 
-                            (score_info, Gameplay.set_score false score_info info.SaveData, true) |> ScoreScreen
+                            ScoreScreen(Gameplay.set_score false score_info info.SaveData)
                         )
                         ScreenType.Score
                         Transitions.EnterGameplayNoFadeAudio
@@ -159,7 +159,7 @@ type PlayScreen =
                                     ((liveplay :> ReplaySource).GetFullReplay())
                                     false
 
-                            (score_info, Gameplay.set_score false score_info info.SaveData, true) |> ScoreScreen
+                            ScoreScreen(Gameplay.set_score false score_info info.SaveData)
                         )
                         ScreenType.Score
                         Transitions.EnterGameplayNoFadeAudio

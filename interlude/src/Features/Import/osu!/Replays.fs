@@ -1,5 +1,6 @@
 namespace Interlude.Features.Import.Osu
 
+open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
@@ -51,7 +52,7 @@ module Replay =
 
     let show_replay (played_by: string) (chart_meta: ChartMeta) (chart: Chart) (score: Score) : unit =
         let score_info =
-            { ScoreInfo.CreateFromScore(chart_meta, chart, Game.Rulesets.GetCurrent(chart_meta), score) with
+            { ScoreInfo.FromScore(chart_meta, chart, Game.Rulesets.GetCurrent(chart_meta), score) with
                 PlayedBy = ScorePlayedBy.Username(played_by)
             }
 
@@ -60,7 +61,7 @@ module Replay =
         Game.SelectedChart.WhenLoadedWithSong(fun _ ->
             if
                 Screen.change_new
-                    (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                    (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)))
                     ScreenType.Score
                     Transitions.EnterGameplayNoFadeAudio
             then

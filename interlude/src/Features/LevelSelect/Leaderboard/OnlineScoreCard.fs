@@ -1,5 +1,6 @@
 namespace Interlude.Features.LevelSelect
 
+open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
@@ -13,7 +14,7 @@ type private OnlineScoreCard(score: LeaderboardScore, score_info: ScoreInfo) =
         FrameContainer(
             NodeType.Button(fun () ->
                 Screen.change_new
-                    (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false) :> Screen)
+                    (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)) :> Screen)
                     ScreenType.Score
                     Transitions.EnterGameplayNoFadeAudio
                 |> ignore
@@ -91,7 +92,7 @@ type private OnlineScoreCard(score: LeaderboardScore, score_info: ScoreInfo) =
                 LevelSelect.choose_this_chart()
             else
                 Screen.change_new
-                    (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false) :> Screen)
+                    (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)) :> Screen)
                     ScreenType.Score
                     Transitions.EnterGameplayNoFadeAudio
                 |> ignore
