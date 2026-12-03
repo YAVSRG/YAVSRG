@@ -289,6 +289,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
+        let updates = instance.OnChartUpdateFinished.Collect()
 
         let mutable without_song_event = false
         let mutable with_song_event = false
@@ -300,16 +301,19 @@ module SelectedChartTests =
         instance.WhenLoadedWithSong(fun _ -> with_song_event <- true)
         Assert.True(changes_started.Any())
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event)
         Assert.False(with_song_event)
 
         instance.WaitOne()
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event)
         Assert.False(with_song_event)
 
         instance.WaitOne()
         Assert.True(changes_finished.Any())
+        Assert.True(updates.Any())
         Assert.True(without_song_event)
         Assert.False(with_song_event)
 
@@ -326,6 +330,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
+        let updates = instance.OnChartUpdateFinished.Collect()
 
         let mutable without_song_event = false
         let mutable with_song_event = false
@@ -337,17 +342,20 @@ module SelectedChartTests =
         instance.WhenLoadedWithSong(fun _ -> with_song_event <- true)
         Assert.True(changes_started.Any())
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event)
         Assert.False(with_song_event)
 
         instance.WaitOne()
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event)
         Assert.False(with_song_event)
         framework.FinishLoadingSong()
 
         instance.WaitOne()
         Assert.True(changes_finished.Any())
+        Assert.True(updates.Any())
         Assert.True(without_song_event)
         Assert.True(with_song_event)
 
@@ -361,6 +369,7 @@ module SelectedChartTests =
 
         let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
+        let updates = instance.OnChartUpdateFinished.Collect()
 
         let mutable without_song_event = None
         let mutable with_song_event = None
@@ -372,38 +381,95 @@ module SelectedChartTests =
         instance.WhenLoadedWithSong(fun info -> with_song_event <- Some info)
         Assert.True(changes_started.Any())
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event.IsSome)
         Assert.False(with_song_event.IsSome)
 
         instance.SetRate(1.25f<rate>)
-        Assert.True(changes_started.Any())
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event.IsSome)
         Assert.False(with_song_event.IsSome)
 
         instance.WaitOne()
         Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
         Assert.False(without_song_event.IsSome)
         Assert.False(with_song_event.IsSome)
         framework.FinishLoadingSong()
 
         instance.WaitOne()
         Assert.True(changes_finished.Any())
+        Assert.True(updates.Any())
         Assert.True(without_song_event.IsSome)
         Assert.True(with_song_event.IsSome)
-        Assert.True(with_song_event.Value.Difficulty.Rate = 1.25f<rate>)
+        Assert.True(with_song_event.Value.Rate = 1.25f<rate>)
 
         conn.Dispose()
 
     [<Test>]
-    let SetRate_RequestsSongRateChange () =
+    let SetRate_EventsInterrupted_AfterOne () =
         let db, conn = InMemoryDatabase.CreateIsolated()
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        Assert.False(framework.SongRates.Any())
+        let changes_started = instance.OnChartChangeStarted.Collect()
+        let changes_finished = instance.OnChartChangeFinished.Collect()
+        let updates = instance.OnChartUpdateFinished.Collect()
 
+        let mutable without_song_event = None
+        let mutable with_song_event = None
+
+        Assert.False(changes_started.Any())
+
+        instance.Change(library.Charts.GetChartMeta(song_b_hash).Value, LibraryContext.None, true)
+        instance.WhenLoaded(fun info -> without_song_event <- Some info)
+        instance.WhenLoadedWithSong(fun info -> with_song_event <- Some info)
+        Assert.True(changes_started.Any())
+        Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+
+        instance.WaitOne()
         instance.SetRate(1.25f<rate>)
+        Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+        framework.FinishLoadingSong()
+
+        instance.WaitOne()
+        Assert.False(changes_finished.Any())
+        Assert.False(updates.Any())
+        Assert.False(without_song_event.IsSome)
+        Assert.False(with_song_event.IsSome)
+
+        instance.WaitOne()
+        Assert.True(changes_finished.Any())
+        Assert.True(updates.Any())
+        Assert.True(without_song_event.IsSome)
+        Assert.True(with_song_event.IsSome)
+        Assert.True(with_song_event.Value.Rate = 1.25f<rate>)
+
+        conn.Dispose()
+
+    [<Test>]
+    let SetRate_TriggersUpdate_And_SongRateChange () =
+        let db, conn = InMemoryDatabase.CreateIsolated()
+        let library = create_two_song_library(db)
+        let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
+
+        let updates = instance.OnChartUpdateFinished.Collect()
+
+        Assert.False(framework.SongRates.Any())
+        Assert.False(instance.Info.Value.Rate = 1.3f<rate>)
+
+        instance.SetRate(1.3f<rate>)
+        instance.WaitOne()
+        Assert.True(updates.Any())
         Assert.True(framework.SongRates.Any())
+        Assert.AreEqual(1.3f<rate>, framework.SongRates.Latest)
+        Assert.AreEqual(1.3f<rate>, instance.Info.Value.Rate)
 
         conn.Dispose()
