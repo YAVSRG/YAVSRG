@@ -321,7 +321,7 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
 
         let mutable without_song_event = false
@@ -358,7 +358,7 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
 
         let mutable without_song_event = false
@@ -393,7 +393,7 @@ module SelectedChartTests =
         let library = create_two_song_library(db)
         let framework, instance = SelectedChartTestFramework.Create(library, song_a_hash)
 
-        let changes_started = instance.OnChartChangedStarted.Collect()
+        let changes_started = instance.OnChartChangeStarted.Collect()
         let changes_finished = instance.OnChartChangeFinished.Collect()
 
         let mutable without_song_event = None

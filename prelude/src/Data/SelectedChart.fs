@@ -27,7 +27,10 @@ type LoadedChartInfo =
         Patterns: PatternReport
 
         WithColors: ColoredChart
+        Rate: Rate
     }
+
+    member this.ModsApplied = this.WithMods.ModsApplied
 
 type BackgroundLoader =
     abstract member LoadBackgroundAnyThread: path: string option -> unit
@@ -365,7 +368,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     member this.WhenLoadedWithSong(action: LoadedChartInfo -> unit) : unit = this.WhenLoaded(action, true)
 
-    member this.OnChartChangedStarted = chart_change_started.Publish
+    member this.OnChartChangeStarted = chart_change_started.Publish
     member this.OnChartChangeFinished = chart_change_finished.Publish
     member this.OnChartChangeFailed = chart_change_failed.Publish
 

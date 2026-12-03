@@ -87,7 +87,7 @@ module LocalScores =
         }
 
     do
-        SelectedChart.OnChartChangedStarted.Add(fun _ ->
+        SelectedChart.OnChartChangeStarted.Add(fun _ ->
             local_scores.Clear()
             score_loader.Cancel()
         )

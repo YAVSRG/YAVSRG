@@ -74,7 +74,7 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         scores_list.Sort <- sorter()
 
     override this.Init(parent: Widget) : unit =
-        SelectedChart.OnChartChangedStarted.Add(fun _ ->
+        SelectedChart.OnChartChangeStarted.Add(fun _ ->
             scores_list.Iter(fun s -> s.FadeOut())
             loading <- true
         )
