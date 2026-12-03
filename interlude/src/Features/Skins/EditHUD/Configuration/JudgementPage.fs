@@ -1,6 +1,5 @@
 namespace Interlude.Features.Skins.EditHUD
 
-open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
@@ -117,7 +116,7 @@ type JudgementPage() =
     let use_texture = Setting.simple config.JudgementMeterUseTexture
 
     let texture = SpriteCache.Get("judgements")
-    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset
     let JUDGEMENT_COUNT = ruleset.Judgements.Length
 
     let judgement_display =

@@ -66,13 +66,13 @@ type LibraryViewControls() =
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)
 
-        if SelectedChart.CACHE_DATA.IsSome then
+        if SelectedChart.ChartMeta.IsSome then
             if (%%"move_up_in_playlist").Pressed() then
                 CollectionActions.reorder_up SelectedChart.LibraryContext |> ignore // todo: play sound effect
             elif (%%"move_down_in_playlist").Pressed() then
                 CollectionActions.reorder_down SelectedChart.LibraryContext |> ignore
             elif (%%"like").Pressed() then
-                CollectionActions.toggle_liked SelectedChart.CACHE_DATA.Value
+                CollectionActions.toggle_liked SelectedChart.ChartMeta.Value
 
             //elif (%%"skip").Pressed() then
             //    FiltersPage().Show()

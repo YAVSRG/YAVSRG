@@ -1,6 +1,5 @@
 namespace Interlude.Features.Rulesets
 
-open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
@@ -79,7 +78,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
         )
 
     let switch_to_native_ruleset () =
-        match SelectedChart.CACHE_DATA with
+        match SelectedChart.ChartMeta with
         | Some chart_meta ->
             if Game.Rulesets.SwitchToNativeRuleset(chart_meta.Origins, options.AutomaticOsuOD.Value) then
                 Style.click.Play()
@@ -90,7 +89,7 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
     override this.Init(parent: Widget) : unit =
         this.Add(
             AngledButton(
-                (fun () -> Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset.Name),
+                (fun () -> Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset.Name),
                 (fun () -> this.ToggleDropdown()),
                 Palette.MAIN_100
             )
@@ -107,8 +106,11 @@ type RulesetSwitcher(setting: Setting<RulesetSelection>) =
 
         let show_native_hint =
             dropdown_wrapper.Active
-            && SelectedChart.CACHE_DATA.IsSome
-            && not SelectedChart.CACHE_DATA.Value.Origins.IsEmpty
+            && (
+                match SelectedChart.ChartMeta with
+                | Some chart_meta -> not chart_meta.Origins.IsEmpty
+                | _ -> false
+            )
 
         if show_native_hint then
             Text.draw_aligned_b(

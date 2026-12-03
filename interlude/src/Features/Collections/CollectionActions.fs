@@ -51,7 +51,7 @@ module CollectionActions =
             collection_modified_ev.Trigger()
             Notifications.Result([ chart_meta.Title; name ] %> "collections.removed")
 
-            if Some chart_meta = SelectedChart.CACHE_DATA then
+            if SelectedChart.LibraryContext.Matches(context) then
                 SelectedChart.LibraryContext <- LibraryContext.None
 
             true

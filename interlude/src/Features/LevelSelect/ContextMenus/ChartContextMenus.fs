@@ -187,7 +187,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                     .Icon(Icons.SHUFFLE)
             )
 
-        if Some chart_meta = SelectedChart.CACHE_DATA then
+        if Some chart_meta = SelectedChart.ChartMeta then
             content.Add(
                 PageButton(
                     %"chart.change_offset",
@@ -244,7 +244,7 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         ConfirmPage(
                             %"chart.delete_background.confirm",
                             fun () ->
-                                if Some chart_meta = SelectedChart.CACHE_DATA then
+                                if Some chart_meta = SelectedChart.ChartMeta then
                                     Background.load(None)
 
                                 Game.Charts.DeleteBackground(chart_meta)

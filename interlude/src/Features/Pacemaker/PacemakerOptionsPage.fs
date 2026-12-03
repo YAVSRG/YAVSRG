@@ -11,7 +11,7 @@ open Interlude
 type PacemakerOptionsPage() =
     inherit Page()
 
-    let ruleset_info = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+    let ruleset_info = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
 
     let existing = options.GetPacemakerOptions()
 

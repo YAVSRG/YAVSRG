@@ -59,7 +59,7 @@ type Jukebox() =
         base.Draw()
 
         let song_title =
-            match SelectedChart.CACHE_DATA with
+            match SelectedChart.ChartMeta with
             | Some chart_meta -> chart_meta.Artist + " - " + chart_meta.Title
             | None -> %"jukebox.no_chart_selected"
 

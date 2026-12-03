@@ -29,10 +29,7 @@ type ReplayScreen =
         let replay_data, is_auto, rate, is_failed =
             match mode with
             | ReplayMode.Auto ->
-                StoredReplaySource(Autoplay.CreateReplay(info.WithColors)) :> ReplaySource,
-                true,
-                SelectedChart.Rate,
-                false
+                StoredReplaySource(Autoplay.CreateReplay(info.WithColors)) :> ReplaySource, true, info.Rate, false
             | ReplayMode.Replay score_info ->
                 StoredReplaySource(score_info.Replay), false, score_info.Rate, score_info.IsFailed
 
@@ -80,7 +77,7 @@ type ReplayScreen =
 
             override this.OnEnter p =
                 Song.SetRate(rate)
-                DiscordRPC.playing(%"discord_status.replay", SelectedChart.CACHE_DATA.Value.Title)
+                DiscordRPC.playing(%"discord_status.replay", info.ChartMeta.Title)
                 base.OnEnter(p)
 
             override this.OnExit p =

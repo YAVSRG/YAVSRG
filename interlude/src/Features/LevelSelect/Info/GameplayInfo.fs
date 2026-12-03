@@ -111,7 +111,7 @@ type GameplayInfo() =
 
         Text.fill_b(
             Style.font,
-            (match SelectedChart.CACHE_DATA with
+            (match SelectedChart.ChartMeta with
              | Some chart_meta -> chart_meta.DifficultyName
              | None -> ""),
             chart_info.SlicePercentL(0.5f),

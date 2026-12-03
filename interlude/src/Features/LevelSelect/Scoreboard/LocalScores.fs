@@ -45,7 +45,7 @@ module LocalScores =
     let private finish_loading () =
         let mutable new_bests = None
 
-        let ruleset_info = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+        let ruleset_info = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
 
         for score_info in local_scores do
             assert (score_info.RulesetInfo = ruleset_info)
@@ -116,7 +116,7 @@ module LocalScores =
 
         Game.Rulesets.OnChanged.Add(fun () ->
             for score_info in local_scores do
-                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
         )
 
         Gameplay.score_saved.Add(load_score)

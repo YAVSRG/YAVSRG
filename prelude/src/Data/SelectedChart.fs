@@ -283,7 +283,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
 
     member val Autoplay = false with get, set
 
-    member this.CACHE_DATA = selected_chart_meta
+    member this.ChartMeta: ChartMeta option = selected_chart_meta
 
     // can be set, certain collection operations will update the context of the selected chart for correctness
     member this.LibraryContext

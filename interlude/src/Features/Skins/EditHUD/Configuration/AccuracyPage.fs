@@ -1,6 +1,5 @@
 namespace Interlude.Features.Skins.EditHUD
 
-open Interlude
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
@@ -30,7 +29,7 @@ type AccuracyPage() =
     let alignment = config.AccuracyPosition.TextAlignment
 
     let texture = SpriteCache.Get("accuracy-font")
-    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset
+    let ruleset = Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset
 
     let preview =
         { new ElementPreview(config.AccuracyPosition) with

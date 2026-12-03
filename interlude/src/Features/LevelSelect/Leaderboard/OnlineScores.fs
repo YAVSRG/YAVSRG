@@ -142,7 +142,7 @@ module OnlineScores =
 
         Game.Rulesets.OnChanged.Add(fun () ->
             for score_info in leaderboard_scores do
-                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA)
+                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(SelectedChart.ChartMeta)
         )
 
         Gameplay.leaderboard_rank_changed.Add(fun info ->

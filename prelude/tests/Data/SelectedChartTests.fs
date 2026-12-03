@@ -116,12 +116,10 @@ module SelectedChartTests =
         let library = create_empty_library(db)
         let _, instance = SelectedChartTestFramework.Create(library)
 
-        Assert.AreEqual(None, instance.CACHE_DATA)
+        Assert.AreEqual(None, instance.Selected())
         Assert.AreEqual(false, instance.Autoplay)
         Assert.AreEqual(1.0f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
-
-        Assert.AreEqual(None, instance.Selected())
         Assert.AreEqual(None, instance.Info)
 
         conn.Dispose()
@@ -136,7 +134,7 @@ module SelectedChartTests =
 
         instance.SelectStartupSong("", 1.0f<rate>, Map.empty)
 
-        Assert.AreEqual(None, instance.CACHE_DATA)
+        Assert.AreEqual(None, instance.Selected())
         Assert.AreEqual(false, instance.Autoplay)
         Assert.AreEqual(1.0f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
@@ -170,7 +168,7 @@ module SelectedChartTests =
 
         instance.SelectStartupSong("", 1.1f<rate>, Map.empty)
 
-        Assert.AreNotEqual(None, instance.CACHE_DATA)
+        Assert.AreNotEqual(None, instance.Selected())
         Assert.AreEqual(1.1f<rate>, instance.Rate)
         Assert.AreEqual((Map.empty: ModState), instance.SelectedMods)
 
@@ -246,7 +244,7 @@ module SelectedChartTests =
 
         // Immediately after: Same as normal loading stage
         instance.Change(chart_meta, LibraryContext.None, true)
-        Assert.AreEqual(Some chart_meta, instance.CACHE_DATA)
+        Assert.AreEqual(Some chart_meta, instance.Selected() |> Option.map _.ChartMeta)
         Assert.AreEqual(None, instance.Info)
         Assert.False(fails.Any())
 

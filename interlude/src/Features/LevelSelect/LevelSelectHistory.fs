@@ -11,10 +11,10 @@ module LevelSelectHistory =
     let mutable private forward_history: (ChartMeta * Rate) list = []
 
     let append_current () =
-        match SelectedChart.CACHE_DATA with
-        | Some chart_meta ->
+        match SelectedChart.Selected() with
+        | Some info ->
             forward_history <- []
-            history <- (chart_meta, SelectedChart.Rate) :: history
+            history <- (info.ChartMeta, info.Rate) :: history
         | None -> ()
 
     let back () =
@@ -22,8 +22,8 @@ module LevelSelectHistory =
             match history with
             | (chart_meta, rate) :: xs ->
 
-                match SelectedChart.CACHE_DATA with
-                | Some chart_meta -> forward_history <- (chart_meta, SelectedChart.Rate) :: forward_history
+                match SelectedChart.Selected() with
+                | Some info -> forward_history <- (info.ChartMeta, info.Rate) :: forward_history
                 | None -> ()
 
                 history <- xs
@@ -37,8 +37,8 @@ module LevelSelectHistory =
             match forward_history with
             | (chart_meta, rate) :: xs ->
 
-                match SelectedChart.CACHE_DATA with
-                | Some chart_meta -> history <- (chart_meta, SelectedChart.Rate) :: history
+                match SelectedChart.Selected() with
+                | Some info -> history <- (info.ChartMeta, info.Rate) :: history
                 | None -> ()
 
                 forward_history <- xs

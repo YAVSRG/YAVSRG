@@ -34,10 +34,7 @@ type SelectRulesetPage() =
             Button(
                 Icons.PIE_CHART,
                 fun () ->
-                    CompareRulesetsPage(
-                        Game.Rulesets.GetCurrent(SelectedChart.CACHE_DATA).Ruleset,
-                        ruleset_info.Ruleset
-                    )
+                    CompareRulesetsPage(Game.Rulesets.GetCurrent(SelectedChart.ChartMeta).Ruleset, ruleset_info.Ruleset)
                         .Show()
             )
                 .Disabled(fun () -> selected = FileId(id))

@@ -75,8 +75,12 @@ module Startup =
             deinit_once <- true
 
             if deinit_required then
-                SelectedChart.CACHE_DATA |> Option.iter(fun cc -> options.CurrentChart.Set(cc.Hash))
-                options.SelectedMods.Set(SelectedChart.SelectedMods)
+                match SelectedChart.Selected() with
+                | None -> ()
+                | Some info ->
+                    options.CurrentChart.Set(info.ChartMeta.Hash)
+                    options.SelectedMods.Set(info.SelectedMods)
+
                 Game.Deinit()
                 Options.deinit()
                 Network.deinit()

@@ -1,11 +1,11 @@
 namespace Interlude.Features.LevelSelect
 
-open Interlude
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data
+open Interlude
 open Interlude.UI
 open Interlude.Options
 open Interlude.Features.Pacemaker
@@ -13,7 +13,6 @@ open Interlude.Features.Play
 open Interlude.Features.Play.Replay
 open Interlude.Features.Online
 open Interlude.Features.Collections
-open Interlude
 
 module LevelSelect =
 
@@ -103,7 +102,7 @@ module LevelSelect =
             match suggestion_ctx with
             | None ->
                 {
-                    BaseChart = SelectedChart.CACHE_DATA.Value, SelectedChart.Rate
+                    BaseChart = SelectedChart.ChartMeta.Value, SelectedChart.Rate
                     MinimumRate =
                         if options.SuggestionsEnableRates.Value then
                             options.SuggestionsMinRate.Value
@@ -157,24 +156,18 @@ module LevelSelect =
             | None -> ()
 
         if not(Transitions.in_progress()) then
-            match SelectedChart.CACHE_DATA with
-            | Some chart_meta ->
+            match SelectedChart.Selected() with
+            | Some info ->
                 let ctx =
                     {
-                        BaseChart = chart_meta, SelectedChart.Rate
+                        BaseChart = info.ChartMeta, info.Rate
                         MinimumRate =
-                            if options.SuggestionsEnableRates.Value then
-                                options.SuggestionsMinRate.Value
-                            else
-                                SelectedChart.Rate
+                            if options.SuggestionsEnableRates.Value then options.SuggestionsMinRate.Value else info.Rate
                         MaximumRate =
-                            if options.SuggestionsEnableRates.Value then
-                                options.SuggestionsMaxRate.Value
-                            else
-                                SelectedChart.Rate
+                            if options.SuggestionsEnableRates.Value then options.SuggestionsMaxRate.Value else info.Rate
                         OnlyNewCharts = false
                         Filter = filter
-                        Mods = SelectedChart.SelectedMods
+                        Mods = info.SelectedMods
                         RulesetProvider = Game.Rulesets.RulesetProvider()
                         Library = Game.Library
                     }
