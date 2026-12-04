@@ -29,7 +29,7 @@ type LocalScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, user_d
 
     let scores_loaded_ev = Event<unit>()
 
-    let load_score (score_info: ScoreInfo) =
+    let load_score (score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
         // if so, set it to that ruleset on the main thread
         let current_ruleset = rulesets.GetCurrent(score_info.ChartMeta)
@@ -40,7 +40,7 @@ type LocalScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, user_d
         local_scores.Add(score_info)
         score_loaded_ev.Trigger(score_info)
 
-    let finish_loading () =
+    let finish_loading () : unit =
         let mutable new_bests = None
 
         let ruleset_info = rulesets.GetCurrent(selected_chart.ChartMeta)
@@ -124,8 +124,8 @@ type LocalScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, user_d
             local_scores.RemoveAll(fun score_info -> score_info.TimePlayed = timestamp) |> ignore
         )
 
-    member this.score_loaded = score_loaded_ev.Publish
-    member this.scores_loaded = scores_loaded_ev.Publish
+    member this.OnScoreLoaded = score_loaded_ev.Publish
+    member this.OnScoresFinishedLoading = scores_loaded_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = local_scores
     member this.Update() : unit = score_loader.Join()

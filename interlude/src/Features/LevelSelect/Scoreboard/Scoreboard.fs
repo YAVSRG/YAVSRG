@@ -45,12 +45,12 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         FlowContainer.Vertical<LocalScoreCard>(50.0f).Spacing(Style.PADDING)
 
     do
-        LocalScores.score_loaded.Add(fun score_info ->
+        LocalScores.OnScoreLoaded.Add(fun score_info ->
             score_info |> LocalScoreCard |> scores_list.Add
             count <- count + 1
         )
 
-        LocalScores.scores_loaded.Add(fun () -> loading <- false)
+        LocalScores.OnScoresFinishedLoading.Add(fun () -> loading <- false)
 
     let refresh_filter () = scores_list.Filter <- filterer()
 

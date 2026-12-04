@@ -50,12 +50,12 @@ module ScoreSync =
             synced <- false
         )
 
-        Game.OnlineScores.OnLeaderboardLoaded.Add(fun b ->
+        Game.OnlineScores.OnLeaderboardFinishedLoading.Add(fun b ->
             lb <- b
             sync_if_ready()
         )
 
-        LocalScores.scores_loaded.Add(fun _ ->
+        LocalScores.OnScoresFinishedLoading.Add(fun _ ->
             local <- true
             sync_if_ready()
         )
@@ -71,9 +71,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
     do
         ScoreSync.init()
 
-        Game.OnlineScores.OnLeaderboardScoreLoaded.Add(fun score_info ->
-            score_info |> OnlineScoreCard |> scores_list.Add
-        )
+        Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
 
     override this.Init(parent: Widget) : unit =
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))

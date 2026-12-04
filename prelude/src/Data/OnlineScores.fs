@@ -157,9 +157,6 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
                 state <- OnlineScoresState.Loading
         )
 
-    member this.OnLeaderboardScoreLoaded = leaderboard_score_loaded_ev.Publish
-    member this.OnLeaderboardLoaded = leaderboard_loaded_ev.Publish
-
     member this.Load(info: LoadedChartInfo) : unit =
         if not leaderboard_network.IsLoggedIn then
             state <- OnlineScoresState.Offline
@@ -173,6 +170,9 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
             )
 
             state <- OnlineScoresState.Loading
+
+    member this.OnScoreLoaded = leaderboard_score_loaded_ev.Publish
+    member this.OnLeaderboardFinishedLoading = leaderboard_loaded_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
     member this.State: OnlineScoresState = state
