@@ -63,7 +63,6 @@ module ScoreSync =
 type Leaderboard(display: Setting<InfoPanelMode>) =
     inherit Container(NodeType.None)
 
-    let mutable count = 0
     let mutable load_if_visible = true
 
     let scores_list =
@@ -74,7 +73,6 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
 
         Game.OnlineScores.OnLeaderboardScoreLoaded.Add(fun score_info ->
             score_info |> OnlineScoreCard |> scores_list.Add
-            count <- count + 1
         )
 
     override this.Init(parent: Widget) : unit =
@@ -82,14 +80,10 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
 
         Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
             scores_list.Clear()
-            count <- 0
             load_if_visible <- true
         )
 
-        Gameplay.leaderboard_rank_changed.Add(fun _ ->
-            scores_list.Clear()
-            count <- 0
-        )
+        Gameplay.leaderboard_rank_changed.Add(fun _ -> scores_list.Clear())
 
         this.Add(
             AngledButton(
@@ -126,7 +120,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
                 %"levelselect.info.leaderboard.empty",
                 Subtitle = %"levelselect.info.leaderboard.empty.subtitle"
             )
-                .Conditional(fun () -> Game.OnlineScores.State = OnlineScoresState.Loaded && count = 0),
+                .Conditional(fun () -> Game.OnlineScores.State = OnlineScoresState.Loaded && scores_list.Count = 0),
             EmptyState(
                 Icons.CLOUD_OFF,
                 %"levelselect.info.leaderboard.unavailable",

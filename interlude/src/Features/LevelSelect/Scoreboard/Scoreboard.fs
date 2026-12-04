@@ -8,7 +8,6 @@ open Prelude.Data.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
 
 type private Sort =
     | Time = 0
@@ -75,7 +74,7 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     override this.Init(parent: Widget) : unit =
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
-            scores_list.Iter(fun s -> s.FadeOut())
+            scores_list.Iter(_.FadeOut())
             loading <- true
         )
 
