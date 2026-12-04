@@ -59,21 +59,24 @@ type SongLoader =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
-type GameState =
-    abstract member Library: Library
-    abstract member Rulesets: RulesetLibrary
-    abstract member NoteskinConfig: NoteskinConfig
-
 type private LoadRequest =
     | Load of selected: SelectedChartInfo * play_audio: bool
     | Update of selected: SelectedChartInfo * current: LoadedChartInfo
 
-type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, song_loader: SongLoader) =
+type SelectedChart
+    (
+        library: Library,
+        rulesets: RulesetLibrary,
+        note_colors: ColorConfig,
+        background_loader: BackgroundLoader,
+        song_loader: SongLoader
+    ) =
 
     // Synchronous data: Known instantly after user's choice
     let mutable selected_chart_meta: ChartMeta option = None
     let mutable library_ctx = LibraryContext.None
     let mutable auto_play_audio: bool = false
+    let mutable note_colors: ColorConfig = note_colors
     let rate = Setting.rate 1.0f<rate>
     let selected_mods = Setting.simple Map.empty
 
@@ -113,7 +116,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                 match req with
                 | Load(selected, play_audio) ->
                     seq {
-                        match game_state.Library.Charts.GetChart(selected.ChartMeta.Hash) with
+                        match library.Charts.GetChart(selected.ChartMeta.Hash) with
                         | Error reason ->
 
                             Logging.Error "Couldn't load chart: %s" reason
@@ -127,7 +130,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                         | Ok chart ->
 
                         background_loader.LoadBackgroundAnyThread(selected.ChartMeta.Background.Path)
-                        let save_data = game_state.Library.UserData.GetChartData(selected.ChartMeta.Hash)
+                        let save_data = library.UserData.GetChartData(selected.ChartMeta.Hash)
 
                         yield
                             fun () ->
@@ -226,7 +229,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                     LibraryContext = library_ctx
                     SelectedMods = selected_mods.Value
                     Rate = rate.Value
-                    ColorConfig = game_state.NoteskinConfig.NoteColors
+                    ColorConfig = note_colors
                 }
 
             match loaded_info with
@@ -278,7 +281,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
                     LibraryContext = library_ctx
                     Rate = rate.Value
                     SelectedMods = selected_mods.Value
-                    ColorConfig = game_state.NoteskinConfig.NoteColors
+                    ColorConfig = note_colors
                 }
 
     do
@@ -378,7 +381,9 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
         this.SetModsNoUpdate(mods)
         this.Change(chart_meta, ctx, auto_play_audio, rate)
 
-    member this.Recolor() : unit = trigger_update()
+    member this.Recolor(new_note_colors: ColorConfig) : unit =
+        note_colors <- new_note_colors
+        trigger_update()
 
     member this.Selection() : SelectedChartInfo option = selection_info()
 
@@ -404,23 +409,19 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.OnChartUpdated = chart_updated.Publish
     member this.OnKeymodeChanged = keymode_changed.Publish
 
-    member this.Update() : unit = chart_loader.Join()
+    member internal this.Update() : unit = chart_loader.Join()
     member this.WaitOne() : unit = chart_loader.WaitOne()
 
     member this.SelectStartupSong(chart_hash: string, rate: Rate, mods: ModState) : unit =
         this.SetRateAndMods(rate, mods)
 
-        match game_state.Library.Charts.GetChartMeta(chart_hash) with
+        match library.Charts.GetChartMeta(chart_hash) with
         | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
         | None ->
             match
                 Suggestion.get_random
                     LibraryFilter.Empty
-                    {
-                        Rate = 1.0f<rate>
-                        RulesetProvider = game_state.Rulesets.RulesetProvider()
-                        Library = game_state.Library
-                    }
+                    { Rate = 1.0f<rate>; RulesetProvider = rulesets.RulesetProvider(); Library = library }
             with
             | Some chart_meta -> this.Change(chart_meta, LibraryContext.None, true)
             | None ->

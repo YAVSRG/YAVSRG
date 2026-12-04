@@ -197,6 +197,9 @@
     <Compile Include="Data\Exports\OsuExport.fs" />
     <Compile Include="Data\Exports\Exports.fs" />
     <Compile Include="Data\SelectedChart.fs" />
+    <Compile Include="Data\LocalScores.fs" />
+    <Compile Include="Data\OnlineScores.fs" />
+    <Compile Include="Data\AutomaticLeaderboardSync.fs" />
     <Compile Include="Data\GameState.fs" />
   </ItemGroup>
   <ItemGroup>

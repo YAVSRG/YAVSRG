@@ -1,25 +1,23 @@
 namespace Interlude.Features.Score
 
+open Interlude.Features.Gameplay
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Scoring
 open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
 open Interlude
 open Interlude.UI
-open Interlude
 open Interlude.Features.Online
 
 #nowarn "3370"
 
-// todo: refactor to a score-results object that is optional (played_just_now can be implied by it being Some)
-type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGain option, played_just_now: bool) =
+type ScoreScreen(score_screen_info: ScoreScreenInfo) =
     inherit Screen()
 
-    let pbs, _xp_gain = results
-    let personal_bests = ref pbs
+    let score_info = score_screen_info.ScoreInfo
+    let personal_bests = ref score_screen_info.Improvements
 
     let grade =
         ref(Grade.calculate_with_target score_info.Ruleset.Grades score_info.Accuracy)
@@ -65,7 +63,8 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
     let on_ruleset_changed = Game.Rulesets.OnChanged.Subscribe(fun _ -> refresh())
 
     let bottom_info =
-        BottomBanner(score_info, played_just_now, graph, refresh).Position(Position.SlicePercentB(0.35f))
+        BottomBanner(score_info, score_screen_info.PlayedJustNow, graph, refresh)
+            .Position(Position.SlicePercentB(0.35f))
 
     override this.Init(parent: Widget) : unit =
         this.Add(
@@ -87,7 +86,7 @@ type ScoreScreen(score_info: ScoreInfo, results: ImprovementFlags * SessionXPGai
 
         ScoreScreenHelpers.animation_queue.Add(Animation.Delay(1000.0))
 
-        //match xp_gain with
+        //match score_screen_info.XP with
         //| Some x ->
         //    SessionScoreBar(x)
         //        .Position(Position.SlicePercentR(0.65f).ShrinkT(395.0f).SliceT(40.0f).ShrinkX(40.0f))

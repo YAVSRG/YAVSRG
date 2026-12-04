@@ -8,7 +8,6 @@ open Prelude.Data.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Options
-open Interlude.Features.Gameplay
 
 type private Sort =
     | Time = 0
@@ -23,8 +22,7 @@ type private Filter =
 type Scoreboard(display: Setting<InfoPanelMode>) =
     inherit Container(NodeType.None)
 
-    let mutable count = 0
-    let mutable loading = true
+    let mutable loading = false
 
     let filter = Setting.simple Filter.None
     let sort = Setting.map enum int options.ScoreSortMode
@@ -44,14 +42,6 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     let scores_list =
         FlowContainer.Vertical<LocalScoreCard>(50.0f).Spacing(Style.PADDING)
-
-    do
-        LocalScores.score_loaded.Add(fun score_info ->
-            score_info |> LocalScoreCard |> scores_list.Add
-            count <- count + 1
-        )
-
-        LocalScores.scores_loaded.Add(fun () -> loading <- false)
 
     let refresh_filter () = scores_list.Filter <- filterer()
 
@@ -74,20 +64,23 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         scores_list.Sort <- sorter()
 
     override this.Init(parent: Widget) : unit =
+        Game.LocalScores.Scores |> Seq.map LocalScoreCard |> scores_list.Add
+
+        Game.LocalScores.OnScoreLoaded.Add(fun score_info -> score_info |> LocalScoreCard |> scores_list.Add)
+
+        Game.LocalScores.OnScoresFinishedLoading.Add(fun () -> loading <- false)
+
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
-            scores_list.Iter(fun s -> s.FadeOut())
+            scores_list.Iter(_.FadeOut())
             loading <- true
         )
 
-        Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
-            scores_list.Clear()
-            count <- 0
-        )
+        Game.SelectedChart.OnChartChangeFinished.Add(fun _ -> scores_list.Clear())
 
         Game.Rulesets.OnChanged.Add(fun _ -> GameThread.defer(fun () -> scores_list.Sort <- sorter()))
         Game.SelectedChart.OnChartUpdated.Add(fun _ -> refresh_filter())
 
-        Gameplay.score_deleted.Add(fun timestamp ->
+        Game.UserData.OnScoreDeleted.Add(fun (_, timestamp) ->
             scores_list.Iter(fun sc ->
                 if sc.Data.TimePlayed = timestamp then
                     GameThread.defer(fun () -> scores_list.Remove(sc) |> ignore)
@@ -152,11 +145,7 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
                 %"levelselect.info.scoreboard.empty",
                 Subtitle = %"levelselect.info.scoreboard.empty.subtitle"
             )
-                .Conditional(fun () -> not loading && count = 0)
+                .Conditional(fun () -> not loading && scores_list.Count = 0)
         )
 
         base.Init(parent)
-
-    override this.Update(elapsed_ms: float, moved: bool) : unit =
-        base.Update(elapsed_ms, moved)
-        LocalScores.score_loader.Join()

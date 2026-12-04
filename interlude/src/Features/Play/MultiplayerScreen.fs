@@ -115,7 +115,7 @@ type MultiplayerScreen =
                                     ((liveplay :> ReplaySource).GetFullReplay())
                                     quit_out_early
 
-                            ScoreScreen(score_info, (ImprovementFlags.None, None), true)
+                            ScoreScreen(Gameplay.set_score quit_out_early score_info info.SaveData)
                         )
                         ScreenType.Score
                         Transitions.LeaveGameplay
@@ -138,7 +138,7 @@ type MultiplayerScreen =
                             ((liveplay :> ReplaySource).GetFullReplay())
                             false
 
-                    (score_info, Gameplay.set_score false score_info info.SaveData, true) |> ScoreScreen
+                    ScoreScreen(Gameplay.set_score false score_info info.SaveData)
                 )
                 ScreenType.Score
                 Transitions.EnterGameplayNoFadeAudio

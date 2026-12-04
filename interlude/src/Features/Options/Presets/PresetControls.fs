@@ -30,7 +30,7 @@ module Presets =
     let load (preset_id: int, _: Setting<Preset option>) : unit =
         match options.LoadPreset(preset_id) with
         | Some name ->
-            Game.SelectedChart.Recolor()
+            Game.SelectedChart.Recolor(Game.NoteskinConfig.NoteColors)
             SkinPreview.RefreshAll()
             Notifications.Result(%"notification.preset_loaded", name)
         | None -> ()

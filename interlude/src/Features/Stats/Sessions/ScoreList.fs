@@ -1,5 +1,6 @@
 namespace Interlude.Features.Stats
 
+open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
@@ -12,7 +13,6 @@ open Prelude.Data.Stats
 open Prelude.Data.Library
 open Interlude
 open Interlude.UI
-open Interlude
 open Interlude.Features.Score
 open Interlude.Features.Collections
 
@@ -55,7 +55,7 @@ type Score(score_info: ScoreInfo) =
                 Game.SelectedChart.WhenLoadedWithSong(fun _ ->
                     if
                         Screen.change_new
-                            (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false))
+                            (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)))
                             ScreenType.Score
                             Transitions.EnterGameplayNoFadeAudio
                     then
@@ -182,7 +182,7 @@ module private ScoreList =
                             match Game.Charts.GetChart(chart_hash) with
                             | Ok chart ->
                                 let ruleset_info = ruleset_provider(chart_meta)
-                                let score_info = ScoreInfo.CreateFromScore(chart_meta, chart, ruleset_info, score)
+                                let score_info = ScoreInfo.FromScore(chart_meta, chart, ruleset_info, score)
 
                                 yield fun () -> callback(Score(score_info))
                             | _ -> ()

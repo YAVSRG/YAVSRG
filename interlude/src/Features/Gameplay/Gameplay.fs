@@ -17,20 +17,26 @@ open Interlude.Options
 open Interlude.Features.Online
 open Interlude.Web.Shared.Requests
 
-// todo: push score saved/deleted events down into UserDatabase
 // todo: ideally push everything here down into Prelude
 
+type ScoreScreenInfo =
+    {
+        ScoreInfo: ScoreInfo
+        Improvements: ImprovementFlags
+        XP: SessionXPGain option
+    }
+
+    member this.PlayedJustNow = this.XP.IsSome
+
+    static member FromExistingScore(score_info: ScoreInfo) : ScoreScreenInfo =
+        { ScoreInfo = score_info; Improvements = ImprovementFlags.None; XP = None }
+
 module Gameplay =
-
-    let private score_saved_ev = Event<ScoreInfo>()
-    let score_saved = score_saved_ev.Publish
-
-    let private score_deleted_ev = Event<int64>()
-    let score_deleted = score_deleted_ev.Publish
 
     let private leaderboard_rank_changed_ev = Event<ScoreInfo>()
     let leaderboard_rank_changed = leaderboard_rank_changed_ev.Publish
 
+    // todo: move to OnlineScores as soon as Network logic is also pushed down to Prelude
     let upload_score (score_info: ScoreInfo) : unit =
         Charts.Scores.Save.post(
             {
@@ -89,69 +95,60 @@ module Gameplay =
         }
 
     let set_score
-        (quit_out: bool)
+        // Usually = score_info.IsFailed
+        // Except if you click 'Save Score' when failed out on pacemaker, then this is false but IsFailed is true
+        (treat_as_quit_out: bool)
         (score_info: ScoreInfo)
         (save_data: ChartSaveData)
-        : ImprovementFlags * SessionXPGain option =
+        : ScoreScreenInfo =
         let mod_status = score_info.ModStatus
 
-        if mod_status < ModStatus.Unstored then
-            if mod_status = ModStatus.Ranked then
+        let standardised_score =
+            if score_info.RulesetInfo.Hash <> SC_J4.Hash then score_info.WithRuleset(SC_J4) else score_info
 
-                let standardised_score =
-                    if score_info.RulesetInfo.Hash <> SC_J4.Hash then score_info.WithRuleset(SC_J4) else score_info
-
-                if Network.status = Network.Status.LoggedIn && not standardised_score.IsFailed then
-                    upload_score standardised_score
-
-                let new_bests, improvement_flags =
-                    match Map.tryFind score_info.RulesetInfo.Hash save_data.PersonalBests with
-                    | Some existing_bests -> Bests.update score_info existing_bests
-                    | None -> Bests.create score_info, ImprovementFlags.New
-
-                let xp_gain =
-                    if quit_out then
-                        Game.Stats.HandleQuit()
-                    else
-                        Game.Stats.HandleScore(standardised_score, improvement_flags)
-
-                if
-                    (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out)
-                    && (not options.OnlySaveNewRecords.Value || improvement_flags <> ImprovementFlags.None)
-                then
-                    Game.UserData.SaveScore(score_info)
-                    score_saved_ev.Trigger(score_info)
-                    save_data.PersonalBests <- Map.add score_info.RulesetInfo.Hash new_bests save_data.PersonalBests
-
-                    if score_info.RulesetInfo.Hash <> SC_J4.Hash then
-                        let new_standard_bests =
-                            match Map.tryFind SC_J4.Hash save_data.PersonalBests with
-                            | Some existing_bests -> Bests.update standardised_score existing_bests |> fst
-                            | None -> Bests.create standardised_score
-
-                        save_data.PersonalBests <- Map.add SC_J4.Hash new_standard_bests save_data.PersonalBests
-
-                    Game.UserData.SaveChanges()
-
-                improvement_flags, Some xp_gain
-
-            elif (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not quit_out) then
-                Game.UserData.SaveScore(score_info)
-                score_saved_ev.Trigger(score_info)
-                ImprovementFlags.None, None
-
+        let xp_gain (improvements: ImprovementFlags) =
+            if treat_as_quit_out then
+                Game.Stats.HandleQuit()
             else
-                ImprovementFlags.None, None
-        else
-            ImprovementFlags.None, None
+                Game.Stats.HandleScore(standardised_score, improvements)
 
-    let delete_score (score_info: ScoreInfo) : bool =
-        if Game.UserData.DeleteScore(score_info) then
-            score_deleted_ev.Trigger(score_info.TimePlayed)
-            true
+        if mod_status = ModStatus.Ranked then
+
+            if Network.status = Network.Status.LoggedIn && not standardised_score.IsFailed then
+                upload_score standardised_score
+
+            let new_bests, improvement_flags =
+                match Map.tryFind score_info.RulesetInfo.Hash save_data.PersonalBests with
+                | Some existing_bests -> Bests.update score_info existing_bests
+                | None -> Bests.create score_info, ImprovementFlags.New
+
+            if
+                (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not treat_as_quit_out)
+                && (not options.OnlySaveNewRecords.Value || improvement_flags <> ImprovementFlags.None)
+            then
+                Game.UserData.SaveUserScore(score_info)
+                save_data.PersonalBests <- Map.add score_info.RulesetInfo.Hash new_bests save_data.PersonalBests
+
+                if score_info.RulesetInfo.Hash <> SC_J4.Hash then
+                    let new_standard_bests =
+                        match Map.tryFind SC_J4.Hash save_data.PersonalBests with
+                        | Some existing_bests -> Bests.update standardised_score existing_bests |> fst
+                        | None -> Bests.create standardised_score
+
+                    save_data.PersonalBests <- Map.add SC_J4.Hash new_standard_bests save_data.PersonalBests
+
+                Game.UserData.SaveChanges()
+
+            { ScoreInfo = score_info; Improvements = improvement_flags; XP = Some(xp_gain(improvement_flags)) }
+
         else
-            Logging.Debug("Couldn't find score matching timestamp to delete")
-            false
+            if
+                mod_status < ModStatus.Unstored
+                && (options.QuitOutBehaviour.Value = QuitOutBehaviour.SaveAndShow || not treat_as_quit_out)
+            then
+                Game.UserData.SaveUserScore(score_info)
+
+            { ScoreInfo = score_info; Improvements = ImprovementFlags.None; XP = Some(xp_gain(ImprovementFlags.None)) }
 
     let mutable watch_replay: ScoreInfo -> unit = ignore
     let mutable continue_endless_mode: unit -> bool = fun () -> false

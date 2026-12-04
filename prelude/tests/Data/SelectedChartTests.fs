@@ -15,7 +15,7 @@ open Prelude.Mods
 open Prelude.Skins.Noteskins
 open Prelude.Tests.Helpers
 
-type SelectedChartTestFramework(library: Library) =
+type SelectedChartTestFramework() =
 
     let mutable song_loading = false
     let song_loaded = Event<unit>()
@@ -50,24 +50,31 @@ type SelectedChartTestFramework(library: Library) =
             member _.IsLoading = song_loading
         }
 
-    member private this.GameState: GameState =
-        { new GameState with
-            member _.Library = library
-            member _.Rulesets = this.Rulesets
-            member _.NoteskinConfig = NoteskinConfig.Default
-        }
-
     static member Create(library: Library) : _ * SelectedChart =
-        let framework = SelectedChartTestFramework(library)
+        let framework = SelectedChartTestFramework()
         framework.Rulesets.Load()
-        framework, SelectedChart(framework.GameState, framework.BackgroundLoader, framework.SongLoader)
+
+        framework,
+        SelectedChart(
+            library,
+            framework.Rulesets,
+            ColorConfig.Default,
+            framework.BackgroundLoader,
+            framework.SongLoader
+        )
 
     static member Create(library: Library, chart_hash: string) : _ * SelectedChart =
-        let framework = SelectedChartTestFramework(library)
+        let framework = SelectedChartTestFramework()
         framework.Rulesets.Load()
 
         let instance =
-            SelectedChart(framework.GameState, framework.BackgroundLoader, framework.SongLoader)
+            SelectedChart(
+                library,
+                framework.Rulesets,
+                ColorConfig.Default,
+                framework.BackgroundLoader,
+                framework.SongLoader
+            )
 
         let mutable second_wait_needed = true
         instance.OnChartChangeFailed.Add(fun () -> second_wait_needed <- false)

@@ -1,5 +1,6 @@
 namespace Interlude.Features.Multiplayer
 
+open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
@@ -76,7 +77,7 @@ type LobbyChat(lobby: Lobby) =
 
             let mutable place = 0
 
-            for username, data in scores do
+            for username, score_info in scores do
                 place <- place + 1
 
                 let color =
@@ -87,8 +88,8 @@ type LobbyChat(lobby: Lobby) =
                     | _ -> Color.White
 
                 let cmp =
-                    let lamp = data.Lamp
-                    let grade = data.Grade
+                    let lamp = score_info.Lamp
+                    let grade = score_info.Grade
 
                     let container =
                         { new Container(NodeType.Leaf) with
@@ -103,7 +104,7 @@ type LobbyChat(lobby: Lobby) =
                         MouseListener()
                             .OnLeftClick(fun () ->
                                 Screen.change_new
-                                    (fun () -> ScoreScreen(data, (ImprovementFlags.None, None), false) :> Screen)
+                                    (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)) :> Screen)
                                     ScreenType.Score
                                     Transitions.EnterGameplayNoFadeAudio
                                 |> ignore
@@ -114,14 +115,14 @@ type LobbyChat(lobby: Lobby) =
                                 if container.Focused then Colors.text_yellow_2 else (color, Colors.shadow_1)
                             )
                             .Align(Alignment.LEFT),
-                        Text(data.Scoring.FormattedAccuracy)
-                            .Color(data.Ruleset.GradeColor(grade), Colors.shadow_1)
+                        Text(score_info.Scoring.FormattedAccuracy)
+                            .Color(score_info.Ruleset.GradeColor(grade), Colors.shadow_1)
                             .Align(Alignment.CENTER),
-                        Text(data.Ruleset.LampName(lamp))
-                            .Color(data.Ruleset.LampColor(lamp), Colors.shadow_1)
+                        Text(score_info.Ruleset.LampName(lamp))
+                            .Color(score_info.Ruleset.LampColor(lamp), Colors.shadow_1)
                             .Align(0.75f),
-                        Text(sprintf "%ix" data.Scoring.BestCombo)
-                            .Color(data.Ruleset.LampColor(lamp), Colors.shadow_1)
+                        Text(sprintf "%ix" score_info.Scoring.BestCombo)
+                            .Color(score_info.Ruleset.LampColor(lamp), Colors.shadow_1)
                             .Align(Alignment.RIGHT)
                     )
 

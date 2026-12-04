@@ -1,5 +1,6 @@
 namespace Interlude.Features.Play.Replay
 
+open Interlude.Features.Gameplay
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
@@ -105,7 +106,7 @@ type ReplayScreen =
                     | ReplayMode.Auto -> Screen.back Transitions.LeaveGameplay |> ignore
                     | ReplayMode.Replay score_info ->
                         Screen.change_new
-                            (fun () -> ScoreScreen(score_info, (ImprovementFlags.None, None), false) :> Screen)
+                            (fun () -> ScoreScreen(ScoreScreenInfo.FromExistingScore(score_info)) :> Screen)
                             ScreenType.Score
                             Transitions.EnterGameplayNoFadeAudio
                         |> ignore

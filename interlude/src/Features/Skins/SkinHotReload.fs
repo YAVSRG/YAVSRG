@@ -2,7 +2,6 @@ namespace Interlude.Features.Skins
 
 open Interlude
 open Interlude.UI
-open Interlude
 
 module SkinHotReload =
 
@@ -13,7 +12,7 @@ module SkinHotReload =
     let hot_reload_noteskin (page: (unit -> #Page) option) =
         Menu.Exit()
         Game.Skins.ReloadCurrentNoteskin()
-        Game.SelectedChart.Recolor()
+        Game.SelectedChart.Recolor(Game.NoteskinConfig.NoteColors)
         skin_select().Show()
         noteskin_edit().Show()
 

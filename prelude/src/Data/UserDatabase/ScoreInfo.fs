@@ -80,9 +80,7 @@ type ScoreInfo =
             Keys = this.WithMods.Keys
         }
 
-    static member CreateFromScore
-        (chart_meta: ChartMeta, chart: Chart, ruleset_info: RulesetInfo, score: Score)
-        : ScoreInfo =
+    static member FromScore(chart_meta: ChartMeta, chart: Chart, ruleset_info: RulesetInfo, score: Score) : ScoreInfo =
         let with_mods = ModState.apply score.Mods chart
         let replay = Replay.FromByteArray(score.Replay)
 
