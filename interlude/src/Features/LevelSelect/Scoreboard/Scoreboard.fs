@@ -158,4 +158,4 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)
-        LocalScores.score_loader.Join()
+        LocalScores.Update()

@@ -2,38 +2,37 @@ namespace Interlude.Features.LevelSelect
 
 open Percyqaz.Common
 open Prelude.Charts
+open Prelude.Data
+open Prelude.Data.Options
 open Prelude.Mods
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Interlude
 
-module LocalScores =
+type private Request =
+    {
+        RulesetInfo: RulesetInfo
+        ChartMeta: ChartMeta
+        CurrentChart: Chart
+        ChartSaveData: ChartSaveData
+    }
 
-    type Request =
-        {
-            RulesetInfo: RulesetInfo
-            ChartMeta: ChartMeta
-            CurrentChart: Chart
-            ChartSaveData: ChartSaveData
-        }
+    override this.ToString() : string = "<local scores calculation>"
 
-        override this.ToString() : string = "<local scores calculation>"
+type LocalScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, user_db: UserDatabase) =
 
     // Can be accessed from the UI thread at any time
     // Contains scores for the current loaded chart that have been calculated for current ruleset
     let local_scores: ResizeArray<ScoreInfo> = ResizeArray()
 
-    let private score_loaded_ev = Event<ScoreInfo>()
-    let score_loaded = score_loaded_ev.Publish
+    let score_loaded_ev = Event<ScoreInfo>()
 
-    let private scores_loaded_ev = Event<unit>()
-    let scores_loaded = scores_loaded_ev.Publish
+    let scores_loaded_ev = Event<unit>()
 
-    let private load_score (score_info: ScoreInfo) =
+    let load_score (score_info: ScoreInfo) =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
         // if so, set it to that ruleset on the main thread
-        let current_ruleset = Game.Rulesets.GetCurrent(score_info.ChartMeta)
+        let current_ruleset = rulesets.GetCurrent(score_info.ChartMeta)
 
         if score_info.RulesetInfo <> current_ruleset then
             score_info.RulesetInfo <- current_ruleset
@@ -41,10 +40,10 @@ module LocalScores =
         local_scores.Add(score_info)
         score_loaded_ev.Trigger(score_info)
 
-    let private finish_loading () =
+    let finish_loading () =
         let mutable new_bests = None
 
-        let ruleset_info = Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
+        let ruleset_info = rulesets.GetCurrent(selected_chart.ChartMeta)
 
         for score_info in local_scores do
             assert (score_info.RulesetInfo = ruleset_info)
@@ -57,7 +56,7 @@ module LocalScores =
                         | Some b -> fst(Bests.update score_info b)
                     )
 
-        match new_bests, Game.SelectedChart.Info with
+        match new_bests, selected_chart.Info with
         | Some new_bests, Some info ->
             let old_bests = info.SaveData.PersonalBests
             let new_bests = Map.add ruleset_info.Hash new_bests old_bests
@@ -86,15 +85,15 @@ module LocalScores =
         }
 
     do
-        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
+        selected_chart.OnChartChangeStarted.Add(fun _ ->
             local_scores.Clear()
             score_loader.Cancel()
         )
 
-        Game.SelectedChart.OnChartChangeFinished.Add(fun info ->
+        selected_chart.OnChartChangeFinished.Add(fun info ->
             score_loader.Request(
                 {
-                    RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
+                    RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
                     ChartMeta = info.ChartMeta
                     CurrentChart = info.Chart
                     ChartSaveData = info.SaveData
@@ -102,10 +101,10 @@ module LocalScores =
             )
         )
 
-        Game.SelectedChart.WhenLoaded(fun info ->
+        selected_chart.WhenLoaded(fun info ->
             score_loader.Request(
                 {
-                    RulesetInfo = Game.Rulesets.GetCurrent(info.ChartMeta)
+                    RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
                     ChartMeta = info.ChartMeta
                     CurrentChart = info.Chart
                     ChartSaveData = info.SaveData
@@ -113,16 +112,27 @@ module LocalScores =
             )
         )
 
-        Game.Rulesets.OnChanged.Add(fun () ->
+        rulesets.OnChanged.Add(fun () ->
             for score_info in local_scores do
-                score_info.RulesetInfo <- Game.Rulesets.GetCurrent(Game.SelectedChart.ChartMeta)
+                score_info.RulesetInfo <- rulesets.GetCurrent(selected_chart.ChartMeta)
         )
 
-        Game.UserData.OnScoreSaved.Add(fun score_info ->
-            // todo: this assumes scores set are always for the current chart - remove this assumption?
-            load_score(score_info)
-        )
+        // todo: this assumes scores set are always for the current chart - remove this assumption?
+        user_db.OnScoreSaved.Add(load_score)
 
-        Game.UserData.OnScoreDeleted.Add(fun (_, timestamp) ->
+        user_db.OnScoreDeleted.Add(fun (_, timestamp) ->
             local_scores.RemoveAll(fun score_info -> score_info.TimePlayed = timestamp) |> ignore
         )
+
+    member this.score_loaded = score_loaded_ev.Publish
+    member this.scores_loaded = scores_loaded_ev.Publish
+
+    member this.Scores: ResizeArray<ScoreInfo> = local_scores
+    member this.Update() : unit = score_loader.Join()
+
+open Interlude
+
+[<AutoOpen>]
+module DonkeyBridge =
+
+    let LocalScores = LocalScores(Game.SelectedChart, Game.Rulesets, Game.UserData)

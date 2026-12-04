@@ -59,6 +59,7 @@ type SongLoader =
     abstract member IsLoading: bool
     abstract member OnLoaded: IEvent<unit>
 
+// todo: temporary. instead, pass Library, Rulesets and NoteskinConfig in, and notify this object when NoteskinConfig changes
 type GameState =
     abstract member Library: Library
     abstract member Rulesets: RulesetLibrary
