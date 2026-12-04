@@ -1,0 +1,86 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>Prelude.State</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Optimize>True</Optimize>
+    <Tailcalls>True</Tailcalls>
+    <NoWarn>NU1903,NU1902</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Data\ChartDatabase\AssetStorage.fs" />
+    <Compile Include="Data\ChartDatabase\ChartMeta.fs" />
+    <Compile Include="Data\ChartDatabase\DbCharts.fs" />
+    <Compile Include="Data\ChartDatabase\ChartDatabaseMigrations.fs" />
+    <Compile Include="Data\ChartDatabase\ChartDatabase.fs" />
+    <Compile Include="Data\Options\RulesetLibrary.fs" />
+    <Compile Include="Data\Options\TablesLibrary.fs" />
+    <Compile Include="Data\Options\SkinLibrary.fs" />
+    <Compile Include="Data\UserDatabase\Score.fs" />
+    <Compile Include="Data\UserDatabase\Session.fs" />
+    <Compile Include="Data\UserDatabase\ScoreInfo.fs" />
+    <Compile Include="Data\UserDatabase\PersonalBests.fs" />
+    <Compile Include="Data\UserDatabase\Collections.fs" />
+    <Compile Include="Data\UserDatabase\DbScores.fs" />
+    <Compile Include="Data\UserDatabase\DbChartData.fs" />
+    <Compile Include="Data\UserDatabase\DbSingletons.fs" />
+    <Compile Include="Data\UserDatabase\DbSessions.fs" />
+    <Compile Include="Data\UserDatabase\UserDatabaseMigrations.fs" />
+    <Compile Include="Data\UserDatabase\UserDatabase.fs" />
+    <Compile Include="Data\Library\Library.fs" />
+    <Compile Include="Data\Library\Views\LibraryContext.fs" />
+    <Compile Include="Data\Library\Views\LibraryFilter.fs" />
+    <Compile Include="Data\Library\Views\LibrarySorting.fs" />
+    <Compile Include="Data\Library\Views\LibraryGrouping.fs" />
+    <Compile Include="Data\Library\Views\LibraryView.fs" />
+    <Compile Include="Data\Library\Suggestion.fs" />
+    <Compile Include="Data\Library\EndlessModeState.fs" />
+    <Compile Include="Data\Stats\StatsHelpers.fs" />
+    <Compile Include="Data\Stats\Clock.fs" />
+    <Compile Include="Data\Stats\CurrentSession.fs" />
+    <Compile Include="Data\Stats\TotalStats.fs" />
+    <Compile Include="Data\Stats\Stats.fs" />
+    <Compile Include="Data\Stats\StatsSyncUpstream.fs" />
+    <Compile Include="Data\Stats\StatsSyncDownstream.fs" />
+    <Compile Include="Data\OsuClientInterop\OsuMods.fs" />
+    <Compile Include="Data\OsuClientInterop\OsuDbHelpers.fs" />
+    <Compile Include="Data\OsuClientInterop\OsuDatabase.fs" />
+    <Compile Include="Data\OsuClientInterop\OsuScoreDatabase.fs" />
+    <Compile Include="Data\OsuClientInterop\OsuReplay.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\AsyncExtensions.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\TaskStatus.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\TaskContext.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\BackgroundTask.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\WebServices.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\ImageServices.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\FileSystemServices.fs" />
+    <Compile Include="Data\Imports\BackgroundTasks\QueueServices.fs" />
+    <Compile Include="Data\Imports\RateFiltering.fs" />
+    <Compile Include="Data\Imports\FileSystemImports.fs" />
+    <Compile Include="Data\Imports\MountedChartSource.fs" />
+    <Compile Include="Data\Imports\FileSystemImportTask.fs" />
+    <Compile Include="Data\Imports\ImportOsuScoresTask.fs" />
+    <Compile Include="Data\Imports\MountedImportTask.fs" />
+    <Compile Include="Data\Imports\DownloadEtternaPackTask.fs" />
+    <Compile Include="Data\Imports\DownloadOsuSetTask.fs" />
+    <Compile Include="Data\Imports\OnlineImports.fs" />
+    <Compile Include="Data\Maintenance\RecalculatePatternsTask.fs" />
+    <Compile Include="Data\Maintenance\VacuumTask.fs" />
+    <Compile Include="Data\Maintenance\RecalculatePersonalBestsTask.fs" />
+    <Compile Include="Data\Exports\OsuExport.fs" />
+    <Compile Include="Data\Exports\Exports.fs" />
+    <Compile Include="Data\SelectedChart.fs" />
+    <Compile Include="Data\LocalScores.fs" />
+    <Compile Include="Data\OnlineScores.fs" />
+    <Compile Include="Data\AutomaticLeaderboardSync.fs" />
+    <Compile Include="Data\GameState.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Prelude\Prelude.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="FSharp.Core" Version="9.0.201" />
+  </ItemGroup>
+</Project>

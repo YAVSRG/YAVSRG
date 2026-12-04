@@ -2,7 +2,6 @@ namespace Interlude.Web.Shared.Requests
 
 open Percyqaz.Data
 open Prelude
-open Prelude.Data
 open Prelude.Mods
 open Interlude.Web.Shared.API
 
@@ -483,14 +482,12 @@ module Friends =
 
 module Stats =
 
-    open Prelude.Data.Stats
-
     /// requires login token as Authorization header
     module Fetch =
 
         let ROUTE = (GET, "/stats")
 
-        type Response = StatsSyncDownstream
+        type Response = StatsSyncDownstream // todo: fix broken link!
 
         let get (callback: Response option -> unit) =
             Client.get<Response>(snd ROUTE, callback)

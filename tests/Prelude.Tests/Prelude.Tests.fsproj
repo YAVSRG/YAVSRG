@@ -96,6 +96,7 @@
     <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\prelude\Prelude.State\Prelude.State.fsproj" />
     <ProjectReference Include="..\..\prelude\Prelude\Prelude.fsproj" />
   </ItemGroup>
   <ItemGroup>

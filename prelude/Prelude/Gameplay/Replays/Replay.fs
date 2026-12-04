@@ -32,10 +32,9 @@ type ReplayFrame =
 // Invariant: timestamps are nondecreasing
 [<Struct>]
 type Replay =
-    internal
-        {
-            Frames: ReplayFrame array
-        }
+    {
+        Frames: ReplayFrame array
+    }
 
     static member Empty: Replay = { Frames = [||] }
 
