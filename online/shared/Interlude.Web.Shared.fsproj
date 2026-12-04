@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\libraries\Percyqaz.Common\src\Percyqaz.Common.fsproj" />
-    <ProjectReference Include="..\..\prelude\src\Prelude.fsproj" />
+    <ProjectReference Include="..\..\prelude\Prelude\Prelude.fsproj" />
   </ItemGroup>
 
   <ItemGroup>

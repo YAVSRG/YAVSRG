@@ -4,8 +4,8 @@ worktrees
 backbeat
 engine/tests
 libraries
-prelude/src/Shared/Helpers.fs
-prelude/src/Calculator
-prelude/playground
+prelude/Prelude/Shared/Helpers.fs
+prelude/Prelude/Calculator
+tests/Prelude.Playground
 online/server/Globals.fs
 online/server/Program.fs

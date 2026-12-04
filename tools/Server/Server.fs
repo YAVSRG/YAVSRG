@@ -76,12 +76,12 @@ module Server =
         |> ignore
 
     let run_domain_tests () : unit =
-        Shell.At(Path.Combine(YAVSRG_PATH, "online", "tests", "domain")).Exec("dotnet", "test") |> ignore
+        Shell.At(Path.Combine(YAVSRG_PATH, "tests", "Interlude.Web.Tests.Domain")).Exec("dotnet", "test") |> ignore
 
     let run_all_tests () : unit =
         run_domain_tests()
-        Shell.At(Path.Combine(YAVSRG_PATH, "online", "tests", "integration")).Exec("dotnet", "test") |> ignore
-        Shell.At(Path.Combine(YAVSRG_PATH, "online", "tests", "client")).Exec("dotnet", "run") |> ignore
+        Shell.At(Path.Combine(YAVSRG_PATH, "tests", "Interlude.Web.Tests.Integration")).Exec("dotnet", "test") |> ignore
+        Shell.At(Path.Combine(YAVSRG_PATH, "tests", "Interlude.Web.Tests.Client")).Exec("dotnet", "run") |> ignore
 
     let down_detector () : unit =
         use client = new HttpClient()
