@@ -1,13 +1,14 @@
 namespace Interlude.Features.LevelSelect
 
-open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Data.UserDatabase
+open Prelude.Data
 open Interlude.UI
 open Interlude.Features.Score
+open Interlude.Features.Gameplay
 
 type private OnlineScoreCard(score: LeaderboardScore, score_info: ScoreInfo) =
     inherit

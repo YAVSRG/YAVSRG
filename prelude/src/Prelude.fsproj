@@ -198,6 +198,7 @@
     <Compile Include="Data\Exports\Exports.fs" />
     <Compile Include="Data\SelectedChart.fs" />
     <Compile Include="Data\GameState.fs" />
+    <Compile Include="Data\OnlineScores.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FParsec" Version="1.1.1" />

@@ -5,9 +5,11 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
+open Prelude.Data
 open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
+open Interlude.Features.LevelSelect
 
 module ScoreSync =
 
