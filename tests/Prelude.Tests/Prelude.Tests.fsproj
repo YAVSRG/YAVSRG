@@ -96,7 +96,7 @@
     <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\src\Prelude.fsproj" />
+    <ProjectReference Include="..\..\prelude\src\Prelude.fsproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
