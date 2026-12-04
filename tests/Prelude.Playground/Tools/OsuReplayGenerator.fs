@@ -10,7 +10,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.Imports
 open Prelude.Data.ChartDatabase
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Prelude.Data.Exports
 open Prelude.Tests.Helpers
 

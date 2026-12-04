@@ -9,7 +9,7 @@ open Prelude
 open Prelude.Charts
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 
 [<Struct>]
 type ScoreImportResult =

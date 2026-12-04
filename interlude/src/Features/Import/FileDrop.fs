@@ -6,7 +6,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Data.Imports
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu

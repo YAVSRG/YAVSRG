@@ -1,4 +1,4 @@
-namespace Prelude.Data.OsuClientInterop
+namespace Prelude.OsuClientInterop
 
 open System.IO
 open Percyqaz.Common

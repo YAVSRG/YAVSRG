@@ -1,4 +1,4 @@
-namespace Prelude.Data.OsuClientInterop
+namespace Prelude.OsuClientInterop
 
 open System.Runtime.CompilerServices
 open Prelude

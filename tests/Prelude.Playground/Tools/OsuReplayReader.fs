@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Charts
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Prelude.Data.Imports
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets

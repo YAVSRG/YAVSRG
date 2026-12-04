@@ -8,7 +8,7 @@ open Prelude.Charts
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data.Imports
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Interlude
 open Interlude.UI
 open Interlude.Features.Score
