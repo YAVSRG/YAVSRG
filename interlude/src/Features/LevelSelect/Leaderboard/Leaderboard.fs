@@ -11,21 +11,23 @@ open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.LevelSelect
 
-module ScoreSync =
+type AutomaticLeaderboardSync =
 
-    let mutable private lb = false
-    let mutable private local = false
-    let mutable private synced = false
+    static member Init(selected_chart: SelectedChart, local_scores: LocalScores, online_scores: OnlineScores) : unit =
+        let mutable online_scores_loaded = false
+        let mutable local_scores_loaded = false
+        let mutable synced = false
 
-    let sync_if_ready () =
-        if not synced && lb && local then
+        let should_sync () =
+            not synced && online_scores_loaded && local_scores_loaded
 
+        let sync () =
             let best_eligible_score =
-                match Game.SelectedChart.Info with
+                match selected_chart.Info with
                 | Some info ->
                     match info.SaveData.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
                     | Some(_, _, timestamp) ->
-                        match Game.LocalScores.Scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
+                        match local_scores.Scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
                         | Some local_score when not local_score.ImportedFromOsu -> Some(local_score, timestamp)
                         | _ -> None
                     | None -> None
@@ -35,29 +37,32 @@ module ScoreSync =
             | None -> ()
             | Some(local_score, timestamp) ->
                 let leaderboard_has_room =
-                    Game.OnlineScores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
-                    && Game.OnlineScores.Scores.Count < 20
+                    online_scores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
+                    && online_scores.Scores.Count < 20
 
                 if leaderboard_has_room then
                     Gameplay.upload_score local_score
 
             synced <- true
 
-    let init () =
-        Game.SelectedChart.OnChartChangeStarted.Add(fun _ ->
-            lb <- false
-            local <- false
+        selected_chart.OnChartChangeStarted.Add(fun _ ->
+            online_scores_loaded <- false
+            local_scores_loaded <- false
             synced <- false
         )
 
-        Game.OnlineScores.OnLeaderboardFinishedLoading.Add(fun b ->
-            lb <- b
-            sync_if_ready()
+        online_scores.OnLeaderboardFinishedLoading.Add(fun b ->
+            online_scores_loaded <- b
+
+            if should_sync() then
+                sync()
         )
 
-        Game.LocalScores.OnScoresFinishedLoading.Add(fun _ ->
-            local <- true
-            sync_if_ready()
+        local_scores.OnScoresFinishedLoading.Add(fun _ ->
+            local_scores_loaded <- true
+
+            if should_sync() then
+                sync()
         )
 
 type Leaderboard(display: Setting<InfoPanelMode>) =
@@ -69,8 +74,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
         FlowContainer.Vertical<OnlineScoreCard>(75.0f, Spacing = Style.PADDING * 3.0f)
 
     do
-        ScoreSync.init()
-
+        AutomaticLeaderboardSync.Init(Game.SelectedChart, Game.LocalScores, Game.OnlineScores)
         Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
 
     override this.Init(parent: Widget) : unit =
