@@ -63,7 +63,7 @@ type OnlineLeaderboardNetwork() =
     interface LeaderboardNetwork with
         member this.IsLoggedIn = Network.status = Network.Status.LoggedIn
 
-        member this.GetOnlineScores(chart_id: string, callback: _ array option -> unit) : Async<unit> =
+        member this.GetOnlineScores(chart_id: string, callback: LeaderboardScore array option -> unit) : Async<unit> =
             Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
 
         member this.TrySubmitScore(score_info: ScoreInfo) : unit = Gameplay.upload_score(score_info)

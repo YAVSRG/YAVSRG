@@ -1,7 +1,6 @@
 namespace Prelude.Data
 
 open Percyqaz.Common
-open Percyqaz.Data
 open Prelude
 open Prelude.Charts
 open Prelude.Calculator
@@ -13,17 +12,9 @@ open Prelude.Gameplay.Rulesets
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
 open Prelude.Data
+open Interlude.Web.Shared.Requests
 
-[<Json.AutoCodec>]
-type LeaderboardScore =
-    {
-        Username: string
-        Rank: int
-        Replay: string
-        Rate: Rate
-        Mods: ModState
-        Timestamp: int64
-    }
+type LeaderboardScore = Charts.Scores.Leaderboard.Score
 
 type LeaderboardNetwork =
     abstract member IsLoggedIn: bool

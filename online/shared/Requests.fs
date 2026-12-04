@@ -96,7 +96,16 @@ module Charts =
 
             let ROUTE = (GET, "/charts/scores")
 
-            type Score = LeaderboardScore
+            [<Json.AutoCodec>]
+            type Score =
+                {
+                    Username: string
+                    Rank: int
+                    Replay: string
+                    Rate: Rate
+                    Mods: ModState
+                    Timestamp: int64
+                }
 
             [<Json.AutoCodec>]
             type Response = { Scores: Score array }
