@@ -35,8 +35,8 @@ module ScoreSync =
             | None -> ()
             | Some(local_score, timestamp) ->
                 let leaderboard_has_room =
-                    OnlineScores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
-                    && OnlineScores.Scores.Count < 20
+                    Game.OnlineScores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
+                    && Game.OnlineScores.Scores.Count < 20
 
                 if leaderboard_has_room then
                     Gameplay.upload_score local_score
@@ -50,7 +50,7 @@ module ScoreSync =
             synced <- false
         )
 
-        OnlineScores.OnLeaderboardLoaded.Add(fun b ->
+        Game.OnlineScores.OnLeaderboardLoaded.Add(fun b ->
             lb <- b
             sync_if_ready()
         )
@@ -72,7 +72,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
     do
         ScoreSync.init()
 
-        OnlineScores.OnLeaderboardScoreLoaded.Add(fun score_info ->
+        Game.OnlineScores.OnLeaderboardScoreLoaded.Add(fun score_info ->
             score_info |> OnlineScoreCard |> scores_list.Add
             count <- count + 1
         )
@@ -126,23 +126,23 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
                 %"levelselect.info.leaderboard.empty",
                 Subtitle = %"levelselect.info.leaderboard.empty.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.Loaded && count = 0),
+                .Conditional(fun () -> Game.OnlineScores.State = OnlineScoresState.Loaded && count = 0),
             EmptyState(
                 Icons.CLOUD_OFF,
                 %"levelselect.info.leaderboard.unavailable",
                 Subtitle = %"levelselect.info.leaderboard.unavailable.subtitle"
             )
-                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.NoLeaderboard),
+                .Conditional(fun () -> Game.OnlineScores.State = OnlineScoresState.NoLeaderboard),
             EmptyState(Icons.GLOBE, %"misc.offline")
-                .Conditional(fun () -> OnlineScores.State = OnlineScoresState.Offline)
+                .Conditional(fun () -> Game.OnlineScores.State = OnlineScoresState.Offline)
         )
 
         base.Init(parent)
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         if load_if_visible then
-            Game.SelectedChart.IfLoaded(OnlineScores.Load)
+            Game.SelectedChart.IfLoaded(Game.OnlineScores.Load)
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)
-        OnlineScores.Update()
+        Game.OnlineScores.Update()
