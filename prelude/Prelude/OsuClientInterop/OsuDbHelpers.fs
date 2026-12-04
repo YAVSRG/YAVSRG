@@ -2,7 +2,6 @@ namespace Prelude.Data.OsuClientInterop
 
 open System
 open System.IO
-open Percyqaz.Common
 
 [<AutoOpen>]
 module internal OsuDbHelpers =

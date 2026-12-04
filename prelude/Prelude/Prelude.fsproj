@@ -136,6 +136,11 @@
     <Compile Include="Skins\Conversions\StepMania\StepmaniaSkinConverter.fs" />
     <Compile Include="Backbeat\Tables.fs" />
     <Compile Include="Backbeat\Archive.fs" />
+    <Compile Include="OsuClientInterop\OsuMods.fs" />
+    <Compile Include="OsuClientInterop\OsuDbHelpers.fs" />
+    <Compile Include="OsuClientInterop\OsuDatabase.fs" />
+    <Compile Include="OsuClientInterop\OsuScoreDatabase.fs" />
+    <Compile Include="OsuClientInterop\OsuReplay.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FParsec" Version="1.1.1" />

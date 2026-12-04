@@ -33,7 +33,7 @@ type ImportReplayPage(replay: OsuScoreDatabase_Score, chart: Chart, show_replay:
     let rate = Setting.rate detected_rate
 
     let import () : unit =
-        match OsuReplay.to_score replay chart chart.FirstNote rate.Value with
+        match replay.TryConvertToScore(chart, chart.FirstNote, rate.Value) with
         | Ok score -> show_replay score
         | Error reason -> Notifications.Error(%"osu_replay_import.failed", reason)
 
@@ -94,7 +94,7 @@ module Replay =
 
         match database_match with
         | Some(chart, chart_meta, rate, first_note) ->
-            match OsuReplay.to_score replay chart first_note rate with
+            match replay.TryConvertToScore(chart, first_note, rate) with
             | Ok score -> show_replay replay.Player chart_meta chart score
             | Error reason -> Notifications.Error(%"osu_replay_import.failed", reason)
         | None ->
