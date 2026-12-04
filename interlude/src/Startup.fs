@@ -8,6 +8,7 @@ open Prelude.Charts
 open Prelude.Data.ChartDatabase
 open Prelude.Data.UserDatabase
 open Prelude.Data
+open Interlude.Web.Shared.Requests
 open Interlude
 open Interlude.Options
 open Interlude.Content
@@ -58,13 +59,30 @@ type FluxBackgroundLoader() =
     interface BackgroundLoader with
         override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
 
+type OnlineLeaderboardNetwork() =
+    interface LeaderboardNetwork with
+        member this.IsLoggedIn = Network.status = Network.Status.LoggedIn
+
+        member this.GetOnlineScores(chart_id: string, callback: _ array option -> unit) : Async<unit> =
+            Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
+
+        member this.TrySubmitScore(score_info: ScoreInfo) : unit = Gameplay.upload_score(score_info)
+        member this.OnLeaderboardRankChanged = Gameplay.leaderboard_rank_changed
+
 module Startup =
 
     let mutable private deinit_required = false
     let mutable private deinit_once = false
 
     let loading_screen_init (instance: int) : unit =
-        Game.LoadData(options.CurrentChart.Value, options.SelectedMods.Value, FluxBackgroundLoader(), FluxSongLoader())
+        Game.LoadData(
+            options.CurrentChart.Value,
+            options.SelectedMods.Value,
+            FluxBackgroundLoader(),
+            FluxSongLoader(),
+            OnlineLeaderboardNetwork()
+        )
+
         Printerlude.init(instance)
         StatsSync.init()
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
