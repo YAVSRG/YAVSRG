@@ -25,7 +25,7 @@ module ScoreSync =
                 | Some info ->
                     match info.SaveData.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
                     | Some(_, _, timestamp) ->
-                        match LocalScores.Scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
+                        match Game.LocalScores.Scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
                         | Some local_score when not local_score.ImportedFromOsu -> Some(local_score, timestamp)
                         | _ -> None
                     | None -> None
@@ -55,7 +55,7 @@ module ScoreSync =
             sync_if_ready()
         )
 
-        LocalScores.OnScoresFinishedLoading.Add(fun _ ->
+        Game.LocalScores.OnScoresFinishedLoading.Add(fun _ ->
             local <- true
             sync_if_ready()
         )

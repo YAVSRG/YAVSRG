@@ -45,12 +45,12 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
         FlowContainer.Vertical<LocalScoreCard>(50.0f).Spacing(Style.PADDING)
 
     do
-        LocalScores.OnScoreLoaded.Add(fun score_info ->
+        Game.LocalScores.OnScoreLoaded.Add(fun score_info ->
             score_info |> LocalScoreCard |> scores_list.Add
             count <- count + 1
         )
 
-        LocalScores.OnScoresFinishedLoading.Add(fun () -> loading <- false)
+        Game.LocalScores.OnScoresFinishedLoading.Add(fun () -> loading <- false)
 
     let refresh_filter () = scores_list.Filter <- filterer()
 
@@ -158,4 +158,4 @@ type Scoreboard(display: Setting<InfoPanelMode>) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)
-        LocalScores.Update()
+        Game.LocalScores.Update()

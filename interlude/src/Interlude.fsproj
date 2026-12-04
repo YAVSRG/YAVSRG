@@ -294,7 +294,6 @@
     <Compile Include="Features\LevelSelect\ChartPreview.fs" />
     <Compile Include="Features\LevelSelect\ModSelect.fs" />
     <Compile Include="Features\LevelSelect\InfoPanelMode.fs" />
-    <Compile Include="Features\LevelSelect\Scoreboard\LocalScores.fs" />
     <Compile Include="Features\LevelSelect\Scoreboard\LocalScoreCard.fs" />
     <Compile Include="Features\LevelSelect\Scoreboard\Scoreboard.fs" />
     <Compile Include="Features\LevelSelect\Leaderboard\OnlineScoreCard.fs" />

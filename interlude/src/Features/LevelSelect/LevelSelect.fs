@@ -44,7 +44,7 @@ module LevelSelect =
                 refresh_all()
         )
 
-        LocalScores.OnPersonalBestsUpdated.Add(refresh_details)
+        Game.LocalScores.OnPersonalBestsUpdated.Add(refresh_details)
 
         CollectionActions.collection_modified.Add(fun () ->
             if

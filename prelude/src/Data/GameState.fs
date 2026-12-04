@@ -18,6 +18,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     let tables = TablesLibrary()
     let skins = SkinLibrary(get_game_folder("Skins"), skin_loader, skin_defaults)
     let mutable selected_chart: SelectedChart = Unchecked.defaultof<_>
+    let mutable local_scores: LocalScores = Unchecked.defaultof<_>
     let mutable online_scores: OnlineScores = Unchecked.defaultof<_>
     let mutable initialised = false
 
@@ -37,6 +38,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         stats <- Stats.FromUserDatabase(library.UserData)
         selected_chart <- SelectedChart(this :> GameState, background_loader, song_loader)
         selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
+        local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
         online_scores <- OnlineScores(selected_chart, rulesets, leaderboard)
         initialised <- true
 
@@ -64,6 +66,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
 
     member this.SelectedChart: SelectedChart = selected_chart
+    member this.LocalScores: LocalScores = local_scores
     member this.OnlineScores: OnlineScores = online_scores
 
     interface GameState with
