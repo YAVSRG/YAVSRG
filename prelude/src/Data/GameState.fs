@@ -40,6 +40,8 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
         local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
         online_scores <- OnlineScores(selected_chart, rulesets, leaderboard)
+        AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores, leaderboard)
+
         initialised <- true
 
     member this.Deinit() : unit =

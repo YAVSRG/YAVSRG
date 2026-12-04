@@ -3,67 +3,11 @@ namespace Interlude.Features.LevelSelect
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Gameplay.Rulesets
-open Prelude.Data.UserDatabase
 open Prelude.Data
 open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.LevelSelect
-
-type AutomaticLeaderboardSync =
-
-    static member Init(selected_chart: SelectedChart, local_scores: LocalScores, online_scores: OnlineScores) : unit =
-        let mutable online_scores_loaded = false
-        let mutable local_scores_loaded = false
-        let mutable synced = false
-
-        let should_sync () =
-            not synced && online_scores_loaded && local_scores_loaded
-
-        let sync () =
-            let best_eligible_score =
-                match selected_chart.Info with
-                | Some info ->
-                    match info.SaveData.PersonalBests |> Bests.ruleset_best_above SC_J4.Hash _.Accuracy 1.0f<rate> with
-                    | Some(_, _, timestamp) ->
-                        match local_scores.Scores |> Seq.tryFind(fun s -> s.TimePlayed = timestamp) with
-                        | Some local_score when not local_score.ImportedFromOsu -> Some(local_score, timestamp)
-                        | _ -> None
-                    | None -> None
-                | None -> None
-
-            match best_eligible_score with
-            | None -> ()
-            | Some(local_score, timestamp) ->
-                let leaderboard_has_room =
-                    online_scores.Scores |> Seq.exists(fun s -> s.TimePlayed = timestamp) |> not
-                    && online_scores.Scores.Count < 20
-
-                if leaderboard_has_room then
-                    Gameplay.upload_score local_score
-
-            synced <- true
-
-        selected_chart.OnChartChangeStarted.Add(fun _ ->
-            online_scores_loaded <- false
-            local_scores_loaded <- false
-            synced <- false
-        )
-
-        online_scores.OnLeaderboardFinishedLoading.Add(fun b ->
-            online_scores_loaded <- b
-
-            if should_sync() then
-                sync()
-        )
-
-        local_scores.OnScoresFinishedLoading.Add(fun _ ->
-            local_scores_loaded <- true
-
-            if should_sync() then
-                sync()
-        )
 
 type Leaderboard(display: Setting<InfoPanelMode>) =
     inherit Container(NodeType.None)
@@ -73,9 +17,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
     let scores_list =
         FlowContainer.Vertical<OnlineScoreCard>(75.0f, Spacing = Style.PADDING * 3.0f)
 
-    do
-        AutomaticLeaderboardSync.Init(Game.SelectedChart, Game.LocalScores, Game.OnlineScores)
-        Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
+    do Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
 
     override this.Init(parent: Widget) : unit =
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))

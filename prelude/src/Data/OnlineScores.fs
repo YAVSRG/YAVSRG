@@ -55,7 +55,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
     let mutable state = OnlineScoresState.Unloaded
 
     let leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
-    let leaderboard_loaded_ev = Event<bool>()
+    let leaderboard_loaded_ev = Event<unit>()
 
     let load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
@@ -70,7 +70,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
 
     let finish_loading (new_state: OnlineScoresState) : unit =
         state <- new_state
-        leaderboard_loaded_ev.Trigger(state <> OnlineScoresState.NoLeaderboard)
+        leaderboard_loaded_ev.Trigger()
 
     let score_loader =
         { new Async.CancelQueueSeq<OnlineScoresLoadRequest, unit -> unit>() with
