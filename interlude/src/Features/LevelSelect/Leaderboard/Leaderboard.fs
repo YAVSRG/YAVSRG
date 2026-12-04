@@ -17,9 +17,8 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
     let scores_list =
         FlowContainer.Vertical<OnlineScoreCard>(75.0f, Spacing = Style.PADDING * 3.0f)
 
-    do Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
-
     override this.Init(parent: Widget) : unit =
+        Game.OnlineScores.OnScoreLoaded.Add(fun score_info -> score_info |> OnlineScoreCard |> scores_list.Add)
         Game.SelectedChart.OnChartChangeStarted.Add(fun _ -> scores_list.Iter(_.FadeOut()))
 
         Game.SelectedChart.OnChartChangeFinished.Add(fun _ ->
@@ -83,4 +82,3 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
             load_if_visible <- false
 
         base.Update(elapsed_ms, moved)
-        Game.OnlineScores.Update()

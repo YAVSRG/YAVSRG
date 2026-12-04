@@ -71,6 +71,12 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.LocalScores: LocalScores = local_scores
     member this.OnlineScores: OnlineScores = online_scores
 
+    member this.Update() : unit =
+        if this.Initialised then
+            this.SelectedChart.Update()
+            this.LocalScores.Update()
+            this.OnlineScores.Update()
+
     interface GameState with
         member this.Library = this.Library
         member this.Rulesets = this.Rulesets

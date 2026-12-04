@@ -129,4 +129,4 @@ type LocalScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, user_d
     member this.OnPersonalBestsUpdated = pbs_updated_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = local_scores
-    member this.Update() : unit = score_loader.Join()
+    member internal this.Update() : unit = score_loader.Join()

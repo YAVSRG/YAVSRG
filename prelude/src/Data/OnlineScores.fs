@@ -176,4 +176,4 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
     member this.State: OnlineScoresState = state
-    member this.Update() : unit = score_loader.Join()
+    member internal this.Update() : unit = score_loader.Join()

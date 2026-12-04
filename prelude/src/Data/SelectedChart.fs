@@ -405,7 +405,7 @@ type SelectedChart(game_state: GameState, background_loader: BackgroundLoader, s
     member this.OnChartUpdated = chart_updated.Publish
     member this.OnKeymodeChanged = keymode_changed.Publish
 
-    member this.Update() : unit = chart_loader.Join()
+    member internal this.Update() : unit = chart_loader.Join()
     member this.WaitOne() : unit = chart_loader.WaitOne()
 
     member this.SelectStartupSong(chart_hash: string, rate: Rate, mods: ModState) : unit =
