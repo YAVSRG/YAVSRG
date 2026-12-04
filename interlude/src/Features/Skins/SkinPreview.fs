@@ -9,7 +9,6 @@ open Prelude.Data
 open Interlude.UI
 open Interlude
 open Interlude.Options
-open Interlude
 open Interlude.Features.Play
 
 type SkinPreview(position: Position) as this =
@@ -87,7 +86,7 @@ type SkinPreview(position: Position) as this =
     member this.PreviewBounds = bounds_placeholder.Bounds
 
     member this.Refresh() : unit =
-        Game.SelectedChart.Recolor()
+        Game.SelectedChart.Recolor(Game.NoteskinConfig.NoteColors)
         Game.SelectedChart.WhenLoaded(fun info -> renderer <- create_renderer info)
 
     static member RefreshAll() : unit =
