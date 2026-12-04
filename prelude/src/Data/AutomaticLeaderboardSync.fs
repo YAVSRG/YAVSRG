@@ -51,7 +51,7 @@ type AutomaticLeaderboardSync =
             synced <- false
         )
 
-        online_scores.OnLeaderboardFinishedLoading.Add(fun () ->
+        online_scores.OnScoresFinishedLoading.Add(fun () ->
             online_scores_loaded <- online_scores.State = OnlineScoresState.Loaded
 
             if should_sync() then

@@ -172,7 +172,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
             state <- OnlineScoresState.Loading
 
     member this.OnScoreLoaded = leaderboard_score_loaded_ev.Publish
-    member this.OnLeaderboardFinishedLoading = leaderboard_loaded_ev.Publish
+    member this.OnScoresFinishedLoading = leaderboard_loaded_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
     member this.State: OnlineScoresState = state
