@@ -37,13 +37,10 @@
     <Compile Include="Data\Library\Views\LibraryView.fs" />
     <Compile Include="Data\Library\Suggestion.fs" />
     <Compile Include="Data\Library\EndlessModeState.fs" />
-    <Compile Include="Data\Stats\StatsHelpers.fs" />
     <Compile Include="Data\Stats\Clock.fs" />
     <Compile Include="Data\Stats\CurrentSession.fs" />
     <Compile Include="Data\Stats\TotalStats.fs" />
     <Compile Include="Data\Stats\Stats.fs" />
-    <Compile Include="Data\Stats\StatsSyncUpstream.fs" />
-    <Compile Include="Data\Stats\StatsSyncDownstream.fs" />
     <Compile Include="Data\OsuClientInterop\OsuMods.fs" />
     <Compile Include="Data\OsuClientInterop\OsuDbHelpers.fs" />
     <Compile Include="Data\OsuClientInterop\OsuDatabase.fs" />
@@ -78,6 +75,7 @@
     <Compile Include="Data\GameState.fs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\online\shared\Interlude.Web.Shared.fsproj" />
     <ProjectReference Include="..\Prelude\Prelude.fsproj" />
   </ItemGroup>
   <ItemGroup>

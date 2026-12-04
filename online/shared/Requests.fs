@@ -482,12 +482,14 @@ module Friends =
 
 module Stats =
 
+    open Prelude.Data.Stats
+
     /// requires login token as Authorization header
     module Fetch =
 
         let ROUTE = (GET, "/stats")
 
-        type Response = StatsSyncDownstream // todo: fix broken link!
+        type Response = StatsSyncDownstream
 
         let get (callback: Response option -> unit) =
             Client.get<Response>(snd ROUTE, callback)
