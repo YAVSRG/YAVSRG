@@ -36,6 +36,7 @@ module Gameplay =
     let private leaderboard_rank_changed_ev = Event<ScoreInfo>()
     let leaderboard_rank_changed = leaderboard_rank_changed_ev.Publish
 
+    // todo: move to OnlineScores as soon as Network logic is also pushed down to Prelude
     let upload_score (score_info: ScoreInfo) : unit =
         Charts.Scores.Save.post(
             {
