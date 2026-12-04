@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Percyqaz.Common", "libraries\Percyqaz.Common\src\Percyqaz.Common.fsproj", "{D9FF0A2D-98D3-4249-BFC6-3EDA475DCEDD}"
 EndProject
-Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude", "prelude\src\Prelude.fsproj", "{399CFBE8-C1AA-49CD-8A99-DC0BCF57091D}"
+Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude", "prelude\Prelude\Prelude.fsproj", "{399CFBE8-C1AA-49CD-8A99-DC0BCF57091D}"
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Percyqaz.Flux", "engine\src\Percyqaz.Flux.fsproj", "{C8BE8EAC-53C0-4225-9160-17D344C6C786}"
 EndProject
@@ -40,7 +40,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CLIENT", "CLIENT", "{096FAB
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SHARED", "SHARED", "{FAB19291-E70E-4978-B942-1E21123A7DE3}"
 EndProject
-Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude.Playground", "prelude\playground\Prelude.Playground.fsproj", "{8B323AA1-6313-4B0C-8C22-19A84DF83C1E}"
+Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude.Playground", "tests\Prelude.Playground\Prelude.Playground.fsproj", "{8B323AA1-6313-4B0C-8C22-19A84DF83C1E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
