@@ -10,7 +10,7 @@ module Test =
             false
         elif
             Shell
-                .At(Path.Combine(YAVSRG_PATH, "prelude", "tests"))
+                .At(Path.Combine(YAVSRG_PATH, "tests", "Prelude.Tests"))
                 .Exec("dotnet", "test --no-build -- NUnit.ConsoleOut=0")
             <> 0
         then
@@ -18,7 +18,7 @@ module Test =
             false
         elif
             Shell
-                .At(Path.Combine(YAVSRG_PATH, "online", "tests", "domain"))
+                .At(Path.Combine(YAVSRG_PATH, "tests", "Interlude.Web.Tests.Domain"))
                 .Exec("dotnet", "test --no-build -- NUnit.ConsoleOut=0")
             <> 0
         then
