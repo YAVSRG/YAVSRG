@@ -10,8 +10,8 @@ open Interlude.UI
 
 module OsuExport =
 
-    let export_chart_without_mods (chart: Chart) (chart_meta: ChartMeta) (options: OsuExportOptions) : unit =
-        match Exports.create_osz options chart chart_meta (get_game_folder "Exports") with
+    let export_chart_without_mods (chart: Chart) (chart_meta: ChartMeta) (od: float) (hp: float) : unit =
+        match ExportToOsz.Export(od, hp, chart, chart_meta, (get_game_folder "Exports")) with
         | Ok _ ->
             open_directory(get_game_folder "Exports")
             Notifications.Result(%"notification.song_exported.title")
@@ -19,7 +19,7 @@ module OsuExport =
             Notifications.Error(%"notification.song_export_failed.title", %"notification.song_export_failed.body")
             Logging.Error "Error exporting '%s' as osz: %O" chart_meta.Title err
 
-    let export_chart_with_mods (chart: ModdedChart) (chart_meta: ChartMeta) (options: OsuExportOptions) : unit =
+    let export_chart_with_mods (chart: ModdedChart) (chart_meta: ChartMeta) (od: float) (hp: float) : unit =
         let mod_string =
             chart.ModsApplied
             |> ModState.in_priority_order
@@ -37,7 +37,7 @@ module OsuExport =
         let meta_with_mods =
             { chart_meta with DifficultyName = chart_meta.DifficultyName.Trim() + sprintf " (+%s)" mod_string }
 
-        match Exports.create_osz options chart_with_mods meta_with_mods (get_game_folder "Exports") with
+        match ExportToOsz.Export(od, hp, chart_with_mods, meta_with_mods, (get_game_folder "Exports")) with
         | Ok _ ->
             open_directory(get_game_folder "Exports")
             Notifications.Result(%"notification.song_exported.title")
@@ -45,7 +45,7 @@ module OsuExport =
             Notifications.Error(%"notification.song_export_failed.title", %"notification.song_export_failed.body")
             Logging.Error "Error exporting '%s' as osz: %O" chart_meta.Title err
 
-    let bulk_export (charts: (Result<Chart, string> * ChartMeta) seq) (options: OsuExportOptions) : unit =
+    let bulk_export (charts: (Result<Chart, string> * ChartMeta) seq) (od: float) (hp: float) : unit =
         try
             let export_path =
                 System.IO.Path.Combine(get_game_folder "Exports", sprintf "export-%i" (Timestamp.now()))
@@ -60,7 +60,7 @@ module OsuExport =
             for maybe_chart, chart_meta in charts do
                 match maybe_chart with
                 | Ok chart ->
-                    match Exports.create_osz options chart chart_meta export_path with
+                    match ExportToOsz.Export(od, hp, chart, chart_meta, export_path) with
                     | Ok _ -> ok <- ok + 1
                     | Error err ->
                         failed <- failed + 1

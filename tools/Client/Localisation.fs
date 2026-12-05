@@ -42,7 +42,7 @@ module Localisation =
         let files_containing_localisation =
             seq {
                 yield! SourceFiles.walk_fs_file_contents(INTERLUDE_SOURCE_PATH)
-                yield! SourceFiles.walk_fs_file_contents(Path.Combine(YAVSRG_PATH, "prelude", "Prelude"))
+                yield! SourceFiles.walk_fs_file_contents(Path.Combine(YAVSRG_PATH, "prelude"))
             }
 
         for filename, file_contents in files_containing_localisation do

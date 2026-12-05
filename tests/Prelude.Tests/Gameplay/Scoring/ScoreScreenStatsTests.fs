@@ -5,7 +5,7 @@ open Percyqaz.Common
 open Prelude
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.Tests.Helpers

@@ -4,10 +4,9 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Mods
-open Prelude.Data.Exports
 open Interlude.UI
 
-type OsuExportOptionsPage(title: string, selected_mods: ModState, on_submit: bool -> OsuExportOptions -> unit) =
+type OsuExportOptionsPage(title: string, selected_mods: ModState, on_submit: bool -> float * float -> unit) =
     inherit Page()
 
     let od = Setting.bounded (0.0f, 10.0f) 8.0f
@@ -26,7 +25,7 @@ type OsuExportOptionsPage(title: string, selected_mods: ModState, on_submit: boo
                     .Once(
                         %"osz_export.confirm",
                         fun () ->
-                            on_submit apply_mods.Value { OD = float od.Value; HP = float hp.Value }
+                            on_submit apply_mods.Value (float od.Value, float hp.Value)
                             Menu.Exit()
                     )
                     .Pos(8)

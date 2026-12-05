@@ -133,14 +133,14 @@ module OsuConverter =
             let mutable time = Time.of_number x.Time
 
             for b in xs do
-                if (not(data.ContainsKey(current))) then
+                if not(data.ContainsKey(current)) then
                     data.Add(current, 0.0f<ms>)
 
                 data.[current] <- data.[current] + Time.of_number b.Time - time
                 time <- Time.of_number b.Time
                 current <- abs(float32 b.MsPerBeat) * 1.0f<ms / beat>
 
-            if (not(data.ContainsKey(current))) then
+            if not(data.ContainsKey(current)) then
                 data.Add(current, 0.0f<ms>)
 
             data.[current] <- data.[current] + max (end_time - time) 0.0f<ms>
@@ -202,12 +202,6 @@ module OsuConverter =
 
             let path = Path.GetDirectoryName(ctx.OriginalPath)
 
-            let rec find_background_file (events: StoryboardEvent list) =
-                match events with
-                | Background(bg, _, _) :: _ -> bg
-                | _ :: es -> find_background_file es
-                | [] -> ""
-
             let md5 =
                 match Beatmap.HashFromFile(ctx.OriginalPath) with
                 | Ok s -> s
@@ -236,7 +230,7 @@ module OsuConverter =
 
                     PreviewTime = float32 b.General.PreviewTime * 1.0f<ms>
                     BackgroundFile =
-                        let background_file = find_background_file b.Events
+                        let background_file = b.BackgroundFilename()
 
                         if background_file = "" then
                             ImportAsset.Missing

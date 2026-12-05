@@ -10,7 +10,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
 open Prelude.Data.Imports
 open Prelude.Data.ChartDatabase
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 open Prelude.Data.Exports
 open Prelude.Tests.Helpers
 
@@ -54,7 +54,7 @@ let generate_scenario (note_data: NoteData) (replay: Replay) (od: float32) (mods
             Patterns = Unchecked.defaultof<_>
         }
 
-    match Exports.create_osz { OD = float od; HP = 8.0 } chart chart_meta "." with
+    match ExportToOsz.Export(float od, 8.0, chart, chart_meta, ".") with
     | Error exn -> failwithf "Couldn't export .osz: %s" exn.Message
     | Ok (beatmap, file_name) ->
 

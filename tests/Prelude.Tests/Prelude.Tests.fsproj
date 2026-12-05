@@ -45,11 +45,8 @@
     <Compile Include="Helpers\GameplayEventCollector.fs" />
     <Compile Include="Helpers\ScoringEventCollector.fs" />
     <Compile Include="Helpers\VirtualLocaleFileSystem.fs" />
-    <Compile Include="Helpers\VirtualAssetStorage.fs" />
-    <Compile Include="Helpers\VirtualClock.fs" />
     <Compile Include="Helpers\VirtualNoteskinBuilder.fs" />
     <Compile Include="Helpers\VirtualOsuSkinFileSystem.fs" />
-    <Compile Include="Helpers\CallbackCollector.fs" />
     <Compile Include="Shared\BitmaskTests.fs" />
     <Compile Include="Shared\LocalisationTests.fs" />
     <Compile Include="Charts\ChartTests.fs" />
@@ -80,19 +77,6 @@
     <Compile Include="Skins\Conversions\OsuSkinFileSystemTests.fs" />
     <Compile Include="Skins\Conversions\LoadedTextureTests.fs" />
     <Compile Include="Skins\Noteskins\NoteskinValidationTests.fs" />
-    <Compile Include="Data\InMemoryDatabase.fs" />
-    <Compile Include="Data\ChartDatabase\ChartDatabaseTests.fs" />
-    <Compile Include="Data\ChartDatabase\DbChartsTests.fs" />
-    <Compile Include="Data\Options\RulesetLibraryTests.fs" />
-    <Compile Include="Data\UserDatabase\UserDatabaseTests.fs" />
-    <Compile Include="Data\UserDatabase\DbScoresTests.fs" />
-    <Compile Include="Data\UserDatabase\DbChartDataTests.fs" />
-    <Compile Include="Data\UserDatabase\DbSingletonsTests.fs" />
-    <Compile Include="Data\UserDatabase\DbSessionsTests.fs" />
-    <Compile Include="Data\Stats\StatsHelpersTests.fs" />
-    <Compile Include="Data\Stats\StatsTests.fs" />
-    <Compile Include="Data\Imports\RateFilteringTests.fs" />
-    <Compile Include="Data\SelectedChartTests.fs" />
     <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>

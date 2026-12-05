@@ -227,8 +227,10 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                                     %"chart.export_osz",
                                     info.WithMods.ModsApplied,
                                     function
-                                    | true -> OsuExport.export_chart_with_mods info.WithMods chart_meta
-                                    | false -> OsuExport.export_chart_without_mods info.Chart chart_meta
+                                    | true ->
+                                        fun (od, hp) -> OsuExport.export_chart_with_mods info.WithMods chart_meta od hp
+                                    | false ->
+                                        fun (od, hp) -> OsuExport.export_chart_without_mods info.Chart chart_meta od hp
                                 )
                                     .Show()
                             )

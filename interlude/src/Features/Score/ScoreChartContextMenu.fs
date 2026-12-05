@@ -86,8 +86,20 @@ type ScoreChartContextMenu(score_info: ScoreInfo) =
                                     %"chart.export_osz",
                                     score_info.WithMods.ModsApplied,
                                     function
-                                    | true -> OsuExport.export_chart_with_mods score_info.WithMods score_info.ChartMeta
-                                    | false -> OsuExport.export_chart_without_mods score_info.Chart score_info.ChartMeta
+                                    | true ->
+                                        fun (od, hp) ->
+                                            OsuExport.export_chart_with_mods
+                                                score_info.WithMods
+                                                score_info.ChartMeta
+                                                od
+                                                hp
+                                    | false ->
+                                        fun (od, hp) ->
+                                            OsuExport.export_chart_without_mods
+                                                score_info.Chart
+                                                score_info.ChartMeta
+                                                od
+                                                hp
                                 )
                                     .Show()
                         )

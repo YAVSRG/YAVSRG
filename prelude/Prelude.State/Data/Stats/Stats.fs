@@ -325,3 +325,68 @@ type Stats =
     // todo: usage of this is minimised for now but ultimately this should be replaced with intent-focused methods
     // e.g. GetActiveYears(), GetSessionsByYear(), GetRecentSessions()
     member this.GetPreviousSessions() : Map<DateOnly, Session list> = this.PreviousSessions
+
+    member this.SyncUpstream() : StatsSyncUpstream option =
+        match this.BoundNetworkId with
+        | None -> None
+        | Some network_id ->
+
+        let month = this.Clock.Now() |> timestamp_to_leaderboard_month
+        let month_start = start_of_leaderboard_month month
+        let month_end = start_of_leaderboard_month(month + 1)
+
+        let sessions =
+            this.PreviousSessions.Values
+            |> Seq.concat
+            |> Seq.filter(fun s -> s.Start >= month_start && s.End <= month_end)
+            |> Array.ofSeq
+
+        {
+            Playtime = this.TotalStats.PlayTime + this.CurrentSession.PlayTime
+            PracticeTime = this.TotalStats.PracticeTime + this.CurrentSession.PracticeTime
+            GameTime = this.TotalStats.GameTime + this.CurrentSession.GameTime
+            NotesHit = this.TotalStats.NotesHit + this.CurrentSession.NotesHit
+
+            XP = this.TotalStats.XP + this.CurrentSession.SessionScore
+            KeymodePlaytime = add_playtimes this.TotalStats.KeymodePlaytime this.CurrentSession.KeymodePlaytime
+
+            NetworkId = network_id
+            Month = month
+            KeymodePlaytimeThisMonth =
+                let month_playtimes =
+                    sessions |> Seq.map _.KeymodePlaytime |> Seq.fold add_playtimes Map.empty
+
+                add_playtimes month_playtimes this.CurrentSession.KeymodePlaytime
+            PlaytimeThisMonth =
+                let month_playtime = sessions |> Array.sumBy _.PlayTime
+                month_playtime + this.CurrentSession.PlayTime
+            XPThisMonth =
+                let month_xp = sessions |> Array.sumBy _.XP
+                month_xp + this.CurrentSession.SessionScore
+        }
+        |> Some
+
+    member this.SyncDownstream(data: StatsSyncDownstream) : bool =
+        match this.BoundNetworkId with
+        | Some id when id <> data.NetworkId -> false
+        | _ ->
+        // in theory if never synced, could ADD online stats to current
+
+        this.BoundNetworkId <- Some data.NetworkId
+
+        this.TotalStats <-
+            { this.TotalStats with
+                PlayTime = safe_stat_max this.TotalStats.PlayTime (data.PlayTime - this.CurrentSession.PlayTime)
+                PracticeTime =
+                    safe_stat_max this.TotalStats.PracticeTime (data.PracticeTime - this.CurrentSession.PracticeTime)
+                GameTime = safe_stat_max this.TotalStats.GameTime (data.GameTime - this.CurrentSession.GameTime)
+                NotesHit = max this.TotalStats.NotesHit (data.NotesHit - this.CurrentSession.NotesHit)
+                XP = max this.TotalStats.XP (data.XP - this.CurrentSession.SessionScore)
+                KeymodePlaytime =
+                    combine_playtimes
+                        safe_stat_max
+                        this.TotalStats.KeymodePlaytime
+                        (combine_playtimes (fun a b -> a - b) data.KeymodePlaytime this.CurrentSession.KeymodePlaytime)
+            }
+
+        true

@@ -1,20 +1,40 @@
 namespace Prelude.Data.Exports
 
-open System.IO
 open Prelude
 open Prelude.Charts
 open Prelude.Formats.Osu
-open Prelude.Data.ChartDatabase
 
-type OsuExportOptions =
+type OsuExportMetadata =
     {
         OD: float
         HP: float
+        BackgroundFilename: string
+        AudioFilename: string
+        MetadataHeader: MetadataOsuHeader
+        PreviewTime: int
     }
 
-    static member Default = { OD = 8.0; HP = 8.0 }
+    static member FromBeatmap(beatmap: Beatmap) : OsuExportMetadata =
+        {
+            OD = beatmap.Difficulty.OverallDifficulty
+            HP = beatmap.Difficulty.HPDrainRate
+            BackgroundFilename = beatmap.BackgroundFilename()
+            AudioFilename = beatmap.General.AudioFilename
+            PreviewTime = beatmap.General.PreviewTime
+            MetadataHeader = beatmap.Metadata
+        }
 
-module OsuExport =
+    static member Default: OsuExportMetadata =
+        {
+            OD = 8.0
+            HP = 8.0
+            BackgroundFilename = "bg.png"
+            AudioFilename = "audio.mp3"
+            PreviewTime = 0
+            MetadataHeader = MetadataOsuHeader.Default
+        }
+
+module OsuExporter =
 
     let notes_to_hitobjects (notes: TimeArray<NoteRow>) (keys: int) : HitObject list =
         let rec ln_lookahead k (snaps: TimeItem<NoteRow> list) =
@@ -87,17 +107,12 @@ module OsuExport =
 
         List.ofSeq result
 
-    let convert (options: OsuExportOptions) (chart: Chart) (chart_meta: ChartMeta) : Beatmap =
+    let convert (options: OsuExportMetadata) (chart: Chart) : Beatmap =
         let general: GeneralOsuHeader =
             {
-                AudioFilename =
-                    match chart_meta.Audio with
-                    | AssetLocation.Absolute s -> Path.GetFileName(s)
-                    | AssetLocation.Hash _
-                    | AssetLocation.Missing
-                    | AssetLocation.Deleted -> "audio.mp3"
+                AudioFilename = options.AudioFilename
                 AudioLeadIn = 0
-                PreviewTime = int chart_meta.PreviewTime
+                PreviewTime = options.PreviewTime
                 Countdown = Countdown.None
                 SampleSet = SampleSet.Soft
                 StackLeniency = 0.7
@@ -115,16 +130,6 @@ module OsuExport =
 
         let editor = EditorOsuHeader.Default
 
-        let meta =
-            { MetadataOsuHeader.Default with
-                Title = chart_meta.Title
-                TitleUnicode = Option.defaultValue chart_meta.Title chart_meta.TitleNative
-                Artist = chart_meta.Artist
-                ArtistUnicode = Option.defaultValue chart_meta.Artist chart_meta.ArtistNative
-                Creator = chart_meta.Creator
-                Version = chart_meta.DifficultyName
-            }
-
         let diff =
             {
                 CircleSize = float chart.Keys
@@ -138,20 +143,9 @@ module OsuExport =
         {
             General = general
             Editor = editor
-            Metadata = meta
+            Metadata = options.MetadataHeader
             Difficulty = diff
-            Events =
-                [
-                    Background(
-                        (match chart_meta.Background with
-                         | AssetLocation.Absolute s -> Path.GetFileName(s)
-                         | AssetLocation.Hash _
-                         | AssetLocation.Missing
-                         | AssetLocation.Deleted -> "bg.png"),
-                        0,
-                        0
-                    )
-                ]
+            Events = [ Background(options.BackgroundFilename, 0, 0) ]
             Objects = notes_to_hitobjects chart.Notes chart.Keys
             Timing = convert_timing_points chart.BPM chart.SV (Chart.find_most_common_bpm chart)
         }

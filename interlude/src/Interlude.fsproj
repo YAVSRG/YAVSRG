@@ -355,7 +355,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\engine\src\Percyqaz.Flux.fsproj" />
     <ProjectReference Include="..\..\libraries\Percyqaz.Shell\src\Percyqaz.Shell.fsproj" />
-    <ProjectReference Include="..\..\online\shared\Interlude.Web.Shared.fsproj" />
+    <ProjectReference Include="..\..\prelude\Prelude.State\Prelude.State.fsproj" />
     <ProjectReference Include="..\..\prelude\Prelude\Prelude.fsproj" />
   </ItemGroup>
 </Project>

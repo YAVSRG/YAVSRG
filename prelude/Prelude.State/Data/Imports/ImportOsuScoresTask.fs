@@ -1,14 +1,15 @@
 namespace Prelude.Data.Imports
 
+open System
 open System.IO
+open System.Runtime.CompilerServices
 open System.Text
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
-open Prelude.Data
 open Prelude.Data.UserDatabase
 open Prelude.Data.Library
-open Prelude.Data.OsuClientInterop
+open Prelude.OsuClientInterop
 
 [<Struct>]
 type ScoreImportResult =
@@ -27,6 +28,37 @@ type ScoreImportResult =
 
 type ImportOsuScoresTask(root_folder: string, library: Library) =
     inherit BackgroundTask<ScoreImportResult>()
+
+    [<Extension>]
+    static member TryConvertToScore
+        (osu_replay: OsuReplay, chart: Chart, original_osu_file_first_note: Time, original_osu_file_rate: Rate)
+        : Result<Score, string> =
+        match osu_replay.ModsUsed.ConvertToRateAndMods() with
+        | None -> Error "Invalid mods used in replay"
+        | Some(rate, mods) ->
+
+        let combined_rate = MathF.Round(float32 rate * float32 original_osu_file_rate, 3)
+
+        if combined_rate <> MathF.Round(combined_rate, 2) || combined_rate > 3.0f || combined_rate < 0.5f then
+            Error(sprintf "Rate %.3f isn't supported in Interlude" combined_rate)
+        else
+
+        try
+            let replay =
+                OsuReplay.decode(osu_replay, original_osu_file_first_note, original_osu_file_rate)
+
+            Ok
+                {
+                    Timestamp = DateTime.FromFileTimeUtc(osu_replay.Timestamp).ToLocalTime() |> Timestamp.from_datetime
+                    Replay = replay.ToByteArray()
+                    Rate = combined_rate * 1.0f<rate>
+                    Mods = mods
+                    IsImported = true
+                    IsFailed = false
+                    Keys = chart.Keys
+                }
+        with err ->
+            Error err.Message
 
     member private this.ImportMapScores
         (
@@ -47,7 +79,7 @@ type ImportOsuScoresTask(root_folder: string, library: Library) =
             match OsuReplay.TryReadFile(replay_file) with
             | None -> ()
             | Some replay ->
-                match OsuReplay.to_score replay chart original_osu_file_first_note original_osu_file_rate with
+                match replay.TryConvertToScore(chart, original_osu_file_first_note, original_osu_file_rate) with
                 | Error reason -> Logging.Error "Error with replay '%s': %s" replay_file reason
                 | Ok score ->
                     let existing_score_replaced =

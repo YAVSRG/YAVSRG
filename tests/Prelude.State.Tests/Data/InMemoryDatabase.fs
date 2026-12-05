@@ -9,7 +9,7 @@ open Prelude.Data.UserDatabase
 open Prelude.Data.ChartDatabase
 
 [<SetUpFixture>]
-type Setup() =
+type InMemoryDatabase() =
 
     let mutable conn: IDisposable = Unchecked.defaultof<_>
 
@@ -25,7 +25,6 @@ type Setup() =
     [<OneTimeTearDown>]
     member _.Teardown() = conn.Dispose()
 
-type InMemoryDatabase =
     static member Create() : Database * _ = Database.in_memory "interlude"
 
     static member CreateIsolated([<CallerMemberName; Optional; DefaultParameterValue("")>] id: string) : Database * _ =
