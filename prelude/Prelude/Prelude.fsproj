@@ -25,7 +25,6 @@
     <Compile Include="Shared\Units.fs" />
     <Compile Include="Shared\TimeArray.fs" />
     <Compile Include="Shared\Keymode.fs" />
-    <Compile Include="Shared\StatsHelpers.fs" />
     <Compile Include="Charts\NoteRow.fs" />
     <Compile Include="Charts\Chart.fs" />
     <Compile Include="Charts\ChartOrigin.fs" />

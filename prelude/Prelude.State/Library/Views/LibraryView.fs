@@ -1,9 +1,9 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System
 open System.Collections.Generic
 open Prelude.Backbeat
-open Prelude.Data.Library
+open Prelude.State.Library
 
 module LibraryView =
 

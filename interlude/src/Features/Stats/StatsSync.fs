@@ -2,8 +2,8 @@ namespace Interlude.Features.Stats
 
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
-open Prelude.Data.Stats
-open Interlude.Web.Shared.Requests
+open Prelude.State.Stats
+open Prelude.Web.Requests
 open Interlude
 open Interlude.Features.Online
 

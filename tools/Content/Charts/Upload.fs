@@ -5,9 +5,9 @@ open System.Net.Http
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Imports
-open Interlude.Web.Shared
+open Prelude.State.ChartDatabase
+open Prelude.State.Imports
+open Prelude.Web
 open Bytewizer.Backblaze.Client
 
 type BackbeatChart = Backbeat.Archive.Chart

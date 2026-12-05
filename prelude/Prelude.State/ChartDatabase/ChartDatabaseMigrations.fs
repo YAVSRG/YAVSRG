@@ -1,4 +1,4 @@
-namespace Prelude.Data.ChartDatabase
+namespace Prelude.State.ChartDatabase
 
 open Percyqaz.Common
 open Percyqaz.Data.Sqlite

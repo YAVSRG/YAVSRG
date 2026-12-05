@@ -1,4 +1,4 @@
-﻿namespace Interlude.Web.Shared
+﻿namespace Prelude.Web
 
 open System
 open System.Net.Sockets

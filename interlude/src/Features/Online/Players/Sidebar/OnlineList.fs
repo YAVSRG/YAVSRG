@@ -3,7 +3,7 @@ namespace Interlude.Features.Online.Players
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Interlude.UI
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude.Features.Online
 
 type private OnlineList(ctx: PlayerListContext) =

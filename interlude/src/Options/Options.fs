@@ -8,9 +8,9 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.Input.Bind
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Mods
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Interlude
 open Interlude.Content
 open Interlude.Options

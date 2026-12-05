@@ -1,7 +1,7 @@
 namespace Interlude.Web.Tests.Integration
 
 open NUnit.Framework
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open System.Threading
 
 module Health =

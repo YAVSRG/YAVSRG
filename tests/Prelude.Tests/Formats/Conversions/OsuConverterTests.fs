@@ -6,7 +6,6 @@ open Prelude
 open Prelude.Charts
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.Exports
 open Prelude.Tests.Helpers
 
 module OsuConverterTests =

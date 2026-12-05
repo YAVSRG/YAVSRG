@@ -1,8 +1,8 @@
-namespace Prelude.Tests.Data.UserDatabase
+namespace Prelude.State.Tests.UserDatabase
 
 open NUnit.Framework
-open Prelude.Data.UserDatabase
-open Prelude.Tests.Data
+open Prelude.State.UserDatabase
+open Prelude.State.Tests.Helpers
 
 module DbSessionsTests =
 

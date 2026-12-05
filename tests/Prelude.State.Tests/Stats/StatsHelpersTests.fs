@@ -1,9 +1,10 @@
-namespace Prelude.Tests.Data.Stats
+namespace Prelude.State.Tests.Stats
 
 open System
 open NUnit.Framework
 open Percyqaz.Common
-open Prelude.Data.Stats
+open Prelude
+open Prelude.State.Stats
 
 module StatsHelpersTests =
 

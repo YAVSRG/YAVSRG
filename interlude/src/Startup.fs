@@ -5,10 +5,10 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
-open Prelude.Data.ChartDatabase
-open Prelude.Data.UserDatabase
-open Prelude.Data
-open Interlude.Web.Shared.Requests
+open Prelude.State.ChartDatabase
+open Prelude.State.UserDatabase
+open Prelude.State
+open Prelude.Web.Requests
 open Interlude
 open Interlude.Options
 open Interlude.Content

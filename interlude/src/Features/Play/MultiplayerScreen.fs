@@ -9,12 +9,12 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
-open Prelude.Data.UserDatabase
-open Prelude.Data
+open Prelude.State.UserDatabase
+open Prelude.State
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online

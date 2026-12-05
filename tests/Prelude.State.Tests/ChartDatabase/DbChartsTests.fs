@@ -1,12 +1,12 @@
-namespace Prelude.Tests.Data.ChartDatabase
+namespace Prelude.State.Tests.ChartDatabase
 
 open NUnit.Framework
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
 open Prelude.Calculator.Patterns
-open Prelude.Data.ChartDatabase
-open Prelude.Tests.Data
+open Prelude.State.ChartDatabase
+open Prelude.State.Tests.Helpers
 
 module DbChartsTests =
 

@@ -5,7 +5,7 @@ open System.Net.Sockets
 open System.Security.Authentication
 open NetCoreServer
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 
 module FuzzSession =
 

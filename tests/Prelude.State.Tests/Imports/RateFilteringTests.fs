@@ -1,10 +1,10 @@
-namespace Prelude.Tests.Data.Imports
+namespace Prelude.State.Tests.Imports
 
 open System.IO.Compression
 open NUnit.Framework
 open Prelude
 open Prelude.Charts
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
 open Prelude.Tests.Helpers

@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data
+namespace Prelude.State.Tests
 
 open System.IO
 open NUnit.Framework
@@ -6,14 +6,15 @@ open Percyqaz.Common
 open Percyqaz.Data.Sqlite
 open Prelude
 open Prelude.Charts
-open Prelude.Data
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Library
-open Prelude.Data.Options
-open Prelude.Data.UserDatabase
+open Prelude.State
+open Prelude.State.ChartDatabase
+open Prelude.State.Library
+open Prelude.State.Options
+open Prelude.State.UserDatabase
 open Prelude.Mods
 open Prelude.Skins.Noteskins
 open Prelude.Tests.Helpers
+open Prelude.State.Tests.Helpers
 
 type SelectedChartTestFramework() =
 

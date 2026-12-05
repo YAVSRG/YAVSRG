@@ -7,8 +7,8 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.UserDatabase
-open Interlude.Web.Shared
+open Prelude.State.UserDatabase
+open Prelude.Web
 open Interlude.UI
 open Interlude.Features.Score
 open Interlude.Features.Online

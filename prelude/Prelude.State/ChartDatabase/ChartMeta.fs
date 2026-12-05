@@ -1,4 +1,4 @@
-namespace Prelude.Data.ChartDatabase
+namespace Prelude.State.ChartDatabase
 
 open Prelude
 open Prelude.Charts

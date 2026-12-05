@@ -1,13 +1,13 @@
-namespace Prelude.Data
+namespace Prelude.State
 
 open Percyqaz.Common
 open Prelude.Charts
-open Prelude.Data
-open Prelude.Data.Options
+open Prelude.State
+open Prelude.State.Options
 open Prelude.Mods
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
+open Prelude.State.UserDatabase
+open Prelude.State.Library
 
 type private LocalScoresLoadRequest =
     {

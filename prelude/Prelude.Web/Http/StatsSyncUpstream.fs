@@ -1,4 +1,4 @@
-namespace Prelude.Data.Stats
+namespace Prelude.Web
 
 open Percyqaz.Data
 

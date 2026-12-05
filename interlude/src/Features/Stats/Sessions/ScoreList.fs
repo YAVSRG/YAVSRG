@@ -7,10 +7,10 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Calculator
-open Prelude.Data.Options
-open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
-open Prelude.Data.Library
+open Prelude.State.Options
+open Prelude.State.UserDatabase
+open Prelude.State.Stats
+open Prelude.State.Library
 open Interlude
 open Interlude.UI
 open Interlude.Features.Score

@@ -1,10 +1,10 @@
-namespace Prelude.Data.Maintenance
+namespace Prelude.State.Maintenance
 
 open System.IO
 open System.Collections.Generic
 open Percyqaz.Common
-open Prelude.Data.Imports
-open Prelude.Data.ChartDatabase
+open Prelude.State.Imports
+open Prelude.State.ChartDatabase
 
 type VacuumTask(delete_missing_audio: bool, chart_db: ChartDatabase) =
     inherit BackgroundTask<unit>()

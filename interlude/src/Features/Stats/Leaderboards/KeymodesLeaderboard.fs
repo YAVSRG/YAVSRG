@@ -5,10 +5,10 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Graphics
 open Prelude
-open Prelude.Data.Stats
+open Prelude.State.Stats
 open Interlude.UI
 open Interlude.Features.Online
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 
 type PlayerInfo(rank: int, data: Stats.Leaderboard.KeymodeLeaderboardEntry) =
     inherit StaticWidget(NodeType.None)

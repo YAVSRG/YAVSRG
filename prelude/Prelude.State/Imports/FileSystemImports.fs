@@ -1,12 +1,12 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System.IO
 open System.IO.Compression
 open Percyqaz.Common
 open Prelude.Charts
 open Prelude.Formats.Conversions
-open Prelude.Data.Imports
-open Prelude.Data.Library
+open Prelude.State.Imports
+open Prelude.State.Library
 open Prelude.Formats.Osu
 open Prelude.Formats.Quaver
 open Prelude.Formats.StepMania

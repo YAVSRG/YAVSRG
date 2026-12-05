@@ -3,7 +3,7 @@ namespace Interlude.Web.Server.Domain.Services
 open System
 open System.Collections.Generic
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server
 open Interlude.Web.Server.Domain.Core
 

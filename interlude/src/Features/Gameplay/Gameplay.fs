@@ -9,13 +9,13 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
 open Prelude.Calculator
-open Prelude.Data
-open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
+open Prelude.State
+open Prelude.State.UserDatabase
+open Prelude.State.Stats
 open Interlude
 open Interlude.Options
 open Interlude.Features.Online
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 
 // todo: ideally push everything here down into Prelude
 

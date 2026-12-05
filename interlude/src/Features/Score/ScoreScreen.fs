@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Scoring
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Features.Online

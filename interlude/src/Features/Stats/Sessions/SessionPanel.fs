@@ -3,8 +3,8 @@ namespace Interlude.Features.Stats
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
+open Prelude.State.UserDatabase
+open Prelude.State.Stats
 open Interlude.UI
 
 type SessionPanel =

@@ -1,10 +1,10 @@
-namespace Prelude.Tests.Data
+namespace Prelude.State.Tests.Helpers
 
 open System.Runtime.CompilerServices
 open System.Runtime.InteropServices
 open Percyqaz.Data.Sqlite
-open Prelude.Data.UserDatabase
-open Prelude.Data.ChartDatabase
+open Prelude.State.UserDatabase
+open Prelude.State.ChartDatabase
 
 type InMemoryDatabase =
 

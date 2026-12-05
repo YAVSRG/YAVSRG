@@ -1,12 +1,12 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System
 open Percyqaz.Common
 open Prelude
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Mods
 open Prelude.Calculator.Patterns
-open Prelude.Data.Library
+open Prelude.State.Library
 
 type SuggestionContext =
     {

@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Gameplay.Scoring
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Interlude.Options
 
 type ScoreGraph(score_info: ScoreInfo, stats: ScoreScreenStats ref) =

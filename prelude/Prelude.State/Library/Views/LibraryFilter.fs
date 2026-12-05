@@ -1,4 +1,4 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System
 open FParsec

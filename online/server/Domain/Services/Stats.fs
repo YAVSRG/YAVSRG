@@ -1,7 +1,8 @@
 ﻿namespace Interlude.Web.Server.Domain.Services
 
 open Percyqaz.Common
-open Prelude.Data.Stats
+open Prelude
+open Prelude.Web
 open Interlude.Web.Server.Domain.Core
 
 module Stats =

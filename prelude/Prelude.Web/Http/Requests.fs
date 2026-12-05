@@ -1,9 +1,10 @@
-namespace Interlude.Web.Shared.Requests
+namespace Prelude.Web.Requests
 
 open Percyqaz.Data
 open Prelude
 open Prelude.Mods
-open Interlude.Web.Shared.API
+open Prelude.Web
+open Prelude.Web.API
 
 module Health =
 
@@ -490,8 +491,6 @@ module Friends =
             Client.delete(snd ROUTE + "?user=" + escape user, callback)
 
 module Stats =
-
-    open Prelude.Data.Stats
 
     /// requires login token as Authorization header
     module Fetch =

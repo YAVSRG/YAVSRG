@@ -1,7 +1,7 @@
 namespace Interlude.Web.Server.Online
 
 open System
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server.Domain.Services
 
 module Online =

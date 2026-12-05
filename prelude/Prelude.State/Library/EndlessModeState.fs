@@ -1,10 +1,10 @@
-﻿namespace Prelude.Data.Library
+﻿namespace Prelude.State.Library
 
 open System
 open Prelude
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Prelude.Mods
-open Prelude.Data.Library
+open Prelude.State.Library
 
 type EndlessModeState =
     internal { mutable Playlist: string; mutable Queue: (ChartMeta * (int * PlaylistEntryInfo)) list }

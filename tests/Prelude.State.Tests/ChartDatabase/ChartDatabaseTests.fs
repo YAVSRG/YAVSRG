@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data.ChartDatabase
+namespace Prelude.State.Tests.ChartDatabase
 
 open System.Linq
 open NUnit.Framework
@@ -6,9 +6,8 @@ open Percyqaz.Common
 open Prelude.Charts
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.ChartDatabase
-open Prelude.Tests.Helpers
-open Prelude.Tests.Data
+open Prelude.State.ChartDatabase
+open Prelude.State.Tests.Helpers
 
 module ChartDatabaseTests =
 

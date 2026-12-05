@@ -1,7 +1,7 @@
 namespace Interlude.Features.Mounts
 
 open Prelude
-open Prelude.Data.Imports
+open Prelude.State.Imports
 
 [<RequireQualifiedAccess>]
 type MountedGameType =

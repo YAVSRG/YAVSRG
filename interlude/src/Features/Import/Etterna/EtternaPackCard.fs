@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Library
-open Prelude.Data.Imports
+open Prelude.State.Library
+open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import

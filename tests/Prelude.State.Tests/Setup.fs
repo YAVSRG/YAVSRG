@@ -1,8 +1,8 @@
 open System
 open NUnit.Framework
 open Percyqaz.Data.Sqlite
-open Prelude.Data.ChartDatabase
-open Prelude.Data.UserDatabase
+open Prelude.State.ChartDatabase
+open Prelude.State.UserDatabase
 
 [<SetUpFixture>]
 type Setup() =

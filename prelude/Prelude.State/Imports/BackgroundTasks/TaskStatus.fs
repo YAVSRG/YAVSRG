@@ -1,4 +1,4 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 type TaskProgress =
     | Generic of label: string

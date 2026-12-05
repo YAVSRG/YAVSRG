@@ -2,7 +2,7 @@
 
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
-open Prelude.Data.Imports
+open Prelude.State.Imports
 
 type BackgroundTaskProgressBar() =
     inherit StaticWidget(NodeType.None)

@@ -1,8 +1,8 @@
-namespace Prelude.Tests.Data.Options
+namespace Prelude.State.Tests.Options
 
 open System.IO
 open NUnit.Framework
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Gameplay.Rulesets
 
 module RulesetLibraryTests =

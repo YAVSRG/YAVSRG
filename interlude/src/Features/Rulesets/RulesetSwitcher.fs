@@ -6,7 +6,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Gameplay.Rulesets
 open Interlude
 open Interlude.UI

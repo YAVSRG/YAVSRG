@@ -7,10 +7,10 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Mods
-open Prelude.Data.Library
-open Prelude.Data
+open Prelude.State.Library
+open Prelude.State
 open Interlude
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.LevelSelect

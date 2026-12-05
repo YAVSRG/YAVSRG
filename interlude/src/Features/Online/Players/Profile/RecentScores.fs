@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude.Features.Online
 
 type private RecentScores(scores: Players.Profile.View.RecentScore array) =

@@ -5,7 +5,7 @@ open System.Collections.Generic
 open System.Linq
 open System.IO
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server.Domain.Services
 open Interlude.Web.Server.Domain.Core
 

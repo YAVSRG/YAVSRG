@@ -7,7 +7,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Calculator.Patterns
 open Prelude.Calculator
-open Prelude.Data
+open Prelude.State
 open Interlude
 open Interlude.UI
 

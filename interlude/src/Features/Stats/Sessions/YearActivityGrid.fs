@@ -5,7 +5,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Interlude
 
 type YearActivityGrid(year: int, selected: Setting<(DateOnly * Session) option>) =

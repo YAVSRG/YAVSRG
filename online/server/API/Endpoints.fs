@@ -1,7 +1,7 @@
 namespace Interlude.Web.Server.API
 
-open Interlude.Web.Shared
-open Interlude.Web.Shared.Requests
+open Prelude.Web
+open Prelude.Web.Requests
 open Interlude.Web.Server
 open Interlude.Web.Server.API
 

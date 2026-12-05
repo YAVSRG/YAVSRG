@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <RootNamespace>Interlude.Web.Shared</RootNamespace>
+    <RootNamespace>Prelude.Web</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

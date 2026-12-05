@@ -1,6 +1,6 @@
 namespace Interlude.Web.Tests.Client
 
-open Interlude.Web.Shared
+open Prelude.Web
 
 // Client that echos replays like EchoClient but garbles the timestamps
 type InvalidTimestampsClient(token: string) =
