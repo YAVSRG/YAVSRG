@@ -7,6 +7,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.Options

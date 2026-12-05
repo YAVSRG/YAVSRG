@@ -9,7 +9,7 @@ open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu
 open Prelude.OsuClientInterop
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Imports
 open Interlude
 open Interlude.UI

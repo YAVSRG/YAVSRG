@@ -7,7 +7,6 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.State
 open Interlude
-open Interlude
 open Interlude.Features.Pacemaker
 
 type PlayState(info: LoadedChartInfo, pacemaker: PacemakerState, scoring: ScoreProcessor, current_time: unit -> Time) =

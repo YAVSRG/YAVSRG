@@ -7,7 +7,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Skins.HudLayouts
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Content
 open Interlude.UI

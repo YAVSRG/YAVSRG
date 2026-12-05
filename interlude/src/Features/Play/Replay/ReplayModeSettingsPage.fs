@@ -2,7 +2,7 @@ namespace Interlude.Features.Play.Replay
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private ReplayModeSettingsPage() =

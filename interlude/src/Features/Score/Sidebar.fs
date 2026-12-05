@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude.Mods
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Interlude.UI
 

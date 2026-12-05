@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude.Skins.HudLayouts
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type ElementCard(element: HudElement, on_select: unit -> unit) =

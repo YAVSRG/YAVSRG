@@ -8,7 +8,7 @@ open Prelude
 open Prelude.Skins
 open Prelude.Skins.Noteskins
 open Prelude.Skins.HudLayouts
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Content
 open Interlude.UI

@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.System
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type WindowedResolutionPicker =

@@ -2,7 +2,7 @@ namespace Interlude.Features.LevelSelect
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Collections

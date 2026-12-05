@@ -6,7 +6,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
-open Prelude.State
+open Prelude.State.Localisation
 
 type PageButton(localised_text: string, on_click: unit -> unit) as this =
     inherit

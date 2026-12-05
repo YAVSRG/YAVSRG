@@ -2,7 +2,7 @@ namespace Interlude.Features.Online
 
 open Percyqaz.Common
 open Prelude
-open Prelude.State
+open Prelude.State.Localisation
 open DiscordRPC
 
 module DiscordRPC =

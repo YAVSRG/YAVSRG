@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.System
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private HotkeyBinder(hotkey: Hotkey) as this =

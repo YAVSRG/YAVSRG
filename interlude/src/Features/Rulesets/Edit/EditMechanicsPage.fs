@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type EditMechanicsPage(ruleset: Setting<Ruleset>) =

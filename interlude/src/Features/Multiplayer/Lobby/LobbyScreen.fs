@@ -9,6 +9,7 @@ open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Web
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI

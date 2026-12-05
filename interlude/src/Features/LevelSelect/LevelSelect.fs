@@ -1,10 +1,10 @@
 namespace Interlude.Features.LevelSelect
 
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 open Interlude.Options

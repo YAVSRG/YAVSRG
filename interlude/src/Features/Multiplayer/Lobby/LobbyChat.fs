@@ -7,7 +7,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Prelude.Web
 open Interlude.UI

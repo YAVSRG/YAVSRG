@@ -7,7 +7,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Common
 open Prelude
 open Prelude.Mods
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay

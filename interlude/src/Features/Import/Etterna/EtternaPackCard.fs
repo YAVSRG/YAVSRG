@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Formats.Conversions
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Prelude.State.Imports
 open Interlude

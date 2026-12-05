@@ -5,7 +5,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type EditGradesPage(ruleset: Setting<Ruleset>) =

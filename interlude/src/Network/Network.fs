@@ -8,7 +8,7 @@ open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 module NetworkEvents =

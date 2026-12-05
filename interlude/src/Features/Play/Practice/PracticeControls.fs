@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Mods
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Options
 open Interlude

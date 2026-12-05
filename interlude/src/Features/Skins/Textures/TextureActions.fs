@@ -2,7 +2,7 @@ namespace Interlude.Features.Skins
 
 open Percyqaz.Flux.UI
 open Prelude.Skins
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type TextureActions =

@@ -6,7 +6,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.Options
 
 [<RequireQualifiedAccess>]

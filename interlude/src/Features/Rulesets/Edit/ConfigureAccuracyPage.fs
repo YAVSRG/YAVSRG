@@ -3,7 +3,7 @@ namespace Interlude.Features.Rulesets.Edit
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude.Gameplay.Rulesets
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type ConfigureAccuracyPage(ruleset: Setting<Ruleset>) =

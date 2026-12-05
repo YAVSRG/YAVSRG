@@ -6,6 +6,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude
 open Interlude.Options

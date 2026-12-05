@@ -2,7 +2,7 @@ namespace Interlude.Features.Multiplayer
 
 open Percyqaz.Flux.UI
 open Prelude.Web
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Features.Online
 

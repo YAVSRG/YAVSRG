@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Options
 open Interlude.UI

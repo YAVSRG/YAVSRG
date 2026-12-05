@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude.Backbeat
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Options
 open Interlude.UI

@@ -3,7 +3,7 @@ namespace Interlude.UI
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private WebRequestState =

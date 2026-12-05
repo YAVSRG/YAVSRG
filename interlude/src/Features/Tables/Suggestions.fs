@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude.Backbeat
 open Prelude.Backbeat.Archive
 open Prelude.Web.Requests
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.UI

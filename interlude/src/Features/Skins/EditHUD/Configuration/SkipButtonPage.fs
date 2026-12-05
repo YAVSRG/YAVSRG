@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.Skins.HudLayouts
 open Interlude
 open Interlude.UI

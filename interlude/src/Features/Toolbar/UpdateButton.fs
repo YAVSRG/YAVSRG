@@ -2,7 +2,7 @@ namespace Interlude.Features.Toolbar
 
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 

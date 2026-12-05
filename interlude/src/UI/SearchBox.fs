@@ -7,7 +7,7 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 
 // todo: consider composition over inheriting the framecontainer!

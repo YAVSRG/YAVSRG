@@ -2,6 +2,7 @@ namespace Interlude.Features.Score
 
 open Percyqaz.Flux.UI
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI

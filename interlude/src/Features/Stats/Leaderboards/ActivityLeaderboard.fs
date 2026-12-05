@@ -8,6 +8,7 @@ open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Web.Requests
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Features.Online
 

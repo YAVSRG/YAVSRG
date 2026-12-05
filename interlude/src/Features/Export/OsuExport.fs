@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Prelude
 open Prelude.Charts
 open Prelude.Mods
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Prelude.State.Exports
 open Interlude.UI

@@ -3,7 +3,7 @@ namespace Interlude.Features.Stats
 open System
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Interlude.UI
 open Interlude

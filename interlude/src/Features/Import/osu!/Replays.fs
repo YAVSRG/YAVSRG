@@ -7,6 +7,7 @@ open Prelude
 open Prelude.Charts
 open Prelude.OsuClientInterop
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Prelude.State.Imports

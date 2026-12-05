@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
 open Prelude.Skins
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Features.Online
 open Interlude.Options

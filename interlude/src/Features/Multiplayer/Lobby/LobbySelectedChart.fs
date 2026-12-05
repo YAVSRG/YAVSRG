@@ -9,6 +9,7 @@ open Prelude
 open Prelude.Mods
 open Prelude.Web
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.Content

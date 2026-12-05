@@ -3,7 +3,7 @@ namespace Interlude.Features.Import
 open System.IO
 open Percyqaz.Flux.UI
 open Prelude.Formats.Conversions
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Imports
 open Interlude.UI
 open Interlude

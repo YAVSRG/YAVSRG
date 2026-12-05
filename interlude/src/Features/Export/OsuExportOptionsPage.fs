@@ -3,7 +3,7 @@
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude.Mods
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type OsuExportOptionsPage(title: string, selected_mods: ModState, on_submit: bool -> float * float -> unit) =

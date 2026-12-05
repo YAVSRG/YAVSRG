@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude.Gameplay.Rulesets
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type EditJudgementsPage(ruleset: Setting<Ruleset>) =

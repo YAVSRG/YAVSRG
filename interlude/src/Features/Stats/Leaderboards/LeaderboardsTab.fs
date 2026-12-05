@@ -2,7 +2,7 @@ namespace Interlude.Features.Stats
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type LeaderboardsTab =

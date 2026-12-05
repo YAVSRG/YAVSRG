@@ -3,7 +3,7 @@ namespace Interlude.Features.Skins.EditHUD
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private HUDEditorControls(ctx: PositionerContext) =

@@ -3,7 +3,7 @@ namespace Interlude.Features.Mounts
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude.Formats.Conversions
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private MountFolderPickerPage(game: MountedGameType, callback: string -> unit) =

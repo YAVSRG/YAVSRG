@@ -4,7 +4,7 @@ open System
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
-open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type SessionTime(total_time: unit -> float, play_time: unit -> float, practice_time: unit -> float) =

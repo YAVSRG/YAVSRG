@@ -10,7 +10,6 @@ open Prelude.State.Library
 open Interlude
 open Interlude.UI
 open Interlude.Options
-open Interlude
 open Interlude.Features.Collections
 
 [<Struct>]
