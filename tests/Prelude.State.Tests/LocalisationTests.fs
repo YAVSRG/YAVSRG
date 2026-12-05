@@ -1,7 +1,7 @@
 namespace Prelude.State.Tests.Shared
 
 open NUnit.Framework
-open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Tests.Helpers
 
 module LocalisationTests =

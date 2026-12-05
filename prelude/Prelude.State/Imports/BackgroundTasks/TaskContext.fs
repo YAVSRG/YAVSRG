@@ -1,7 +1,7 @@
 namespace Prelude.State.Imports
 
 open Percyqaz.Common
-open Prelude.State
+open Prelude.State.Localisation
 
 [<AbstractClass>]
 type ITaskContext() =

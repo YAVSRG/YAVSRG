@@ -1,4 +1,4 @@
-namespace Prelude.State
+namespace Prelude.State.Localisation
 
 open System.IO
 open System.Collections.Generic

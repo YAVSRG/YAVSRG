@@ -6,6 +6,7 @@ open System.Text.RegularExpressions
 open System.Collections.Generic
 open Prelude.Mods
 open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 
 module Localisation =
