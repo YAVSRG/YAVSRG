@@ -1,7 +1,7 @@
 namespace Interlude.Features.OptionsMenu.Library
 
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Prelude.State.Imports
 open Prelude.State.Maintenance

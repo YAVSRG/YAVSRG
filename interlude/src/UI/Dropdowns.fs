@@ -54,10 +54,9 @@ type DropdownWrapper(positioning: IHeight -> Position) as this =
 
     override this.Init(parent: Widget) : unit =
         base.Init(parent)
-        current |> Option.iter(fun dropdown -> dropdown.Init(this))
+        current |> Option.iter(_.Init(this))
 
-    override this.Draw() : unit =
-        current |> Option.iter(fun dropdown -> dropdown.Draw())
+    override this.Draw() : unit = current |> Option.iter(_.Draw())
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)

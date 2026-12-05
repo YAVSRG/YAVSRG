@@ -9,7 +9,6 @@ open Prelude.State
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude
 open Interlude.Features.Pacemaker
 open Interlude.Features.Online
 open Interlude.Features.Play

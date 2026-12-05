@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.System
 open Percyqaz.Common
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.Options
 open Interlude.UI
 

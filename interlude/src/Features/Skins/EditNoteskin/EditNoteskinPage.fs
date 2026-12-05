@@ -3,7 +3,7 @@ namespace Interlude.Features.Skins.EditNoteskin
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
-open Prelude
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 open Interlude.Features.Skins

@@ -44,11 +44,9 @@
     <Compile Include="Helpers\ReplayBuilder.fs" />
     <Compile Include="Helpers\GameplayEventCollector.fs" />
     <Compile Include="Helpers\ScoringEventCollector.fs" />
-    <Compile Include="Helpers\VirtualLocaleFileSystem.fs" />
     <Compile Include="Helpers\VirtualNoteskinBuilder.fs" />
     <Compile Include="Helpers\VirtualOsuSkinFileSystem.fs" />
     <Compile Include="Shared\BitmaskTests.fs" />
-    <Compile Include="Shared\LocalisationTests.fs" />
     <Compile Include="Charts\ChartTests.fs" />
     <Compile Include="Charts\ChartOriginTests.fs" />
     <Compile Include="Formats\osu!\TimingPointTests.fs" />

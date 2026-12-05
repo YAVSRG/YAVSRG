@@ -6,9 +6,9 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Skins.Noteskins
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
-open Interlude
 open Interlude.Features.Skins
 
 type SpacingPicker(spacing: Setting.Bounded<float32>) =
@@ -19,7 +19,7 @@ type SpacingPicker(spacing: Setting.Bounded<float32>) =
 
     override this.Init(parent: Widget) : unit =
         this.Add(
-            Text((fun () -> sprintf "%.0f" spacing.Value)).Color(Colors.text_subheading).Align(Alignment.CENTER),
+            Text(fun () -> sprintf "%.0f" spacing.Value).Color(Colors.text_subheading).Align(Alignment.CENTER),
             MouseListener()
                 .SelectOnClick(
                     this,

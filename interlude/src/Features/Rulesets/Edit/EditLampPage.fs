@@ -1,10 +1,9 @@
 namespace Interlude.Features.Rulesets.Edit
 
 open Percyqaz.Common
-open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Gameplay.Rulesets
+open Prelude.State.Localisation
 open Interlude.UI
 
 type EditLampPage(ruleset: Setting<Ruleset>, id: int) =
@@ -42,7 +41,7 @@ type EditLampPage(ruleset: Setting<Ruleset>, id: int) =
                         LampRequirement.JudgementAtMost(judgement_type.Value, judgement_threshold.Value)
             }
 
-        ruleset.Set({ ruleset.Value with Lamps = new_lamps |> Array.sortByDescending(fun l -> l.Requirement.SortKey) })
+        ruleset.Set({ ruleset.Value with Lamps = new_lamps |> Array.sortByDescending(_.Requirement.SortKey) })
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

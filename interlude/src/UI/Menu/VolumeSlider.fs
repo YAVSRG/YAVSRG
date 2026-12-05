@@ -1,12 +1,12 @@
 namespace Interlude.UI
 
 open Percyqaz.Common
-open Prelude
-open Interlude.Options
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
+open Prelude.State.Localisation
+open Interlude.Options
 
 type VolumeSlider() =
     inherit StaticWidget(NodeType.None)

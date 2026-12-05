@@ -3,11 +3,11 @@ namespace Interlude.Features.Score
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Scoring
-open Prelude.State.UserDatabase
 open Prelude.Calculator
+open Prelude.State.Localisation
+open Prelude.State.UserDatabase
 open Interlude.UI
 
 #nowarn "3370"
@@ -24,8 +24,7 @@ type Sidebar(stats: ScoreScreenStats ref, score_info: ScoreInfo) =
     let category, main_clusters =
         let c = score_info.ChartMeta.Patterns
 
-        c.Category,
-        c.ImportantClusters |> Seq.truncate 3 |> Seq.map(fun c -> c.Format(score_info.Rate)) |> String.concat ", "
+        c.Category, c.ImportantClusters |> Seq.truncate 3 |> Seq.map(_.Format(score_info.Rate)) |> String.concat ", "
 
     let keymode_label =
         if score_info.WithMods.Keys <> score_info.Chart.Keys then

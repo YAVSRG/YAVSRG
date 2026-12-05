@@ -44,7 +44,7 @@ type ColumnLighting(keys: int, ns: NoteskinConfig, state: PlayState) =
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)
-        timers |> Array.iter(fun s -> s.Update(elapsed_ms))
+        timers |> Array.iter(_.Update(elapsed_ms))
 
         Array.iteri
             (fun k (s: Animation.Delay) ->

@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Calculator.Patterns
 open Prelude.Calculator
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 

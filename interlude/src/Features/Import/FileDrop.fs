@@ -5,11 +5,12 @@ open System.Text.RegularExpressions
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.State.Imports
-open Prelude.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu
+open Prelude.OsuClientInterop
+open Prelude.State.Localisation
+open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import.Etterna
@@ -32,7 +33,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(_.StartsWith(id))
 
         ImportEtternaNoteskinPage(path, id + timestamp, existing_id).Show()
 

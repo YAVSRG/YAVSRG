@@ -7,9 +7,9 @@ open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude.Options
 open Interlude.UI
-open Interlude
 open Interlude
 open Interlude.Features.Online
 open Interlude.Features.Play

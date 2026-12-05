@@ -1,6 +1,6 @@
 namespace Interlude.Features.Rulesets
 
-open Prelude
+open Prelude.State.Localisation
 open Percyqaz.Flux.UI
 open Interlude.UI
 

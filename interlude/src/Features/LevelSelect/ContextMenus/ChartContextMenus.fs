@@ -2,6 +2,8 @@ namespace Interlude.Features.LevelSelect
 
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.ChartDatabase
 open Prelude.State.Library
 open Interlude

@@ -3,8 +3,8 @@ namespace Interlude.Features.Skins.EditHUD
 open System.Runtime.CompilerServices
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Skins.HudLayouts
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Features.Play
 open Interlude.Features.Play.HUD
@@ -238,4 +238,4 @@ type HudElementExtensions =
         | HudElement.KeysPerSecond -> KeysPerSecondPage()
         | HudElement.CustomImage -> CustomImagePage()
         | HudElement.MultiplayerScores -> MultiplayerScoresPage()
-        |> fun page -> page.WithOnClose(on_close).Show()
+        |> _.WithOnClose(on_close).Show()

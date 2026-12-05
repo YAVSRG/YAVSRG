@@ -9,6 +9,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
+open Prelude.State.Localisation
 open Prelude.State.Imports
 open Interlude
 open Interlude.Content

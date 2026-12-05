@@ -3,6 +3,7 @@ namespace Interlude.Features.Online
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type RegisterPage(discord_tag: string) =

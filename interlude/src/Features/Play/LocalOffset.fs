@@ -7,8 +7,9 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Charts
-open Prelude.State.UserDatabase
 open Prelude.Gameplay.Scoring
+open Prelude.State.Localisation
+open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 
@@ -63,7 +64,7 @@ type LocalOffsetPage(recommended_offset: Time, setting: Setting<float32<ms>>) =
         Slider(
             setting |> Setting.map float32 (fun x -> x * 1.0f<ms>) |> Setting.bound(-200.0f, 200.0f),
             Step = 1f,
-            Format = (fun v -> sprintf "%.0fms" v)
+            Format = sprintf "%.0fms"
         )
 
     let apply_recommended () =

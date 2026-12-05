@@ -27,7 +27,7 @@ module Transitions =
             | LeaveGameplay -> 250.0
             | Instant -> 0.0
 
-    let private fancy_transition (inbound: bool) (amount: float32) (bounds: Rect) =
+    let private fancy_transition (inbound: bool) (amount: float32) (_bounds: Rect) =
         let amount = if inbound then amount else 2.0f - amount
         let a = int(255.0f * (1.0f - Math.Abs(amount - 1.0f)))
         Wedge.variant_2 0.0f 1111.0f (Color.FromArgb(a, 0, 160, 255)) 0.0f 1.8f amount

@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.Search
 open System
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 [<AutoOpen>]
@@ -12,7 +12,7 @@ module Search =
     let token_match (tokens: string array) (strings: string array) : bool =
         tokens
         |> Array.exists(fun t ->
-            t = "*" || strings |> Array.exists(fun s -> s.Contains(t, StringComparison.InvariantCultureIgnoreCase))
+            t = "*" || strings |> Array.exists(_.Contains(t, StringComparison.InvariantCultureIgnoreCase))
         )
 
     type SearchResult = Widget * int * int * PageWidth

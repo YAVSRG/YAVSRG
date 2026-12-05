@@ -5,6 +5,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State.Localisation
 
 type ColorPickerPage(title: string, color: Setting<Color>, allow_alpha: bool, draw_preview: Rect -> Color -> unit) =
     inherit Page()

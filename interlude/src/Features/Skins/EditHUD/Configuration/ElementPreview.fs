@@ -5,7 +5,6 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Skins.HudLayouts
 open Interlude
-open Interlude
 open Interlude.UI
 
 [<AbstractClass>]

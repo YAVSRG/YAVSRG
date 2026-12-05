@@ -5,8 +5,8 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Skins.HudLayouts
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude
 open Interlude.Features.Play

@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private SpectateControls(who: unit -> string, cycle: unit -> unit) =

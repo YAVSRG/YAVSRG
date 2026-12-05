@@ -10,6 +10,7 @@
     <NoWarn>NU1903,NU1902</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Localisation.fs" />
     <Compile Include="ChartDatabase\AssetStorage.fs" />
     <Compile Include="ChartDatabase\ChartMeta.fs" />
     <Compile Include="ChartDatabase\DbCharts.fs" />

@@ -1,10 +1,9 @@
 namespace Interlude.Features.Rulesets.Edit
 
 open Percyqaz.Common
-open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Gameplay.Rulesets
+open Prelude.State.Localisation
 open Interlude.UI
 
 type EditGradePage(ruleset: Setting<Ruleset>, id: int) =
@@ -21,7 +20,7 @@ type EditGradePage(ruleset: Setting<Ruleset>, id: int) =
         new_grades.[id] <-
             { Name = name.Value.Trim(); Color = color.Value; Accuracy = System.Math.Round(acc_required.Value, 6) }
 
-        ruleset.Set({ ruleset.Value with Grades = new_grades |> Array.sortBy(fun l -> l.Accuracy) })
+        ruleset.Set({ ruleset.Value with Grades = new_grades |> Array.sortBy(_.Accuracy) })
 
     override this.Content() : Widget =
         this.OnClose(this.SaveChanges)

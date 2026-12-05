@@ -8,6 +8,7 @@ open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
 open Prelude.State.UserDatabase
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 
 type GameplayInfoBoxes() =

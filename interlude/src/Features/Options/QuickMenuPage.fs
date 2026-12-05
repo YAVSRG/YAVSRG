@@ -2,7 +2,7 @@
 
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Features.Skins
 open Interlude.Features.OptionsMenu.System

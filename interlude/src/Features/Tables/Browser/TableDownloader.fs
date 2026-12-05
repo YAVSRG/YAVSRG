@@ -35,11 +35,11 @@ module TableDownloader =
         let levels_by_chart = charts |> Seq.map(fun c -> c.Hash, c.Level) |> Map.ofSeq
 
         let charts_by_level =
-            charts |> Array.groupBy(fun x -> x.Level) |> Array.sortBy fst |> Map.ofArray
+            charts |> Array.groupBy(_.Level) |> Array.sortBy fst |> Map.ofArray
 
         let sections =
             table.Info.Sections
-            |> List.sortBy(fun s -> s.LevelStart)
+            |> List.sortBy(_.LevelStart)
             |> List.map(fun section ->
                 section,
                 charts_by_level |> Map.filter(fun level _ -> level >= section.LevelStart && level <= section.LevelEnd)

@@ -4,12 +4,12 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.Formats.Conversions
+open Prelude.State.Localisation
 open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import
-open Prelude.Formats.Conversions
 
 type private BeatmapDownloadStatus =
     | NotDownloaded
@@ -87,7 +87,7 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
         if modes.Length > 3 then
             sprintf "%i-%iK" modes.[0] modes.[modes.Length - 1]
         else
-            modes |> Seq.map(fun k -> sprintf "%iK" k) |> String.concat ", "
+            modes |> Seq.map(sprintf "%iK") |> String.concat ", "
 
     static member HEIGHT = 80.0f
 

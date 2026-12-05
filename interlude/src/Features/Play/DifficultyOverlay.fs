@@ -32,7 +32,7 @@ type DifficultyOverlay(chart: ModdedChart, playfield: Playfield, difficulty: Dif
 
     let performance_notes =
         difficulty.NoteDifficulty
-        |> Array.mapi(fun i nr -> Array.map (Performance.scale_note accuracy_timeline.[i] difficulty.Variety.[i]) nr)
+        |> Array.mapi(fun i -> Array.map(Performance.scale_note accuracy_timeline.[i] difficulty.Variety.[i]))
 
     let performance_strains =
         Strain.calculate_finger_strains (state.Scoring.Rate, chart.ToNoteData()) performance_notes

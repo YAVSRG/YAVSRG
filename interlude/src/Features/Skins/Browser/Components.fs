@@ -8,6 +8,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Repo
 open Prelude.State.Imports
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude
 
@@ -166,5 +167,4 @@ type GroupDisplay(group: SkinGroup, selected: Setting<bool>) =
     static member Filter(query: string) : GroupDisplay -> bool =
         fun (c: GroupDisplay) ->
             c.Name.Contains(query, System.StringComparison.InvariantCultureIgnoreCase)
-            || c.Versions
-               |> Seq.exists(fun v -> v.Version.Contains(query, System.StringComparison.InvariantCultureIgnoreCase))
+            || c.Versions |> Seq.exists(_.Version.Contains(query, System.StringComparison.InvariantCultureIgnoreCase))

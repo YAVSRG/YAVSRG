@@ -2,7 +2,7 @@ namespace Interlude.Features.OptionsMenu.System
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type CustomWindowedOffsetPage(setting: Setting<float32 * float32>) =

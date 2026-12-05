@@ -4,7 +4,7 @@ open System.Runtime.CompilerServices
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private HelpInfo =

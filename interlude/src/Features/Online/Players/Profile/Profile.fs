@@ -5,7 +5,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
-open Prelude.State.Stats
+open Prelude.State.Localisation
 open Interlude.UI
 open Prelude.Web.Requests
 open Interlude.Features.Online

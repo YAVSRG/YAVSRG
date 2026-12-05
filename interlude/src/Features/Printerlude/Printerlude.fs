@@ -143,5 +143,5 @@ module Printerlude =
             ipc_shutdown_token <- Some(IPC.start_server_thread "Interlude" ipc_commands)
 
     let deinit () =
-        logging_disposable |> Option.iter(fun d -> d.Dispose())
-        ipc_shutdown_token |> Option.iter(fun token -> token.Cancel())
+        logging_disposable |> Option.iter(_.Dispose())
+        ipc_shutdown_token |> Option.iter(_.Cancel())

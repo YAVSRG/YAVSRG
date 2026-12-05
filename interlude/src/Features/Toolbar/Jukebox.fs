@@ -4,6 +4,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude
 open Interlude.Features.LevelSelect

@@ -1,6 +1,6 @@
 namespace Interlude.Features.LevelSelect
 
-open Prelude
+open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.UI

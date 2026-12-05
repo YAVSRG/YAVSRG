@@ -5,15 +5,14 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
-open Prelude
 open Prelude.Skins
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Features.Online
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Import
 open Interlude.Features.Import.Osu
-open Interlude
 open Interlude.Features.Skins.EditNoteskin
 open Interlude.Features.Skins.EditHUD
 open Interlude.Features.Skins.Browser

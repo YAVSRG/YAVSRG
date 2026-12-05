@@ -5,13 +5,13 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude.Backbeat
 open Prelude.Backbeat.Archive
+open Prelude.Web.Requests
+open Prelude.State.Localisation
 open Prelude.State.Library
-open Prelude
 open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Content
-open Prelude.Web.Requests
 
 type SuggestChartPage(table: Table, chart_id: string) =
     inherit

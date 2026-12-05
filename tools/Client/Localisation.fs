@@ -4,8 +4,9 @@ open System
 open System.IO
 open System.Text.RegularExpressions
 open System.Collections.Generic
-open Prelude
 open Prelude.Mods
+open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.Library
 
 module Localisation =
@@ -61,7 +62,7 @@ module Localisation =
             for position, m in matches """ localise\s*"([a-z\-_\.]*)" """ file_contents do
                 find m (sprintf "%s (position %i)" filename position)
 
-            for position, m in matches """ localiseWith\s*\[.*\]\s*"([a-z\-_\.]*)" """ file_contents do
+            for position, m in matches """ localise_with\s*\[.*\]\s*"([a-z\-_\.]*)" """ file_contents do
                 find m (sprintf "%s (position %i)" filename position)
 
             for m in

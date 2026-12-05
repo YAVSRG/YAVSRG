@@ -1,7 +1,7 @@
 namespace Interlude.Features.Online.Players
 
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type PlayerListPage() =

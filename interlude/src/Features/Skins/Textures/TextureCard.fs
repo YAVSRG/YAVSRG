@@ -1,8 +1,8 @@
 namespace Interlude.Features.Skins
 
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Skins
+open Prelude.State.Localisation
 open Interlude.Content
 open Interlude.UI
 

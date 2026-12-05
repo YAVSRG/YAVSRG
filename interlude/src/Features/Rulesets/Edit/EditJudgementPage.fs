@@ -2,7 +2,7 @@ namespace Interlude.Features.Rulesets.Edit
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Prelude.Gameplay.Rulesets
 open Interlude.UI
 

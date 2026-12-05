@@ -4,6 +4,7 @@ open System
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State.Localisation
 
 module LoadingIndicator =
 

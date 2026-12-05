@@ -6,6 +6,7 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
+open Prelude.State.Localisation
 open Interlude.Content
 open Interlude.UI
 

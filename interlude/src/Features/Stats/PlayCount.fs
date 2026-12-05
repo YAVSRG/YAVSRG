@@ -3,7 +3,7 @@ namespace Interlude.Features.Stats
 open System
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type PlayCount(plays: unit -> int, completed: unit -> int, retries: unit -> int, quits: unit -> int) =

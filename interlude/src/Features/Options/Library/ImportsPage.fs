@@ -2,7 +2,7 @@ namespace Interlude.Features.OptionsMenu.Library
 
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Features.Mounts
 open Interlude.Features.Import

@@ -3,10 +3,10 @@ namespace Interlude.Features.Tables.Browser
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Backbeat
-open Interlude
 open Prelude.Web.Requests
+open Prelude.State.Localisation
+open Interlude
 open Interlude.UI
 
 [<RequireQualifiedAccess>]

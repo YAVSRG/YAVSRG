@@ -2,7 +2,7 @@ namespace Interlude.Features.OptionsMenu.Gameplay
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude
 open Interlude.Options
 open Interlude.UI
@@ -90,7 +90,7 @@ type GameplayPage() =
                 GameplayPage.Keybinds().Pos(21)
             )
         |> Container.Create
-        |> fun container -> container.With(preview)
+        |> _.With(preview)
         :> Widget
 
     override this.Title = %"gameplay"

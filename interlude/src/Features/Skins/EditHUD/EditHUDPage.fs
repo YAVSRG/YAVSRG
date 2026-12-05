@@ -3,11 +3,11 @@ namespace Interlude.Features.Skins.EditHUD
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.Skins.HudLayouts
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 open Interlude.Features.Skins
-open Prelude.Skins.HudLayouts
 
 type EditHUDPage(ctx: PositionerContext) =
     inherit Page()

@@ -8,6 +8,7 @@ open Prelude.Calculator
 open Prelude.Charts
 open Prelude.Mods
 open Prelude.State
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 

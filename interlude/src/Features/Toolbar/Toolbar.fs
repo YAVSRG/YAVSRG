@@ -4,13 +4,12 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
 open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Import
-open Interlude
 open Interlude.Features.Stats
 open Interlude.Features.Wiki
 open Interlude.Features.OptionsMenu

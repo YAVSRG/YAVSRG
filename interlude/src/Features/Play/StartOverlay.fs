@@ -4,10 +4,9 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
-open Prelude
 open Prelude.Mods
 open Prelude.State
-open Interlude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type StartOverlay(info: LoadedChartInfo, pacemaker_desc: string, on_ready: unit -> unit) =

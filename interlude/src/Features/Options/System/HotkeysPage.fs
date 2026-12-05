@@ -3,13 +3,13 @@ namespace Interlude.Features.OptionsMenu.System
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State.Localisation
 open Interlude.UI
 
 type private HotkeyBinder(hotkey: Hotkey) as this =
     inherit Container(NodeType.FocusTrap)
 
-    let set = fun v -> Hotkeys.set hotkey v
+    let set = Hotkeys.set hotkey
 
     let rec input_callback (b: Bind) : unit =
         match b with

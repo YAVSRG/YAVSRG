@@ -1,8 +1,8 @@
 namespace Interlude.Features.Tables
 
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Backbeat
+open Prelude.State.Localisation
 open Interlude.UI
 
 type SelectTableLevelPage(table: Table, action: int -> unit) =
