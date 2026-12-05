@@ -61,7 +61,7 @@
     <Compile Include="Data\Maintenance\RecalculatePatternsTask.fs" />
     <Compile Include="Data\Maintenance\VacuumTask.fs" />
     <Compile Include="Data\Maintenance\RecalculatePersonalBestsTask.fs" />
-    <Compile Include="Data\Exports\Exports.fs" />
+    <Compile Include="Data\Exports\ExportToOsz.fs" />
     <Compile Include="Data\SelectedChart.fs" />
     <Compile Include="Data\LocalScores.fs" />
     <Compile Include="Data\OnlineScores.fs" />
