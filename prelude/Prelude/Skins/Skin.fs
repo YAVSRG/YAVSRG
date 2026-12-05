@@ -1,6 +1,7 @@
 namespace Prelude.Skins
 
 open System.IO
+open System.IO.Compression
 open Percyqaz.Common
 open Percyqaz.Data
 open Prelude
@@ -64,7 +65,8 @@ type Skin(storage) as this =
             Error err
 
     static member CreateVirtual(meta: SkinMetadata) : Skin =
-        let skin = new Skin(StorageType.Embedded(Unchecked.defaultof<_>))
+        let empty_zip = new ZipArchive(new MemoryStream(), ZipArchiveMode.Create, false)
+        let skin = new Skin(StorageType.Embedded(empty_zip))
         skin.Metadata <- meta
         skin
 
