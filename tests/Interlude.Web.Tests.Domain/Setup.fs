@@ -14,7 +14,7 @@ type Setup() =
 
     [<OneTimeTearDown>]
     member _.DropInMemoryDatabase() =
-        keep_in_memory_db_alive |> Option.iter(fun d -> d.Dispose())
+        keep_in_memory_db_alive |> Option.iter(_.Dispose())
 
 module Program =
 

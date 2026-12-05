@@ -148,10 +148,7 @@ let handle_object (object: HitObject) =
 let main () =
     { trendy with
         Objects = trendy.Objects |> List.map handle_object
-        General =
-            { trendy.General with
-                AudioFilename = "output.mp3"
-            }
+        General.AudioFilename = "output.mp3"
         Metadata =
             { trendy.Metadata with
                 Version = "Faster"

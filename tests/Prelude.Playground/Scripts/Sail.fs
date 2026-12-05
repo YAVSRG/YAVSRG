@@ -30,7 +30,7 @@ let note_gradient (start_nps, end_nps, start_time, end_time) =
 
     [ 0..samples ]
     |> List.map (fun s -> float32 s / float32 samples) // normalise to range [0,1]
-    |> List.map (fun s -> func s) // [0,1] still, but now gradiented according to desired transition
+    |> List.map func // [0,1] still, but now gradiented according to desired transition
     |> List.map (fun l -> l * duration + start_time) // output as time in original range
 
 let start = 17335f<ms> // change this to change offset

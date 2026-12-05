@@ -1365,7 +1365,7 @@ module GameplayEventProcessorTests =
         event_processing.IgnoreNotesBefore(75.0f<ms>)
         event_processing.ProcessEntireReplay()
 
-        printfn "%A" (event_processing.Events |> Seq.map(fun e -> e.Inner))
+        printfn "%A" (event_processing.Events |> Seq.map(_.Inner))
 
         Assert.AreEqual(
             [

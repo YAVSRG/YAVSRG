@@ -13,18 +13,18 @@ module FuzzSession =
         SslContext(
             SslProtocols.Tls12,
             ClientCertificateRequired = false,
-            CertificateValidationCallback = new RemoteCertificateValidationCallback(fun _ _ _ _ -> true)
+            CertificateValidationCallback = RemoteCertificateValidationCallback(fun _ _ _ _ -> true)
         )
 
-type FuzzSession(name: string, handle_packet: Downstream -> unit) =
+type FuzzSession(name: string, _handle_packet: Downstream -> unit) =
     inherit SslClient(FuzzSession.ssl_context(), System.Net.IPAddress.Parse("127.0.0.1"), 32767)
 
-    let buffer = ref Empty
+    //let buffer = ref Empty
 
     override this.OnDisconnected() : unit =
         Logging.Debug "Fuzz client (%s) disconnected" name
 
-    override this.OnReceived(data: byte array, offset: int64, size: int64) : unit = ()
+    override this.OnReceived(_data: byte array, _offset: int64, _size: int64) : unit = ()
     //try
     //    Buffer.handle (buffer, data, offset, size, Downstream.Read >> handle_packet)
     //with err ->
