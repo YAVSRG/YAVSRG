@@ -139,7 +139,7 @@ module Score =
                     p.Int32(score.Lamp)
                     p.Int64Option(score.ReplayId)
                 )
-            Read = fun r -> r.Int64
+            Read = _.Int64
         }
 
     let save (score: Score) : int64 =
@@ -169,7 +169,7 @@ module Score =
             LIMIT 10;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {
@@ -220,7 +220,7 @@ module Score =
             LIMIT 20;
             """
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String(chart_id)
+            FillParameters = _.String
             Read =
                 (fun r ->
                     {
@@ -298,7 +298,7 @@ module Score =
             WHERE ChartScoreRank = 1;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read = fun r -> r.String, r.Int32
         }
 
@@ -321,7 +321,7 @@ module Score =
             WHERE ChartScoreRank = 1;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read = fun r -> r.String, r.Float64
         }
 
@@ -348,7 +348,7 @@ module Score =
             WHERE Id = @Id
             """
             Parameters = [ "@Id", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {
@@ -382,7 +382,7 @@ module Score =
             DELETE FROM scores2 WHERE ChartId = @ChartId;
             """
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String(chart_id)
+            FillParameters = _.String
         }
 
     let wipe_leaderboard (chart_id: string) =

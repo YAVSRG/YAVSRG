@@ -21,8 +21,8 @@ module DbSingletons =
         {
             SQL = """SELECT Data FROM singletons WHERE Id = @Id;"""
             Parameters = [ "@Id", SqliteType.Text, -1 ]
-            FillParameters = fun p id -> p.String(id)
-            Read = fun r -> r.Json(JSON)
+            FillParameters = _.String
+            Read = _.Json(JSON)
         }
 
     let get_or_default (id: string) (default_value: 'T) (db: Database) : 'T =

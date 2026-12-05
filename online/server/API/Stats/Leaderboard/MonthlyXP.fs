@@ -14,7 +14,7 @@ module MonthlyXP =
     open Stats.Leaderboard.MonthlyXP
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, user = authorize headers
@@ -27,7 +27,7 @@ module MonthlyXP =
             let data =
                 if by_playtime then MonthlyStats.playtime_leaderboard month else MonthlyStats.xp_leaderboard month
 
-            let users = data |> Array.map(fun x -> x.UserId) |> User.by_ids |> Map.ofArray
+            let users = data |> Array.map(_.UserId) |> User.by_ids |> Map.ofArray
 
             let mutable you: (int64 * XPLeaderboardEntry) option = None
 

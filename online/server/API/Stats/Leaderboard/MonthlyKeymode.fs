@@ -14,7 +14,7 @@ module MonthlyKeymode =
     open Stats.Leaderboard.MonthlyKeymode
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, user = authorize headers
@@ -54,7 +54,7 @@ module MonthlyKeymode =
 
                 | _ -> [||]
 
-            let users = data |> Array.map(fun x -> x.UserId) |> User.by_ids |> Map.ofArray
+            let users = data |> Array.map(_.UserId) |> User.by_ids |> Map.ofArray
 
             let mutable you: (int64 * KeymodeLeaderboardEntry) option = None
 

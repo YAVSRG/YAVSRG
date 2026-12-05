@@ -284,11 +284,11 @@ module Render =
     /// <summary>
     /// Begins drawing a stencil to the screen.<br/>
     /// In this mode, in addition to drawing to the screen, any modified pixels are added to the stencil layer.<br/>
-    /// If <paramref name="use_alpha_masking"/> is true, transparent pixels will not be added to the stencil layer.<br/><br/>
     /// <see cref="stencil_begin_draw"/> should be called next to start using the stencil as a drawing mask,
     /// in this mode stencilled pixels will be the only pixels that can be updated.<br/><br/>
     /// Stencils can be nested through nested calls to stencil_create.
     /// </summary>
+    /// <param name="use_alpha_masking">When true, transparent pixels will not be added to the stencil layer.</param>
     /// <remarks>To create a stencil layer without drawing anything on-screen, use transparent rectangles and quads with no alpha masking.</remarks>
     let stencil_create (use_alpha_masking: bool) : unit =
         _batch.Draw()
@@ -344,9 +344,9 @@ module Render =
 
     /// <summary>
     /// Applies an alpha multiplier to all subsequent draw calls.<br/>
-    /// <paramref name="multiplier"/> is a multiplier from 0.0 to 1.0.<br/>
     /// The previous multiplier is returned so it can be restored with <see cref="alpha_multiplier_restore"/>.
     /// </summary>
+    /// <param name="multiplier">Multiplier from 0.0 to 1.0</param>
     let alpha_multiplier_begin (multiplier: float32) : float32 =
         assert (multiplier >= 0.0f && multiplier <= 1.0f)
 
@@ -361,9 +361,9 @@ module Render =
 
     /// <summary>
     /// Applies an alpha multiplier to all subsequent draw calls.<br/>
-    /// <paramref name="multiplier"/> is a multiplier from 0.0 to 1.0.<br/>
     /// Restore should be used to revert a multiplier previously used, and each rendered frame should end with this multiplier reset to 1.0
     /// </summary>
+    /// <param name="multiplier">Multiplier from 0.0 to 1.0</param>
     let alpha_multiplier_restore (multiplier: float32) : unit =
         assert (multiplier >= 0.0f && multiplier <= 1.0f)
 

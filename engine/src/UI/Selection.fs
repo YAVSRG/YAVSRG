@@ -216,7 +216,7 @@ module DragAndDrop =
 
     let drag (payload: 'T) =
         match ref with
-        | Some r -> ()
+        | Some _ -> ()
         | None ->
             let action = DragAndDropAction payload
             ref <- Some(unbox action: DragAndDropAction<obj>)

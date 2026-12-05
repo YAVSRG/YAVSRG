@@ -77,7 +77,7 @@ module TableRating =
             LIMIT 50;
             """
             Parameters = [ "@TableId", SqliteType.Text, -1 ]
-            FillParameters = fun p table_id -> p.String(table_id)
+            FillParameters = _.String
             Read = (fun r -> { UserId = r.Int64; Rating = r.Float64 })
         }
 

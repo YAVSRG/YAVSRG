@@ -12,7 +12,7 @@ module List =
     open Friends.List
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, _query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, _ = authorize headers
@@ -20,7 +20,7 @@ module List =
             let friends = Friends.friends_list user_id
 
             let online =
-                Session.find_session_ids_by_usernames(friends |> Array.map(fun (id, u) -> u.Username))
+                Session.find_session_ids_by_usernames(friends |> Array.map(fun (_, u) -> u.Username))
 
             response.ReplyJson(
                 {

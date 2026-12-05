@@ -41,7 +41,7 @@ module Hotkeys =
 
     let import (d: Dictionary<string, Bind>) =
         for k in d.Keys do
-            if (hotkeys.Remove(k)) then
+            if hotkeys.Remove(k) then
                 hotkeys.Add(k, d.[k])
 
         hotkeys

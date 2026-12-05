@@ -89,7 +89,7 @@ module LibraryView =
         : SortedGroups =
         let groups = Dictionary<int * string, Group>()
 
-        for level, charts in table.Charts |> Seq.groupBy(fun x -> x.Level) do
+        for level, charts in table.Charts |> Seq.groupBy(_.Level) do
             charts
             |> Seq.choose(fun (c: TableChart) ->
                 match ctx.Library.Charts.GetChartMeta(c.Hash) with

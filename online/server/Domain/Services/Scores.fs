@@ -117,11 +117,10 @@ module Scores =
     let get_leaderboard_details (chart_id: string) =
         let leaderboard_scores = Score.get_leaderboard chart_id
 
-        let users =
-            leaderboard_scores |> Array.map(fun x -> x.UserId) |> User.by_ids |> Map.ofArray
+        let users = leaderboard_scores |> Array.map(_.UserId) |> User.by_ids |> Map.ofArray
 
         let replays =
-            leaderboard_scores |> Array.choose(fun x -> x.ReplayId) |> Replay.by_ids |> Map.ofArray
+            leaderboard_scores |> Array.choose(_.ReplayId) |> Replay.by_ids |> Map.ofArray
 
         leaderboard_scores
         |> Array.indexed

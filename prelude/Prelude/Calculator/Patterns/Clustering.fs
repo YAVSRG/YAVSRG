@@ -156,8 +156,8 @@ module private Clustering =
                     add_to_cluster pattern.MsPerBeat
             )
 
-        bpms_non_mixed |> Seq.iter (fun cluster -> cluster.Calculate())
-        bpms_mixed.Values |> Seq.iter (fun cluster -> cluster.Calculate())
+        bpms_non_mixed |> Seq.iter _.Calculate()
+        bpms_mixed.Values |> Seq.iter _.Calculate()
 
         patterns_with_clusters
 

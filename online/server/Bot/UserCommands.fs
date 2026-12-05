@@ -18,7 +18,7 @@ module UserCommands =
 
     // Requires user to exist but no particular permissions
     let dispatch
-        (client: DiscordSocketClient)
+        (_client: DiscordSocketClient)
         (user_id: int64, user_info: User)
         (context: SocketMessage)
         (command: string)
@@ -49,12 +49,12 @@ module UserCommands =
 
                 | [] -> do! reply "Enter a search term, for example: $search PLANET//SHAPER"
 
-                | query :: [] ->
+                | [ query ] ->
                     let embed, components = UserInteractables.song_search query 0 false
                     let! _ = context.Channel.SendMessageAsync(embed = embed, components = components)
                     return ()
 
-                | query :: page :: [] ->
+                | query :: [ page ] ->
                     let embed, components = UserInteractables.song_search query (int page - 1) false
                     let! _ = context.Channel.SendMessageAsync(embed = embed, components = components)
                     return ()
@@ -75,7 +75,7 @@ module UserCommands =
                             if friends.Length = 0 then
                                 "nobody :("
                             else
-                                friends |> Array.map(fun (id, user) -> user.Username) |> String.concat "\n"
+                                friends |> Array.map(fun (_, user) -> user.Username) |> String.concat "\n"
                         )
 
                 do! reply_embed(embed.Build())
@@ -104,7 +104,7 @@ module UserCommands =
             | "profilecolor" ->
                 match args with
                 | [] -> do! reply "Enter a badge name, for example $profilecolor early-tester"
-                | badge :: [] ->
+                | [ badge ] ->
                     if user_info.Badges.Contains(badge) then
                         let color = (Badge.badge_color badge).[0]
                         User.update_color(user_id, color)
@@ -115,7 +115,7 @@ module UserCommands =
                     if user_info.Badges.Contains(badge) then
                         let colors = Badge.badge_color badge
 
-                        match System.Int32.TryParse(choice) with
+                        match Int32.TryParse(choice) with
                         | true, c when c > 0 && c <= colors.Length ->
                             User.update_color(user_id, colors.[c - 1])
 

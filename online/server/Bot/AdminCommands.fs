@@ -20,8 +20,8 @@ module AdminCommands =
 
     // Requires user to exist, with the developer role
     let dispatch
-        (client: DiscordSocketClient)
-        (user_id: int64, user_info: User)
+        (_client: DiscordSocketClient)
+        (_user_id: int64, _user_info: User)
         (context: SocketMessage)
         (command: string)
         (args: string list)
@@ -101,7 +101,7 @@ module AdminCommands =
             | "addbadge" ->
                 match args with
                 | []
-                | _ :: [] -> do! reply "Enter a user and badge, for example: $addbadge Percyqaz$developer"
+                | [ _ ] -> do! reply "Enter a user and badge, for example: $addbadge Percyqaz$developer"
                 | name :: badge :: _ ->
                     match user_by_name name with
                     | Some(id, user) ->
@@ -113,7 +113,7 @@ module AdminCommands =
             | "removebadge" ->
                 match args with
                 | []
-                | _ :: [] -> do! reply "Enter a user and badge, for example: $removebadge Percyqaz$developer"
+                | [ _ ] -> do! reply "Enter a user and badge, for example: $removebadge Percyqaz$developer"
                 | name :: badge :: _ ->
                     match user_by_name name with
                     | Some(id, user) ->
@@ -127,7 +127,7 @@ module AdminCommands =
                 | [] -> do! reply "Enter a username, for example: $whois Percyqaz"
                 | name :: _ ->
                     match user_by_name name with
-                    | Some(id, user) -> do! reply(sprintf "<@%i>" user.DiscordId)
+                    | Some(_, user) -> do! reply(sprintf "<@%i>" user.DiscordId)
                     | None -> do! reply "No user found."
 
             | "removeuser" ->
@@ -135,7 +135,7 @@ module AdminCommands =
                 | [] -> do! reply "Enter a username, for example: $removeuser Percyqaz"
                 | name :: _ ->
                     match user_by_name name with
-                    | Some(id, user) ->
+                    | Some(id, _) ->
                         Users.permanently_delete_user(id)
                         do! reply_emoji ":white_check_mark:"
                     | None -> do! reply "No user found."
@@ -174,12 +174,12 @@ module AdminCommands =
 
                 | [] -> do! reply "Enter a search term, for example: $search PLANET//SHAPER"
 
-                | query :: [] ->
+                | [ query ] ->
                     let embed, components = UserInteractables.song_search query 0 false
                     let! _ = context.Channel.SendMessageAsync(embed = embed, components = components)
                     return ()
 
-                | query :: page :: [] ->
+                | query :: [ page ] ->
                     let embed, components = UserInteractables.song_search query (int page - 1) false
                     let! _ = context.Channel.SendMessageAsync(embed = embed, components = components)
                     return ()
@@ -191,7 +191,7 @@ module AdminCommands =
 
             | "merge_songs" ->
                 match args with
-                | duplicate :: original :: [] ->
+                | duplicate :: [ original ] ->
                     if Songs.merge_songs (int64 original) (int64 duplicate) then
                         do! reply_emoji ":white_check_mark:"
                     else

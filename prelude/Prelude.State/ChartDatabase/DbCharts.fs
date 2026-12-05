@@ -247,7 +247,7 @@ module DbCharts =
             WHERE Id = @Hash;
             """
             Parameters = [ "@Hash", SqliteType.Text, -1 ]
-            FillParameters = fun p hash -> p.String(hash)
+            FillParameters = _.String
             Read = read_meta
         }
 
@@ -291,7 +291,7 @@ module DbCharts =
         {
             SQL = """SELECT Keys, Chart FROM charts WHERE Id = @Hash;"""
             Parameters = [ "@Hash", SqliteType.Text, -1 ]
-            FillParameters = fun p hash -> p.String(hash)
+            FillParameters = _.String
             Read =
                 fun r ->
                     let keys = r.Byte |> int32
@@ -312,7 +312,7 @@ module DbCharts =
         {
             SQL = """DELETE FROM charts WHERE Id = @Hash;"""
             Parameters = [ "@Hash", SqliteType.Text, -1 ]
-            FillParameters = fun p hash -> p.String(hash)
+            FillParameters = _.String
         }
 
     let delete (hash: string) (db: Database) : bool = DELETE.Execute hash db |> expect > 0

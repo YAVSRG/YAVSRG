@@ -88,7 +88,7 @@ module DbScores =
             SQL =
                 """SELECT Timestamp, Replay, Rate, Mods, IsImported, IsFailed, Keys FROM scores WHERE ChartId = @ChartId;"""
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String(chart_id)
+            FillParameters = _.String
             Read =
                 (fun r ->
                     {

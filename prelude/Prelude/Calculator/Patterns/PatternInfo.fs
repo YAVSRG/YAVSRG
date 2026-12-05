@@ -61,7 +61,7 @@ module PatternInfo =
         let density = Density.process_chart chart
         let patterns = Patterns.find (density, difficulty, chart)
 
-        let clusters =
+        let _clusters =
             Clustering.calculate_clustered_patterns patterns
             |> Array.filter (fun c -> c.BPM > 25<beat / minute / rate>)
 

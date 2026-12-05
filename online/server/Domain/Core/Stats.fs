@@ -129,7 +129,7 @@ module Stats =
             WHERE UserId = @UserId;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read =
                 fun r ->
                     {
@@ -272,7 +272,7 @@ module Stats =
             WHERE UserId = @UserId;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read = (fun r -> { Rank = r.Int64; XP = r.Int64; Playtime = r.Float64 })
         }
 
@@ -298,7 +298,7 @@ module Stats =
             WHERE UserId = @UserId;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read = (fun r -> { Rank = r.Int64; XP = r.Int64; Playtime = r.Float64 })
         }
 
@@ -346,7 +346,7 @@ module Stats =
             WHERE UserId = @UserId;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {
@@ -434,7 +434,7 @@ module Stats =
             WHERE UserId = @UserId;
             """
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p user_id -> p.Int64(user_id)
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {
@@ -491,19 +491,13 @@ module Stats =
         RANK_7K_STREAM.Execute user_id core_db |> expect |> Array.tryExactlyOne
 
     let private SUM_PLAYTIME: Query<unit, float option> =
-        { Query.without_parameters() with
-            SQL = """SELECT sum(Playtime) FROM stats;"""
-            Read = fun r -> r.Float64Option
-        }
+        { Query.without_parameters() with SQL = """SELECT sum(Playtime) FROM stats;"""; Read = _.Float64Option }
 
     let sum_playtime () =
         SUM_PLAYTIME.Execute () core_db |> expect |> Array.tryExactlyOne |> Option.flatten |> Option.defaultValue 0.0
 
     let private SUM_GAMETIME: Query<unit, float option> =
-        { Query.without_parameters() with
-            SQL = """SELECT sum(GameTime) FROM stats;"""
-            Read = fun r -> r.Float64Option
-        }
+        { Query.without_parameters() with SQL = """SELECT sum(GameTime) FROM stats;"""; Read = _.Float64Option }
 
     let sum_gametime () =
         SUM_GAMETIME.Execute () core_db |> expect |> Array.tryExactlyOne |> Option.flatten |> Option.defaultValue 0.0
@@ -713,7 +707,7 @@ module MonthlyStats =
             LIMIT 50;
             """
             Parameters = [ "@Month", SqliteType.Integer, 4 ]
-            FillParameters = fun p month -> p.Int32(month)
+            FillParameters = _.Int32
             Read = (fun r -> { UserId = r.Int64; XP = r.Int64; Playtime = r.Float64 })
         }
 
@@ -746,7 +740,7 @@ module MonthlyStats =
             LIMIT 50;
             """
             Parameters = [ "@Month", SqliteType.Integer, 4 ]
-            FillParameters = fun p month -> p.Int32(month)
+            FillParameters = _.Int32
             Read = (fun r -> { UserId = r.Int64; XP = r.Int64; Playtime = r.Float64 })
         }
 
@@ -791,7 +785,7 @@ module MonthlyStats =
             LIMIT 50;
             """
             Parameters = [ "@Month", SqliteType.Integer, 4 ]
-            FillParameters = fun p month -> p.Int32(month)
+            FillParameters = _.Int32
             Read =
                 (fun r ->
                     {
@@ -887,7 +881,7 @@ module MonthlyStats =
             LIMIT 50;
             """
             Parameters = [ "@Month", SqliteType.Integer, 4 ]
-            FillParameters = fun p month -> p.Int32(month)
+            FillParameters = _.Int32
             Read =
                 (fun r ->
                     {
@@ -977,8 +971,8 @@ module MonthlyStats =
         {
             SQL = """SELECT sum(Playtime) FROM monthly_stats WHERE Month = @Month;"""
             Parameters = [ "@Month", SqliteType.Integer, 4 ]
-            FillParameters = fun p month -> p.Int32(month)
-            Read = fun r -> r.Float64Option
+            FillParameters = _.Int32
+            Read = _.Float64Option
         }
 
     let sum_playtime (month: int) =

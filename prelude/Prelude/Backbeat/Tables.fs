@@ -63,14 +63,14 @@ module Table =
                     Info = file.Info
                     Charts = file.Charts
                 }
-        | Error reason -> None
+        | Error _ -> None
 
     let save (table: Table) =
         let path = Path.Combine(get_game_folder "Data", "Tables", table.Id + ".table")
 
         JSON.ToFile (path, true) { Info = table.Info; Charts = table.Charts }
 
-    let points (info: TableInfo) (level: int, grade: int) =
+    let points (_info: TableInfo) (level: int, grade: int) =
         // currently hard-coded for SCJ4
         match grade with
         | -1

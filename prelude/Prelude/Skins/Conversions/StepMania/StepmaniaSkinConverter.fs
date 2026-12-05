@@ -92,15 +92,15 @@ module StepmaniaSkinConverter =
                 transformed.SaveAsPng(Path.Combine(target, TextureFileName.to_grid texture (columns, rows)))
                 true
 
-        let receptor =
+        let _receptor =
             map_words_to_texture [| "Down"; "Go"; "Receptor" |] [||] "receptor" NoTransform
 
-        let note = map_words_to_texture [| "Down"; "Tap"; "Note" |] [||] "note" NoTransform
+        let _note = map_words_to_texture [| "Down"; "Tap"; "Note" |] [||] "note" NoTransform
 
-        let holdhead =
+        let _holdhead =
             map_words_to_texture [| "Down"; "Hold" |] [| "Body"; "BottomCap"; "Explosion" |] "holdhead" NoTransform
 
-        let holdbody =
+        let _holdbody =
             map_words_to_texture [| "Down"; "Hold"; "Body" |] [| "BottomCap"; "Explosion" |] "holdbody" Stretch
 
         let holdtail =

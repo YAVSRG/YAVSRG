@@ -23,7 +23,7 @@ module internal HudJudgementConverter =
                 |> List.map _.Load(ctx.FileSystem)
                 |> List.map(List.map _.As2x)
 
-            let max_frames = images |> List.map(fun x -> x.Length) |> List.max
+            let max_frames = images |> List.map(_.Length) |> List.max
             let max_width = images |> List.map(List.map _.Width >> List.max) |> List.max
             let max_height = images |> List.map(List.map _.Height >> List.max) |> List.max
 

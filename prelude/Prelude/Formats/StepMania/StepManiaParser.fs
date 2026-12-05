@@ -15,7 +15,7 @@ module StepManiaParser =
     let private token =
         let normal_char = noneOf ":;"
         let escaped_char = skipChar '\\' >>. anyChar
-        manyChars(notFollowedBy(newline .>> skipChar '#') >>. (escaped_char <|> normal_char)) |>> fun s -> s.Trim()
+        manyChars(notFollowedBy(newline .>> skipChar '#') >>. (escaped_char <|> normal_char)) |>> _.Trim()
 
     let private header_value =
         (spaces >>. (skipChar '#' >>. token .>> separator) .>>. (sepBy1 token separator) .>> skipRestOfLine true)
@@ -28,13 +28,13 @@ module StepManiaParser =
 
     // Parse valid note rows
 
-    let private parse_note_row = many((many1Chars(anyOf "01234MLF")) .>> spaces)
+    let private parse_note_row = many(many1Chars(anyOf "01234MLF") .>> spaces)
 
     let private comment = optional(skipString "//" >>. skipRestOfLine true >>. spaces)
 
     let private parse_measures =
-        (optional(spaces >>. comment .>> spaces))
-        >>. (sepBy parse_note_row (pchar ',' .>> spaces .>> (optional(comment .>> spaces))))
+        optional(spaces >>. comment .>> spaces)
+        >>. (sepBy parse_note_row (pchar ',' .>> spaces .>> optional(comment .>> spaces)))
         .>> eof
 
     // Parse BPMs and STOPs

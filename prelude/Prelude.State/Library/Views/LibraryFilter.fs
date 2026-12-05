@@ -19,7 +19,7 @@ type FilterPart =
 module FilterParts =
 
     let private string =
-        " !=<>#~\"" |> isNoneOf |> many1Satisfy |>> fun s -> s.ToLowerInvariant()
+        " !=<>#~\"" |> isNoneOf |> many1Satisfy |>> _.ToLowerInvariant()
 
     let private quoted_string =
         between (pchar '"') (pchar '"') ("\"" |> isNoneOf |> many1Satisfy)
@@ -139,9 +139,7 @@ type LibraryFilter =
             | None -> ()
 
             match this.Creator with
-            | Some creator ->
-                yield
-                    fun chart_meta -> chart_meta.Creator.Contains(creator, StringComparison.InvariantCultureIgnoreCase)
+            | Some creator -> yield _.Creator.Contains(creator, StringComparison.InvariantCultureIgnoreCase)
             | None -> ()
 
             if this.PatternTerms.Length <> 0 || this.PatternAntiTerms.Length <> 0 then

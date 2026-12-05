@@ -66,5 +66,6 @@ module internal Globals =
 
 module Discord =
 
-    let mutable debug_log = fun (s: string) -> ()
-    let mutable feed_log = fun (s: string) -> ()
+    // todo: these should be events instead
+    let mutable debug_log = fun (_: string) -> ()
+    let mutable feed_log = fun (_: string) -> ()

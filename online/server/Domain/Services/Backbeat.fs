@@ -211,9 +211,8 @@ module Backbeat =
 
                             match by_hash hash with
                             | None -> return None
-                            | Some(chart, song) ->
+                            | Some(chart, _) ->
 
-                            let header = Archive.make_chart_header(chart, song)
                             let! message = http_client.GetAsync("https://cdn.yavsrg.net/" + hash) |> Async.AwaitTask
 
                             if message.IsSuccessStatusCode then

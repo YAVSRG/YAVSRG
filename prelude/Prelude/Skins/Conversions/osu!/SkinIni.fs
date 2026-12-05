@@ -116,7 +116,7 @@ type General =
             CursorTrailRotate = properties.IntOrDefault("CursorTrailRotate", 1) <> 0
             CustomComboBurstSounds =
                 properties.StringOrDefault("CustomComboBurstSounds", "")
-                |> fun s -> s.Split(',', StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries)
+                |> _.Split(',', StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries)
                 |> Seq.choose(fun s ->
                     match Int32.TryParse(s, CultureInfo.InvariantCulture) with
                     | true, v -> Some v
@@ -173,7 +173,7 @@ type Colours =
             StarBreakAdditive = Color.FromArgb(255, 182, 193)
         }
 
-    static member FromMap(properties: Map<string, string>) : Colours = Colours.Default // todo: parse the real info
+    static member FromMap(_properties: Map<string, string>) : Colours = Colours.Default // todo: parse the real info
 
 type Fonts =
     {
@@ -215,7 +215,7 @@ type CatchTheBeat =
     static member Default =
         { HyperDash = Color.Red; HyperDashFruit = Color.Red; HyperDashAfterImage = Color.Red }
 
-    static member FromMap(properties: Map<string, string>) : CatchTheBeat = CatchTheBeat.Default // todo: parse the real info
+    static member FromMap(_properties: Map<string, string>) : CatchTheBeat = CatchTheBeat.Default // todo: parse the real info
 
 type Mania =
     {

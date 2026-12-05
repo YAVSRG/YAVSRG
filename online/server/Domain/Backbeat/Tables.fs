@@ -61,7 +61,7 @@ module TableLevel =
                 fun p (table_id, chart_id) ->
                     p.String table_id
                     p.String chart_id
-            Read = fun r -> r.Int32
+            Read = _.Int32
         }
 
     let get (table_id: string) (chart_id: string) : int option =
@@ -75,7 +75,7 @@ module TableLevel =
             WHERE TableId = @TableId;
             """
             Parameters = [ "@TableId", SqliteType.Text, -1 ]
-            FillParameters = fun p table_id -> p.String table_id
+            FillParameters = _.String
             Read = fun r -> r.String, r.Int32
         }
 
@@ -144,8 +144,8 @@ module TableLevel =
             LIMIT 1;
             """
             Parameters = [ "@TableId", SqliteType.Text, -1 ]
-            FillParameters = fun p table_id -> p.String table_id
-            Read = fun r -> r.Int64
+            FillParameters = _.String
+            Read = _.Int64
         }
 
     let get_time_last_changed (table_id: string) : int64 option =
@@ -428,7 +428,7 @@ module TableSuggestion =
             ORDER BY TimeSuggested ASC;
             """
             Parameters = [ "@TableId", SqliteType.Text, -1 ]
-            FillParameters = fun p table_id -> p.String table_id
+            FillParameters = _.String
             Read =
                 (fun r ->
                     {
@@ -509,7 +509,7 @@ module TableSuggestion =
                     | _ -> None
                 )
             with
-            | Some(timestamp, user_id, reason) -> false
+            | Some(_timestamp, _user_id, _reason) -> false
             | None ->
 
             match

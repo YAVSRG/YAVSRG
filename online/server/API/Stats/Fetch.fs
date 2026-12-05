@@ -12,7 +12,7 @@ module Fetch =
     open Stats.Fetch
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, _query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, _ = authorize headers

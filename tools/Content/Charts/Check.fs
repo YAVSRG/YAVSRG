@@ -22,7 +22,7 @@ module Check =
         loop 0
 
     let test () =
-        scan_all_charts(fun (id, song) ->
+        scan_all_charts(fun (_, song) ->
             let fixed_song =
                 { song with
                     Title = Metadata.prune_song_title song.Title

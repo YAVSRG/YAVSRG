@@ -14,13 +14,13 @@ module Vote =
     open Tables.Suggestions.Vote
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (body: string, _query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, user = authorize headers
 
             match JSON.FromString(body) with
-            | Error e -> raise(BadRequestException None)
+            | Error _ -> raise(BadRequestException None)
             | Ok(request: Request) ->
 
             if not(Backbeat.Tables.exists request.TableId) then

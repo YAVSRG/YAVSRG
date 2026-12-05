@@ -43,11 +43,11 @@ module Users =
 
     module Auth =
 
-        let discord_id_is_taken (discord_id) = (User.by_discord_id discord_id).IsSome
+        let discord_id_is_taken (discord_id: uint64) : bool = (User.by_discord_id discord_id).IsSome
 
         let REGISTER_LOCK_OBJ = obj()
 
-        let register (username, discord_id) : Result<string, string> =
+        let register (username: string, discord_id: uint64) : Result<string, string> =
             lock
                 REGISTER_LOCK_OBJ
                 (fun () ->
@@ -73,14 +73,14 @@ module Users =
                     Ok user.AuthToken
                 )
 
-        let login_via_token (token) : Result<int64 * string, unit> =
+        let login_via_token (token: string) : Result<int64 * string, unit> =
             match User.by_auth_token token with
             | Some(id, user) ->
                 User.update_last_seen id
                 Ok(id, user.Username)
             | None -> Error()
 
-        let login_via_discord (discord_id) : Result<string, unit> =
+        let login_via_discord (discord_id: uint64) : Result<string, unit> =
             match User.by_discord_id discord_id with
             | Some(id, _) ->
                 let new_token = User.generate_auth_token()
@@ -88,7 +88,7 @@ module Users =
                 Ok new_token
             | None -> Error()
 
-        let rename (old_name: string) (new_name: string) =
+        let rename (old_name: string) (new_name: string) : Result<unit, string> =
             match User.by_username old_name with
             | None -> Error(sprintf "User '%s' doesn't exist" old_name)
             | Some(current_user_id, _) ->

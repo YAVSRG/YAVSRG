@@ -18,7 +18,7 @@ module AdminInteractables =
                     if user_list.Length = 0 then
                         "Empty page :("
                     else
-                        user_list |> Seq.map snd |> Seq.map(fun user -> user.Username) |> String.concat "\n"
+                        user_list |> Seq.map snd |> Seq.map(_.Username) |> String.concat "\n"
                 )
                 .WithColor(Color.Blue)
                 .Build()
@@ -63,7 +63,7 @@ module AdminInteractables =
                                 .WithStyle(ButtonStyle.Secondary)
                         )
                         .WithButton(
-                            ButtonBuilder(Emote = Emoji.Parse(":x:"), CustomId = sprintf "dismiss")
+                            ButtonBuilder(Emote = Emoji.Parse(":x:"), CustomId = "dismiss")
                                 .WithStyle(ButtonStyle.Secondary)
                         )
                 )
@@ -72,8 +72,8 @@ module AdminInteractables =
         embed, components
 
     let handle_interaction
-        (client: DiscordSocketClient)
-        (user_id: int64, user_info: User)
+        (_client: DiscordSocketClient)
+        (_user_id: int64, _user_info: User)
         (context: SocketMessageComponent)
         (command: string)
         (args: string list)
@@ -82,7 +82,7 @@ module AdminInteractables =
             match command with
             | "users" ->
                 match args with
-                | page :: [] ->
+                | [ page ] ->
                     let embed, components = user_list(int page)
 
                     do!
@@ -93,7 +93,7 @@ module AdminInteractables =
                 | _ -> failwith "impossible"
             | "search" ->
                 match args with
-                | query :: page :: [] ->
+                | query :: [ page ] ->
                     let embed, components = UserInteractables.song_search query (int page) false
 
                     do!
@@ -101,7 +101,7 @@ module AdminInteractables =
                             msg.Embed <- embed
                             msg.Components <- components
                         )
-                | query :: page :: _ :: [] ->
+                | query :: page :: [ _ ] ->
                     let embed, components = UserInteractables.song_search query (int page) true
 
                     do!
@@ -112,7 +112,7 @@ module AdminInteractables =
                 | _ -> failwith "impossible"
             | "merge_songs" ->
                 match args with
-                | id_a :: id_b :: [] ->
+                | id_a :: [ id_b ] ->
                     if Songs.merge_songs (int64 id_b) (int64 id_a) then
                         do! context.Message.DeleteAsync()
                 | _ -> failwith "impossible"

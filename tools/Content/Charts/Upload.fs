@@ -220,7 +220,7 @@ module Upload =
 
     let has_folder (folder_name: string) =
         interlude_chart_db.Entries
-        |> Seq.where(fun meta -> meta.Packs.Contains(folder_name))
+        |> Seq.where(_.Packs.Contains(folder_name))
         |> Seq.map(fun meta ->
             meta.Origins |> Set.exists _.SuitableForUpload
             && match meta.Audio with
@@ -231,7 +231,7 @@ module Upload =
 
     let upload_folder (folder_name: string) =
         seq {
-            for chart_meta in interlude_chart_db.Entries |> Seq.where(fun meta -> meta.Packs.Contains(folder_name)) do
+            for chart_meta in interlude_chart_db.Entries |> Seq.where(_.Packs.Contains(folder_name)) do
                 async {
                     match interlude_chart_db.GetChart(chart_meta.Hash) with
                     | Ok chart ->

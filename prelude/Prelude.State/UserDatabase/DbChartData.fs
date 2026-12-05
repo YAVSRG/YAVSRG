@@ -47,7 +47,7 @@ module DbChartData =
             SQL =
                 """SELECT Offset, LastPlayed, Comment, Breakpoints, PersonalBests FROM chart_data WHERE ChartId = @ChartId;"""
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String(chart_id)
+            FillParameters = _.String
             Read =
                 (fun r ->
                     {

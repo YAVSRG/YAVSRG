@@ -105,7 +105,7 @@ type Chart =
         PreviewTime: Time
         Notecount: int
         Keys: int
-        BPM: (float32<ms / beat> * float32<ms / beat>)
+        BPM: float32<ms / beat> * float32<ms / beat>
         BackgroundHash: string
         AudioHash: string
         Origins: Set<ChartOrigin>
