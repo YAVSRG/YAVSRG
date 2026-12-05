@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Helpers
+namespace Prelude.State.Tests.Helpers
 
 open Prelude.State.Stats
 

@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data.Stats
+namespace Prelude.State.Tests.Stats
 
 open System
 open System.Linq
@@ -6,8 +6,7 @@ open NUnit.Framework
 open Percyqaz.Common
 open Prelude.State.UserDatabase
 open Prelude.State.Stats
-open Prelude.Tests.Helpers
-open Prelude.Tests.Data
+open Prelude.State.Tests.Helpers
 
 module StatsTests =
 

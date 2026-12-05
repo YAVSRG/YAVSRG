@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data
+namespace Prelude.State.Tests
 
 open System.IO
 open NUnit.Framework
@@ -14,6 +14,7 @@ open Prelude.State.UserDatabase
 open Prelude.Mods
 open Prelude.Skins.Noteskins
 open Prelude.Tests.Helpers
+open Prelude.State.Tests.Helpers
 
 type SelectedChartTestFramework() =
 

@@ -1,11 +1,11 @@
-namespace Prelude.Tests.Data.UserDatabase
+namespace Prelude.State.Tests.UserDatabase
 
 open NUnit.Framework
 open Percyqaz.Common
 open Percyqaz.Data
 open Prelude
 open Prelude.State.UserDatabase
-open Prelude.Tests.Data
+open Prelude.State.Tests.Helpers
 
 module DbSingletonsTests =
 

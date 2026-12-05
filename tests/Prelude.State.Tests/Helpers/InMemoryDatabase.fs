@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data
+namespace Prelude.State.Tests.Helpers
 
 open System.Runtime.CompilerServices
 open System.Runtime.InteropServices

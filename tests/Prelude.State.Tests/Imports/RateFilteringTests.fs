@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data.Imports
+namespace Prelude.State.Tests.Imports
 
 open System.IO.Compression
 open NUnit.Framework

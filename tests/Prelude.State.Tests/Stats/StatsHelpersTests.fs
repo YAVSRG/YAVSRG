@@ -1,4 +1,4 @@
-namespace Prelude.Tests.Data.Stats
+namespace Prelude.State.Tests.Stats
 
 open System
 open NUnit.Framework
