@@ -44,13 +44,13 @@ module BulkActions =
         OsuExportOptionsPage(
             [ (Seq.length charts).ToString() ] %> "bulk_actions.confirm_bulk_export",
             Map.empty,
-            fun _ options ->
+            fun _ (od, hp) ->
                 let loaded_charts =
                     seq {
                         for chart_meta, _ in charts do
                             yield Game.Library.Charts.GetChart(chart_meta.Hash), chart_meta
                     }
 
-                OsuExport.bulk_export loaded_charts options
+                OsuExport.bulk_export loaded_charts od hp
         )
             .Show()

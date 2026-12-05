@@ -27,6 +27,15 @@ type Beatmap =
         Timing: TimingPoint list
     }
 
+    member this.BackgroundFilename() : string =
+        let rec find_background_file (events: StoryboardEvent list) =
+            match events with
+            | Background(bg, _, _) :: _ -> bg
+            | _ :: es -> find_background_file es
+            | [] -> ""
+
+        find_background_file(this.Events)
+
     member this.Filename() : string =
         let clean (s: string) =
             s

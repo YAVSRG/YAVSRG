@@ -3,21 +3,51 @@ namespace Prelude.Data.Exports
 open System.IO
 open System.IO.Compression
 open Prelude.Charts
+open Prelude.Data.ChartDatabase
 open Prelude.Formats.Osu
 open Prelude.Data.Library
 
 module Exports =
 
+    let chart_meta_to_osu_export (od: float, hp: float, chart_meta: ChartMeta) : OsuExportMetadata =
+        {
+            OD = od
+            HP = hp
+            BackgroundFilename =
+                match chart_meta.Background with
+                | AssetLocation.Absolute s -> Path.GetFileName(s)
+                | AssetLocation.Hash _
+                | AssetLocation.Missing
+                | AssetLocation.Deleted -> "bg.png"
+            AudioFilename =
+                match chart_meta.Audio with
+                | AssetLocation.Absolute s -> Path.GetFileName(s)
+                | AssetLocation.Hash _
+                | AssetLocation.Missing
+                | AssetLocation.Deleted -> "audio.mp3"
+            PreviewTime = int chart_meta.PreviewTime
+            MetadataHeader =
+                { MetadataOsuHeader.Default with
+                    Title = chart_meta.Title
+                    TitleUnicode = Option.defaultValue chart_meta.Title chart_meta.TitleNative
+                    Artist = chart_meta.Artist
+                    ArtistUnicode = Option.defaultValue chart_meta.Artist chart_meta.ArtistNative
+                    Creator = chart_meta.Creator
+                    Version = chart_meta.DifficultyName
+                }
+        }
+
     /// Creates an .osz representation of the chart in the given folder `export_folder`
     /// If successful, the exported beatmap data + the filename of the .osz are returned
     let create_osz
-        (options: OsuExportOptions)
+        (od: float)
+        (hp: float)
         (chart: Chart)
         (chart_meta: ChartMeta)
         (export_folder: string)
         : Result<Beatmap * string, exn> =
         try
-            let beatmap = OsuExport.convert options chart chart_meta
+            let beatmap = OsuExport.convert (chart_meta_to_osu_export(od, hp, chart_meta)) chart
 
             let file_name = beatmap.Filename()
             let archive_file_name = file_name.Replace(".osu", ".osz")

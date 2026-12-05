@@ -6,7 +6,6 @@ open Prelude
 open Prelude.Charts
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.ChartDatabase
 open Prelude.Data.Exports
 open Prelude.Tests.Helpers
 
@@ -282,11 +281,8 @@ module OsuConverterTests =
 
         Assert.AreEqual("4860B4B8254E5C89D293361D168203103F91BE9F2B2294F9693BB82705565BCC", converted.Chart.Hash())
 
-        let chart_meta =
-            ChartMeta.CreateFromImport(Timestamp.now(), converted, K AssetLocation.Missing)
-
         let exported_beatmap =
-            OsuExport.convert { HP = 8; OD = 8 } converted.Chart chart_meta
+            OsuExport.convert (OsuExportMetadata.FromBeatmap(beatmap)) converted.Chart
 
         let round_trip =
             OsuConverter.convert

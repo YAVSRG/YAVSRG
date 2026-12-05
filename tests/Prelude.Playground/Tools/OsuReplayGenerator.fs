@@ -54,7 +54,7 @@ let generate_scenario (note_data: NoteData) (replay: Replay) (od: float32) (mods
             Patterns = Unchecked.defaultof<_>
         }
 
-    match Exports.create_osz { OD = float od; HP = 8.0 } chart chart_meta "." with
+    match Exports.create_osz (float od) 8.0 chart chart_meta "." with
     | Error exn -> failwithf "Couldn't export .osz: %s" exn.Message
     | Ok (beatmap, file_name) ->
 
