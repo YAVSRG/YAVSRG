@@ -10,6 +10,8 @@
     <Compile Include="Helpers\VirtualClock.fs" />
     <Compile Include="Helpers\CallbackCollector.fs" />
     <Compile Include="Helpers\InMemoryDatabase.fs" />
+    <Compile Include="Helpers\VirtualLocaleFileSystem.fs" />
+    <Compile Include="LocalisationTests.fs" />
     <Compile Include="ChartDatabase\ChartDatabaseTests.fs" />
     <Compile Include="ChartDatabase\DbChartsTests.fs" />
     <Compile Include="Options\RulesetLibraryTests.fs" />
