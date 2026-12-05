@@ -118,3 +118,17 @@ module Helpers =
 
     let start_of_leaderboard_month (month: int) : int64 =
         DateTime(2025 + month / 12, (month - 1) %% 12 + 1, 1, 0, 0, 0, DateTimeKind.Utc) |> Timestamp.from_datetime
+        
+    let safe_stat_max (original: float) (incoming: float) : float =
+        if Double.IsFinite(incoming) then
+            max original incoming
+        else
+            Logging.Error "Incoming sync value was %f, ignoring" incoming
+            original
+
+    let safe_stat_max32 (original: float32) (incoming: float32) : float32 =
+        if Single.IsFinite(incoming) then
+            max original incoming
+        else
+            Logging.Error "Incoming sync value was %f, ignoring" incoming
+            original

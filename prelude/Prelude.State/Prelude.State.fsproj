@@ -37,6 +37,7 @@
     <Compile Include="Library\Views\LibraryView.fs" />
     <Compile Include="Library\Suggestion.fs" />
     <Compile Include="Library\EndlessModeState.fs" />
+    <Compile Include="Stats\StatsHelpers.fs" />
     <Compile Include="Stats\Clock.fs" />
     <Compile Include="Stats\CurrentSession.fs" />
     <Compile Include="Stats\TotalStats.fs" />
