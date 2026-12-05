@@ -206,7 +206,7 @@ module OsuConverterTests =
     let RoundTrip_Fuzzed_Notes () =
         for seed, keys in [ 123, 4; 0, 7; 123, 10 ] do
             let chart = ChartFuzzer.Generate(keys, seed)
-            let osu_notes = OsuExport.notes_to_hitobjects chart.Notes chart.Keys
+            let osu_notes = OsuExporter.notes_to_hitobjects chart.Notes chart.Keys
             let interlude_notes = OsuConverter.convert_hit_objects osu_notes chart.Keys
 
             Assert.AreEqual(chart.Notes, interlude_notes)
@@ -219,7 +219,9 @@ module OsuConverterTests =
         for seed, keys in [ 123, 4; 0, 7; 123, 10 ] do
             let chart = ChartFuzzer.Generate(keys, seed)
             let most_common_mspb = Chart.find_most_common_bpm chart
-            let osu_points = OsuExport.convert_timing_points chart.BPM chart.SV most_common_mspb
+
+            let osu_points =
+                OsuExporter.convert_timing_points chart.BPM chart.SV most_common_mspb
 
             let interlude_bpm, interlude_sv =
                 OsuConverter.convert_timing_points osu_points chart.LastNote
@@ -234,7 +236,7 @@ module OsuConverterTests =
                 { Time = 10f<ms>; Data = { MsPerBeat = 500.0f<ms / beat>; Meter = 4<beat> } }
             |]
 
-        let osu_points = OsuExport.convert_timing_points one_bpm [||] 500.0f<ms / beat>
+        let osu_points = OsuExporter.convert_timing_points one_bpm [||] 500.0f<ms / beat>
 
         let interlude_bpm, interlude_sv =
             OsuConverter.convert_timing_points osu_points 1000.0f<ms>
@@ -253,7 +255,7 @@ module OsuConverterTests =
                 { Time = 110f<ms>; Data = { MsPerBeat = 500.0f<ms / beat>; Meter = 4<beat> } }
             |]
 
-        let osu_points = OsuExport.convert_timing_points many_bpms [||] 500.0f<ms / beat>
+        let osu_points = OsuExporter.convert_timing_points many_bpms [||] 500.0f<ms / beat>
 
         let interlude_bpm, interlude_sv =
             OsuConverter.convert_timing_points osu_points 1000.0f<ms>
@@ -282,7 +284,7 @@ module OsuConverterTests =
         Assert.AreEqual("4860B4B8254E5C89D293361D168203103F91BE9F2B2294F9693BB82705565BCC", converted.Chart.Hash())
 
         let exported_beatmap =
-            OsuExport.convert (OsuExportMetadata.FromBeatmap(beatmap)) converted.Chart
+            OsuExporter.convert (OsuExportMetadata.FromBeatmap(beatmap)) converted.Chart
 
         let round_trip =
             OsuConverter.convert

@@ -34,7 +34,7 @@ type OsuExportMetadata =
             MetadataHeader = MetadataOsuHeader.Default
         }
 
-module OsuExport =
+module OsuExporter =
 
     let notes_to_hitobjects (notes: TimeArray<NoteRow>) (keys: int) : HitObject list =
         let rec ln_lookahead k (snaps: TimeItem<NoteRow> list) =

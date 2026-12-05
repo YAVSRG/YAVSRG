@@ -47,7 +47,8 @@ module Exports =
         (export_folder: string)
         : Result<Beatmap * string, exn> =
         try
-            let beatmap = OsuExport.convert (chart_meta_to_osu_export(od, hp, chart_meta)) chart
+            let beatmap =
+                OsuExporter.convert (chart_meta_to_osu_export(od, hp, chart_meta)) chart
 
             let file_name = beatmap.Filename()
             let archive_file_name = file_name.Replace(".osu", ".osz")
