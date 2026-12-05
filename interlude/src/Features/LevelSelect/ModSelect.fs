@@ -90,7 +90,7 @@ type private ModSelector
 
         Text.fill_b(
             Style.font,
-            Mods.name id state,
+            %(Mods.name_key id state),
             this.Bounds.SliceT(TOP_HEIGHT).ShrinkX(20.0f),
             (if this.Focused then Colors.text_yellow_2 else Colors.text),
             Alignment.LEFT
@@ -98,7 +98,7 @@ type private ModSelector
 
         Text.fill_b(
             Style.font,
-            Mods.desc id state,
+            %(Mods.desc_key id state),
             this.Bounds.ShrinkT(TOP_HEIGHT - 2.0f).ShrinkX(20.0f),
             (if this.Focused then Colors.text_yellow_2 else Colors.text_subheading),
             Alignment.LEFT

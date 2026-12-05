@@ -132,14 +132,12 @@ module Mods =
         assert (APPLICATION_PRIORITY_ORDER.Length = AVAILABLE_MODS.Count)
         assert (MENU_DISPLAY_ORDER.Length = AVAILABLE_MODS.Count)
 
-    let name (id: string) (state: int64 option) : string =
+    let name_key (id: string) (state: int64 option) : string =
         match state with
-        | Some i when i > 0 && AVAILABLE_MODS.[id].Type.IsMultipleModes ->
-            Localisation.localise(sprintf "mod.%s.%i" id i)
-        | _ -> Localisation.localise(sprintf "mod.%s" id)
+        | Some i when i > 0 && AVAILABLE_MODS.[id].Type.IsMultipleModes -> sprintf "mod.%s.%i" id i
+        | _ -> sprintf "mod.%s" id
 
-    let desc (id: string) (state: int64 option) : string =
+    let desc_key (id: string) (state: int64 option) : string =
         match state with
-        | Some i when i > 0 && AVAILABLE_MODS.[id].Type.IsMultipleModes ->
-            Localisation.localise(sprintf "mod.%s.%i.desc" id i)
-        | _ -> Localisation.localise(sprintf "mod.%s.desc" id)
+        | Some i when i > 0 && AVAILABLE_MODS.[id].Type.IsMultipleModes -> sprintf "mod.%s.%i.desc" id i
+        | _ -> sprintf "mod.%s.desc" id

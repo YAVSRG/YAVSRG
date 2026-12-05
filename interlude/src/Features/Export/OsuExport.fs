@@ -23,7 +23,7 @@ module OsuExport =
         let mod_string =
             chart.ModsApplied
             |> ModState.in_priority_order
-            |> Seq.map(fun (id, _, state) -> Mods.name id (Some state))
+            |> Seq.map(fun (id, _, state) -> %(Mods.name_key id (Some state)))
             |> String.concat ", "
 
         let chart_with_mods: Chart =
