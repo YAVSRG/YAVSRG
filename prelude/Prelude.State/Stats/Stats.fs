@@ -5,6 +5,7 @@ open Percyqaz.Common
 open Percyqaz.Data
 open Percyqaz.Data.Sqlite
 open Prelude
+open Prelude.Web
 open Prelude.State.UserDatabase
 
 type SessionXPGain =

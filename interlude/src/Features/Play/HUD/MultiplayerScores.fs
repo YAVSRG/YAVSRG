@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
-open Interlude
+open Prelude.Web
 open Interlude.Features.Online
 open Interlude.Features.Play
 
@@ -77,6 +77,4 @@ type MultiplayerScores(ctx: HudContext) =
         base.Update(elapsed_ms, moved)
 
         for replay_info in replays.Values do
-            replay_info.ScoreProcessor.Update(
-                ctx.State.CurrentChartTime() - Web.Shared.Packets.MULTIPLAYER_REPLAY_DELAY_MS * 2.0f<ms>
-            )
+            replay_info.ScoreProcessor.Update(ctx.State.CurrentChartTime() - MULTIPLAYER_REPLAY_DELAY_MS * 2.0f<ms>)
