@@ -8,10 +8,10 @@ open Prelude
 open Prelude.Charts
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.Imports
-open Prelude.Data.ChartDatabase
+open Prelude.State.Imports
+open Prelude.State.ChartDatabase
 open Prelude.OsuClientInterop
-open Prelude.Data.Exports
+open Prelude.State.Exports
 open Prelude.Tests.Helpers
 
 let mutable recent_beatmap_hash = ""

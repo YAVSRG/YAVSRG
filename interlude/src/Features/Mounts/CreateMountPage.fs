@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import

@@ -1,10 +1,10 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System.IO
 open System.IO.Compression
 open Prelude.Formats.Conversions
-open Prelude.Data.Imports
-open Prelude.Data.Library
+open Prelude.State.Imports
+open Prelude.State.Library
 
 type FileSystemImportTask(path: string, library: Library) =
     inherit BackgroundTask<ConversionResult option>()

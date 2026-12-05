@@ -491,7 +491,7 @@ module Friends =
 
 module Stats =
 
-    open Prelude.Data.Stats
+    open Prelude.State.Stats
 
     /// requires login token as Authorization header
     module Fetch =

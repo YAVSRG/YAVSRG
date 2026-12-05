@@ -3,8 +3,8 @@ namespace Interlude.Features.Collections
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
+open Prelude.State.UserDatabase
+open Prelude.State.Library
 open Interlude
 open Interlude.UI
 

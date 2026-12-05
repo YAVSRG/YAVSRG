@@ -1,12 +1,12 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System.IO
 open Percyqaz.Common
 open Percyqaz.Data.Sqlite
 open Prelude
-open Prelude.Data.Options
-open Prelude.Data.UserDatabase
-open Prelude.Data.ChartDatabase
+open Prelude.State.Options
+open Prelude.State.UserDatabase
+open Prelude.State.ChartDatabase
 
 type ChartMeta = Prelude.Data.ChartDatabase.ChartMeta
 

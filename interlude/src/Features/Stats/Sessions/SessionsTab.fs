@@ -4,8 +4,8 @@ open System
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Input
-open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
+open Prelude.State.UserDatabase
+open Prelude.State.Stats
 open Interlude
 
 #nowarn "40"

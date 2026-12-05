@@ -3,7 +3,7 @@ namespace Prelude.Tests.Data.UserDatabase
 open NUnit.Framework
 open Percyqaz.Common
 open Prelude
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Prelude.Tests.Data
 
 module DbScoresTests =

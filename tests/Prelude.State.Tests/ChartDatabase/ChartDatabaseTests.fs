@@ -6,7 +6,7 @@ open Percyqaz.Common
 open Prelude.Charts
 open Prelude.Formats.Osu
 open Prelude.Formats.Conversions
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 open Prelude.Tests.Helpers
 open Prelude.Tests.Data
 

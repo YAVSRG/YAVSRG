@@ -1,11 +1,11 @@
-namespace Prelude.Data.Maintenance
+namespace Prelude.State.Maintenance
 
 open Percyqaz.Common
 open Prelude
 open Prelude.Calculator
 open Prelude.Calculator.Patterns
-open Prelude.Data.Imports
-open Prelude.Data.ChartDatabase
+open Prelude.State.Imports
+open Prelude.State.ChartDatabase
 
 type RecalculatePatternsTask(chart_db: ChartDatabase) =
     inherit BackgroundTask<unit>()

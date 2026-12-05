@@ -1,6 +1,6 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 
 [<RequireQualifiedAccess>]
 [<NoEquality>]

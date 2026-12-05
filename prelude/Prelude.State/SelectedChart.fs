@@ -1,16 +1,16 @@
-namespace Prelude.Data
+namespace Prelude.State
 
 open Percyqaz.Common
 open Percyqaz.Common.Async
 open Prelude
 open Prelude.Charts
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Mods
 open Prelude.Calculator
 open Prelude.Calculator.Patterns
 open Prelude.Skins.Noteskins
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
+open Prelude.State.UserDatabase
+open Prelude.State.Library
 
 type SelectedChartInfo =
     {

@@ -6,6 +6,7 @@ open System.Text.RegularExpressions
 open System.Collections.Generic
 open Prelude
 open Prelude.Mods
+open Prelude.State.Library
 
 module Localisation =
 
@@ -92,10 +93,10 @@ module Localisation =
                 if i < 9 then
                     find (sprintf "noteskin.notecolors.ddr.%i" i) "Note color tooltips"
 
-            for m in Prelude.Data.Library.LibraryGrouping.modes.Keys do
+            for m in LibraryGrouping.modes.Keys do
                 find (sprintf "levelselect.groupby.%s" m) "Level select grouping"
 
-            for m in Prelude.Data.Library.LibrarySorting.modes.Keys do
+            for m in LibrarySorting.modes.Keys do
                 find (sprintf "levelselect.sortby.%s" m) "Level select sorting"
 
         for m in found |> Seq.sort do

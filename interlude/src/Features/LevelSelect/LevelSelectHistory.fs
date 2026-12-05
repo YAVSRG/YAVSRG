@@ -1,7 +1,7 @@
 namespace Interlude.Features.LevelSelect
 
 open Prelude
-open Prelude.Data.Library
+open Prelude.State.Library
 open Interlude.UI
 open Interlude
 

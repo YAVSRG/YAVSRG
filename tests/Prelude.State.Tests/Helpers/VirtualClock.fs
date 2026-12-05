@@ -1,6 +1,6 @@
 namespace Prelude.Tests.Helpers
 
-open Prelude.Data.Stats
+open Prelude.State.Stats
 
 type VirtualClock(start_time: int64) =
     inherit Clock()

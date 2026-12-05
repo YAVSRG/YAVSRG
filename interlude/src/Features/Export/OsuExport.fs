@@ -4,8 +4,8 @@ open Percyqaz.Common
 open Prelude
 open Prelude.Charts
 open Prelude.Mods
-open Prelude.Data.Library
-open Prelude.Data.Exports
+open Prelude.State.Library
+open Prelude.State.Exports
 open Interlude.UI
 
 module OsuExport =

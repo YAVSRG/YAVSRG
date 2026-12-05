@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
 open Prelude.Skins
-open Prelude.Data.Options
+open Prelude.State.Options
 
 type LoadedSkin =
     {

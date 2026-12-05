@@ -2,7 +2,7 @@
 
 open System.IO
 open Percyqaz.Common
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Prelude.Skins.Conversions.Osu
 
 let osu_skin_path = Path.Combine(MountedChartSource.DEFAULT_OSU_SONGS_LOCATION, "..", "Skins")

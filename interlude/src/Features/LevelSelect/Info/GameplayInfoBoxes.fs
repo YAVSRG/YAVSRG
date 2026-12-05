@@ -6,8 +6,8 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
-open Prelude.Data.UserDatabase
-open Prelude.Data
+open Prelude.State.UserDatabase
+open Prelude.State
 open Interlude
 
 type GameplayInfoBoxes() =

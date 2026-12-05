@@ -8,7 +8,7 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.Calculator
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Interlude.UI
 open Interlude.Features.Score
 open Interlude

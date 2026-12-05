@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Calculator
 open Prelude.Charts
 open Prelude.Mods
-open Prelude.Data
+open Prelude.State
 open Interlude
 open Interlude.UI
 

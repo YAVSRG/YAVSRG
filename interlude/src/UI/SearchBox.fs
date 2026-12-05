@@ -7,7 +7,7 @@ open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.Data.Library
+open Prelude.State.Library
 
 // todo: consider composition over inheriting the framecontainer!
 // todo: reconsider fragile composition with TextColor on TextEntry

@@ -1,9 +1,9 @@
-namespace Prelude.Data
+namespace Prelude.State
 
 open Prelude
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.UserDatabase
-open Prelude.Data
+open Prelude.State.UserDatabase
+open Prelude.State
 
 type AutomaticLeaderboardSync =
 

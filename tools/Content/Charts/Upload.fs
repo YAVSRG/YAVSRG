@@ -5,8 +5,8 @@ open System.Net.Http
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Imports
+open Prelude.State.ChartDatabase
+open Prelude.State.Imports
 open Interlude.Web.Shared
 open Bytewizer.Backblaze.Client
 

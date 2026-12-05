@@ -1,9 +1,9 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System
 open System.Collections.Generic
 open Percyqaz.Common
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 
 type GroupFunc = ChartMeta * LibraryViewContext -> int * string
 

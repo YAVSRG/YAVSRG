@@ -1,12 +1,12 @@
-namespace Prelude.Data.Exports
+namespace Prelude.State.Exports
 
 open System.IO
 open System.IO.Compression
 open System.Runtime.CompilerServices
 open Prelude.Charts
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 open Prelude.Formats.Osu
-open Prelude.Data.Library
+open Prelude.State.Library
 
 type ExportToOsz =
 

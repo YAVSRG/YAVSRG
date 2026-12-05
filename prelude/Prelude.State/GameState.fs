@@ -1,15 +1,15 @@
-namespace Prelude.Data
+namespace Prelude.State
 
 open Prelude
 open Prelude.Mods
 open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Library
-open Prelude.Data.Options
-open Prelude.Data.UserDatabase
-open Prelude.Data.Stats
+open Prelude.State.ChartDatabase
+open Prelude.State.Library
+open Prelude.State.Options
+open Prelude.State.UserDatabase
+open Prelude.State.Stats
 
 type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>

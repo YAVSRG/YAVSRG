@@ -1,4 +1,4 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System.Runtime.CompilerServices
 open Percyqaz.Common

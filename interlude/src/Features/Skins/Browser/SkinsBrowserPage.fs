@@ -5,7 +5,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Repo
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Interlude.UI
 
 type SkinsBrowserPage() =

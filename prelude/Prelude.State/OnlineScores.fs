@@ -1,17 +1,17 @@
-namespace Prelude.Data
+namespace Prelude.State
 
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
 open Prelude.Calculator
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
-open Prelude.Data
+open Prelude.State.UserDatabase
+open Prelude.State.Library
+open Prelude.State
 open Interlude.Web.Shared.Requests
 
 type LeaderboardScore = Charts.Scores.Leaderboard.Score

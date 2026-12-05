@@ -1,11 +1,11 @@
-namespace Prelude.Data.Options
+namespace Prelude.State.Options
 
 open System.IO
 open System.Collections.Generic
 open Percyqaz.Common
 open Percyqaz.Data
 open Prelude.Charts
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 open Prelude.Gameplay.Rulesets
 
 [<Json.AutoCodec>]

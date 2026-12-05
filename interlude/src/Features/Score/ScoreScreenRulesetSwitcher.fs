@@ -5,9 +5,9 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Features.Rulesets

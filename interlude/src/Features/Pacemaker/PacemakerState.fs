@@ -5,8 +5,8 @@ open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
 open Prelude.Gameplay.Scoring
-open Prelude.Data
-open Prelude.Data.UserDatabase
+open Prelude.State
+open Prelude.State.UserDatabase
 open Interlude
 open Interlude.Options
 open Interlude.UI

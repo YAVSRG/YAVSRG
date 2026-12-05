@@ -5,7 +5,7 @@ open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.Data
+open Prelude.State
 open Interlude
 open Interlude
 open Interlude.Features.Pacemaker

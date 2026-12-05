@@ -1,7 +1,7 @@
-namespace Prelude.Data.Stats
+namespace Prelude.State.Stats
 
 open Percyqaz.Data
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 
 [<Json.AutoCodec(false)>]
 type CurrentSession =

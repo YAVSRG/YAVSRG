@@ -5,9 +5,9 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Charts
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
-open Prelude.Data.Imports
+open Prelude.State.UserDatabase
+open Prelude.State.Library
+open Prelude.State.Imports
 open Prelude.OsuClientInterop
 open Interlude
 open Interlude.UI

@@ -5,7 +5,7 @@ open System.Text.RegularExpressions
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Prelude.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions

@@ -1,11 +1,11 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System
 open System.IO
 open Prelude
 open Prelude.Formats.Conversions
-open Prelude.Data.Imports
-open Prelude.Data.Library
+open Prelude.State.Imports
+open Prelude.State.Library
 
 type DownloadOsuSetTask(url: string, library: Library) =
     inherit BackgroundTask<ConversionResult>()

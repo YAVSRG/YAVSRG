@@ -1,4 +1,4 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System
 open System.IO
@@ -7,8 +7,8 @@ open System.Text
 open Percyqaz.Common
 open Prelude
 open Prelude.Charts
-open Prelude.Data.UserDatabase
-open Prelude.Data.Library
+open Prelude.State.UserDatabase
+open Prelude.State.Library
 open Prelude.OsuClientInterop
 
 [<Struct>]

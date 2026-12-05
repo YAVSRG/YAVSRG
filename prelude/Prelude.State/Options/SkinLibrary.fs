@@ -1,4 +1,4 @@
-namespace Prelude.Data.Options
+namespace Prelude.State.Options
 
 open System
 open System.IO

@@ -1,6 +1,6 @@
 ﻿namespace Prelude.Tests.Helpers
 
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 
 type VirtualAssetStorage(path: string) =
     inherit AssetStorage()

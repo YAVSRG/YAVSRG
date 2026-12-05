@@ -1,11 +1,11 @@
-﻿namespace Prelude.Data.UserDatabase
+﻿namespace Prelude.State.UserDatabase
 
 open System.Collections.Generic
 open Percyqaz.Data
 open Percyqaz.Common
 open Prelude
 open Prelude.Mods
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 
 [<Json.AutoCodec>]
 type CollectionEntry =

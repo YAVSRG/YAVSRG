@@ -2,7 +2,7 @@ namespace Interlude.Features.Import
 
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
-open Prelude.Data.Imports
+open Prelude.State.Imports
 
 module BackgroundTaskTracking =
 

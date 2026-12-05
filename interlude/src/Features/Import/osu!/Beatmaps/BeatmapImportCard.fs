@@ -5,7 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
 open Prelude
-open Prelude.Data.Imports
+open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import

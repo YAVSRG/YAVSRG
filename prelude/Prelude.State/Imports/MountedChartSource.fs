@@ -1,10 +1,10 @@
-namespace Prelude.Data.Imports
+namespace Prelude.State.Imports
 
 open System
 open System.IO
 open Percyqaz.Data
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Library
+open Prelude.State.ChartDatabase
+open Prelude.State.Library
 
 [<Json.AutoCodec>]
 type MountedChartSourceType =

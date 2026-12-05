@@ -1,12 +1,12 @@
-namespace Prelude.Data.Maintenance
+namespace Prelude.State.Maintenance
 
 open Percyqaz.Common
 open Prelude.Mods
 open Prelude.Gameplay.Rulesets
-open Prelude.Data.Imports
-open Prelude.Data.UserDatabase
-open Prelude.Data.ChartDatabase
-open Prelude.Data.Library
+open Prelude.State.Imports
+open Prelude.State.UserDatabase
+open Prelude.State.ChartDatabase
+open Prelude.State.Library
 
 type RecalculatePersonalBestsTask(library: Library, rulesets: RulesetInfo array, merge_with_existing: bool) =
     inherit BackgroundTask<unit>()

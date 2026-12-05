@@ -5,7 +5,7 @@ open Percyqaz.Common
 open Prelude
 open Prelude.Charts
 open Prelude.Calculator.Patterns
-open Prelude.Data.ChartDatabase
+open Prelude.State.ChartDatabase
 open Prelude.Tests.Data
 
 module DbChartsTests =

@@ -1,4 +1,4 @@
-namespace Prelude.Data.UserDatabase
+namespace Prelude.State.UserDatabase
 
 open System.Collections.Generic
 open Percyqaz.Common

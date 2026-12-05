@@ -1,10 +1,10 @@
 namespace Interlude
 
-open Prelude.Data.Options
+open Prelude.State.Options
 open Prelude.Skins
 open Prelude.Skins.HudLayouts
 open Prelude.Skins.Noteskins
-open Prelude.Data
+open Prelude.State
 open Percyqaz.Flux.Graphics
 open Interlude.Resources
 open Interlude.Content

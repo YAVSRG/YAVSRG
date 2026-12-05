@@ -1,7 +1,7 @@
 namespace Interlude.Features.LevelSelect
 
 open System.Collections.Generic
-open Prelude.Data.Library
+open Prelude.State.Library
 
 [<Struct>]
 [<RequireQualifiedAccess>]

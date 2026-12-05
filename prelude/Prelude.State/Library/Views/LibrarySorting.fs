@@ -1,7 +1,7 @@
-namespace Prelude.Data.Library
+namespace Prelude.State.Library
 
 open System.Collections.Generic
-open Prelude.Data.UserDatabase
+open Prelude.State.UserDatabase
 
 type internal SortingTag = string * float32 * float32
 type SortMethod = ChartMeta * LibraryViewContext -> SortingTag
