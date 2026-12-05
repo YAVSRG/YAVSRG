@@ -5,7 +5,7 @@ open System.Security.Authentication
 open System.Security.Cryptography.X509Certificates
 open NetCoreServer
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server
 open Interlude.Web.Server.Online
 open Interlude.Web.Server.API

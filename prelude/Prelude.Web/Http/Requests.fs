@@ -1,9 +1,9 @@
-namespace Interlude.Web.Shared.Requests
+namespace Prelude.Web.Requests
 
 open Percyqaz.Data
 open Prelude
 open Prelude.Mods
-open Interlude.Web.Shared.API
+open Prelude.Web.API
 
 module Health =
 

@@ -10,7 +10,7 @@ open Prelude.Mods
 open Prelude.State.Library
 open Prelude.State
 open Interlude
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.LevelSelect

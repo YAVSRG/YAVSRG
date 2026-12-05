@@ -8,7 +8,7 @@ open Prelude
 open Prelude.State.UserDatabase
 open Prelude.State.ChartDatabase
 open Prelude.State.Library
-open Interlude.Web.Shared
+open Prelude.Web
 open YAVSRG.CLI
 
 [<AutoOpen>]

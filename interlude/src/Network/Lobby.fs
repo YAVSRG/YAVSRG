@@ -9,7 +9,7 @@ open Prelude.State.Library
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.State.UserDatabase
-open Interlude.Web.Shared
+open Prelude.Web
 
 type LobbyInvite = { InvitedBy: string; LobbyId: Guid }
 

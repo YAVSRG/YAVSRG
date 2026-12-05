@@ -10,7 +10,7 @@ open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.State.UserDatabase
 open Interlude
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.UI
 open Interlude.Options
 open Interlude.Features.Play

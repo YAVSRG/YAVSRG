@@ -3,8 +3,8 @@ namespace Interlude.Web.Server.API
 open System.Collections.Generic
 open NetCoreServer
 open Percyqaz.Common
-open Interlude.Web.Shared
-open Interlude.Web.Shared.API
+open Prelude.Web
+open Prelude.Web.API
 open Interlude.Web.Server
 
 exception AuthorizeFailedException

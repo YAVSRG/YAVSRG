@@ -4,7 +4,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Interlude.UI
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude.Features.Online
 
 type private FriendsList(ctx: PlayerListContext) =

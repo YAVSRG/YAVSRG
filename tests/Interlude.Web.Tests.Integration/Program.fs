@@ -1,7 +1,7 @@
 namespace Interlude.Web.Tests.Integration
 
 open System.Net.Http
-open Interlude.Web.Shared.API
+open Prelude.Web.API
 open NUnit.Framework
 open Prelude
 

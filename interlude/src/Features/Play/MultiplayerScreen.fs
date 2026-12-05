@@ -14,7 +14,7 @@ open Prelude.State
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online

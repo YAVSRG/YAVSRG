@@ -12,7 +12,7 @@ open Prelude.Gameplay.Rulesets
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Prelude.State
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 
 type LeaderboardScore = Charts.Scores.Leaderboard.Score
 

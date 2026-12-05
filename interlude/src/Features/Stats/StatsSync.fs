@@ -3,7 +3,7 @@ namespace Interlude.Features.Stats
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude.State.Stats
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude
 open Interlude.Features.Online
 

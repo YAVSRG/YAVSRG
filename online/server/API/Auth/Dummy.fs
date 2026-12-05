@@ -1,7 +1,7 @@
 namespace Interlude.Web.Server.API.Auth
 
 open NetCoreServer
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server
 open Interlude.Web.Server.API
 open Interlude.Web.Server.Domain.Core

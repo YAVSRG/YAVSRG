@@ -1,4 +1,4 @@
-namespace Interlude.Web.Shared
+namespace Prelude.Web
 
 open System.Net
 open System.Net.Security

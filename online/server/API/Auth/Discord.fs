@@ -4,7 +4,7 @@ open NetCoreServer
 open System.Net.Http
 open System.Net.Http.Json
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Server
 open Interlude.Web.Server.API
 open Interlude.Web.Server.Domain.Services

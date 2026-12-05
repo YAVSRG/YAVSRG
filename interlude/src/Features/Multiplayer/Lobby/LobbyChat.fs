@@ -8,7 +8,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.State.UserDatabase
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.UI
 open Interlude.Features.Score
 open Interlude.Features.Online

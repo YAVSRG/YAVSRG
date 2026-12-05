@@ -2,7 +2,7 @@ namespace YAVSRG.CLI.Features.Backbeat
 
 open Percyqaz.Common
 open Prelude.Backbeat.Archive
-open Interlude.Web.Shared
+open Prelude.Web
 
 module Check =
 

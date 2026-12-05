@@ -11,7 +11,7 @@ open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Content
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 
 type SuggestChartPage(table: Table, chart_id: string) =
     inherit

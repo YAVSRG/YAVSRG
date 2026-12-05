@@ -7,7 +7,7 @@ open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.State.Stats
 open Interlude.UI
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude.Features.Online
 
 type StatsHeader(data: ProfileData) =

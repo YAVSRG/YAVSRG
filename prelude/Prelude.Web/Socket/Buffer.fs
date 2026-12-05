@@ -1,4 +1,4 @@
-namespace Interlude.Web.Shared
+namespace Prelude.Web
 
 #nowarn "3370"
 

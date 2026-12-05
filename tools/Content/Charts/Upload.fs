@@ -7,7 +7,7 @@ open Prelude
 open Prelude.Charts
 open Prelude.State.ChartDatabase
 open Prelude.State.Imports
-open Interlude.Web.Shared
+open Prelude.Web
 open Bytewizer.Backblaze.Client
 
 type BackbeatChart = Backbeat.Archive.Chart

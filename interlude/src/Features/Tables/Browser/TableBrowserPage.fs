@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Backbeat
 open Interlude
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude.UI
 
 [<RequireQualifiedAccess>]

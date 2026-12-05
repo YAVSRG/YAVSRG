@@ -3,7 +3,7 @@ namespace Interlude.Features.Multiplayer
 open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Features.Online
 open Interlude.UI
 

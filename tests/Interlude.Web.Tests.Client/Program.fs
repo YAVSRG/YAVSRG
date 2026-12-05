@@ -1,7 +1,7 @@
 open System
 open System.Net.Http
 open Percyqaz.Common
-open Interlude.Web.Shared
+open Prelude.Web
 open Interlude.Web.Tests.Client
 
 Logging.Info("Make sure you have the server running")

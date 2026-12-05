@@ -8,7 +8,7 @@ open Prelude.Charts
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
 open Prelude.State
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 open Interlude
 open Interlude.Options
 open Interlude.Content

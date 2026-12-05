@@ -6,7 +6,7 @@ open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.State
-open Interlude.Web.Shared.Packets
+open Prelude.Web.Packets
 open Interlude.UI
 open Interlude.Features.Pacemaker
 open Interlude.Features.Online

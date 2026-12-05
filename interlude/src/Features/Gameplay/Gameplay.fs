@@ -15,7 +15,7 @@ open Prelude.State.Stats
 open Interlude
 open Interlude.Options
 open Interlude.Features.Online
-open Interlude.Web.Shared.Requests
+open Prelude.Web.Requests
 
 // todo: ideally push everything here down into Prelude
 
