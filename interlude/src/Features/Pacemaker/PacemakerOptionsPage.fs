@@ -6,7 +6,6 @@ open Prelude
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Interlude
 
 type PacemakerOptionsPage() =
     inherit Page()
