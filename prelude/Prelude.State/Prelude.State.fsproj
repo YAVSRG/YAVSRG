@@ -69,7 +69,7 @@
     <Compile Include="Data\GameState.fs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\online\shared\Prelude.Web.fsproj" />
+    <ProjectReference Include="..\Prelude.Web\Prelude.Web.fsproj" />
     <ProjectReference Include="..\Prelude\Prelude.fsproj" />
   </ItemGroup>
   <ItemGroup>

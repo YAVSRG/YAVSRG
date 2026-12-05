@@ -20,7 +20,7 @@ Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Backbeat", "backbeat\tools\
 		{7395E751-8352-4084-9D6E-C59D3130C8A4} = {7395E751-8352-4084-9D6E-C59D3130C8A4}
 	EndProjectSection
 EndProject
-Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude.Web", "online\shared\Prelude.Web.fsproj", "{7EEF2A2C-DA63-41E7-9CC9-7D46155BFCD5}"
+Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Prelude.Web", "prelude\Prelude.Web\Prelude.Web.fsproj", "{7EEF2A2C-DA63-41E7-9CC9-7D46155BFCD5}"
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Interlude.Web.Server", "online\server\Interlude.Web.Server.fsproj", "{17BA6969-20CE-4D19-AF7C-F9ED355786CE}"
 EndProject

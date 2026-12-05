@@ -42,9 +42,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\libraries\Percyqaz.Shell\src\Percyqaz.Shell.fsproj" />
-    <ProjectReference Include="..\online\shared\Prelude.Web.fsproj" />
     <ProjectReference Include="..\prelude\Prelude.State\Prelude.State.fsproj" />
-    <ProjectReference Include="..\prelude\Prelude\Prelude.fsproj" />
   </ItemGroup>
 
   <ItemGroup>
