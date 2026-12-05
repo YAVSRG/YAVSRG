@@ -3,7 +3,6 @@ namespace Interlude.Web.Server.API.Health
 open NetCoreServer
 open Prelude.Web
 open Prelude.Web.Requests
-open Interlude.Web.Server.API
 
 module Status =
 

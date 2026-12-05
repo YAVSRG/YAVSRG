@@ -4,7 +4,6 @@ open System
 open System.Linq
 open NUnit.Framework
 open Percyqaz.Common
-open Prelude
 open Prelude.State.UserDatabase
 open Prelude.State.Stats
 open Prelude.State.Tests.Helpers

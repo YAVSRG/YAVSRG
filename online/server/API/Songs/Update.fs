@@ -8,7 +8,6 @@ open Prelude.Web.Requests
 open Interlude.Web.Server.API
 open Interlude.Web.Server.Domain.Core
 open Interlude.Web.Server.Domain.Backbeat
-open Interlude.Web.Server.Bot
 
 module Update =
 

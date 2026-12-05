@@ -1,6 +1,5 @@
 namespace Prelude.Tests.Helpers
 
-open System
 open Prelude
 open Prelude.Gameplay.Replays
 
