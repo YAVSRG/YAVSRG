@@ -2,14 +2,16 @@ namespace Prelude.Data.Exports
 
 open System.IO
 open System.IO.Compression
+open System.Runtime.CompilerServices
 open Prelude.Charts
 open Prelude.Data.ChartDatabase
 open Prelude.Formats.Osu
 open Prelude.Data.Library
 
-module Exports =
+type ExportToOsz =
 
-    let chart_meta_to_osu_export (od: float, hp: float, chart_meta: ChartMeta) : OsuExportMetadata =
+    [<Extension>]
+    static member ToOsuExportMetadata(chart_meta: ChartMeta, od: float, hp: float) : OsuExportMetadata =
         {
             OD = od
             HP = hp
@@ -39,16 +41,11 @@ module Exports =
 
     /// Creates an .osz representation of the chart in the given folder `export_folder`
     /// If successful, the exported beatmap data + the filename of the .osz are returned
-    let create_osz
-        (od: float)
-        (hp: float)
-        (chart: Chart)
-        (chart_meta: ChartMeta)
-        (export_folder: string)
+    static member Export
+        (od: float, hp: float, chart: Chart, chart_meta: ChartMeta, export_folder: string)
         : Result<Beatmap * string, exn> =
         try
-            let beatmap =
-                OsuExporter.convert (chart_meta_to_osu_export(od, hp, chart_meta)) chart
+            let beatmap = OsuExporter.convert (chart_meta.ToOsuExportMetadata(od, hp)) chart
 
             let file_name = beatmap.Filename()
             let archive_file_name = file_name.Replace(".osu", ".osz")
