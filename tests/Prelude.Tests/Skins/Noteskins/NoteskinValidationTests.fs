@@ -8,10 +8,11 @@ open Prelude.Tests.Helpers
 
 module NoteskinValidationTests =
 
-    let ONEPIXELIMAGE = new Bitmap(1, 1)
+    let ONEPIXELIMAGE: Bitmap = new Bitmap(1, 1)
 
     [<Test>]
     let MissingTextures () =
+
         let noteskin =
             VirtualNoteskinBuilder(NoteskinConfig.Default)
                 .AddImageFile("holdbody[1x1].png", ONEPIXELIMAGE)

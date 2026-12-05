@@ -9,7 +9,11 @@ cd "$REPO_ROOT"
 chmod +x ./scripts/yavsrg.sh
 
 # Build and test
-dotnet build && dotnet test tests/Prelude.Tests/Prelude.Tests.fsproj -- NUnit.ConsoleOut=0 && dotnet test tests/Interlude.Web.Tests.Domain/Interlude.Web.Tests.Domain.fsproj -- NUnit.ConsoleOut=0 || (echo "Everything must build, all tests must pass" || exit 1)
+dotnet build &&
+dotnet test tests/Prelude.Tests/Prelude.Tests.fsproj -- NUnit.ConsoleOut=0 &&
+dotnet test tests/Prelude.State.Tests/Prelude.State.Tests.fsproj -- NUnit.ConsoleOut=0 &&
+dotnet test tests/Interlude.Web.Tests.Domain/Interlude.Web.Tests.Domain.fsproj -- NUnit.ConsoleOut=0 ||
+(echo "Everything must build, all tests must pass" || exit 1)
 
 # Formatting
 if output="$(git status --porcelain 2>&1)"; then

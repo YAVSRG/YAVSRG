@@ -77,6 +77,7 @@
     <Compile Include="Skins\Conversions\OsuSkinFileSystemTests.fs" />
     <Compile Include="Skins\Conversions\LoadedTextureTests.fs" />
     <Compile Include="Skins\Noteskins\NoteskinValidationTests.fs" />
+    <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\prelude\Prelude\Prelude.fsproj" />

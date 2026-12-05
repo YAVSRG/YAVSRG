@@ -22,6 +22,7 @@
     <Compile Include="Data\Stats\StatsTests.fs" />
     <Compile Include="Data\Imports\RateFilteringTests.fs" />
     <Compile Include="Data\SelectedChartTests.fs" />
+    <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\prelude\Prelude.State\Prelude.State.fsproj" />

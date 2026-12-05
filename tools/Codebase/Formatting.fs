@@ -1,7 +1,6 @@
 namespace YAVSRG.CLI
 
 open System
-open System.Drawing
 open System.Text.RegularExpressions
 open System.IO
 
@@ -38,7 +37,7 @@ module Formatting =
 
         printfn "total %i lines of f#" loc
 
-    let check_filenames () =
+    let check_filenames () : unit =
         SourceFiles.walk_fs_files YAVSRG_PATH
         |> Seq.map Path.GetFileName
         |> Seq.countBy id
