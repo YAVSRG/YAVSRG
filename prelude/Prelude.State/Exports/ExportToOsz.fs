@@ -4,9 +4,9 @@ open System.IO
 open System.IO.Compression
 open System.Runtime.CompilerServices
 open Prelude.Charts
-open Prelude.State.ChartDatabase
 open Prelude.Formats.Osu
-open Prelude.State.Library
+open Prelude.Formats.Conversions
+open Prelude.State.ChartDatabase
 
 type ExportToOsz =
 
