@@ -33,7 +33,7 @@ module FileDrop =
         let timestamp = "-" + System.DateTime.Now.ToString("ddMMyyyyHHmmss")
 
         let existing_id =
-            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(fun x -> x.StartsWith(id))
+            Game.Skins.AvailableNoteskins() |> Seq.map(fun (id, _, _) -> id) |> Seq.tryFind(_.StartsWith(id))
 
         ImportEtternaNoteskinPage(path, id + timestamp, existing_id).Show()
 

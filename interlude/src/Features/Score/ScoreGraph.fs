@@ -484,7 +484,7 @@ type ScoreGraph(score_info: ScoreInfo, stats: ScoreScreenStats ref) =
             Render.rect_size (x - HTHICKNESS) (this.Bounds.Top + y - HTHICKNESS) THICKNESS THICKNESS color
 
         // todo: future use as a setting
-        let bar (x: float32) (color: Color) =
+        let _bar (x: float32) (color: Color) =
             Render.rect_size (x - 1.5f) (this.Bounds.Top + THICKNESS) 3.0f (h * 2.0f) color.O1
 
         for ev in events do

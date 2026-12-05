@@ -87,7 +87,7 @@ type private BeatmapImportCard(data: MinoBeatmapSet) as this =
         if modes.Length > 3 then
             sprintf "%i-%iK" modes.[0] modes.[modes.Length - 1]
         else
-            modes |> Seq.map(fun k -> sprintf "%iK" k) |> String.concat ", "
+            modes |> Seq.map(sprintf "%iK") |> String.concat ", "
 
     static member HEIGHT = 80.0f
 

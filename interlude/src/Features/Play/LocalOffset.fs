@@ -64,7 +64,7 @@ type LocalOffsetPage(recommended_offset: Time, setting: Setting<float32<ms>>) =
         Slider(
             setting |> Setting.map float32 (fun x -> x * 1.0f<ms>) |> Setting.bound(-200.0f, 200.0f),
             Step = 1f,
-            Format = (fun v -> sprintf "%.0fms" v)
+            Format = sprintf "%.0fms"
         )
 
     let apply_recommended () =

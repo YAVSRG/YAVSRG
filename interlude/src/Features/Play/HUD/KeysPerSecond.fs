@@ -26,17 +26,9 @@ type KeysPerSecond(ctx: HudContext) =
     let extras =
         let positions: (Rect -> Rect) seq =
             match shown_extras with
-            | 3 ->
-                [|
-                    (fun r -> r.SlicePercentT(0.4f))
-                    (fun r -> r.SlicePercentY(0.4f))
-                    (fun r -> r.SlicePercentB(0.4f))
-                |]
-            | 2 -> [| (fun r -> r.SlicePercentT(0.55f)); (fun r -> r.SlicePercentB(0.55f)) |]
-            | 1 ->
-                [|
-                    fun r -> r.SlicePercentY(0.7f)
-                |]
+            | 3 -> [| _.SlicePercentT(0.4f); _.SlicePercentY(0.4f); _.SlicePercentB(0.4f) |]
+            | 2 -> [| _.SlicePercentT(0.55f); _.SlicePercentB(0.55f) |]
+            | 1 -> [| _.SlicePercentY(0.7f) |]
             | _ -> [||]
 
         let texts: (unit -> string) seq =

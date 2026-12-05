@@ -238,4 +238,4 @@ type HudElementExtensions =
         | HudElement.KeysPerSecond -> KeysPerSecondPage()
         | HudElement.CustomImage -> CustomImagePage()
         | HudElement.MultiplayerScores -> MultiplayerScoresPage()
-        |> fun page -> page.WithOnClose(on_close).Show()
+        |> _.WithOnClose(on_close).Show()

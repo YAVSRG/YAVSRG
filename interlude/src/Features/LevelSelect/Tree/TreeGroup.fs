@@ -44,11 +44,11 @@ type private TreeGroup
             | LibraryGroupContext.Playlist id ->
                 match Game.Collections.GetPlaylist(id) with
                 | Some playlist ->
-                    let duration = items |> Seq.map(fun i -> i.PlaylistDuration) |> Seq.sum
+                    let duration = items |> Seq.map(_.PlaylistDuration) |> Seq.sum
 
                     sprintf "%s %s    %s %i" Icons.CLOCK (format_duration_ms duration) playlist.Icon.Value items.Count
                 | None -> sprintf "%s %i" Icons.FOLDER items.Count
-            | LibraryGroupContext.Table id -> // todo: calc some cool table/folder stats to go here
+            | LibraryGroupContext.Table _id -> // todo: calc some cool table/folder stats to go here
                 sprintf "%s %i" Icons.FOLDER items.Count
             | LibraryGroupContext.Likes -> sprintf "%s %i" Icons.HEART_ON items.Count
             | LibraryGroupContext.Pack _ -> sprintf "%s %i" Icons.FOLDER items.Count

@@ -177,7 +177,7 @@ type private TableDownloaderPage(table: Table, state: DownloaderState) =
 
     let sections =
         table.Info.Sections
-        |> List.sortBy(fun s -> s.LevelStart)
+        |> List.sortBy(_.LevelStart)
         |> List.map(fun section ->
             section,
             charts_by_level

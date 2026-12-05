@@ -80,7 +80,7 @@ type Slider(setting: Setting.Bounded<float32>) =
             step <- value
             decimal_places <- max 0 (int(MathF.Ceiling(-MathF.Log10(step))))
 
-    member val Format: float32 -> string = (fun x -> x.ToString("n" + decimal_places.ToString())) with get, set
+    member val Format: float32 -> string = _.ToString("n" + decimal_places.ToString()) with get, set
 
     static member Percent(setting: Setting.Bounded<float32>) : Slider =
         Slider(

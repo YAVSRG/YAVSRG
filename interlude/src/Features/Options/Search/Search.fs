@@ -12,7 +12,7 @@ module Search =
     let token_match (tokens: string array) (strings: string array) : bool =
         tokens
         |> Array.exists(fun t ->
-            t = "*" || strings |> Array.exists(fun s -> s.Contains(t, StringComparison.InvariantCultureIgnoreCase))
+            t = "*" || strings |> Array.exists(_.Contains(t, StringComparison.InvariantCultureIgnoreCase))
         )
 
     type SearchResult = Widget * int * int * PageWidth

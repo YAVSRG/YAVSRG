@@ -9,7 +9,7 @@ open Interlude.UI
 type private HotkeyBinder(hotkey: Hotkey) as this =
     inherit Container(NodeType.FocusTrap)
 
-    let set = fun v -> Hotkeys.set hotkey v
+    let set = Hotkeys.set hotkey
 
     let rec input_callback (b: Bind) : unit =
         match b with

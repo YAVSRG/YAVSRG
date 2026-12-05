@@ -68,9 +68,7 @@ type LobbyList() =
                 .Position(Position.SliceB(60.0f).SliceR(250.0f)),
 
             SearchBox(fun query ->
-                lobby_list_container.Filter(fun l ->
-                    l.Name.Contains(query, System.StringComparison.InvariantCultureIgnoreCase)
-                )
+                lobby_list_container.Filter(_.Name.Contains(query, System.StringComparison.InvariantCultureIgnoreCase))
             )
                 .Position(Position.SliceT(SearchBox.HEIGHT))
         )

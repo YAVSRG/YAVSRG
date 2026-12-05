@@ -23,7 +23,7 @@ module Localisation =
                 with :? DirectoryNotFoundException ->
                     [||]
                 |> Seq.where(fun x -> Path.GetExtension(x).ToLower() = ".txt")
-                |> Seq.map(fun x -> Path.GetFileNameWithoutExtension(x))
+                |> Seq.map Path.GetFileNameWithoutExtension
 
             available_locales <- Set.union (Set.ofSeq EMBEDDED_LOCALES.Keys) (Set.ofSeq locales)
             Logging.Debug "%i available locales" available_locales.Count
