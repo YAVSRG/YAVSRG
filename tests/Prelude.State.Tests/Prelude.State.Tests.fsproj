@@ -6,9 +6,26 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Helpers\VirtualAssetStorage.fs" />
+    <Compile Include="Helpers\VirtualClock.fs" />
+    <Compile Include="Helpers\CallbackCollector.fs" />
+    <Compile Include="Data\InMemoryDatabase.fs" />
+    <Compile Include="Data\ChartDatabase\ChartDatabaseTests.fs" />
+    <Compile Include="Data\ChartDatabase\DbChartsTests.fs" />
+    <Compile Include="Data\Options\RulesetLibraryTests.fs" />
+    <Compile Include="Data\UserDatabase\UserDatabaseTests.fs" />
+    <Compile Include="Data\UserDatabase\DbScoresTests.fs" />
+    <Compile Include="Data\UserDatabase\DbChartDataTests.fs" />
+    <Compile Include="Data\UserDatabase\DbSingletonsTests.fs" />
+    <Compile Include="Data\UserDatabase\DbSessionsTests.fs" />
+    <Compile Include="Data\Stats\StatsHelpersTests.fs" />
+    <Compile Include="Data\Stats\StatsTests.fs" />
+    <Compile Include="Data\Imports\RateFilteringTests.fs" />
+    <Compile Include="Data\SelectedChartTests.fs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\prelude\Prelude.State\Prelude.State.fsproj" />
+    <ProjectReference Include="..\Prelude.Tests\Prelude.Tests.fsproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />

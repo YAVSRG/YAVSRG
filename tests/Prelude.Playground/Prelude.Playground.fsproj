@@ -26,6 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Prelude.State.Tests\Prelude.State.Tests.fsproj" />
     <ProjectReference Include="..\Prelude.Tests\Prelude.Tests.fsproj" />
   </ItemGroup>
 
