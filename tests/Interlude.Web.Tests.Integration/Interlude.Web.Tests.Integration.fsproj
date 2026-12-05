@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\online\shared\Interlude.Web.Shared.fsproj" />
+    <ProjectReference Include="..\..\online\shared\Prelude.Web.fsproj" />
   </ItemGroup>
 
 </Project>
