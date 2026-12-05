@@ -1,6 +1,7 @@
 namespace Prelude.State.Stats
 
 open Percyqaz.Data
+open Prelude
 open Prelude.State.UserDatabase
 
 [<Json.AutoCodec(false)>]

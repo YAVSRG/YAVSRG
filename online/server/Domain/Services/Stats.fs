@@ -3,7 +3,6 @@
 open Percyqaz.Common
 open Prelude
 open Prelude.Web
-open Prelude.State.Stats
 open Interlude.Web.Server.Domain.Core
 
 module Stats =
