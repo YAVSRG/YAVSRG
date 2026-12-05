@@ -9,19 +9,19 @@
     <Compile Include="Helpers\VirtualAssetStorage.fs" />
     <Compile Include="Helpers\VirtualClock.fs" />
     <Compile Include="Helpers\CallbackCollector.fs" />
-    <Compile Include="Data\InMemoryDatabase.fs" />
-    <Compile Include="Data\ChartDatabase\ChartDatabaseTests.fs" />
-    <Compile Include="Data\ChartDatabase\DbChartsTests.fs" />
-    <Compile Include="Data\Options\RulesetLibraryTests.fs" />
-    <Compile Include="Data\UserDatabase\UserDatabaseTests.fs" />
-    <Compile Include="Data\UserDatabase\DbScoresTests.fs" />
-    <Compile Include="Data\UserDatabase\DbChartDataTests.fs" />
-    <Compile Include="Data\UserDatabase\DbSingletonsTests.fs" />
-    <Compile Include="Data\UserDatabase\DbSessionsTests.fs" />
-    <Compile Include="Data\Stats\StatsHelpersTests.fs" />
-    <Compile Include="Data\Stats\StatsTests.fs" />
-    <Compile Include="Data\Imports\RateFilteringTests.fs" />
-    <Compile Include="Data\SelectedChartTests.fs" />
+    <Compile Include="InMemoryDatabase.fs" />
+    <Compile Include="ChartDatabase\ChartDatabaseTests.fs" />
+    <Compile Include="ChartDatabase\DbChartsTests.fs" />
+    <Compile Include="Options\RulesetLibraryTests.fs" />
+    <Compile Include="UserDatabase\UserDatabaseTests.fs" />
+    <Compile Include="UserDatabase\DbScoresTests.fs" />
+    <Compile Include="UserDatabase\DbChartDataTests.fs" />
+    <Compile Include="UserDatabase\DbSingletonsTests.fs" />
+    <Compile Include="UserDatabase\DbSessionsTests.fs" />
+    <Compile Include="Stats\StatsHelpersTests.fs" />
+    <Compile Include="Stats\StatsTests.fs" />
+    <Compile Include="Imports\RateFilteringTests.fs" />
+    <Compile Include="SelectedChartTests.fs" />
     <Compile Include="Setup.fs" />
   </ItemGroup>
   <ItemGroup>
