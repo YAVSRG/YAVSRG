@@ -7,8 +7,9 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Charts
-open Prelude.State.UserDatabase
 open Prelude.Gameplay.Scoring
+open Prelude.State
+open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 

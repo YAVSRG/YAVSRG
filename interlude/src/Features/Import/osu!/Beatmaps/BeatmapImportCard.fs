@@ -4,12 +4,12 @@ open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.Formats.Conversions
+open Prelude.State
 open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import
-open Prelude.Formats.Conversions
 
 type private BeatmapDownloadStatus =
     | NotDownloaded

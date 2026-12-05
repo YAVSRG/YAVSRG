@@ -3,7 +3,7 @@ namespace Interlude.Features.LevelSelect
 open Percyqaz.Common
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Prelude.State.Library
 open Interlude.Options
 open Interlude.UI

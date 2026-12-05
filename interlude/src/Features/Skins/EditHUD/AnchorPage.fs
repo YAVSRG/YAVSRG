@@ -1,7 +1,7 @@
 namespace Interlude.Features.Skins.EditHUD
 
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Interlude.UI
 
 type AnchorPage(ctx: PositionerContext) =

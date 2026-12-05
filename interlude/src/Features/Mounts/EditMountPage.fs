@@ -1,7 +1,7 @@
 namespace Interlude.Features.Mounts
 
 open Percyqaz.Common
-open Prelude
+open Prelude.State
 open Prelude.State.Imports
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing

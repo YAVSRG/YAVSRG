@@ -6,6 +6,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
+open Prelude.State
 open Interlude.Content
 open Interlude.Options
 open Interlude.UI

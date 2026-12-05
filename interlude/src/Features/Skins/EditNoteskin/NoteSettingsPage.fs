@@ -4,9 +4,9 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
+open Prelude.State
 open Interlude
 open Interlude.UI
-open Interlude
 open Interlude.Features.Skins
 
 type NoteSettingsPage() =

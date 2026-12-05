@@ -7,9 +7,9 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude
 open Prelude.Calculator
+open Prelude.State
 open Prelude.State.Options
 open Prelude.State.UserDatabase
-open Prelude.State.Stats
 open Prelude.State.Library
 open Interlude
 open Interlude.UI

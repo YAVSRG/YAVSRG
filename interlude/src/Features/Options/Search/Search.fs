@@ -3,7 +3,7 @@ namespace Interlude.Features.OptionsMenu.Search
 open System
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Interlude.UI
 
 [<AutoOpen>]

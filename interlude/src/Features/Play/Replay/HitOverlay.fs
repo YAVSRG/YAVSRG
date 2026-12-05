@@ -8,6 +8,7 @@ open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Prelude.State
 open Interlude
 open Interlude.UI
 open Interlude.Options

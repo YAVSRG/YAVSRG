@@ -5,10 +5,11 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Charts
+open Prelude.OsuClientInterop
+open Prelude.State
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Prelude.State.Imports
-open Prelude.OsuClientInterop
 open Interlude
 open Interlude.UI
 open Interlude.Features.Score

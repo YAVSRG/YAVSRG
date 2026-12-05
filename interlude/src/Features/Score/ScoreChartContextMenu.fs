@@ -1,12 +1,11 @@
 namespace Interlude.Features.Score
 
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Features.Play
-open Interlude
 open Interlude.Features.Collections
 open Interlude.Features.Export
 

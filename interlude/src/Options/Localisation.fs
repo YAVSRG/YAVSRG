@@ -3,7 +3,7 @@ namespace Interlude.Options
 open System.IO
 open System.Diagnostics
 open Percyqaz.Common
-open Prelude
+open Prelude.State
 open Interlude.Resources
 
 module Localisation =

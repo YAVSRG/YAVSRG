@@ -2,7 +2,7 @@ namespace Interlude.Features.MainMenu
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Interlude.UI
 open Interlude.Features.Import
 

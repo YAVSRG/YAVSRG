@@ -3,8 +3,8 @@ namespace Interlude.Features.Tables
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Backbeat
+open Prelude.State
 open Interlude
 open Interlude.Options
 open Interlude.UI

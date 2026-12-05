@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Interlude.UI
 
 type CustomWindowedResolutionPage(setting: Setting<int * int>) =

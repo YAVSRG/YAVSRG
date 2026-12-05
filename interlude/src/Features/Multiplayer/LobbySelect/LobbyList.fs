@@ -1,9 +1,9 @@
 namespace Interlude.Features.Multiplayer
 
 open Percyqaz.Flux.UI
-open Prelude
-open Interlude.UI
 open Prelude.Web
+open Prelude.State
+open Interlude.UI
 open Interlude.Features.Online
 
 type LobbyInfoCard(info: LobbyInfo) =

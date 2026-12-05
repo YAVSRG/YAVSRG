@@ -6,10 +6,10 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude
-open Prelude.State.Stats
+open Prelude.Web.Requests
+open Prelude.State
 open Interlude.UI
 open Interlude.Features.Online
-open Prelude.Web.Requests
 
 type PlayerXP(rank: int, username: string, color: Color, xp: int64, playtime: float) =
     inherit StaticWidget(NodeType.None)

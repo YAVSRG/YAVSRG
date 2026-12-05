@@ -5,6 +5,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Conversions.Osu
+open Prelude.State
 open Interlude.UI
 open Interlude.Options
 open Interlude

@@ -1,7 +1,7 @@
 namespace Interlude.Features.Online
 
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Interlude.UI
 
 type LoginPage() =

@@ -6,10 +6,10 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State
 open Prelude.State.Library
 open Interlude
 open Interlude.Options
-open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Play

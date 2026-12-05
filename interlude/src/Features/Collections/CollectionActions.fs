@@ -1,6 +1,6 @@
 namespace Interlude.Features.Collections
 
-open Prelude
+open Prelude.State
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Interlude

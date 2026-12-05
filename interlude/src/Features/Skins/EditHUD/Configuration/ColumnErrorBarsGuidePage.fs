@@ -2,7 +2,7 @@ namespace Interlude.Features.Skins.EditHUD
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.State
 open Prelude.Skins.HudLayouts
 open Interlude
 open Interlude.UI

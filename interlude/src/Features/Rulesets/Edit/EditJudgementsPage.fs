@@ -3,8 +3,8 @@ namespace Interlude.Features.Rulesets.Edit
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Gameplay.Rulesets
+open Prelude.State
 open Interlude.UI
 
 type EditJudgementsPage(ruleset: Setting<Ruleset>) =

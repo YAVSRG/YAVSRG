@@ -5,6 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Skins.Noteskins
+open Prelude.State
 open Interlude
 open Interlude.Content
 open Interlude.Options

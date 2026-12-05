@@ -5,11 +5,12 @@ open System.Text.RegularExpressions
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude
-open Prelude.State.Imports
-open Prelude.OsuClientInterop
 open Prelude.Formats.Conversions
 open Prelude.Skins.Conversions
 open Prelude.Skins.Conversions.Osu
+open Prelude.OsuClientInterop
+open Prelude.State
+open Prelude.State.Imports
 open Interlude
 open Interlude.UI
 open Interlude.Features.Import.Etterna

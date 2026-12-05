@@ -3,8 +3,8 @@ namespace Interlude.Features.Skins.Browser
 open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Skins.Repo
+open Prelude.State
 open Prelude.State.Imports
 open Interlude.UI
 

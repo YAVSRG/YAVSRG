@@ -4,8 +4,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
-open Prelude
-open Interlude
+open Prelude.State
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Online

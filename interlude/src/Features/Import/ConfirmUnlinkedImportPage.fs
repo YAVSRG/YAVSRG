@@ -2,11 +2,11 @@ namespace Interlude.Features.Import
 
 open System.IO
 open Percyqaz.Flux.UI
-open Prelude
+open Prelude.Formats.Conversions
+open Prelude.State
 open Prelude.State.Imports
 open Interlude.UI
 open Interlude
-open Prelude.Formats.Conversions
 
 type ConfirmUnlinkedImportPage(path: string) =
     inherit Page()

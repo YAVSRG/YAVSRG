@@ -3,11 +3,11 @@ namespace Interlude.Features.Score
 open Percyqaz.Common
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
-open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Scoring
-open Prelude.State.UserDatabase
 open Prelude.Calculator
+open Prelude.State
+open Prelude.State.UserDatabase
 open Interlude.UI
 
 #nowarn "3370"
