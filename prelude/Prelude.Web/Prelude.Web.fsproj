@@ -7,14 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Buffer.fs" />
-    <Compile Include="Packets.fs" />
-    <Compile Include="Client.fs" />
-    <Compile Include="Server.fs" />
-    <Compile Include="API.fs" />
-    <Compile Include="StatsSyncUpstream.fs" />
-    <Compile Include="StatsSyncDownstream.fs" />
-    <Compile Include="Requests.fs" />
+    <Compile Include="Socket\Buffer.fs" />
+    <Compile Include="Socket\Packets.fs" />
+    <Compile Include="Socket\Client.fs" />
+    <Compile Include="Socket\Server.fs" />
+    <Compile Include="Http\API.fs" />
+    <Compile Include="Http\StatsSyncUpstream.fs" />
+    <Compile Include="Http\StatsSyncDownstream.fs" />
+    <Compile Include="Http\Requests.fs" />
   </ItemGroup>
 
   <ItemGroup>
