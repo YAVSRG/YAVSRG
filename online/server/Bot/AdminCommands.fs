@@ -1,10 +1,10 @@
 namespace Interlude.Web.Server.Bot
 
 open System
+open Percyqaz.Common
+open Prelude
 open Discord
 open Discord.WebSocket
-open Percyqaz.Common
-open Prelude.State.Stats
 open Interlude.Web.Server.Domain.Backbeat
 open Interlude.Web.Server.Domain.Core
 open Interlude.Web.Server.Domain.Services

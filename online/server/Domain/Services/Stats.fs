@@ -1,6 +1,7 @@
 ﻿namespace Interlude.Web.Server.Domain.Services
 
 open Percyqaz.Common
+open Prelude
 open Prelude.State.Stats
 open Interlude.Web.Server.Domain.Core
 

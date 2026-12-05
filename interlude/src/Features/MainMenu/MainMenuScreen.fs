@@ -6,9 +6,9 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.State.Maintenance
 open Interlude
 open Interlude.Resources
-open Interlude
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Wiki
@@ -130,7 +130,7 @@ type MainMenuScreen() =
 
         if prev = ScreenType.SplashScreen then
 
-            if Data.Maintenance.RecalculatePatternsTask.RecalculationNeeded(Game.Charts) then
+            if RecalculatePatternsTask.RecalculationNeeded(Game.Charts) then
                 Library.LibraryActions.recalculate_patterns()
 
             if Game.Stats.NotesHit = 0 then

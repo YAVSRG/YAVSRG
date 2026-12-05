@@ -8,7 +8,7 @@ open Prelude.State.Options
 open Prelude.State.UserDatabase
 open Prelude.State.ChartDatabase
 
-type ChartMeta = Prelude.Data.ChartDatabase.ChartMeta
+type ChartMeta = Prelude.State.ChartDatabase.ChartMeta
 
 type Library =
     {

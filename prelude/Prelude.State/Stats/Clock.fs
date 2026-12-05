@@ -2,6 +2,7 @@ namespace Prelude.State.Stats
 
 open System
 open Percyqaz.Common
+open Prelude
 
 [<AbstractClass>]
 type Clock() =

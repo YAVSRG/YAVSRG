@@ -2,7 +2,7 @@ namespace Interlude.Web.Server.API.Stats.Leaderboard
 
 open NetCoreServer
 open Percyqaz.Common
-open Prelude.State.Stats
+open Prelude
 open Interlude.Web.Shared
 open Interlude.Web.Shared.Requests
 open Interlude.Web.Server.API
