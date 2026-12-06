@@ -43,8 +43,7 @@ type LobbyList() =
     let mutable no_lobbies = false
     // todo: loading state
 
-    let refresh_list () =
-        Network.client.Send(Upstream.GET_LOBBIES)
+    let refresh_list () = Network.fetch_lobbies()
 
     let create_lobby () = CreateLobbyPage().Show()
 

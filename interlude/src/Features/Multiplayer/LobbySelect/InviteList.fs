@@ -35,7 +35,7 @@ type InviteList() =
     member this.UpdateList() : unit =
         container.Clear()
 
-        for l in Network.lobby_invites do
+        for l in Network.LobbyInvites do
             container.Add(InviteCard l)
 
     //if

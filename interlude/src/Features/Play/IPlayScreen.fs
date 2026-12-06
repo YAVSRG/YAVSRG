@@ -64,4 +64,4 @@ type IPlayScreen
             WindowThread.defer WindowThread.enable_windows_key
 
     override this.OnBack() : ScreenType option =
-        if Network.lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect
+        if Network.Lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect

@@ -178,14 +178,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         %"playlist.play",
                         fun () -> LevelSelect.start_playlist(name, Game.Collections.GetPlaylist(name).Value)
                     )
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Network.Lobby.IsSome)
                     .Icon(Icons.PLAY),
                 PageButton
                     .Once(
                         %"playlist.play_shuffled",
                         fun () -> LevelSelect.start_playlist_shuffled(name, Game.Collections.GetPlaylist(name).Value)
                     )
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Network.Lobby.IsSome)
                     .Icon(Icons.SHUFFLE)
             )
 

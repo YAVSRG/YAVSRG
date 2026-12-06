@@ -62,7 +62,7 @@ type FluxBackgroundLoader() =
 
 type OnlineLeaderboardNetwork() =
     interface LeaderboardNetwork with
-        member this.IsLoggedIn = Network.status = NetworkStatus.LoggedIn
+        member this.IsLoggedIn = Network.IsLoggedIn
 
         member this.GetOnlineScores(chart_id: string, callback: LeaderboardScore array option -> unit) : Async<unit> =
             Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)

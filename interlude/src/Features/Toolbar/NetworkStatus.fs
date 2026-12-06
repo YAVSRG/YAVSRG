@@ -37,20 +37,20 @@ type NetworkStatus() as this =
         let area = this.Bounds.ShrinkX(30.0f).SliceT(InlaidButton.HEIGHT)
 
         let text, color =
-            match Network.status with
+            match Network.Status with
             | NetworkStatus.NotConnected -> Icons.USER_X + "  " + %"network.connection.offline", Colors.grey_2
             | NetworkStatus.Connecting -> Icons.GLOBE + "  " + %"network.connection.connecting" + "..", Colors.grey_1
             | NetworkStatus.ConnectionFailed -> Icons.WIFI_OFF + "  " + %"network.connection.offline", Colors.red_accent
             | NetworkStatus.Connected -> Icons.GLOBE + "  " + %"network.connection.not_logged_in", Colors.green_accent
-            | NetworkStatus.LoggedIn -> Icons.GLOBE + "  " + Network.credentials.Username, Colors.green_accent
+            | NetworkStatus.LoggedIn -> Icons.GLOBE + "  " + Network.Credentials.Username, Colors.green_accent
 
         Render.rect area Colors.shadow_1.O2
         Text.fill_b(Style.font, text, area.Shrink(10.0f, 5.0f), (color, Colors.shadow_1), Alignment.CENTER)
 
-        if Network.credentials.Host = "localhost" then
+        if Network.Credentials.Host = "localhost" then
             Text.fill_b(Style.font, "LOCALHOST", this.Bounds.SliceB(20.0f), Colors.text, Alignment.CENTER)
 
-        if Screen.current_type <> ScreenType.Lobby && Network.lobby.IsSome then
+        if Screen.current_type <> ScreenType.Lobby && Network.Lobby.IsSome then
             let area = area.Translate(-300.0f, 0.0f)
             Render.rect area Colors.shadow_1.O2
 
@@ -67,7 +67,7 @@ type NetworkStatus() as this =
     override this.Update(elapsed_ms: float, moved: bool) : unit =
         base.Update(elapsed_ms, moved)
 
-        if Network.status = NetworkStatus.NotConnected && not Network.kicked_no_reconnect then
+        if Network.ShouldAttemptReconnect then
             retry_timer.Update(elapsed_ms)
 
             if retry_timer.Complete then
@@ -78,11 +78,11 @@ type NetworkStatus() as this =
             Selection.clear()
             this.ToggleDropdown()
 
-        if not Toolbar.hidden && Network.status = NetworkStatus.LoggedIn && (%%"player_list").Pressed() then
+        if not Toolbar.hidden && Network.IsLoggedIn && (%%"player_list").Pressed() then
             PlayerListPage().Show()
 
     member this.MenuItems: ((unit -> unit) * string) seq =
-        match Network.status with
+        match Network.Status with
         | NetworkStatus.NotConnected ->
             [
                 (fun () -> Network.connect()), Icons.GLOBE + " " + %"network.connection.connect"
@@ -95,13 +95,13 @@ type NetworkStatus() as this =
         | NetworkStatus.Connected ->
             [
                 fun () ->
-                    if Network.credentials.Token <> "" then Network.login_with_token() else Menu.ShowPage(LoginPage)
+                    if Network.Credentials.Token <> "" then Network.login_with_token() else Menu.ShowPage(LoginPage)
                 , Icons.LOG_IN + " " + %"network.login"
             ]
         | NetworkStatus.LoggedIn ->
             [
                 fun () ->
-                    match Network.lobby with
+                    match Network.Lobby with
                     | Some _ -> Screen.change ScreenType.Lobby Transitions.Default |> ignore
                     | None -> LobbySelectPage().Show()
                 , Icons.USERS + " " + %"network.multiplayer"

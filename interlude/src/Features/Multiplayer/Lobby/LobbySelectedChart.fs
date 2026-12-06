@@ -125,7 +125,7 @@ module LobbySelectedChart =
         )
 
         Game.Charts.OnChartsAdded.AddGameThread(fun _ ->
-            match Network.lobby with
+            match Network.Lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then
                     attempt_match_lobby_chart(lobby)

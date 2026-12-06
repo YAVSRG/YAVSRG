@@ -79,7 +79,7 @@ type private Profile(ctx: PlayerListContext) =
     inherit Container(NodeType.None)
 
     let load_profile (container: WebRequestContainer<_>) =
-        if Network.status = NetworkStatus.LoggedIn then
+        if Network.IsLoggedIn then
             match ctx.CurrentPlayer with
             | Some p ->
                 Players.Profile.View.get(
@@ -165,28 +165,28 @@ type private Profile(ctx: PlayerListContext) =
                     .Icon(Icons.USER_PLUS)
                     .TextColor(Colors.text_green_2)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> not data.IsFriend && data.Username <> Network.credentials.Username),
+                    .Conditional(fun () -> not data.IsFriend && data.Username <> Network.Credentials.Username),
 
                 // Profile settings
                 InlaidButton(%"profile_settings", (fun () -> ProfileSettingsPage(data, profile_color).Show()))
                     .Icon(Icons.SETTINGS)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> data.Username = Network.credentials.Username && has_colors),
+                    .Conditional(fun () -> data.Username = Network.Credentials.Username && has_colors),
 
                 // Invite button
                 InlaidButton(
                     %"online.players.profile.invite_to_lobby",
                     (fun () ->
-                        Network.lobby.Value.InvitePlayer(data.Username)
+                        Network.Lobby.Value.InvitePlayer(data.Username)
                         Notifications.Result(%"notification.lobby_invite_sent", data.Username)
                     )
                 )
                     .Icon(Icons.SEND)
                     .Position(Position.ShrinkR(380.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
                     .Conditional(fun () ->
-                        Network.lobby.IsSome
-                        && data.Username <> Network.credentials.Username
-                        && not(Network.lobby.Value.Players.ContainsKey(data.Username))
+                        Network.Lobby.IsSome
+                        && data.Username <> Network.Credentials.Username
+                        && not(Network.Lobby.Value.Players.ContainsKey(data.Username))
                     )
             )
         :> Widget

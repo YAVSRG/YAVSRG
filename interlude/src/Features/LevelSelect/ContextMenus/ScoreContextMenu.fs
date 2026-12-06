@@ -30,7 +30,7 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
                         Menu.Back()
                 )
                     .Icon(Icons.FLAG)
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Network.Lobby.IsSome)
                     .Help(Help.Info("score.challenge"))
                     .Pos(2),
                 PageButton(

@@ -56,7 +56,7 @@ type MultiplayerScores(ctx: HudContext) =
         )
         |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo) ->
             let color =
-                if username = Network.credentials.Username then Color.SkyBlue else Color.White
+                if username = Network.Credentials.Username then Color.SkyBlue else Color.White
 
             Text.draw(Style.font, username, 20.0f, x, y, color)
 

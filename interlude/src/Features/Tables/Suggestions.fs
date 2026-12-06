@@ -156,11 +156,11 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
                 PageButton(%"table.suggestions.accept", fun () -> SelectTableLevelPage(table, accept_level).Show())
                     .Icon(Icons.CHECK)
                     .Disabled(suggestion.BackbeatInfo.IsNone)
-                    .Conditional(fun () -> Network.credentials.Username = "Percyqaz") // todo: add permission check instead of temporary check
+                    .Conditional(fun () -> Network.Credentials.Username = "Percyqaz") // todo: add permission check instead of temporary check
                     .Pos(10),
                 PageButton(%"table.suggestions.reject", (fun () -> RejectSuggestionPage(table, suggestion).Show()))
                     .Icon(Icons.X)
-                    .Conditional(fun () -> Network.credentials.Username = "Percyqaz")
+                    .Conditional(fun () -> Network.Credentials.Username = "Percyqaz")
                     .Pos(12)
             )
             .With(
@@ -228,7 +228,7 @@ type SuggestionsList(table: Table) =
     inherit
         WebRequestContainer<Tables.Suggestions.List.Response>(
             fun this ->
-                if Network.status = NetworkStatus.LoggedIn then
+                if Network.IsLoggedIn then
                     Tables.Suggestions.List.get(
                         table.Id,
                         fun response ->

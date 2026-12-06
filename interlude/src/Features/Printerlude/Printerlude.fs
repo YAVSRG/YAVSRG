@@ -67,8 +67,8 @@ module Printerlude =
                     "Switch to local development server",
                     "flag",
                     fun (_: IOContext) (b: bool) ->
-                        Network.credentials.Host <- (if b then "localhost" else "online.yavsrg.net")
-                        Network.credentials.Api <- (if b then "localhost" else "api.yavsrg.net")
+                        Network.Credentials.Host <- (if b then "localhost" else "online.yavsrg.net")
+                        Network.Credentials.Api <- (if b then "localhost" else "api.yavsrg.net")
                         Updates.restart_on_exit <- true
                         WindowThread.exit()
                 )

@@ -20,11 +20,11 @@ type StatsPage() =
         [|
             session_stats, %"stats.sessions", K false
             all_time_stats, %"stats.overall", K false
-            leaderboards, %"stats.leaderboard", fun () -> Network.status <> NetworkStatus.LoggedIn
+            leaderboards, %"stats.leaderboard", fun () -> not Network.IsLoggedIn
         |]
 
     override this.Header() : Widget =
-        if selected_tab.Value = 2 && Network.status <> NetworkStatus.LoggedIn then
+        if selected_tab.Value = 2 && not Network.IsLoggedIn then
             selected_tab.Value <- 0
 
         TabButtons

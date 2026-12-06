@@ -22,7 +22,7 @@ type IGameThread =
     abstract member Defer: action: (unit -> unit) -> unit
     abstract member IsCurrent: unit -> bool
 
-module Network =
+type Network() =
 
     let GameThread =
         { new IGameThread with
@@ -40,6 +40,7 @@ module Network =
     let leave_lobby_ev = Event<unit>()
     let disconnected_ev = Event<string>()
 
+    let mutable api_initialised: bool = false
     let mutable kicked_no_reconnect: bool = false
     let mutable status: NetworkStatus = NetworkStatus.NotConnected
     let mutable lobby_invites: LobbyInvite list = []
@@ -47,7 +48,7 @@ module Network =
 
     let credentials = Credentials.Load()
 
-    let private target_ip =
+    let target_ip =
         try
             Dns.GetHostAddresses(credentials.Host).[0]
         with err ->
@@ -215,30 +216,26 @@ module Network =
             override this.OnPacketReceived(packet: Downstream) : unit = on_packet_received(this, packet)
         }
 
-    let mutable private api_initialised = false
+    member this.join_lobby(id: Guid) : unit = client.Send(Upstream.JOIN_LOBBY(id))
 
-    let connect () : unit =
-        if not api_initialised then
-            API.Client.init("https://" + credentials.Api)
-            api_initialised <- true
+    member this.create_lobby(requested_name: string) : unit =
+        client.Send(Upstream.CREATE_LOBBY(requested_name))
 
-        if status = NetworkStatus.NotConnected || status = NetworkStatus.ConnectionFailed then
-            status <- NetworkStatus.Connecting
-            client.Connect()
+    member this.fetch_lobbies() : unit = client.Send(Upstream.GET_LOBBIES)
 
-    let login_with_token () : unit =
+    member this.login_with_token() : unit =
         assert GameThread.IsCurrent()
         client.Send(Upstream.LOGIN(credentials.Token))
 
-    let begin_login () : unit =
+    member this.begin_login() : unit =
         assert GameThread.IsCurrent()
         client.Send(Upstream.LOGIN_WITH_DISCORD)
 
-    let complete_registration (desired_username: string) : unit =
+    member this.complete_registration(requested_username: string) : unit =
         assert GameThread.IsCurrent()
-        client.Send(Upstream.COMPLETE_REGISTRATION_WITH_DISCORD(desired_username))
+        client.Send(Upstream.COMPLETE_REGISTRATION_WITH_DISCORD(requested_username))
 
-    let logout () : unit =
+    member this.logout() : unit =
         assert GameThread.IsCurrent()
         leave_lobby_ev.Trigger()
         lobby <- None
@@ -248,33 +245,52 @@ module Network =
             status <- NetworkStatus.Connected
             credentials.Token <- ""
 
-    let disconnect () : unit =
+    member this.connect() : unit =
+        if not api_initialised then
+            API.Client.init("https://" + credentials.Api)
+            api_initialised <- true
+
+        if status = NetworkStatus.NotConnected || status = NetworkStatus.ConnectionFailed then
+            status <- NetworkStatus.Connecting
+            client.Connect()
+
+    member this.disconnect() : unit =
         if lobby.IsSome then
             GameThread.Defer(leave_lobby_ev.Trigger)
 
         lobby <- None
         client.Disconnect()
 
-    let init () : unit =
+    member this.init() : unit =
         if target_ip.ToString() <> "0.0.0.0" then
-            connect()
+            this.connect()
 
-    let deinit () : unit =
+    member this.deinit() : unit =
         if status <> NetworkStatus.NotConnected then
             client.Disconnect()
 
         credentials.Save()
 
-    let join_lobby (id: Guid) : unit =
-        assert GameThread.IsCurrent()
-        client.Send(Upstream.JOIN_LOBBY(id))
+    member this.Status: NetworkStatus = status
+    member this.IsLoggedIn: bool = status = NetworkStatus.LoggedIn
+    member this.Credentials = credentials
+    member this.Lobby = lobby
+    member this.LobbyInvites = lobby_invites
 
-    let waiting_registration = waiting_registration_ev.Publish
-    let login_failed = login_failed_ev.Publish
-    let registration_failed = registration_failed_ev.Publish
-    let successful_login = successful_login_ev.Publish
-    let receive_lobby_list = receive_lobby_list_ev.Publish
-    let receive_invite = receive_invite_ev.Publish
-    let on_join_lobby = join_lobby_ev.Publish
-    let on_leave_lobby = leave_lobby_ev.Publish
-    let disconnected = disconnected_ev.Publish
+    member this.ShouldAttemptReconnect =
+        status = NetworkStatus.NotConnected && not kicked_no_reconnect
+
+    member this.waiting_registration = waiting_registration_ev.Publish
+    member this.login_failed = login_failed_ev.Publish
+    member this.registration_failed = registration_failed_ev.Publish
+    member this.successful_login = successful_login_ev.Publish
+    member this.receive_lobby_list = receive_lobby_list_ev.Publish
+    member this.receive_invite = receive_invite_ev.Publish
+    member this.on_join_lobby = join_lobby_ev.Publish
+    member this.on_leave_lobby = leave_lobby_ev.Publish
+    member this.disconnected = disconnected_ev.Publish
+
+[<AutoOpen>]
+module Network__DonkeyBridge =
+
+    let Network = Network()

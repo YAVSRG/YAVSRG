@@ -81,7 +81,7 @@ type LobbyPlayerList(lobby: Lobby) =
 
         Text.fill_b(
             Style.font,
-            Network.credentials.Username,
+            Network.Credentials.Username,
             user_bounds.Shrink(10.0f, 0.0f),
             Colors.text,
             Alignment.LEFT
