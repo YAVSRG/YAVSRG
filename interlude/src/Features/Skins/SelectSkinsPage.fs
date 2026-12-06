@@ -5,6 +5,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Input
+open Prelude
 open Prelude.Skins
 open Prelude.State.Localisation
 open Interlude
