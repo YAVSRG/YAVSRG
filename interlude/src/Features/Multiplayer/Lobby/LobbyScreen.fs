@@ -10,7 +10,6 @@ open Prelude.Web
 open Prelude.Web.Network
 open Prelude.State
 open Prelude.State.Localisation
-open Prelude.State.UserDatabase
 open Interlude
 open Interlude.UI
 open Interlude.Options

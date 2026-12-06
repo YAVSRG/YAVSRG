@@ -7,7 +7,6 @@ open Prelude.State.UserDatabase
 open Interlude.UI
 open Interlude
 open Interlude.Features.Gameplay
-open Interlude.Features.Online
 
 type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
     inherit Page()

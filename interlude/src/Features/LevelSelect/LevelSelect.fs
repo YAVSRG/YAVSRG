@@ -11,7 +11,6 @@ open Interlude.Options
 open Interlude.Features.Pacemaker
 open Interlude.Features.Play
 open Interlude.Features.Play.Replay
-open Interlude.Features.Online
 open Interlude.Features.Collections
 
 module LevelSelect =

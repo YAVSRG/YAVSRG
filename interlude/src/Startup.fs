@@ -6,7 +6,6 @@ open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
 open Prelude.Web.Network
-open Prelude.Web.Requests
 open Prelude.State
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
@@ -60,15 +59,10 @@ type FluxBackgroundLoader() =
     interface BackgroundLoader with
         override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
 
-type OnlineLeaderboardNetwork() =
-    interface LeaderboardNetwork with
-        member this.IsLoggedIn = Game.Network.IsLoggedIn
-
-        member this.GetOnlineScores(chart_id: string, callback: LeaderboardScore array option -> unit) : Async<unit> =
-            Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
-
-        member this.TrySubmitScore(score_info: ScoreInfo) : unit = Gameplay.upload_score(score_info)
-        member this.OnLeaderboardRankChanged = Gameplay.leaderboard_rank_changed
+type GameThread() =
+    interface IGameThread with
+        override this.Defer(action: unit -> unit) : unit = GameThread.defer(action)
+        override this.IsCurrent() : bool = GameThread.is_game_thread()
 
 module Startup =
 
@@ -81,11 +75,7 @@ module Startup =
             options.SelectedMods.Value,
             FluxBackgroundLoader(),
             FluxSongLoader(),
-            { new IGameThread with
-                override this.Defer(action: unit -> unit) : unit = GameThread.defer(action)
-                override this.IsCurrent() : bool = GameThread.is_game_thread()
-            },
-            OnlineLeaderboardNetwork()
+            GameThread()
         )
 
         Printerlude.init(instance)

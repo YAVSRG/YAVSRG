@@ -3,7 +3,6 @@ namespace Interlude.Features.Play
 open System.Collections.Generic
 open Percyqaz.Flux.UI
 open Prelude.Skins.HudLayouts
-open Prelude.State.UserDatabase
 open Prelude.Web.Network
 open Interlude.Features.Play
 

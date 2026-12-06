@@ -7,7 +7,6 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Mods
-open Prelude.State.UserDatabase
 open Prelude.Web
 open Prelude.Web.Network
 open Prelude.State
@@ -18,7 +17,6 @@ open Interlude.Content
 open Interlude.UI
 open Interlude.Features.LevelSelect
 open Interlude.Features.Collections
-open Interlude.Features.Online
 open Interlude.Features.Play.Spectate
 
 // todo: find out when this shows up? if it doesnt then make it do so

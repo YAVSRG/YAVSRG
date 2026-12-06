@@ -8,7 +8,6 @@ open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.Collections
-open Interlude.Features.Online
 open Interlude.Features.Score
 
 type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGraph, refresh: unit -> unit) =

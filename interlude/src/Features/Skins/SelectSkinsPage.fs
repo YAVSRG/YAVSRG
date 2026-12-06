@@ -8,7 +8,6 @@ open Percyqaz.Flux.Input
 open Prelude.Skins
 open Prelude.State.Localisation
 open Interlude
-open Interlude.Features.Online
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Import

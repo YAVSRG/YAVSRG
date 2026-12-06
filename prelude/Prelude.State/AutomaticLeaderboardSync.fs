@@ -7,13 +7,7 @@ open Prelude.State
 
 type AutomaticLeaderboardSync =
 
-    static member Init
-        (
-            selected_chart: SelectedChart,
-            local_scores: LocalScores,
-            online_scores: OnlineScores,
-            leaderboard_network: LeaderboardNetwork
-        ) : unit =
+    static member Init(selected_chart: SelectedChart, local_scores: LocalScores, online_scores: OnlineScores) : unit =
         let mutable online_scores_loaded = false
         let mutable local_scores_loaded = false
         let mutable synced = false
@@ -41,7 +35,7 @@ type AutomaticLeaderboardSync =
                     && online_scores.Scores.Count < 20
 
                 if leaderboard_has_room then
-                    leaderboard_network.TrySubmitScore(local_score)
+                    online_scores.TrySubmitScore(local_score)
 
             synced <- true
 

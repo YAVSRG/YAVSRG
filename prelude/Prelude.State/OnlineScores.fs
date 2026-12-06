@@ -12,15 +12,10 @@ open Prelude.Gameplay.Rulesets
 open Prelude.State.UserDatabase
 open Prelude.State.Library
 open Prelude.State
+open Prelude.Web.Network
 open Prelude.Web.Requests
 
 type LeaderboardScore = Charts.Scores.Leaderboard.Score
-
-type LeaderboardNetwork =
-    abstract member IsLoggedIn: bool
-    abstract member GetOnlineScores: string * (LeaderboardScore array option -> unit) -> Async<unit>
-    abstract member TrySubmitScore: ScoreInfo -> unit
-    abstract member OnLeaderboardRankChanged: IEvent<ScoreInfo>
 
 type OnlineScoresState =
     | Offline = -2
@@ -38,7 +33,7 @@ type private OnlineScoresLoadRequest =
 
     override this.ToString() : string = "<leaderboard loader>"
 
-type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leaderboard_network: LeaderboardNetwork) =
+type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, network: Network) =
 
     // Can be accessed from the UI thread at any time
     // Contains scores for the current loaded leaderboard, calculated for current ruleset
@@ -47,6 +42,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
 
     let leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
     let leaderboard_loaded_ev = Event<unit>()
+    let leaderboard_rank_changed_ev = Event<ScoreInfo>()
 
     let load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
@@ -70,12 +66,12 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
                     let mutable scores: LeaderboardScore array = [||]
                     let mutable new_state = OnlineScoresState.Offline
 
-                    leaderboard_network.GetOnlineScores(
+                    Charts.Scores.Leaderboard.get_async(
                         req.ChartMeta.Hash,
                         function
                         | Some reply ->
                             new_state <- OnlineScoresState.Loaded
-                            scores <- reply
+                            scores <- reply.Scores
                         | None -> new_state <- OnlineScoresState.NoLeaderboard
                     )
                     |> Async.RunSynchronously
@@ -135,7 +131,8 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
                 score_info.RulesetInfo <- rulesets.GetCurrent(selected_chart.ChartMeta)
         )
 
-        leaderboard_network.OnLeaderboardRankChanged.Add(fun info ->
+        // todo: this is not correctly on game thread
+        leaderboard_rank_changed_ev.Publish.Add(fun info ->
             if state = OnlineScoresState.Loaded then
                 score_loader.Request(
                     {
@@ -149,7 +146,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
         )
 
     member this.Load(info: LoadedChartInfo) : unit =
-        if not leaderboard_network.IsLoggedIn then
+        if not network.IsLoggedIn then
             state <- OnlineScoresState.Offline
         elif state = OnlineScoresState.Unloaded then
             score_loader.Request(
@@ -162,8 +159,39 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, leade
 
             state <- OnlineScoresState.Loading
 
+    member this.TrySubmitScore(score_info: ScoreInfo) : unit =
+        Charts.Scores.Save.post(
+            {
+                ChartId = score_info.ChartMeta.Hash
+                Replay = score_info.Replay.ToBase64String()
+                Rate = score_info.Rate
+                Mods = score_info.Mods
+                Timestamp = score_info.TimePlayed
+            },
+            (function
+            | None ->
+                Logging.Error
+                    "Error submitting score (%s on %s)"
+                    score_info.Scoring.FormattedAccuracy
+                    score_info.ChartMeta.Title
+            | Some None -> ()
+            | Some(Some leaderboard_result) ->
+
+            match leaderboard_result.LeaderboardPosition with
+            | Some new_position ->
+                Logging.Info
+                    "New leaderboard rank! (%s on %s) is #%i"
+                    score_info.Scoring.FormattedAccuracy
+                    score_info.ChartMeta.Title
+                    new_position
+
+                leaderboard_rank_changed_ev.Trigger(score_info)
+            | None -> ())
+        )
+
     member this.OnScoreLoaded = leaderboard_score_loaded_ev.Publish
     member this.OnScoresFinishedLoading = leaderboard_loaded_ev.Publish
+    member this.OnLeaderboardRankChanged = leaderboard_rank_changed_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores
     member this.State: OnlineScoresState = state

@@ -32,8 +32,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
             selected_mods: ModState,
             background_loader: BackgroundLoader,
             song_loader: SongLoader,
-            game_thread: IGameThread,
-            leaderboard: LeaderboardNetwork
+            game_thread: IGameThread
         ) : unit =
         tables.Init()
         rulesets.Load()
@@ -45,8 +44,8 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         let note_colors = skins.CurrentNoteskin.Config.NoteColors
         selected_chart <- SelectedChart(library, rulesets, note_colors, background_loader, song_loader)
         local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
-        online_scores <- OnlineScores(selected_chart, rulesets, leaderboard)
-        AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores, leaderboard)
+        online_scores <- OnlineScores(selected_chart, rulesets, network)
+        AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores)
         selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
 
         initialised <- true

@@ -10,7 +10,6 @@ open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Online
 open Interlude.Content
 
 type SuggestChartPage(table: Table, chart_id: string) =

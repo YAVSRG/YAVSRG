@@ -2,7 +2,6 @@ namespace Interlude.Features.Gameplay
 
 open Percyqaz.Common
 open Percyqaz.Flux.Input
-open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
@@ -14,8 +13,6 @@ open Prelude.State.UserDatabase
 open Prelude.State.Stats
 open Interlude
 open Interlude.Options
-open Interlude.Features.Online
-open Prelude.Web.Requests
 
 // todo: ideally push everything here down into Prelude
 
@@ -32,40 +29,6 @@ type ScoreScreenInfo =
         { ScoreInfo = score_info; Improvements = ImprovementFlags.None; XP = None }
 
 module Gameplay =
-
-    let private leaderboard_rank_changed_ev = Event<ScoreInfo>()
-    let leaderboard_rank_changed = leaderboard_rank_changed_ev.Publish
-
-    // todo: move to OnlineScores as soon as Network logic is also pushed down to Prelude
-    let upload_score (score_info: ScoreInfo) : unit =
-        Charts.Scores.Save.post(
-            {
-                ChartId = score_info.ChartMeta.Hash
-                Replay = score_info.Replay.ToBase64String()
-                Rate = score_info.Rate
-                Mods = score_info.Mods
-                Timestamp = score_info.TimePlayed
-            },
-            (function
-            | None ->
-                Logging.Error
-                    "Error submitting score (%s on %s)"
-                    score_info.Scoring.FormattedAccuracy
-                    score_info.ChartMeta.Title
-            | Some None -> ()
-            | Some(Some leaderboard_result) ->
-
-            match leaderboard_result.LeaderboardPosition with
-            | Some new_position ->
-                Logging.Info
-                    "New leaderboard rank! (%s on %s) is #%i"
-                    score_info.Scoring.FormattedAccuracy
-                    score_info.ChartMeta.Title
-                    new_position
-
-                GameThread.defer(fun () -> leaderboard_rank_changed_ev.Trigger(score_info))
-            | None -> ())
-        )
 
     let score_info_from_gameplay
         (info: LoadedChartInfo)
@@ -115,7 +78,7 @@ module Gameplay =
         if mod_status = ModStatus.Ranked then
 
             if Game.Network.IsLoggedIn && not standardised_score.IsFailed then
-                upload_score standardised_score
+                Game.OnlineScores.TrySubmitScore(standardised_score)
 
             let new_bests, improvement_flags =
                 match Map.tryFind score_info.RulesetInfo.Hash save_data.PersonalBests with

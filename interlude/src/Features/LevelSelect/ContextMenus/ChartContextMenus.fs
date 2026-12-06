@@ -8,7 +8,6 @@ open Prelude.State.ChartDatabase
 open Prelude.State.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Online
 open Interlude.Features.Collections
 open Interlude.Features.Play
 open Interlude.Features.Export

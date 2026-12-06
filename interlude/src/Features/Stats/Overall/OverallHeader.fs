@@ -4,7 +4,6 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.State.Localisation
-open Interlude.Features.Online
 open Interlude
 
 type OverallHeader() =

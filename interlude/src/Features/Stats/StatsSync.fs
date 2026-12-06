@@ -4,7 +4,6 @@ open Percyqaz.Common
 open Percyqaz.Flux.Windowing
 open Prelude.Web.Requests
 open Interlude
-open Interlude.Features.Online
 
 module StatsSync =
 
