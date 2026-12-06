@@ -125,42 +125,12 @@ type LobbyUI(lobby: Lobby<ScoreInfo>) =
                         {
                             ReplaySource = replay_source
                             ScoreProcessor = scoring
-                            GetScoreInfo =
+                            IsFailed =
                                 fun () ->
-                                    if not (replay_source :> ReplaySource).Finished then
-                                        replay_source.Finish()
-
-                                    scoring.ProcessEntireReplay()
-
-                                    let replay = (replay_source :> ReplaySource).GetFullReplay()
-
-                                    {
-                                        ChartMeta = info.ChartMeta
-                                        Chart = info.Chart
-                                        WithMods = info.WithMods
-
-                                        PlayedBy = ScorePlayedBy.Username(username)
-                                        TimePlayed = Timestamp.now()
-                                        Rate = info.Rate
-
-                                        Replay = replay
-                                        Scoring = scoring
-                                        Lamp =
-                                            Lamp.calculate
-                                                scoring.Ruleset.Lamps
-                                                scoring.JudgementCounts
-                                                scoring.ComboBreaks
-                                        Grade = Grade.calculate scoring.Ruleset.Grades scoring.Accuracy
-
-                                        Rating = info.Difficulty
-                                        Performance = Performance.calculate info.Difficulty scoring
-
-                                        ImportedFromOsu = false
-                                        IsFailed =
-                                            match lobby.Players.TryGetValue(username) with
-                                            | true, player -> player.Status = LobbyPlayerStatus.AbandonedPlay
-                                            | false, _ -> true
-                                    }
+                                    match lobby.Players.TryGetValue(username) with
+                                    | true, player -> player.Status = LobbyPlayerStatus.AbandonedPlay
+                                    | false, _ -> true
+                            Username = Some username
                         }
 
                     lobby.AddReplayInfo(username, replay_info)

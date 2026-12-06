@@ -30,7 +30,8 @@ type MultiplayerScores(ctx: HudContext) =
                     {
                         ReplaySource = Unchecked.defaultof<NetworkReplaySource>
                         ScoreProcessor = ctx.State.Scoring
-                        GetScoreInfo = fun () -> failwith "impossible"
+                        IsFailed = fun _ -> false
+                        Username = Some "Player 1"
                     }
                 )
 
@@ -39,7 +40,8 @@ type MultiplayerScores(ctx: HudContext) =
                     {
                         ReplaySource = Unchecked.defaultof<NetworkReplaySource>
                         ScoreProcessor = ctx.State.Scoring
-                        GetScoreInfo = fun () -> failwith "impossible"
+                        IsFailed = fun _ -> false
+                        Username = None
                     }
                 )
 

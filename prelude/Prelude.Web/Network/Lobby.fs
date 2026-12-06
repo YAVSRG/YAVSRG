@@ -21,7 +21,12 @@ type LobbyPlayer =
         { Color = Color.FromArgb(color); Status = LobbyPlayerStatus.NotReady }
 
 type LobbyPlayerReplayInfo<'ScoreInfo> =
-    { ReplaySource: ReplaySource; ScoreProcessor: ScoreProcessor; GetScoreInfo: unit -> 'ScoreInfo }
+    {
+        ReplaySource: ReplaySource
+        ScoreProcessor: ScoreProcessor
+        Username: string option
+        IsFailed: unit -> bool
+    }
 
 type Lobby<'ScoreInfo>(client: Client, your_username: string, players: (string * int32) array) =
 

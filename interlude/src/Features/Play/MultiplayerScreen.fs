@@ -57,35 +57,8 @@ type MultiplayerScreen =
             {
                 ReplaySource = liveplay
                 ScoreProcessor = scoring
-                GetScoreInfo =
-                    fun () ->
-                        if not (liveplay :> ReplaySource).Finished then
-                            liveplay.Finish()
-
-                        scoring.ProcessEntireReplay()
-
-                        let replay = (liveplay :> ReplaySource).GetFullReplay()
-
-                        {
-                            ChartMeta = info.ChartMeta
-                            Chart = info.Chart
-                            WithMods = info.WithMods
-
-                            PlayedBy = ScorePlayedBy.You
-                            TimePlayed = Timestamp.now()
-                            Rate = Game.SelectedChart.Rate
-
-                            Replay = replay
-                            Scoring = scoring
-                            Lamp = Lamp.calculate scoring.Ruleset.Lamps scoring.JudgementCounts scoring.ComboBreaks
-                            Grade = Grade.calculate scoring.Ruleset.Grades scoring.Accuracy
-
-                            Rating = info.Difficulty
-                            Performance = Performance.calculate info.Difficulty scoring
-
-                            ImportedFromOsu = false
-                            IsFailed = quit_out_early
-                        }
+                IsFailed = fun () -> quit_out_early
+                Username = None
             }
         )
 
