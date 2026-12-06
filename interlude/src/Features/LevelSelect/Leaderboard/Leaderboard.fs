@@ -25,7 +25,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
             load_if_visible <- true
         )
 
-        Game.OnlineScores.OnLeaderboardRankChanged.AddGameThread(fun _ -> scores_list.Clear())
+        Game.OnlineScores.OnLeaderboardRankChanged.AddGameThread(fun () -> scores_list.Clear())
 
         this.Add(
             AngledButton(

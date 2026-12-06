@@ -33,7 +33,7 @@ type private OnlineScoresLoadRequest =
 
     override this.ToString() : string = "<leaderboard loader>"
 
-type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, network: Network) =
+type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, network: Network, game_thread: IGameThread) =
 
     // Can be accessed from the UI thread at any time
     // Contains scores for the current loaded leaderboard, calculated for current ruleset
@@ -42,7 +42,7 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, netwo
 
     let leaderboard_score_loaded_ev = Event<LeaderboardScore * ScoreInfo>()
     let leaderboard_loaded_ev = Event<unit>()
-    let leaderboard_rank_changed_ev = Event<ScoreInfo>()
+    let leaderboard_rank_changed_ev = Event<unit>()
 
     let load_score (score: LeaderboardScore, score_info: ScoreInfo) : unit =
         // score_info was loaded on a background thread, the user could have changed the ruleset since then
@@ -131,20 +131,6 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, netwo
                 score_info.RulesetInfo <- rulesets.GetCurrent(selected_chart.ChartMeta)
         )
 
-        // todo: this is not correctly on game thread
-        leaderboard_rank_changed_ev.Publish.Add(fun info ->
-            if state = OnlineScoresState.Loaded then
-                score_loader.Request(
-                    {
-                        RulesetInfo = rulesets.GetCurrent(info.ChartMeta)
-                        ChartMeta = info.ChartMeta
-                        CurrentChart = info.Chart
-                    }
-                )
-
-                state <- OnlineScoresState.Loading
-        )
-
     member this.Load(info: LoadedChartInfo) : unit =
         if not network.IsLoggedIn then
             state <- OnlineScoresState.Offline
@@ -185,12 +171,27 @@ type OnlineScores(selected_chart: SelectedChart, rulesets: RulesetLibrary, netwo
                     score_info.ChartMeta.Title
                     new_position
 
-                leaderboard_rank_changed_ev.Trigger(score_info)
+                game_thread.Defer(fun () ->
+                    let chart_still_selected = selected_chart.ChartMeta = Some score_info.ChartMeta
+
+                    if chart_still_selected && state = OnlineScoresState.Loaded then
+                        score_loader.Request(
+                            {
+                                RulesetInfo = rulesets.GetCurrent(score_info.ChartMeta)
+                                ChartMeta = score_info.ChartMeta
+                                CurrentChart = score_info.Chart
+                            }
+                        )
+
+                        state <- OnlineScoresState.Loading
+                        leaderboard_rank_changed_ev.Trigger()
+                )
             | None -> ())
         )
 
     member this.OnScoreLoaded = leaderboard_score_loaded_ev.Publish
     member this.OnScoresFinishedLoading = leaderboard_loaded_ev.Publish
+    /// Fires only if an uploaded score changes your leaderboard rank, AND this chart is still selected
     member this.OnLeaderboardRankChanged = leaderboard_rank_changed_ev.Publish
 
     member this.Scores: ResizeArray<ScoreInfo> = leaderboard_scores

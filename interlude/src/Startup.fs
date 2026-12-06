@@ -91,7 +91,7 @@ module Startup =
     let post_window_init (instance: int) : Screen.ScreenRoot =
         Options.init()
         Themes.init()
-        Game.Init()
+        Game.Init(GameThread())
 
         Screen.init
             [|

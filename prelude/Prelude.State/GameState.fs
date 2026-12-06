@@ -24,7 +24,9 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     let mutable online_scores: OnlineScores = Unchecked.defaultof<_>
     let mutable initialised = false
 
-    member this.Init() : unit = skins.Init()
+    member this.Init(game_thread: IGameThread) : unit =
+        skins.Init()
+        network <- Network(game_thread)
 
     member this.LoadData
         (
@@ -39,12 +41,11 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
 
-        network <- Network(game_thread)
         network.Init()
         let note_colors = skins.CurrentNoteskin.Config.NoteColors
         selected_chart <- SelectedChart(library, rulesets, note_colors, background_loader, song_loader)
         local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
-        online_scores <- OnlineScores(selected_chart, rulesets, network)
+        online_scores <- OnlineScores(selected_chart, rulesets, network, game_thread)
         AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores)
         selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
 
