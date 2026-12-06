@@ -6,11 +6,10 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.Calculator
 open Prelude.Web
 open Prelude.State
 open Prelude.State.Localisation
-open Prelude.State.UserDatabase
+open Prelude.State.Network
 open Interlude
 open Interlude.UI
 open Interlude.Options
@@ -124,42 +123,12 @@ type LobbyUI(lobby: Lobby) =
                         {
                             ReplaySource = replay_source
                             ScoreProcessor = scoring
-                            GetScoreInfo =
+                            IsFailed =
                                 fun () ->
-                                    if not (replay_source :> ReplaySource).Finished then
-                                        replay_source.Finish()
-
-                                    scoring.ProcessEntireReplay()
-
-                                    let replay = (replay_source :> ReplaySource).GetFullReplay()
-
-                                    {
-                                        ChartMeta = info.ChartMeta
-                                        Chart = info.Chart
-                                        WithMods = info.WithMods
-
-                                        PlayedBy = ScorePlayedBy.Username(username)
-                                        TimePlayed = Timestamp.now()
-                                        Rate = info.Rate
-
-                                        Replay = replay
-                                        Scoring = scoring
-                                        Lamp =
-                                            Lamp.calculate
-                                                scoring.Ruleset.Lamps
-                                                scoring.JudgementCounts
-                                                scoring.ComboBreaks
-                                        Grade = Grade.calculate scoring.Ruleset.Grades scoring.Accuracy
-
-                                        Rating = info.Difficulty
-                                        Performance = Performance.calculate info.Difficulty scoring
-
-                                        ImportedFromOsu = false
-                                        IsFailed =
-                                            match lobby.Players.TryGetValue(username) with
-                                            | true, player -> player.Status = LobbyPlayerStatus.AbandonedPlay
-                                            | false, _ -> true
-                                    }
+                                    match lobby.Players.TryGetValue(username) with
+                                    | true, player -> player.Status = LobbyPlayerStatus.AbandonedPlay
+                                    | false, _ -> true
+                            Username = Some username
                         }
 
                     lobby.AddReplayInfo(username, replay_info)
@@ -185,13 +154,13 @@ type LobbyScreen() =
     let current_lobby = None
 
     do
-        NetworkEvents.join_lobby.Add(fun lobby ->
+        Game.Network.OnJoinLobby.Add(fun lobby ->
             let lobby_ui = LobbyUI(lobby)
             current_lobby_ui.Current <- lobby_ui
         )
 
     override this.OnEnter(_: ScreenType) : unit =
-        match Network.lobby with
+        match Game.Network.Lobby with
         | Some lobby -> LobbySelectedChart.on_screen_enter lobby
         | None -> ()
 
@@ -203,7 +172,7 @@ type LobbyScreen() =
         Input.remove_listener()
 
     override this.OnBack() : ScreenType option =
-        match Network.lobby with
+        match Game.Network.Lobby with
         | Some lobby ->
             ConfirmPage(%"lobby.confirm_leave", lobby.Leave).Show()
             None
@@ -215,7 +184,7 @@ type LobbyScreen() =
         base.Init(parent)
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
-        match Network.lobby with
+        match Game.Network.Lobby with
         | None ->
             if not(Transitions.in_progress()) then
                 Screen.back Transitions.Default |> ignore

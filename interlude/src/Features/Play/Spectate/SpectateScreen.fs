@@ -5,10 +5,12 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Gameplay.Replays
-open Prelude.State
-open Prelude.State.Localisation
 open Prelude.Web.Packets
+open Prelude.State
+open Prelude.State.Network
+open Prelude.State.Localisation
 open Interlude.UI
+open Interlude
 open Interlude.Features.Pacemaker
 open Interlude.Features.Online
 open Interlude.Features.Play
@@ -27,7 +29,7 @@ type SpectateScreen =
 
         let cycle_spectator (screen: IPlayScreen) =
             let users_available_to_spectate =
-                lobby.Replays.Keys |> Seq.where(fun name -> name <> Network.credentials.Username) |> Array.ofSeq
+                lobby.Replays.Keys |> Seq.where(fun name -> name <> Game.Network.Username) |> Array.ofSeq
 
             let next_user =
                 match Array.tryFindIndex (fun u -> u = currently_spectating) users_available_to_spectate with

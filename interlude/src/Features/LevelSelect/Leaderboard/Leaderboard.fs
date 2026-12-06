@@ -6,7 +6,6 @@ open Prelude.State
 open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
-open Interlude.Features.Gameplay
 open Interlude.Features.LevelSelect
 
 type Leaderboard(display: Setting<InfoPanelMode>) =
@@ -26,7 +25,7 @@ type Leaderboard(display: Setting<InfoPanelMode>) =
             load_if_visible <- true
         )
 
-        Gameplay.leaderboard_rank_changed.Add(fun _ -> scores_list.Clear())
+        Game.OnlineScores.OnLeaderboardRankChanged.Add(fun () -> scores_list.Clear())
 
         this.Add(
             AngledButton(

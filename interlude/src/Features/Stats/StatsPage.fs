@@ -4,7 +4,7 @@ open Percyqaz.Common
 open Percyqaz.Flux.UI
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type StatsPage() =
     inherit Page()
@@ -20,11 +20,11 @@ type StatsPage() =
         [|
             session_stats, %"stats.sessions", K false
             all_time_stats, %"stats.overall", K false
-            leaderboards, %"stats.leaderboard", fun () -> Network.status <> Network.LoggedIn
+            leaderboards, %"stats.leaderboard", fun () -> not Game.Network.IsLoggedIn
         |]
 
     override this.Header() : Widget =
-        if selected_tab.Value = 2 && Network.status <> Network.LoggedIn then
+        if selected_tab.Value = 2 && not Game.Network.IsLoggedIn then
             selected_tab.Value <- 0
 
         TabButtons

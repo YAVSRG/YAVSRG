@@ -11,7 +11,6 @@ open Interlude.Options
 open Interlude.Features.Pacemaker
 open Interlude.Features.Play
 open Interlude.Features.Play.Replay
-open Interlude.Features.Online
 open Interlude.Features.Collections
 
 module LevelSelect =
@@ -193,10 +192,17 @@ module LevelSelect =
 
     let choose_this_chart () : unit =
         Game.SelectedChart.WhenLoadedWithSong(fun info ->
-            match Network.lobby with
+            match Game.Network.Lobby with
             | Some lobby ->
                 if Screen.change ScreenType.Lobby Transitions.Default then
-                    lobby.SelectChart(info.ChartMeta, info.Rate, info.SelectedMods)
+                    lobby.SelectChart(
+                        info.ChartMeta.Hash,
+                        info.ChartMeta.Artist,
+                        info.ChartMeta.Title,
+                        info.ChartMeta.Creator,
+                        info.Rate,
+                        info.SelectedMods
+                    )
             | None ->
                 if Game.SelectedChart.Autoplay then
                     Screen.change_new

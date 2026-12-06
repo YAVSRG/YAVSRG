@@ -8,7 +8,6 @@ open Interlude
 open Interlude.UI
 open Interlude.Features.Gameplay
 open Interlude.Features.Collections
-open Interlude.Features.Online
 open Interlude.Features.Score
 
 type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGraph, refresh: unit -> unit) =
@@ -16,7 +15,7 @@ type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGrap
 
     override this.Init(parent: Widget) : unit =
 
-        if Network.lobby.IsNone && played_just_now then
+        if Game.Network.Lobby.IsNone && played_just_now then
             this.Add(
                 AngledButton(
                     sprintf "%s %s" Icons.PLAY %"score.continue",

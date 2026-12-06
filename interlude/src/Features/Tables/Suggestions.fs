@@ -10,7 +10,6 @@ open Prelude.State.Localisation
 open Prelude.State.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Online
 open Interlude.Content
 
 type SuggestChartPage(table: Table, chart_id: string) =
@@ -156,11 +155,11 @@ type ViewSuggestionPage(table: Table, suggestion: Suggestion) =
                 PageButton(%"table.suggestions.accept", fun () -> SelectTableLevelPage(table, accept_level).Show())
                     .Icon(Icons.CHECK)
                     .Disabled(suggestion.BackbeatInfo.IsNone)
-                    .Conditional(fun () -> Network.credentials.Username = "Percyqaz") // todo: add permission check instead of temporary check
+                    .Conditional(fun () -> Game.Network.Username = "Percyqaz") // todo: add permission check instead of temporary check
                     .Pos(10),
                 PageButton(%"table.suggestions.reject", (fun () -> RejectSuggestionPage(table, suggestion).Show()))
                     .Icon(Icons.X)
-                    .Conditional(fun () -> Network.credentials.Username = "Percyqaz")
+                    .Conditional(fun () -> Game.Network.Username = "Percyqaz")
                     .Pos(12)
             )
             .With(
@@ -228,7 +227,7 @@ type SuggestionsList(table: Table) =
     inherit
         WebRequestContainer<Tables.Suggestions.List.Response>(
             fun this ->
-                if Network.status = Network.Status.LoggedIn then
+                if Game.Network.IsLoggedIn then
                     Tables.Suggestions.List.get(
                         table.Id,
                         fun response ->

@@ -4,7 +4,6 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
 open Prelude.State.Localisation
-open Interlude.Features.Online
 open Interlude
 
 type OverallHeader() =
@@ -27,7 +26,7 @@ type OverallHeader() =
 
     override this.Init(parent: Widget) : unit =
         this.Add(
-            Text(if Network.credentials.Username <> "" then Network.credentials.Username else %"stats.name_placeholder")
+            Text(if Game.Network.Username <> "" then Game.Network.Username else %"stats.name_placeholder")
                 .Position(Position.SliceT(100.0f).ShrinkX(10.0f))
                 .Align(Alignment.LEFT),
 

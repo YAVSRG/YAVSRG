@@ -8,14 +8,13 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.Calculator
-open Prelude.State.UserDatabase
+open Prelude.Web
 open Prelude.State
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Prelude.Web
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
@@ -52,39 +51,12 @@ type MultiplayerScreen =
         lobby.StartPlaying()
 
         lobby.AddReplayInfo(
-            Network.credentials.Username,
+            Game.Network.Username,
             {
                 ReplaySource = liveplay
                 ScoreProcessor = scoring
-                GetScoreInfo =
-                    fun () ->
-                        if not (liveplay :> ReplaySource).Finished then
-                            liveplay.Finish()
-
-                        scoring.ProcessEntireReplay()
-
-                        let replay = (liveplay :> ReplaySource).GetFullReplay()
-
-                        {
-                            ChartMeta = info.ChartMeta
-                            Chart = info.Chart
-                            WithMods = info.WithMods
-
-                            PlayedBy = ScorePlayedBy.You
-                            TimePlayed = Timestamp.now()
-                            Rate = Game.SelectedChart.Rate
-
-                            Replay = replay
-                            Scoring = scoring
-                            Lamp = Lamp.calculate scoring.Ruleset.Lamps scoring.JudgementCounts scoring.ComboBreaks
-                            Grade = Grade.calculate scoring.Ruleset.Grades scoring.Accuracy
-
-                            Rating = info.Difficulty
-                            Performance = Performance.calculate info.Difficulty scoring
-
-                            ImportedFromOsu = false
-                            IsFailed = quit_out_early
-                        }
+                IsFailed = fun () -> quit_out_early
+                Username = None
             }
         )
 

@@ -6,8 +6,9 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web
-open Interlude.Features.Online
+open Prelude.State.Network
 open Interlude.Features.Play
+open Interlude
 
 // todo: config on your username color vs other peoples
 type MultiplayerScores(ctx: HudContext) =
@@ -28,7 +29,8 @@ type MultiplayerScores(ctx: HudContext) =
                     {
                         ReplaySource = Unchecked.defaultof<NetworkReplaySource>
                         ScoreProcessor = ctx.State.Scoring
-                        GetScoreInfo = fun () -> failwith "impossible"
+                        IsFailed = fun _ -> false
+                        Username = Some "Player 1"
                     }
                 )
 
@@ -37,7 +39,8 @@ type MultiplayerScores(ctx: HudContext) =
                     {
                         ReplaySource = Unchecked.defaultof<NetworkReplaySource>
                         ScoreProcessor = ctx.State.Scoring
-                        GetScoreInfo = fun () -> failwith "impossible"
+                        IsFailed = fun _ -> false
+                        Username = None
                     }
                 )
 
@@ -55,8 +58,7 @@ type MultiplayerScores(ctx: HudContext) =
             replay_info.ScoreProcessor.Accuracy
         )
         |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo) ->
-            let color =
-                if username = Network.credentials.Username then Color.SkyBlue else Color.White
+            let color = if username = Game.Network.Username then Color.SkyBlue else Color.White
 
             Text.draw(Style.font, username, 20.0f, x, y, color)
 

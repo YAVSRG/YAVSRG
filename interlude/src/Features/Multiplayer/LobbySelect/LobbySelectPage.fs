@@ -3,7 +3,7 @@ namespace Interlude.Features.Multiplayer
 open Percyqaz.Flux.UI
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type LobbySelectPage() =
     inherit Page()
@@ -21,9 +21,9 @@ type LobbySelectPage() =
     override this.Content() : Widget =
 
         this.DisposeOnClose(
-            NetworkEvents.receive_lobby_list.Subscribe(fun lobbies -> lobby_list.UpdateList(lobbies)),
-            NetworkEvents.receive_invite.Subscribe(fun _ -> invite_list.UpdateList()),
-            NetworkEvents.join_lobby.Subscribe(fun _ ->
+            Game.Network.OnGetLobbyList.Subscribe(fun lobbies -> lobby_list.UpdateList(lobbies)),
+            Game.Network.OnReceiveLobbyInvite.Subscribe(fun _ -> invite_list.UpdateList()),
+            Game.Network.OnJoinLobby.Subscribe(fun _ ->
                 Menu.Exit()
                 Screen.change ScreenType.Lobby Transitions.Default |> ignore
             )

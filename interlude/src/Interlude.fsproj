@@ -43,9 +43,6 @@
     <Compile Include="Options\Localisation.fs" />
     <Compile Include="Options\Options.fs" />
     <Compile Include="Notifications.fs" />
-    <Compile Include="Network\Credentials.fs" />
-    <Compile Include="Network\Lobby.fs" />
-    <Compile Include="Network\Network.fs" />
     <Compile Include="Network\DiscordRPC.fs" />
     <Compile Include="UI\Icons.fs" />
     <Compile Include="UI\Animations.fs" />

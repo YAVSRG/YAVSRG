@@ -112,7 +112,7 @@ type ScoreScreen(score_screen_info: ScoreScreenInfo) =
         Toolbar.show()
 
     override this.OnBack() : ScreenType option =
-        if Network.lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect
+        if Game.Network.Lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect
 
     override this.Draw() : unit =
 

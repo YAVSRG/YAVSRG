@@ -1,5 +1,6 @@
 namespace Interlude.Features.Multiplayer
 
+open Interlude
 open Interlude.Features.Gameplay
 open Percyqaz.Common
 open Percyqaz.Flux.Input
@@ -7,12 +8,16 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.Calculator
+open Prelude.Gameplay.Replays
+open Prelude.Gameplay.Scoring
+open Prelude.State
+open Prelude.Web
+open Prelude.State.Network
 open Prelude.State.Localisation
 open Prelude.State.UserDatabase
-open Prelude.Web
 open Interlude.UI
 open Interlude.Features.Score
-open Interlude.Features.Online
 
 type LobbyChat(lobby: Lobby) =
     inherit Container(NodeType.None)
@@ -25,7 +30,7 @@ type LobbyChat(lobby: Lobby) =
         let w = Text.measure(Style.font, sender) * 0.6f * MESSAGE_HEIGHT
 
         let sender_color =
-            if sender = Network.credentials.Username then
+            if sender = Game.Network.Username then
                 Colors.text_subheading // todo: know your own username color
             else
                 lobby.Players.[sender].Color, Colors.shadow_2
@@ -57,8 +62,47 @@ type LobbyChat(lobby: Lobby) =
 
         last_msg <- Some w
 
-    let game_end_report () =
+    let game_end_report (info: LoadedChartInfo) : unit =
         let replays = lobby.Replays
+
+        let get_player_score (lobby_info: LobbyPlayerReplayInfo) : ScoreInfo =
+            if not lobby_info.ReplaySource.Finished then
+                match lobby_info.ReplaySource with
+                // todo: surely the interface should have a Finish member instead
+                | :? GameplayReplaySource as lr -> lr.Finish()
+                | :? NetworkReplaySource as nr -> nr.Finish()
+                | _ -> ()
+
+            lobby_info.ScoreProcessor.ProcessEntireReplay()
+            let replay = lobby_info.ReplaySource.GetFullReplay()
+
+            {
+                ChartMeta = info.ChartMeta
+                Chart = info.Chart
+                WithMods = info.WithMods
+
+                PlayedBy =
+                    match lobby_info.Username with
+                    | Some username -> ScorePlayedBy.Username(username)
+                    | None -> ScorePlayedBy.You
+                TimePlayed = Timestamp.now()
+                Rate = info.Rate
+
+                Replay = replay
+                Scoring = lobby_info.ScoreProcessor
+                Lamp =
+                    Lamp.calculate
+                        lobby_info.ScoreProcessor.Ruleset.Lamps
+                        lobby_info.ScoreProcessor.JudgementCounts
+                        lobby_info.ScoreProcessor.ComboBreaks
+                Grade = Grade.calculate lobby_info.ScoreProcessor.Ruleset.Grades lobby_info.ScoreProcessor.Accuracy
+
+                Rating = info.Difficulty
+                Performance = Performance.calculate info.Difficulty lobby_info.ScoreProcessor
+
+                ImportedFromOsu = false
+                IsFailed = lobby_info.IsFailed()
+            }
 
         if replays.Keys.Count > 0 then
             add_msg(
@@ -72,7 +116,7 @@ type LobbyChat(lobby: Lobby) =
                 |> Seq.map(fun username ->
                     let replay_info = replays.[username]
                     replay_info.ScoreProcessor.ProcessEntireReplay()
-                    username, replay_info.GetScoreInfo()
+                    username, get_player_score(replay_info)
                 )
                 |> Seq.sortByDescending(fun (_, s) -> s.Scoring.Accuracy)
 
@@ -182,7 +226,7 @@ type LobbyChat(lobby: Lobby) =
             add_msg(Text(text).Color(fun () -> color, Colors.shadow_1).Align(Alignment.CENTER))
         )
 
-        lobby.OnGameEnd.Add(game_end_report)
+        lobby.OnGameEnd.Add(fun () -> Game.SelectedChart.IfLoaded(game_end_report))
         lobby.OnCountdown.Add(countdown)
 
         base.Init(parent)

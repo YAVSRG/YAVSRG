@@ -5,6 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.State.Localisation
 open Interlude.UI
+open Interlude
 
 type RegisterPage(discord_tag: string) =
     inherit Page()
@@ -12,7 +13,7 @@ type RegisterPage(discord_tag: string) =
     let username = Setting.simple ""
 
     let register () : unit =
-        Network.complete_registration(username.Value.Trim())
+        Game.Network.CompleteRegistration(username.Value.Trim())
 
     let agree_tos = Setting.simple false
 
@@ -26,7 +27,7 @@ type RegisterPage(discord_tag: string) =
 
     override this.Content() : Widget =
 
-        this.DisposeOnClose(NetworkEvents.successful_login.Subscribe(fun _ -> Menu.Back()))
+        this.DisposeOnClose(Game.Network.OnLoginSucceeded.Subscribe(fun _ -> Menu.Back()))
 
         page_container()
             .With(

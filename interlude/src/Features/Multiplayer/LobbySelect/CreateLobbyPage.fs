@@ -2,19 +2,17 @@ namespace Interlude.Features.Multiplayer
 
 open Percyqaz.Common
 open Percyqaz.Flux.UI
-open Prelude.Web
 open Prelude.State.Localisation
-open Interlude.Features.Online
 open Interlude.UI
+open Interlude
 
 type CreateLobbyPage() =
     inherit Page()
 
     let name =
-        Setting.simple(Network.credentials.Username + "'s lobby") |> Setting.alphanumeric
+        Setting.simple(Game.Network.Username + "'s lobby") |> Setting.alphanumeric
 
-    let submit () =
-        Network.client.Send(Upstream.CREATE_LOBBY(name.Value))
+    let submit () = Game.Network.CreateLobby(name.Value)
 
     override this.Content() : Widget =
         page_container()

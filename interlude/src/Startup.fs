@@ -5,10 +5,10 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
+open Prelude.State
+open Prelude.State.Network
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
-open Prelude.State
-open Prelude.Web.Requests
 open Interlude
 open Interlude.Options
 open Interlude.Content
@@ -59,15 +59,10 @@ type FluxBackgroundLoader() =
     interface BackgroundLoader with
         override this.LoadBackgroundAnyThread(path: string option) : unit = Background.load(path)
 
-type OnlineLeaderboardNetwork() =
-    interface LeaderboardNetwork with
-        member this.IsLoggedIn = Network.status = Network.Status.LoggedIn
-
-        member this.GetOnlineScores(chart_id: string, callback: LeaderboardScore array option -> unit) : Async<unit> =
-            Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
-
-        member this.TrySubmitScore(score_info: ScoreInfo) : unit = Gameplay.upload_score(score_info)
-        member this.OnLeaderboardRankChanged = Gameplay.leaderboard_rank_changed
+type GameThread() =
+    interface IGameThread with
+        override this.Defer(action: unit -> unit) : unit = GameThread.defer(action)
+        override this.IsCurrent() : bool = GameThread.is_game_thread()
 
 module Startup =
 
@@ -80,14 +75,14 @@ module Startup =
             options.SelectedMods.Value,
             FluxBackgroundLoader(),
             FluxSongLoader(),
-            OnlineLeaderboardNetwork()
+            GameThread()
         )
 
         Printerlude.init(instance)
         StatsSync.init()
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
         Mounts.init()
-        Network.init()
+
         DiscordRPC.init()
         Updates.check_for_updates()
         WindowThread.on_file_drop.Add(FileDrop.handle_many)
@@ -96,7 +91,7 @@ module Startup =
     let post_window_init (instance: int) : Screen.ScreenRoot =
         Options.init()
         Themes.init()
-        Game.Init()
+        Game.Init(GameThread())
 
         Screen.init
             [|
@@ -136,7 +131,6 @@ module Startup =
 
                 Game.Deinit()
                 Options.deinit()
-                Network.deinit()
                 Printerlude.deinit()
                 DiscordRPC.deinit()
 

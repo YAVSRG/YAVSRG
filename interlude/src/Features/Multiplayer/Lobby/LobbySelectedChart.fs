@@ -10,13 +10,13 @@ open Prelude.Mods
 open Prelude.Web
 open Prelude.State
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Prelude.State.Library
 open Interlude
 open Interlude.Content
 open Interlude.UI
 open Interlude.Features.LevelSelect
 open Interlude.Features.Collections
-open Interlude.Features.Online
 open Interlude.Features.Play.Spectate
 
 // todo: find out when this shows up? if it doesnt then make it do so
@@ -125,7 +125,7 @@ module LobbySelectedChart =
         )
 
         Game.Charts.OnChartsAdded.AddGameThread(fun _ ->
-            match Network.lobby with
+            match Game.Network.Lobby with
             | Some lobby ->
                 if Screen.current_type = ScreenType.Lobby && not(is_loaded_or_loading()) then
                     attempt_match_lobby_chart(lobby)

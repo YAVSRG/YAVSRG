@@ -1,14 +1,12 @@
-namespace Interlude.Features.Online
+namespace Prelude.State.Network
 
 open System
 open System.Collections.Generic
 open Percyqaz.Common
 open Prelude
 open Prelude.Mods
-open Prelude.State.Library
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.State.UserDatabase
 open Prelude.Web
 
 type LobbyInvite = { InvitedBy: string; LobbyId: Guid }
@@ -23,7 +21,12 @@ type LobbyPlayer =
         { Color = Color.FromArgb(color); Status = LobbyPlayerStatus.NotReady }
 
 type LobbyPlayerReplayInfo =
-    { ReplaySource: ReplaySource; ScoreProcessor: ScoreProcessor; GetScoreInfo: unit -> ScoreInfo }
+    {
+        ReplaySource: ReplaySource
+        ScoreProcessor: ScoreProcessor
+        Username: string option
+        IsFailed: unit -> bool
+    }
 
 type Lobby(client: Client, your_username: string, players: (string * int32) array) =
 
@@ -169,15 +172,17 @@ type Lobby(client: Client, your_username: string, players: (string * int32) arra
     member this.AbandonPlaying() : unit =
         client.Send(Upstream.FINISH_PLAYING(true))
 
-    member this.SelectChart(chart_meta: ChartMeta, rate: Rate, mods: ModState) : unit = // todo: take single LoadedChartInfo parameter instead
+    member this.SelectChart
+        (chart_id: string, artist: string, title: string, creator: string, rate: Rate, mods: ModState)
+        : unit = // todo: overload should exist that just takes LoadingChartInfo from Prelude.State
         if this.YouAreHost then
             client.Send(
                 Upstream.SELECT_CHART(
                     {
-                        Hash = chart_meta.Hash
-                        Artist = chart_meta.Artist
-                        Title = chart_meta.Title
-                        Creator = chart_meta.Creator
+                        Hash = chart_id
+                        Artist = artist
+                        Title = title
+                        Creator = creator
                         Rate = rate
                         Mods = Map.toArray mods
                     }

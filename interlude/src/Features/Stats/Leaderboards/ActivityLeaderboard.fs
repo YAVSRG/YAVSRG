@@ -10,12 +10,12 @@ open Prelude.Web.Requests
 open Prelude.State
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type PlayerXP(rank: int, username: string, color: Color, xp: int64, playtime: float) =
     inherit StaticWidget(NodeType.None)
 
-    let is_you = username = Network.credentials.Username
+    let is_you = username = Game.Network.Username
     let playtime = format_long_time playtime
     let level = xp |> current_level
 
@@ -138,7 +138,7 @@ type private ActivityLeaderboard() =
     static let monthly = Setting.simple false
 
     let load (container: WebRequestContainer<_>) =
-        if Network.status = Network.Status.LoggedIn then
+        if Game.Network.IsLoggedIn then
             (if monthly.Value then Stats.Leaderboard.MonthlyXP.get else Stats.Leaderboard.XP.get) (
                 by_playtime.Value,
                 fun response ->

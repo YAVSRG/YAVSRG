@@ -8,7 +8,6 @@ open Percyqaz.Flux.Input
 open Prelude.Skins
 open Prelude.State.Localisation
 open Interlude
-open Interlude.Features.Online
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Import
@@ -177,7 +176,7 @@ module SkinActions =
                 (fun () ->
                     if
                         Game.Skins.CreateUserNoteskinFromDefault(
-                            if Network.credentials.Username <> "" then Some Network.credentials.Username else None
+                            if Game.Network.Username <> "" then Some Game.Network.Username else None
                         )
                     then
                         GameThread.defer(fun () -> EditNoteskinPage().Show())

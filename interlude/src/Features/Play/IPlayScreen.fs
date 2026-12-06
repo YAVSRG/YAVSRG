@@ -10,7 +10,6 @@ open Interlude
 open Interlude.Options
 open Interlude.UI
 open Interlude.Features.Pacemaker
-open Interlude.Features.Online
 open Interlude.Features.Play
 
 [<AbstractClass>]
@@ -64,4 +63,4 @@ type IPlayScreen
             WindowThread.defer WindowThread.enable_windows_key
 
     override this.OnBack() : ScreenType option =
-        if Network.lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect
+        if Game.Network.Lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.LevelSelect

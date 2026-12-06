@@ -7,7 +7,6 @@ open Prelude.State.UserDatabase
 open Interlude.UI
 open Interlude
 open Interlude.Features.Gameplay
-open Interlude.Features.Online
 
 type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
     inherit Page()
@@ -30,7 +29,7 @@ type ScoreContextMenu(is_leaderboard: bool, score_info: ScoreInfo) =
                         Menu.Back()
                 )
                     .Icon(Icons.FLAG)
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Game.Network.Lobby.IsSome)
                     .Help(Help.Info("score.challenge"))
                     .Pos(2),
                 PageButton(

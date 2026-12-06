@@ -8,7 +8,6 @@ open Prelude.State.ChartDatabase
 open Prelude.State.Library
 open Interlude
 open Interlude.UI
-open Interlude.Features.Online
 open Interlude.Features.Collections
 open Interlude.Features.Play
 open Interlude.Features.Export
@@ -178,14 +177,14 @@ type ChartContextMenu(chart_meta: ChartMeta, context: LibraryContext) =
                         %"playlist.play",
                         fun () -> LevelSelect.start_playlist(name, Game.Collections.GetPlaylist(name).Value)
                     )
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Game.Network.Lobby.IsSome)
                     .Icon(Icons.PLAY),
                 PageButton
                     .Once(
                         %"playlist.play_shuffled",
                         fun () -> LevelSelect.start_playlist_shuffled(name, Game.Collections.GetPlaylist(name).Value)
                     )
-                    .Disabled(Network.lobby.IsSome)
+                    .Disabled(Game.Network.Lobby.IsSome)
                     .Icon(Icons.SHUFFLE)
             )
 

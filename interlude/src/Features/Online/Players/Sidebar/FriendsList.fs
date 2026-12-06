@@ -5,13 +5,13 @@ open Percyqaz.Flux.UI
 open Prelude.State.Localisation
 open Interlude.UI
 open Prelude.Web.Requests
-open Interlude.Features.Online
+open Interlude
 
 type private FriendsList(ctx: PlayerListContext) =
     inherit
         WebRequestContainer<Friends.List.Response>(
             fun this ->
-                if Network.status = Network.Status.LoggedIn then
+                if Game.Network.IsLoggedIn then
                     Friends.List.get(fun response ->
                         GameThread.defer(fun () ->
                             match response with

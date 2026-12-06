@@ -10,6 +10,7 @@ open Prelude.State.Library
 open Prelude.State.Options
 open Prelude.State.UserDatabase
 open Prelude.State.Stats
+open Prelude.State.Network
 
 type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>
@@ -17,12 +18,15 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
     let skins = SkinLibrary(get_game_folder("Skins"), skin_loader, skin_defaults)
+    let mutable network: Network = Unchecked.defaultof<_>
     let mutable selected_chart: SelectedChart = Unchecked.defaultof<_>
     let mutable local_scores: LocalScores = Unchecked.defaultof<_>
     let mutable online_scores: OnlineScores = Unchecked.defaultof<_>
     let mutable initialised = false
 
-    member this.Init() : unit = skins.Init()
+    member this.Init(game_thread: IGameThread) : unit =
+        skins.Init()
+        network <- Network(game_thread)
 
     member this.LoadData
         (
@@ -30,18 +34,19 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
             selected_mods: ModState,
             background_loader: BackgroundLoader,
             song_loader: SongLoader,
-            leaderboard: LeaderboardNetwork
+            game_thread: IGameThread
         ) : unit =
         tables.Init()
         rulesets.Load()
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
 
+        network.Init()
         let note_colors = skins.CurrentNoteskin.Config.NoteColors
         selected_chart <- SelectedChart(library, rulesets, note_colors, background_loader, song_loader)
         local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
-        online_scores <- OnlineScores(selected_chart, rulesets, leaderboard)
-        AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores, leaderboard)
+        online_scores <- OnlineScores(selected_chart, rulesets, network, game_thread)
+        AutomaticLeaderboardSync.Init(selected_chart, local_scores, online_scores)
         selected_chart.SelectStartupSong(chart_hash, 1.0f<rate>, selected_mods)
 
         initialised <- true
@@ -50,6 +55,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         if initialised then
             stats.Save()
             library.Save()
+            network.Deinit()
 
     member this.Initialised: bool = initialised
 
@@ -69,6 +75,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
 
+    member this.Network: Network = network
     member this.SelectedChart: SelectedChart = selected_chart
     member this.LocalScores: LocalScores = local_scores
     member this.OnlineScores: OnlineScores = online_scores
