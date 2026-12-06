@@ -54,7 +54,7 @@ module LobbySelectedChart =
 
     let is_loaded_or_loading () = is_loading || info_if_selected().IsSome
 
-    let attempt_match_lobby_chart (lobby: Lobby<ScoreInfo>) =
+    let attempt_match_lobby_chart (lobby: Lobby) =
         last_seen_lobby_chart <- lobby.Chart
 
         match lobby.Chart with
@@ -112,7 +112,7 @@ module LobbySelectedChart =
                     chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
                 )
 
-    let on_screen_enter (lobby: Lobby<ScoreInfo>) =
+    let on_screen_enter (lobby: Lobby) =
         Game.SelectedChart.IfLoaded(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
@@ -134,7 +134,7 @@ module LobbySelectedChart =
             | None -> ()
         )
 
-type LobbySelectedChart(lobby: Lobby<ScoreInfo>) =
+type LobbySelectedChart(lobby: Lobby) =
     inherit Container(NodeType.None)
 
     override this.Init(parent: Widget) : unit =

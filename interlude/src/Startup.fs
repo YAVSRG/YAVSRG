@@ -7,7 +7,6 @@ open Prelude
 open Prelude.Charts
 open Prelude.Web.Requests
 open Prelude.State
-open Prelude.State.Localisation
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
 open Interlude

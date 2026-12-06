@@ -12,8 +12,8 @@ type HudContextInner =
     | Play
     | Practice
     | Replay of auto: bool * overlay_shown: (unit -> bool)
-    | Spectate of replays: Dictionary<string, LobbyPlayerReplayInfo<ScoreInfo>>
-    | Multiplayer of replays: Dictionary<string, LobbyPlayerReplayInfo<ScoreInfo>>
+    | Spectate of replays: Dictionary<string, LobbyPlayerReplayInfo>
+    | Multiplayer of replays: Dictionary<string, LobbyPlayerReplayInfo>
     | Editor
 
 type HudContext =

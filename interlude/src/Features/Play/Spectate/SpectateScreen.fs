@@ -18,7 +18,8 @@ open Interlude.Features.Play
 type SpectateScreen =
 
     static member Create
-        (info: LoadedChartInfo, username: string, replay_info: LobbyPlayerReplayInfo<ScoreInfo>, lobby: Lobby<ScoreInfo>) : Screen =
+        (info: LoadedChartInfo, username: string, replay_info: LobbyPlayerReplayInfo, lobby: Lobby)
+        : Screen =
 
         let mutable currently_spectating = username
         let mutable scoring = replay_info.ScoreProcessor

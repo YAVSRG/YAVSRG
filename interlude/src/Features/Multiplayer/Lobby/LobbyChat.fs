@@ -20,7 +20,7 @@ open Interlude.UI
 open Interlude.Features.Score
 open Interlude.Features.Online
 
-type LobbyChat(lobby: Lobby<ScoreInfo>) =
+type LobbyChat(lobby: Lobby) =
     inherit Container(NodeType.None)
 
     let MESSAGE_HEIGHT = 40.0f
@@ -66,7 +66,7 @@ type LobbyChat(lobby: Lobby<ScoreInfo>) =
     let game_end_report (info: LoadedChartInfo) : unit =
         let replays = lobby.Replays
 
-        let get_player_score (lobby_info: LobbyPlayerReplayInfo<ScoreInfo>) : ScoreInfo =
+        let get_player_score (lobby_info: LobbyPlayerReplayInfo) : ScoreInfo =
             if not lobby_info.ReplaySource.Finished then
                 match lobby_info.ReplaySource with
                 // todo: surely the interface should have a Finish member instead
@@ -75,7 +75,6 @@ type LobbyChat(lobby: Lobby<ScoreInfo>) =
                 | _ -> ()
 
             lobby_info.ScoreProcessor.ProcessEntireReplay()
-
             let replay = lobby_info.ReplaySource.GetFullReplay()
 
             {

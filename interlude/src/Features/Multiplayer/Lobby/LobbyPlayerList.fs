@@ -11,7 +11,7 @@ open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Online.Players
 
-type Player(lobby: Lobby<ScoreInfo>, name: string, player: LobbyPlayer) =
+type Player(lobby: Lobby, name: string, player: LobbyPlayer) =
     inherit StaticWidget(NodeType.None)
 
     override this.Draw() : unit =
@@ -46,7 +46,7 @@ type Player(lobby: Lobby<ScoreInfo>, name: string, player: LobbyPlayer) =
 
     member this.Name = name
 
-type LobbyPlayerList(lobby: Lobby<ScoreInfo>) =
+type LobbyPlayerList(lobby: Lobby) =
     inherit Container(NodeType.None)
 
     let other_players = FlowContainer.Vertical<Widget>(50.0f, Spacing = 5.0f)

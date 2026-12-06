@@ -20,7 +20,7 @@ type MultiplayerScores(ctx: HudContext) =
         | HudContextInner.Multiplayer replays -> replays
         | HudContextInner.Spectate replays -> replays
         | _ ->
-            let replays = Dictionary<string, LobbyPlayerReplayInfo<ScoreInfo>>()
+            let replays = Dictionary<string, LobbyPlayerReplayInfo>()
 
             let refresh () =
                 replays.Clear()
@@ -55,10 +55,10 @@ type MultiplayerScores(ctx: HudContext) =
 
         replays
         |> Seq.map (|KeyValue|)
-        |> Seq.sortByDescending(fun (_: string, replay_info: LobbyPlayerReplayInfo<ScoreInfo>) ->
+        |> Seq.sortByDescending(fun (_: string, replay_info: LobbyPlayerReplayInfo) ->
             replay_info.ScoreProcessor.Accuracy
         )
-        |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo<ScoreInfo>) ->
+        |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo) ->
             let color = if username = Network.Username then Color.SkyBlue else Color.White
 
             Text.draw(Style.font, username, 20.0f, x, y, color)

@@ -20,7 +20,7 @@ type LobbyPlayer =
     static member Create(color: int) : LobbyPlayer =
         { Color = Color.FromArgb(color); Status = LobbyPlayerStatus.NotReady }
 
-type LobbyPlayerReplayInfo<'ScoreInfo> =
+type LobbyPlayerReplayInfo =
     {
         ReplaySource: ReplaySource
         ScoreProcessor: ScoreProcessor
@@ -28,7 +28,7 @@ type LobbyPlayerReplayInfo<'ScoreInfo> =
         IsFailed: unit -> bool
     }
 
-type Lobby<'ScoreInfo>(client: Client, your_username: string, players: (string * int32) array) =
+type Lobby(client: Client, your_username: string, players: (string * int32) array) =
 
     let players =
         let d = Dictionary<string, LobbyPlayer>()
@@ -38,7 +38,7 @@ type Lobby<'ScoreInfo>(client: Client, your_username: string, players: (string *
 
         d
 
-    let replays = Dictionary<string, LobbyPlayerReplayInfo<'ScoreInfo>>()
+    let replays = Dictionary<string, LobbyPlayerReplayInfo>()
 
     let chat_message_ev = Event<string * string>()
     let system_message_ev = Event<string>()
@@ -189,12 +189,12 @@ type Lobby<'ScoreInfo>(client: Client, your_username: string, players: (string *
                 )
             )
 
-    member this.GetReplayInfo(username: string) : LobbyPlayerReplayInfo<'ScoreInfo> option =
+    member this.GetReplayInfo(username: string) : LobbyPlayerReplayInfo option =
         match replays.TryGetValue(username) with
         | true, data -> Some data
         | false, _ -> None
 
-    member this.AddReplayInfo(username: string, info: LobbyPlayerReplayInfo<'ScoreInfo>) : unit =
+    member this.AddReplayInfo(username: string, info: LobbyPlayerReplayInfo) : unit =
         if replays.ContainsKey(username) then
             Logging.Warn "%s already has replay info" username
 

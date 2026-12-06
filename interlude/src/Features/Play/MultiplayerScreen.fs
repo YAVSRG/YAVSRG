@@ -8,7 +8,6 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.Calculator
 open Prelude.State.UserDatabase
 open Prelude.State
 open Prelude.State.Localisation
@@ -24,7 +23,7 @@ open Interlude.Features.Score
 
 type MultiplayerScreen =
 
-    static member Create(info: LoadedChartInfo, lobby: Lobby<ScoreInfo>) : Screen =
+    static member Create(info: LoadedChartInfo, lobby: Lobby) : Screen =
 
         let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote

@@ -6,7 +6,6 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.Calculator
 open Prelude.Web
 open Prelude.Web.Network
 open Prelude.State
@@ -21,7 +20,7 @@ open Interlude.Features.Online
 open Interlude.Features.LevelSelect
 open Interlude.Features.Rulesets
 
-type LobbySettingsPage(lobby: Lobby<ScoreInfo>) =
+type LobbySettingsPage(lobby: Lobby) =
     inherit Page()
 
     let settings = lobby.Settings
@@ -51,7 +50,7 @@ type LobbySettingsPage(lobby: Lobby<ScoreInfo>) =
 
     override this.Title = %"lobby"
 
-type LobbyUI(lobby: Lobby<ScoreInfo>) =
+type LobbyUI(lobby: Lobby) =
     inherit Container(NodeType.None)
 
     override this.Init(parent: Widget) : unit =
