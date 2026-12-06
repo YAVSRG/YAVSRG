@@ -72,7 +72,7 @@ type NetworkStatus() as this =
 
             if retry_timer.Complete then
                 retry_timer.Reset()
-                Network.connect()
+                Network.Connect()
 
         if Mouse.hover this.Bounds && Mouse.left_clicked() then
             Selection.clear()
@@ -85,17 +85,16 @@ type NetworkStatus() as this =
         match Network.Status with
         | NetworkStatus.NotConnected ->
             [
-                (fun () -> Network.connect()), Icons.GLOBE + " " + %"network.connection.connect"
+                (fun () -> Network.Connect()), Icons.GLOBE + " " + %"network.connection.connect"
             ]
         | NetworkStatus.Connecting -> [ ignore, Icons.SLASH + " " + %"network.connection.cancel" ]
         | NetworkStatus.ConnectionFailed ->
             [
-                (fun () -> Network.connect()), Icons.GLOBE + " " + %"network.connection.reconnect"
+                (fun () -> Network.Connect()), Icons.GLOBE + " " + %"network.connection.reconnect"
             ]
         | NetworkStatus.Connected ->
             [
-                fun () ->
-                    if Network.Credentials.Token <> "" then Network.login_with_token() else Menu.ShowPage(LoginPage)
+                fun () -> if Network.Credentials.Token <> "" then Network.LoginWithToken() else Menu.ShowPage(LoginPage)
                 , Icons.LOG_IN + " " + %"network.login"
             ]
         | NetworkStatus.LoggedIn ->
@@ -106,7 +105,7 @@ type NetworkStatus() as this =
                     | None -> LobbySelectPage().Show()
                 , Icons.USERS + " " + %"network.multiplayer"
                 (fun () -> PlayerListPage().Show()), Icons.SEARCH + " " + %"network.players"
-                Network.logout, Icons.LOG_OUT + " " + %"network.logout"
+                Network.Logout, Icons.LOG_OUT + " " + %"network.logout"
             ]
 
     member this.ToggleDropdown() : unit =

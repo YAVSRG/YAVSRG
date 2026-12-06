@@ -88,7 +88,7 @@ module Startup =
         StatsSync.init()
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
         Mounts.init()
-        Network.init()
+        Network.Init()
         Network.disconnected.Add(fun reason -> Notifications.Error(%"notification.network.disconnected", reason))
 
         Network.registration_failed.Add(fun reason ->
@@ -143,7 +143,7 @@ module Startup =
 
                 Game.Deinit()
                 Options.deinit()
-                Network.deinit()
+                Network.Deinit()
                 Printerlude.deinit()
                 DiscordRPC.deinit()
 

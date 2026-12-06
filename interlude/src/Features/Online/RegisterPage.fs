@@ -12,7 +12,7 @@ type RegisterPage(discord_tag: string) =
     let username = Setting.simple ""
 
     let register () : unit =
-        Network.complete_registration(username.Value.Trim())
+        Network.CompleteRegistration(username.Value.Trim())
 
     let agree_tos = Setting.simple false
 

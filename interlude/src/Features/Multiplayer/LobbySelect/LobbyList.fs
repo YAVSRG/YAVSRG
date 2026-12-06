@@ -27,7 +27,7 @@ type LobbyInfoCard(info: LobbyInfo) =
                 .Align(Alignment.RIGHT)
                 .Position(Position.SliceT(50.0f).Shrink(5.0f)),
 
-            MouseListener().OnLeftClick(fun () -> Network.join_lobby info.Id)
+            MouseListener().OnLeftClick(fun () -> Network.JoinLobby(info.Id))
         )
 
         base.Init(parent)
@@ -43,7 +43,7 @@ type LobbyList() =
     let mutable no_lobbies = false
     // todo: loading state
 
-    let refresh_list () = Network.fetch_lobbies()
+    let refresh_list () = Network.GetLobbiesList()
 
     let create_lobby () = CreateLobbyPage().Show()
 

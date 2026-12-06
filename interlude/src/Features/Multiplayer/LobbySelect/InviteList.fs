@@ -13,7 +13,7 @@ type InviteCard(invite: LobbyInvite) =
 
     let accept_invite (this: InviteCard) : unit =
         dismiss_invite(this)
-        Network.join_lobby invite.LobbyId
+        Network.JoinLobby(invite.LobbyId)
 
     let BUTTON_SIZE = 50.0f
 

@@ -210,28 +210,31 @@ type Network(game_thread: IGameThread) =
             override this.OnPacketReceived(packet: Downstream) : unit = on_packet_received(this, packet)
         }
 
-    member this.join_lobby(id: Guid) : unit = client.Send(Upstream.JOIN_LOBBY(id))
+    member this.JoinLobby(id: Guid) : unit = client.Send(Upstream.JOIN_LOBBY(id))
 
-    member this.create_lobby(requested_name: string) : unit =
+    member this.CreateLobby(requested_name: string) : unit =
         client.Send(Upstream.CREATE_LOBBY(requested_name))
 
-    member this.fetch_lobbies() : unit = client.Send(Upstream.GET_LOBBIES)
+    member this.GetLobbiesList() : unit = client.Send(Upstream.GET_LOBBIES)
 
-    member this.login_with_token() : unit =
+    member this.LoginWithToken() : unit =
         assert game_thread.IsCurrent()
         client.Send(Upstream.LOGIN(credentials.Token))
 
-    member this.begin_login() : unit =
+    member this.BeginLogin() : unit =
         assert game_thread.IsCurrent()
         client.Send(Upstream.LOGIN_WITH_DISCORD)
 
-    member this.complete_registration(requested_username: string) : unit =
+    member this.CompleteRegistration(requested_username: string) : unit =
         assert game_thread.IsCurrent()
         client.Send(Upstream.COMPLETE_REGISTRATION_WITH_DISCORD(requested_username))
 
-    member this.logout() : unit =
+    member this.Logout() : unit =
         assert game_thread.IsCurrent()
-        leave_lobby_ev.Trigger()
+
+        if lobby.IsSome then
+            leave_lobby_ev.Trigger()
+
         lobby <- None
 
         if status = NetworkStatus.LoggedIn then
@@ -239,7 +242,7 @@ type Network(game_thread: IGameThread) =
             status <- NetworkStatus.Connected
             credentials.Token <- ""
 
-    member this.connect() : unit =
+    member this.Connect() : unit =
         if not api_initialised then
             API.Client.init("https://" + credentials.Api)
             api_initialised <- true
@@ -248,18 +251,18 @@ type Network(game_thread: IGameThread) =
             status <- NetworkStatus.Connecting
             client.Connect()
 
-    member this.disconnect() : unit =
+    member this.Disconnect() : unit =
         if lobby.IsSome then
             game_thread.Defer(leave_lobby_ev.Trigger)
 
         lobby <- None
         client.Disconnect()
 
-    member this.init() : unit =
+    member this.Init() : unit =
         if target_ip.ToString() <> "0.0.0.0" then
-            this.connect()
+            this.Connect()
 
-    member this.deinit() : unit =
+    member this.Deinit() : unit =
         if status <> NetworkStatus.NotConnected then
             client.Disconnect()
 
@@ -267,11 +270,11 @@ type Network(game_thread: IGameThread) =
 
     member this.Status: NetworkStatus = status
     member this.IsLoggedIn: bool = status = NetworkStatus.LoggedIn
-    member this.Credentials = credentials
-    member this.Lobby = lobby
-    member this.LobbyInvites = lobby_invites
+    member this.Credentials: Credentials = credentials
+    member this.Lobby: Lobby option = lobby
+    member this.LobbyInvites: LobbyInvite list = lobby_invites
 
-    member this.ShouldAttemptReconnect =
+    member this.ShouldAttemptReconnect: bool =
         status = NetworkStatus.NotConnected && not kicked_no_reconnect
 
     member this.waiting_registration = waiting_registration_ev.Publish

@@ -13,7 +13,7 @@ type CreateLobbyPage() =
     let name =
         Setting.simple(Network.Credentials.Username + "'s lobby") |> Setting.alphanumeric
 
-    let submit () = Network.create_lobby(name.Value)
+    let submit () = Network.CreateLobby(name.Value)
 
     override this.Content() : Widget =
         page_container()

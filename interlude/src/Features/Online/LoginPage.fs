@@ -12,7 +12,7 @@ type LoginPage() =
     let login () : unit =
         if not waiting_for_browser then
             waiting_for_browser <- true
-            Network.begin_login()
+            Network.BeginLogin()
 
     let info = Callout.Small.Icon(Icons.GLOBE).Title(%"login.waiting_for_discord")
 
