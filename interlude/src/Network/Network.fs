@@ -4,11 +4,9 @@ open System
 open System.Net
 open System.IO
 open Percyqaz.Common
-open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web
-open Interlude
 
 [<RequireQualifiedAccess>]
 type NetworkStatus =
@@ -205,8 +203,8 @@ type Network(game_thread: IGameThread) =
 
     let client =
         { new Client(target_ip, 32767) with
-            override this.OnConnected() : unit = on_connected.OnGameThread()
-            override this.OnDisconnected() : unit = on_disconnected.OnGameThread()
+            override this.OnConnected() : unit = game_thread.Defer(on_connected)
+            override this.OnDisconnected() : unit = game_thread.Defer(on_disconnected)
             override this.OnPacketReceived(packet: Downstream) : unit = on_packet_received(this, packet)
         }
 
@@ -288,6 +286,8 @@ type Network(game_thread: IGameThread) =
     member this.OnJoinLobby = join_lobby_ev.Publish
     member this.OnLeaveLobby = leave_lobby_ev.Publish
     member this.OnDisconnected = disconnected_ev.Publish
+
+open Percyqaz.Flux.Windowing
 
 [<AutoOpen>]
 module Network__DonkeyBridge =
