@@ -7,9 +7,9 @@ open Percyqaz.Flux.Input
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Web
-open Prelude.Web.Network
 open Prelude.State
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Interlude
 open Interlude.UI
 open Interlude.Options

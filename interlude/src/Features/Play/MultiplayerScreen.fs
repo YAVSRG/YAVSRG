@@ -8,13 +8,13 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
+open Prelude.Web
 open Prelude.State
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Interlude
 open Interlude.Options
 open Interlude.UI
-open Prelude.Web
-open Prelude.Web.Network
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online

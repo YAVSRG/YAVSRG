@@ -4,8 +4,8 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
 open Prelude.Web
-open Prelude.Web.Network
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Interlude
 open Interlude.UI
 open Interlude.Features.Online.Players

@@ -6,7 +6,7 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web
-open Prelude.Web.Network
+open Prelude.State.Network
 open Interlude.Features.Play
 open Interlude
 

@@ -10,7 +10,7 @@ open Prelude.State.Library
 open Prelude.State.Options
 open Prelude.State.UserDatabase
 open Prelude.State.Stats
-open Prelude.Web.Network
+open Prelude.State.Network
 
 type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>

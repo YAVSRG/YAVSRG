@@ -13,12 +13,11 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.State
 open Prelude.Web
-open Prelude.Web.Network
+open Prelude.State.Network
 open Prelude.State.Localisation
 open Prelude.State.UserDatabase
 open Interlude.UI
 open Interlude.Features.Score
-open Interlude.Features.Online
 
 type LobbyChat(lobby: Lobby) =
     inherit Container(NodeType.None)

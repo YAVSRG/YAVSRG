@@ -8,9 +8,9 @@ open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Mods
 open Prelude.Web
-open Prelude.Web.Network
 open Prelude.State
 open Prelude.State.Localisation
+open Prelude.State.Network
 open Prelude.State.Library
 open Interlude
 open Interlude.Content

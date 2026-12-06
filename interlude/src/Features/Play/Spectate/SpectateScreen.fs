@@ -6,8 +6,8 @@ open Percyqaz.Flux.Audio
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web.Packets
-open Prelude.Web.Network
 open Prelude.State
+open Prelude.State.Network
 open Prelude.State.Localisation
 open Interlude.UI
 open Interlude

@@ -15,9 +15,6 @@
     <Compile Include="Http\StatsSyncUpstream.fs" />
     <Compile Include="Http\StatsSyncDownstream.fs" />
     <Compile Include="Http\Requests.fs" />
-    <Compile Include="Network\Lobby.fs" />
-    <Compile Include="Network\Credentials.fs" />
-    <Compile Include="Network\Network.fs" />
   </ItemGroup>
 
   <ItemGroup>

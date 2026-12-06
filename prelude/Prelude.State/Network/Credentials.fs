@@ -1,4 +1,4 @@
-namespace Prelude.Web.Network
+namespace Prelude.State.Network
 
 open System.IO
 open Percyqaz.Common

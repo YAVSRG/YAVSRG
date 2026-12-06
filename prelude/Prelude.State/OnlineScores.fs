@@ -9,11 +9,11 @@ open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Gameplay.Rulesets
+open Prelude.Web.Requests
+open Prelude.State
 open Prelude.State.UserDatabase
 open Prelude.State.Library
-open Prelude.State
-open Prelude.Web.Network
-open Prelude.Web.Requests
+open Prelude.State.Network
 
 type LeaderboardScore = Charts.Scores.Leaderboard.Score
 

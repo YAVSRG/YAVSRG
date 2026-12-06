@@ -64,6 +64,9 @@
     <Compile Include="Maintenance\VacuumTask.fs" />
     <Compile Include="Maintenance\RecalculatePersonalBestsTask.fs" />
     <Compile Include="Exports\ExportToOsz.fs" />
+    <Compile Include="Network\Lobby.fs" />
+    <Compile Include="Network\Credentials.fs" />
+    <Compile Include="Network\Network.fs" />
     <Compile Include="SelectedChart.fs" />
     <Compile Include="LocalScores.fs" />
     <Compile Include="OnlineScores.fs" />

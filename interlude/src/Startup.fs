@@ -5,8 +5,8 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
-open Prelude.Web.Network
 open Prelude.State
+open Prelude.State.Network
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
 open Interlude
