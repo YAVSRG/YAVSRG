@@ -167,7 +167,7 @@ module Site =
 
         let wiki_sidebar_content =
             wiki_pages
-            |> Seq.groupBy(fun p -> p.Folder)
+            |> Seq.groupBy(_.Folder)
             |> Seq.map wiki_section
             |> String.concat ""
             |> sprintf

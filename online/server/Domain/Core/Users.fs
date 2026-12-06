@@ -127,7 +127,7 @@ module User =
         {
             SQL = """SELECT * FROM users WHERE Id = @Id;"""
             Parameters = [ "@Id", SqliteType.Integer, 8 ]
-            FillParameters = (fun p id -> p.Int64(id))
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     r.Int64 |> ignore
@@ -178,7 +178,7 @@ module User =
         {
             SQL = """SELECT * FROM users WHERE AuthToken = @AuthToken;"""
             Parameters = [ "@AuthToken", SqliteType.Text, -1 ]
-            FillParameters = (fun p token -> p.String(token))
+            FillParameters = _.String
             Read =
                 (fun r ->
                     r.Int64,
@@ -326,14 +326,14 @@ module User =
         {
             SQL = """DELETE FROM users WHERE Id = @Id;"""
             Parameters = [ "@Id", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
+            FillParameters = _.Int64
         }
 
     let delete (id: int64) =
         DELETE.Execute id core_db |> expect |> ignore
 
     let private COUNT: Query<unit, int64> =
-        { Query.without_parameters() with SQL = """SELECT COUNT(1) FROM users"""; Read = fun r -> r.Int64 }
+        { Query.without_parameters() with SQL = """SELECT COUNT(1) FROM users"""; Read = _.Int64 }
 
     let count () : int64 =
         COUNT.Execute () core_db |> expect |> Array.exactlyOne

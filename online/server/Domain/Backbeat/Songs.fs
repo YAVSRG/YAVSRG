@@ -87,7 +87,7 @@ module Songs =
             WHERE Id = @ChartId;
             """
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String chart_id
+            FillParameters = _.String
             Read =
                 (fun r ->
                     r.Int64,
@@ -126,7 +126,7 @@ module Songs =
             AND songs.Id = charts.SongId;
             """
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String chart_id
+            FillParameters = _.String
             Read =
                 (fun r ->
                     r.Int64,
@@ -170,7 +170,7 @@ module Songs =
             WHERE Id = @SongId;
             """
             Parameters = [ "@SongId", SqliteType.Integer, 8 ]
-            FillParameters = fun p song_id -> p.Int64 song_id
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {
@@ -200,7 +200,7 @@ module Songs =
             AND songs.Id = charts.SongId;
             """
             Parameters = [ "@ChartId", SqliteType.Text, -1 ]
-            FillParameters = fun p chart_id -> p.String chart_id
+            FillParameters = _.String
             Read =
                 (fun r ->
                     r.Int64,
@@ -282,7 +282,7 @@ module Songs =
                     p.Json JSON chart.Origins
                     p.Int64(Timestamp.now ())
                 )
-            Read = fun r -> r.Int64
+            Read = _.Int64
         }
 
     let add_chart_song (chart_id: string) (chart: Chart) (song: Song) : int64 =

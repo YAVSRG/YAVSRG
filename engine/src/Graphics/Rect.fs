@@ -1,9 +1,5 @@
 namespace Percyqaz.Flux.Graphics
 
-open System
-open System.Drawing
-open OpenTK.Mathematics
-
 // I find it this definition of a rect easier to work with than {left, top, width, height}
 // (0.0, 0.0) = top left; +X = towards right; +Y = towards bottom
 [<Struct>]

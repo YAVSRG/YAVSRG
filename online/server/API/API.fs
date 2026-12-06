@@ -39,12 +39,12 @@ type API() =
                     let handler = handlers.[route]
                     do! handler(body, query_params, headers, response)
                 with
-                | :? NotAuthorizedException -> response.ReplyError(401, "Missing authorization token") |> ignore
-                | :? NotFoundException -> response.ReplyError(404, "Not found") |> ignore
-                | :? AuthorizeFailedException -> response.ReplyError(403, "Bad authorization token") |> ignore
-                | :? PermissionDeniedException -> response.ReplyError(403, "Permission denied") |> ignore
+                | :? NotAuthorizedException -> response.ReplyError(401, "Missing authorization token")
+                | :? NotFoundException -> response.ReplyError(404, "Not found")
+                | :? AuthorizeFailedException -> response.ReplyError(403, "Bad authorization token")
+                | :? PermissionDeniedException -> response.ReplyError(403, "Permission denied")
                 | :? BadRequestException as err ->
-                    response.ReplyError(400, Option.defaultValue "Bad request" err.Message) |> ignore
+                    response.ReplyError(400, Option.defaultValue "Bad request" err.Message)
                 | err ->
                     let route_string =
                         let method, path = route
@@ -52,7 +52,7 @@ type API() =
 
                     Logging.Error "Unhandled exception in %s: %O" route_string err
                     Discord.debug_log(sprintf "Unhandled exception in %s\n%s" route_string (err.ToString()))
-                    response.ReplyError(500, "Internal error") |> ignore
+                    response.ReplyError(500, "Internal error")
             else
-                response.ReplyError(404, "Route not found") |> ignore
+                response.ReplyError(404, "Route not found")
         }

@@ -110,7 +110,7 @@ module Skins =
 
         generate_thumbnail(noteskin, Path.Combine(SKINS_ROOT, "files", (group_name + "__thumbnail.png")))
 
-        let updated_repo, new_skin_added =
+        let updated_repo, _new_skin_added =
             SkinRepo.add
                 skin.Metadata
                 group_name

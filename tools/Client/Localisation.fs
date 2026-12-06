@@ -130,7 +130,7 @@ module Localisation =
         let locale = load_locale file
 
         let to_rename =
-            locale.Entries.Keys |> Seq.where(fun key -> key.StartsWith(before)) |> Array.ofSeq
+            locale.Entries.Keys |> Seq.where(_.StartsWith(before)) |> Array.ofSeq
 
         printfn "This will rename %i keys:" to_rename.Length
 

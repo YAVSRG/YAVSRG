@@ -12,7 +12,7 @@ module Save =
     open Charts.Scores.Save
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (body: string, _query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let user_id, _ = authorize headers

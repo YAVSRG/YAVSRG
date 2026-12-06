@@ -202,7 +202,7 @@ module GameThread =
         Render.init Render.DEFAULT_SCREEN (Render.DEFAULT_SCREEN, (0.5f, 0.5f))
 
         match loading_icon with
-        | Some icon -> () // todo: get it to work
+        | Some _icon -> () // todo: get it to work
         | _ -> ()
 
         match

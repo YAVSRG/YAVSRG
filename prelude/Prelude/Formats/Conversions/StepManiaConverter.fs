@@ -56,7 +56,7 @@ module StepManiaConverter =
             for i in start .. (finish - 1) do
                 let beat = total_beats + float32 i * fmeter / l
 
-                while ((not(List.isEmpty stops)) && fst(List.head stops) <= beat) do
+                while (not(List.isEmpty stops) && fst(List.head stops) <= beat) do
                     let _, s = List.head stops in
                     now <- now + s * 1000.0f<ms>
                     stops <- List.tail stops
@@ -95,7 +95,7 @@ module StepManiaConverter =
                 point_at_end_of_measure <- false
                 lo <- 0.0f<beat>
 
-                while ((not(List.isEmpty bpms)) && fst(List.head bpms) < total_beats + fmeter) do
+                while (not(List.isEmpty bpms) && fst(List.head bpms) < total_beats + fmeter) do
                     hi <- fst(List.head bpms) - total_beats
                     convert_measure m lo hi
                     now <- now + ms_per_beat * (hi - lo)

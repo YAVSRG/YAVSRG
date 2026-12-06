@@ -52,7 +52,7 @@ module PatternReport =
         let clusters =
             Clustering.calculate_clustered_patterns patterns
             |> Seq.filter (fun c -> c.BPM > 25<beat / minute / rate>)
-            |> Seq.sortByDescending (fun x -> x.Amount)
+            |> Seq.sortByDescending _.Amount
             |> Array.ofSeq
 
         let can_be_pruned (cluster: Cluster) =
@@ -70,7 +70,7 @@ module PatternReport =
                 yield! clusters |> Seq.filter (fun x -> x.Pattern = Chordstream) |> Seq.truncate 3
                 yield! clusters |> Seq.filter (fun x -> x.Pattern = Jacks) |> Seq.truncate 3
             }
-            |> Seq.sortByDescending (fun x -> x.Importance)
+            |> Seq.sortByDescending _.Importance
             |> Array.ofSeq
 
         let sv_amount = Metrics.sv_time chart

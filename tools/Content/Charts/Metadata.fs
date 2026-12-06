@@ -13,8 +13,8 @@ module Metadata =
 
     let prune_tags (tags: string list) : string list =
         tags
-        |> Seq.map(fun s ->
-            s.ToLowerInvariant().Split(',', StringSplitOptions.TrimEntries ||| StringSplitOptions.RemoveEmptyEntries)
+        |> Seq.map(
+            _.ToLowerInvariant().Split(',', StringSplitOptions.TrimEntries ||| StringSplitOptions.RemoveEmptyEntries)
         )
         |> Seq.concat
         |> Seq.filter(fun x -> x.Length > 2)
@@ -107,7 +107,7 @@ module Metadata =
         type ArtistsAndFeatures = ArtistFragment list * ArtistFragment list option
 
         module ArtistsAndFeatures =
-            let artists (a, f) =
+            let artists (a, _) =
                 a
                 |> List.map(
                     function
@@ -115,7 +115,7 @@ module Metadata =
                     | Artist a -> a.Trim()
                 )
 
-            let features (a, f) =
+            let features (_, f) =
                 Option.defaultValue [] f
                 |> List.map(
                     function
@@ -131,12 +131,12 @@ module Metadata =
 
                 for a in a do
                     match a with
-                    | Artist a -> count1 <- count1 + 1
+                    | Artist _ -> count1 <- count1 + 1
                     | _ -> ()
 
                 for f in Option.defaultValue [] f do
                     match f with
-                    | Artist a -> count2 <- count2 + 1
+                    | Artist _ -> count2 <- count2 + 1
                     | _ -> ()
 
                 count1 < 2 && count2 < 2
@@ -168,7 +168,7 @@ module Metadata =
             let verified =
                 let mapping = artists.ParserMapping()
 
-                match mapping.Keys |> Seq.sortByDescending(fun s -> s.Length) |> List.ofSeq with
+                match mapping.Keys |> Seq.sortByDescending(_.Length) |> List.ofSeq with
                 | [] -> pzero
                 | x :: xs ->
                     let mutable parser = stringReturn x (Verified mapping.[x])
@@ -224,7 +224,7 @@ module Metadata =
 
                     if leftover <> "" then
                         confident <- false
-                | Failure(reason, _, _) -> confident <- false
+                | Failure(_reason, _, _) -> confident <- false
 
             | Some s when
                 s.ToLower().StartsWith("remix by ")
@@ -252,7 +252,7 @@ module Metadata =
                 if leftover <> "" then
                     confident <- false
                     artists <- (List.head artists) + leftover :: List.tail artists
-            | Failure(reason, _, _) -> ()
+            | Failure(_reason, _, _) -> ()
 
             artists, performers, remixers, append_to_title, confident
 
@@ -296,7 +296,7 @@ module Metadata =
 
                     if not(ArtistsAndFeatures.confident([], features)) then
                         confident <- false
-            | Failure(reason, _, _) -> ()
+            | Failure(_reason, _, _) -> ()
 
             suggested_title, performers, remixers, confident
 

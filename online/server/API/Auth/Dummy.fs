@@ -9,7 +9,7 @@ open Interlude.Web.Server.Domain.Core
 module Dummy =
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, _headers: Map<string, string>, response: HttpResponse)
         =
         async {
             if SECRETS.IsProduction then
@@ -21,7 +21,7 @@ module Dummy =
 
             let token =
                 match User.by_username username with
-                | Some(id, u) -> u.AuthToken
+                | Some(_, u) -> u.AuthToken
                 | None ->
                     let user = User.create(username, 0uL)
                     User.save_new user |> ignore

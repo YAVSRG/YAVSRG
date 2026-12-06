@@ -238,14 +238,14 @@ module Chart =
             let mutable time = Time.of_number x.Time
 
             for b in xs do
-                if (not(data.ContainsKey(current))) then
+                if not(data.ContainsKey(current)) then
                     data.Add(current, 0.0f<ms>)
 
                 data.[current] <- data.[current] + Time.of_number b.Time - time
                 time <- Time.of_number b.Time
                 current <- b.Data.MsPerBeat
 
-            if (not(data.ContainsKey(current))) then
+            if not(data.ContainsKey(current)) then
                 data.Add(current, 0.0f<ms>)
 
             data.[current] <- data.[current] + max (end_time - time) 0.0f<ms>

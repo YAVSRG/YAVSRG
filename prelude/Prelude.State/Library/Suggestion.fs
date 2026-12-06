@@ -27,7 +27,7 @@ module Suggestion =
 
     let mutable recommended_already = Set.empty
 
-    let most_common_pattern (total: Time) (patterns: PatternReport) : CorePattern =
+    let most_common_pattern (_total: Time) (patterns: PatternReport) : CorePattern =
         Array.tryHead patterns.Clusters |> Option.map _.Pattern |> Option.defaultValue Stream
 
     let private pattern_similarity
@@ -109,9 +109,9 @@ module Suggestion =
                 else
                     None
             )
-            |> Seq.filter(fun (chart_meta, (rate, p)) -> p.LNPercent >= min_ln_pc && p.LNPercent <= max_ln_pc)
+            |> Seq.filter(fun (_chart_meta, (_rate, p)) -> p.LNPercent >= min_ln_pc && p.LNPercent <= max_ln_pc)
             |> if ctx.OnlyNewCharts then
-                   Seq.filter(fun (chart_meta, (rate, p)) ->
+                   Seq.filter(fun (chart_meta, (_rate, _p)) ->
                        now - ctx.Library.UserData.GetChartData(chart_meta.Hash).LastPlayed > THIRTY_DAYS
                    )
                else

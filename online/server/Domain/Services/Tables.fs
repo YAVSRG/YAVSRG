@@ -48,8 +48,7 @@ module Tables =
     let get_leaderboard_details (table_id: string) =
         let table_rankings = TableRating.leaderboard table_id
 
-        let users =
-            table_rankings |> Array.map(fun x -> x.UserId) |> User.by_ids |> Map.ofArray
+        let users = table_rankings |> Array.map(_.UserId) |> User.by_ids |> Map.ofArray
 
         table_rankings
         |> Array.indexed

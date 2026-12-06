@@ -20,7 +20,7 @@ module Quaver =
                 | Ok q ->
                     if not q.BPMDoesNotAffectScrollVelocity then printfn "legacy quaver sv thing"
                     oks <- oks + 1
-                | Error msg ->
+                | Error _ ->
                     printfn "%s" chart_file
                     errors <- errors + 1
 

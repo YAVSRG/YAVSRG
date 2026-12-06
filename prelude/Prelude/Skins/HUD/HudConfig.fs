@@ -579,23 +579,11 @@ module HudTextureRules =
         Map.ofList
             [
                 "judgements",
-                {
-                    IsRequired = fun config -> config.JudgementMeterUseTexture
-                    MustBeSquare = K false
-                    MaxGridSize = K(16, 32)
-                }
+                { IsRequired = _.JudgementMeterUseTexture; MustBeSquare = K false; MaxGridSize = K(16, 32) }
                 "early-late",
-                {
-                    IsRequired = fun config -> config.EarlyLateMeterUseTexture
-                    MustBeSquare = K false
-                    MaxGridSize = K(2, 32)
-                }
+                { IsRequired = _.EarlyLateMeterUseTexture; MustBeSquare = K false; MaxGridSize = K(2, 32) }
                 "skip-button-bg",
-                {
-                    IsRequired = fun config -> config.SkipButtonBackground.Enable
-                    MustBeSquare = K false
-                    MaxGridSize = K(1, 1)
-                }
+                { IsRequired = _.SkipButtonBackground.Enable; MustBeSquare = K false; MaxGridSize = K(1, 1) }
                 "judgement-counter-judgements",
                 {
                     IsRequired =
@@ -613,11 +601,7 @@ module HudTextureRules =
                     MaxGridSize = K(16, 1)
                 }
                 "judgement-counter-font",
-                {
-                    IsRequired = fun config -> config.JudgementCounterUseFont
-                    MustBeSquare = K false
-                    MaxGridSize = K(13, 1)
-                }
+                { IsRequired = _.JudgementCounterUseFont; MustBeSquare = K false; MaxGridSize = K(13, 1) }
                 "combo-font", { IsRequired = _.ComboUseFont; MustBeSquare = K false; MaxGridSize = K(13, 1) }
                 "accuracy-font", { IsRequired = _.AccuracyUseFont; MustBeSquare = K false; MaxGridSize = K(13, 1) }
                 "progress-meter-font",

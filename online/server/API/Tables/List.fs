@@ -15,7 +15,7 @@ module List =
     let LOCK_OBJ = obj()
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, _query_params: Map<string, string array>, _headers: Map<string, string>, response: HttpResponse)
         =
         async {
             let generate_response () : Response =

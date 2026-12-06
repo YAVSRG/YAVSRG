@@ -1,8 +1,5 @@
 namespace Backbeat.Features.Archive
 
-open System
-open System.Linq
-
 module Maintenance =
 
     let rec levenshtein (a: char list) (b: char list) =

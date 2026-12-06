@@ -157,7 +157,7 @@ module NoteskinToSkinMigration =
             for file in Directory.EnumerateFiles(noteskin_location) do
                 let filename = Path.GetFileName(file).ToLowerInvariant()
 
-                if HudTextureRules.list() |> Seq.exists(fun s -> filename.StartsWith(s)) then
+                if HudTextureRules.list() |> Seq.exists filename.StartsWith then
                     if not has_hud then
                         has_hud <- true
                         Directory.CreateDirectory(hud_location) |> ignore

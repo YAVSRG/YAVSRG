@@ -31,8 +31,8 @@ module Friends =
         {
             SQL = "SELECT [Following] FROM friends WHERE UserId = @UserId"
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
-            Read = fun r -> r.Json(JSON)
+            FillParameters = _.Int64
+            Read = _.Json(JSON)
         }
 
     let get_following_ids (user_id: int64) : Set<int64> =
@@ -42,8 +42,8 @@ module Friends =
         {
             SQL = "SELECT [Followers] FROM friends WHERE UserId = @UserId"
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
-            Read = fun r -> r.Json(JSON)
+            FillParameters = _.Int64
+            Read = _.Json(JSON)
         }
 
     let get_followers_ids (user_id: int64) : Set<int64> =
@@ -95,7 +95,7 @@ module Friends =
 
     let add (user_id: int64, friend_id: int64) : Result<unit, string> =
         lock
-            (UPDATE_LOCK_OBJ)
+            UPDATE_LOCK_OBJ
             (fun () ->
                 if user_id <> friend_id then
 
@@ -123,7 +123,7 @@ module Friends =
 
     let remove (user_id: int64, friend_id: int64) =
         lock
-            (UPDATE_LOCK_OBJ)
+            UPDATE_LOCK_OBJ
             (fun () ->
                 if user_id = friend_id then
                     ()
@@ -145,7 +145,7 @@ module Friends =
         {
             SQL = "SELECT Following, Followers FROM friends WHERE UserId = @UserId"
             Parameters = [ "@UserId", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
+            FillParameters = _.Int64
             Read = fun r -> r.Json(JSON), r.Json(JSON)
         }
 
@@ -172,7 +172,7 @@ module Friends =
 
     let on_user_deleted (user_id: int64) =
         lock
-            (UPDATE_LOCK_OBJ)
+            UPDATE_LOCK_OBJ
             (fun () ->
                 for following_id in get_following_ids user_id do
                     remove(user_id, following_id)

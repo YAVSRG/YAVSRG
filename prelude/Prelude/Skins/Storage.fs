@@ -396,9 +396,9 @@ type Storage(storage: StorageType) =
         (name: string, [<ParamArray>] path: string array)
         : Result<int * int * bool, string> =
         let files =
-            this.GetFiles(path) |> Array.where(fun f -> f.StartsWith(name, StringComparison.InvariantCultureIgnoreCase))
+            this.GetFiles(path) |> Array.where(_.StartsWith(name, StringComparison.InvariantCultureIgnoreCase))
 
-        if files |> Array.exists(fun f -> f.Equals(name + ".png", StringComparison.InvariantCultureIgnoreCase)) then
+        if files |> Array.exists(_.Equals(name + ".png", StringComparison.InvariantCultureIgnoreCase)) then
             let columns, rows, delete_file =
                 match this.TryGetJson<TextureConfigLegacy>(false, Array.append path [| name + ".json" |]) with
                 | Some conf -> conf.Columns, conf.Rows, true

@@ -11,7 +11,7 @@ module Identify =
     open Charts.Identify
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, _headers: Map<string, string>, response: HttpResponse)
         =
         async {
             require_query_parameter query_params "chart"

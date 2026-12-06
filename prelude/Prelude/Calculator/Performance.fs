@@ -69,7 +69,7 @@ module Performance =
         let timeline = acc_timeline rr scoring
         let scaled_notes =
             rr.NoteDifficulty
-            |> Array.mapi (fun i nr -> Array.map (scale_note timeline.[i] rr.Variety.[i]) nr)
+            |> Array.mapi (fun i -> Array.map (scale_note timeline.[i] rr.Variety.[i]))
         let strains = Strain.calculate_finger_strains (scoring.Rate, note_data) scaled_notes
 
         let note_values =
@@ -84,6 +84,6 @@ module Performance =
 
     let accuracy_to_rating (accuracy: float32, rate: Rate, note_data: NoteData, rr: Difficulty) : float32 =
         // naive approach
-        let scaled_notes = rr.NoteDifficulty |> Array.mapi (fun i nr -> Array.map (scale_note accuracy rr.Variety.[i]) nr)
+        let scaled_notes = rr.NoteDifficulty |> Array.mapi (fun i -> Array.map (scale_note accuracy rr.Variety.[i]))
         let strains = Strain.calculate_finger_strains (rate, note_data) scaled_notes
         Difficulty.weighted_overall_difficulty (strains |> Seq.map _.StrainV1Notes |> Seq.concat |> Seq.filter (fun x -> x > 0.0f) |> Array.ofSeq)

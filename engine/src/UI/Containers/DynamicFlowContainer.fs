@@ -28,7 +28,7 @@ module DynamicFlowContainer =
         member this.Count = children.Count
 
         member private this.WhoIsFocused: int option =
-            Seq.tryFindIndex (fun c -> c.Widget.Focused) children
+            Seq.tryFindIndex _.Widget.Focused children
 
         member private this.WhoShouldFocus: ISelection option =
             if children.Count = 0 then

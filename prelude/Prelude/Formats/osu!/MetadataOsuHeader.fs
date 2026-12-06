@@ -1,7 +1,6 @@
 namespace Prelude.Formats.Osu
 
 open System
-open System.Globalization
 
 type MetadataOsuHeader =
     {

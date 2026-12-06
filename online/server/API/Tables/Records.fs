@@ -14,12 +14,12 @@ module Records =
     open Tables.Records
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             require_query_parameter query_params "user"
             require_query_parameter query_params "table"
-            let user_id, _ = authorize headers
+            let _, _ = authorize headers
 
             match User.by_username query_params.["user"].[0] with
             | None -> raise NotFoundException

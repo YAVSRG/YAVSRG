@@ -12,10 +12,10 @@ module Scan =
     open Songs.Scan
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
-            let user_id, user = authorize headers
+            let _, user = authorize headers
 
             if not(user.Badges.Contains(Badge.DEVELOPER)) then
                 raise PermissionDeniedException
@@ -31,10 +31,10 @@ module Scan =
             let results = Songs.scan_songs page
 
             response.ReplyJson(
-                ({
+                {
                     Results = Array.map (fun (id, song) -> { SongId = id; Song = song }) results
                     HasNextPage = results.Length = 1000
                 }
-                : Response)
+                : Response
             )
         }

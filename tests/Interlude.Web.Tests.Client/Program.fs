@@ -15,7 +15,7 @@ let get_debug_token_for_username (username: string) : string =
     httpclient.GetStringAsync(sprintf "https://127.0.0.1/auth/dummy?username=%s" (Uri.EscapeDataString(username)))
     |> Async.AwaitTask
     |> Async.RunSynchronously
-    |> fun s -> s.Trim('"')
+    |> _.Trim('"')
 
 let clients: Client array =
     [|

@@ -78,7 +78,7 @@ module Replay =
                     p.Int64(replay.TimeUploaded)
                     p.Blob(replay.Data)
                 )
-            Read = fun r -> r.Int64
+            Read = _.Int64
         }
 
     let save (replay: Replay) =
@@ -92,7 +92,7 @@ module Replay =
             WHERE Id = @Id;
             """
             Parameters = [ "@Id", SqliteType.Integer, 8 ]
-            FillParameters = fun p id -> p.Int64(id)
+            FillParameters = _.Int64
             Read =
                 (fun r ->
                     {

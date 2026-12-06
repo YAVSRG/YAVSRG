@@ -97,8 +97,8 @@ module UserInteractables =
             embed.Build(), components.Build()
 
     let handle_interaction
-        (client: DiscordSocketClient)
-        (user_id: int64, user_info: User)
+        (_client: DiscordSocketClient)
+        (_user_id: int64, _user_info: User)
         (context: SocketMessageComponent)
         (command: string)
         (args: string list)
@@ -107,7 +107,7 @@ module UserInteractables =
             match command with
             | "search" ->
                 match args with
-                | query :: page :: [] ->
+                | query :: [ page ] ->
                     let embed, components = song_search query (int page) false
 
                     do!
@@ -115,7 +115,7 @@ module UserInteractables =
                             msg.Embed <- embed
                             msg.Components <- components
                         )
-                | query :: page :: _ :: [] ->
+                | query :: page :: [ _ ] ->
                     let embed, components = song_search query (int page) true
 
                     do!

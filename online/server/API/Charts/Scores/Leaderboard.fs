@@ -13,7 +13,7 @@ module Leaderboard =
     open Charts.Scores.Leaderboard
 
     let handle
-        (body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
+        (_body: string, query_params: Map<string, string array>, headers: Map<string, string>, response: HttpResponse)
         =
         async {
             require_query_parameter query_params "chart"
@@ -40,5 +40,5 @@ module Leaderboard =
 
                 response.ReplyJson<Response>({ Scores = scores })
 
-            | None -> response.ReplyError(404, "Chart not leaderboarded") |> ignore
+            | None -> response.ReplyError(404, "Chart not leaderboarded")
         }

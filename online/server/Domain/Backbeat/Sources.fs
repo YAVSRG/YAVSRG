@@ -2,9 +2,7 @@
 
 open Prelude
 open Percyqaz.Common
-open Percyqaz.Data
 open Percyqaz.Data.Sqlite
-open Prelude
 open Interlude.Web.Server
 
 type Source =
@@ -63,7 +61,7 @@ module Source =
             WHERE Id = @Id;
             """
             Parameters = [ "@Id", SqliteType.Text, -1 ]
-            FillParameters = fun p id -> p.String id
+            FillParameters = _.String
             Read =
                 (fun r ->
                     {

@@ -132,7 +132,7 @@ module FriendTests =
             let friend_id = User.create(sprintf "FriendLimit%i" i, 0uL) |> User.save_new
             Assert.AreEqual(OK, Friends.add(user_id, friend_id))
 
-        let friend_id = User.create(sprintf "FriendLimitMax", 0uL) |> User.save_new
+        let friend_id = User.create("FriendLimitMax", 0uL) |> User.save_new
 
         match Friends.add(user_id, friend_id) with
         | Ok() -> Assert.Fail()

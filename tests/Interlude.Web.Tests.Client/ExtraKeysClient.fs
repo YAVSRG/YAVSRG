@@ -19,13 +19,13 @@ type ExtraKeysClient(token: string) =
     override this.OnPacketReceived(packet: Downstream) : unit =
         match packet with
         | Downstream.HANDSHAKE_SUCCESS -> this.Send(Upstream.LOGIN(token))
-        | Downstream.LOGIN_SUCCESS username ->
+        | Downstream.LOGIN_SUCCESS _username ->
             status <- LoggedIn
             this.Send(Upstream.GET_LOBBIES)
         | Downstream.LOBBY_LIST lobbies ->
             if lobbies.Length > 0 then
                 this.Send(Upstream.JOIN_LOBBY(lobbies.[0].Id))
-        | Downstream.YOU_JOINED_LOBBY ps -> status <- InLobby
+        | Downstream.YOU_JOINED_LOBBY _players -> status <- InLobby
         | Downstream.SELECT_CHART _ ->
             this.Send(Upstream.READY_STATUS(ReadyFlag.Play))
             ready_to_play <- true

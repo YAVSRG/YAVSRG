@@ -1,4 +1,4 @@
-﻿namespace Interlude.UI
+namespace Interlude.UI
 
 open System
 open Percyqaz.Common
@@ -38,8 +38,13 @@ type Page() as this =
 
     member val Opacity: Animation.Fade = Animation.Fade(0.0f, Target = 1.0f) with get
 
-    member internal this.HandleClose() : unit = List.iter (fun f -> f()) on_close
-    member internal this.HandleDestroy() : unit = List.iter (fun f -> f()) on_destroy
+    member internal this.HandleClose() : unit =
+        for callback in on_close do
+            callback()
+
+    member internal this.HandleDestroy() : unit =
+        for callback in on_destroy do
+            callback()
 
     member this.OnClose(action: unit -> unit) : unit = on_close <- action :: on_close
 
