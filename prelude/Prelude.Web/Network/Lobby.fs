@@ -1,14 +1,12 @@
-namespace Interlude.Features.Online
+namespace Prelude.Web.Network
 
 open System
 open System.Collections.Generic
 open Percyqaz.Common
 open Prelude
 open Prelude.Mods
-open Prelude.State.Library
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
-open Prelude.State.UserDatabase
 open Prelude.Web
 
 type LobbyInvite = { InvitedBy: string; LobbyId: Guid }
