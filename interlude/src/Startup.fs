@@ -5,6 +5,7 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
+open Prelude.Web.Network
 open Prelude.Web.Requests
 open Prelude.State
 open Prelude.State.ChartDatabase
@@ -61,7 +62,7 @@ type FluxBackgroundLoader() =
 
 type OnlineLeaderboardNetwork() =
     interface LeaderboardNetwork with
-        member this.IsLoggedIn = Network.IsLoggedIn
+        member this.IsLoggedIn = Game.Network.IsLoggedIn
 
         member this.GetOnlineScores(chart_id: string, callback: LeaderboardScore array option -> unit) : Async<unit> =
             Charts.Scores.Leaderboard.get_async(chart_id, fun reply -> reply |> Option.map _.Scores |> callback)
@@ -80,6 +81,10 @@ module Startup =
             options.SelectedMods.Value,
             FluxBackgroundLoader(),
             FluxSongLoader(),
+            { new IGameThread with
+                override this.Defer(action: unit -> unit) : unit = GameThread.defer(action)
+                override this.IsCurrent() : bool = GameThread.is_game_thread()
+            },
             OnlineLeaderboardNetwork()
         )
 
@@ -87,7 +92,6 @@ module Startup =
         StatsSync.init()
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
         Mounts.init()
-        Network.Init()
 
         DiscordRPC.init()
         Updates.check_for_updates()
@@ -137,7 +141,6 @@ module Startup =
 
                 Game.Deinit()
                 Options.deinit()
-                Network.Deinit()
                 Printerlude.deinit()
                 DiscordRPC.deinit()
 

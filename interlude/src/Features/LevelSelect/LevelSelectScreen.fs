@@ -260,4 +260,4 @@ type LevelSelectScreen() =
     override this.OnExit(_: ScreenType) : unit = Input.remove_listener()
 
     override this.OnBack() : ScreenType option =
-        if Network.Lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.MainMenu
+        if Game.Network.Lobby.IsSome then Some ScreenType.Lobby else Some ScreenType.MainMenu

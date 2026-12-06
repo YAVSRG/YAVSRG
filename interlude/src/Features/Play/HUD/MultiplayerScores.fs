@@ -5,11 +5,10 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
-open Prelude.State.UserDatabase
 open Prelude.Web
 open Prelude.Web.Network
-open Interlude.Features.Online
 open Interlude.Features.Play
+open Interlude
 
 // todo: config on your username color vs other peoples
 type MultiplayerScores(ctx: HudContext) =
@@ -59,7 +58,7 @@ type MultiplayerScores(ctx: HudContext) =
             replay_info.ScoreProcessor.Accuracy
         )
         |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo) ->
-            let color = if username = Network.Username then Color.SkyBlue else Color.White
+            let color = if username = Game.Network.Username then Color.SkyBlue else Color.White
 
             Text.draw(Style.font, username, 20.0f, x, y, color)
 

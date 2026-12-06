@@ -1,9 +1,10 @@
 namespace Interlude.Features.Online
 
+open DiscordRPC
 open Percyqaz.Common
 open Prelude
 open Prelude.State.Localisation
-open DiscordRPC
+open Interlude
 
 module DiscordRPC =
 
@@ -35,7 +36,7 @@ module DiscordRPC =
             client.ClearPresence()
 
     let large_image_text () : string =
-        if Network.IsLoggedIn then Network.Username else "www.yavsrg.net"
+        if Game.Network.IsLoggedIn then Game.Network.Username else "www.yavsrg.net"
 
     let in_menus (details: string) =
         if not client.IsDisposed then

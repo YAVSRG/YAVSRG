@@ -16,7 +16,7 @@ type BottomBanner(score_info: ScoreInfo, played_just_now: bool, graph: ScoreGrap
 
     override this.Init(parent: Widget) : unit =
 
-        if Network.Lobby.IsNone && played_just_now then
+        if Game.Network.Lobby.IsNone && played_just_now then
             this.Add(
                 AngledButton(
                     sprintf "%s %s" Icons.PLAY %"score.continue",

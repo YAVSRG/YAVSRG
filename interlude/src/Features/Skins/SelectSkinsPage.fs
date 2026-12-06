@@ -177,7 +177,7 @@ module SkinActions =
                 (fun () ->
                     if
                         Game.Skins.CreateUserNoteskinFromDefault(
-                            if Network.Username <> "" then Some Network.Username else None
+                            if Game.Network.Username <> "" then Some Game.Network.Username else None
                         )
                     then
                         GameThread.defer(fun () -> EditNoteskinPage().Show())

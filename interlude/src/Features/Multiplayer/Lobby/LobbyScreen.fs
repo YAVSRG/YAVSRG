@@ -155,13 +155,13 @@ type LobbyScreen() =
     let current_lobby = None
 
     do
-        Network.OnJoinLobby.Add(fun lobby ->
+        Game.Network.OnJoinLobby.Add(fun lobby ->
             let lobby_ui = LobbyUI(lobby)
             current_lobby_ui.Current <- lobby_ui
         )
 
     override this.OnEnter(_: ScreenType) : unit =
-        match Network.Lobby with
+        match Game.Network.Lobby with
         | Some lobby -> LobbySelectedChart.on_screen_enter lobby
         | None -> ()
 
@@ -173,7 +173,7 @@ type LobbyScreen() =
         Input.remove_listener()
 
     override this.OnBack() : ScreenType option =
-        match Network.Lobby with
+        match Game.Network.Lobby with
         | Some lobby ->
             ConfirmPage(%"lobby.confirm_leave", lobby.Leave).Show()
             None
@@ -185,7 +185,7 @@ type LobbyScreen() =
         base.Init(parent)
 
     override this.Update(elapsed_ms: float, moved: bool) : unit =
-        match Network.Lobby with
+        match Game.Network.Lobby with
         | None ->
             if not(Transitions.in_progress()) then
                 Screen.back Transitions.Default |> ignore

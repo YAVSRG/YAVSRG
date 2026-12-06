@@ -7,6 +7,7 @@ open Prelude.State.Localisation
 open Interlude.UI
 open Prelude.Web.Requests
 open Interlude.Features.Online
+open Interlude
 
 type SearchList =
 
@@ -20,7 +21,7 @@ type SearchList =
             WebRequestContainer<Players.Search.Response>(
                 fun this ->
                     if query.Value.Trim().Length > 0 then
-                        if Network.IsLoggedIn then
+                        if Game.Network.IsLoggedIn then
                             Players.Search.get(
                                 query.Value,
                                 fun response ->

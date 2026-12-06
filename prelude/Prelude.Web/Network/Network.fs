@@ -20,7 +20,7 @@ type IGameThread =
     abstract member Defer: action: (unit -> unit) -> unit
     abstract member IsCurrent: unit -> bool
 
-type Network<'ScoreInfo>(game_thread: IGameThread) =
+type Network(game_thread: IGameThread) =
 
     let mutable api_initialised: bool = false
     let mutable kicked_no_reconnect: bool = false

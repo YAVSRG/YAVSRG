@@ -9,7 +9,7 @@ open Interlude.Features.Online
 module StatsSync =
 
     let upload_online_stats () =
-        if Network.IsLoggedIn then
+        if Game.Network.IsLoggedIn then
             match Game.Stats.SyncUpstream() with
             | None -> ()
             | Some upstream_data ->
@@ -35,4 +35,4 @@ module StatsSync =
 
     let init () =
         Game.UserData.OnScoreSaved.Add(fun _ -> upload_online_stats())
-        Network.OnLoginSucceeded.Add(fun _ -> sync_online_stats())
+        Game.Network.OnLoginSucceeded.Add(fun _ -> sync_online_stats())

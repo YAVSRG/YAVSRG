@@ -3,12 +3,11 @@ namespace Interlude.Features.Multiplayer
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
-open Prelude.State.UserDatabase
 open Prelude.Web
 open Prelude.Web.Network
 open Prelude.State.Localisation
+open Interlude
 open Interlude.UI
-open Interlude.Features.Online
 open Interlude.Features.Online.Players
 
 type Player(lobby: Lobby, name: string, player: LobbyPlayer) =
@@ -81,7 +80,7 @@ type LobbyPlayerList(lobby: Lobby) =
         Render.border Style.PADDING user_bounds border.O3
         Render.rect user_bounds fill.O3
 
-        Text.fill_b(Style.font, Network.Username, user_bounds.Shrink(10.0f, 0.0f), Colors.text, Alignment.LEFT)
+        Text.fill_b(Style.font, Game.Network.Username, user_bounds.Shrink(10.0f, 0.0f), Colors.text, Alignment.LEFT)
 
         Text.fill_b(
             Style.font,

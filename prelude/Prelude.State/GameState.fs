@@ -10,6 +10,7 @@ open Prelude.State.Library
 open Prelude.State.Options
 open Prelude.State.UserDatabase
 open Prelude.State.Stats
+open Prelude.Web.Network
 
 type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: SkinLibraryDefaults) =
     let mutable library: Library = Unchecked.defaultof<_>
@@ -17,6 +18,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     let rulesets = RulesetLibrary(get_game_folder("Rulesets"))
     let tables = TablesLibrary()
     let skins = SkinLibrary(get_game_folder("Skins"), skin_loader, skin_defaults)
+    let mutable network: Network = Unchecked.defaultof<_>
     let mutable selected_chart: SelectedChart = Unchecked.defaultof<_>
     let mutable local_scores: LocalScores = Unchecked.defaultof<_>
     let mutable online_scores: OnlineScores = Unchecked.defaultof<_>
@@ -30,6 +32,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
             selected_mods: ModState,
             background_loader: BackgroundLoader,
             song_loader: SongLoader,
+            game_thread: IGameThread,
             leaderboard: LeaderboardNetwork
         ) : unit =
         tables.Init()
@@ -37,6 +40,8 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         library <- Library.Load()
         stats <- Stats.FromUserDatabase(library.UserData)
 
+        network <- Network(game_thread)
+        network.Init()
         let note_colors = skins.CurrentNoteskin.Config.NoteColors
         selected_chart <- SelectedChart(library, rulesets, note_colors, background_loader, song_loader)
         local_scores <- LocalScores(selected_chart, rulesets, library.UserData)
@@ -50,6 +55,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
         if initialised then
             stats.Save()
             library.Save()
+            network.Deinit()
 
     member this.Initialised: bool = initialised
 
@@ -69,6 +75,7 @@ type GameState<'SkinIcon>(skin_loader: SkinLoader<'SkinIcon>, skin_defaults: Ski
     member this.HUD: HudConfig = skins.CurrentHUD.Config
     member this.HUDMeta: SkinMetadata = skins.CurrentHUDMeta
 
+    member this.Network: Network = network
     member this.SelectedChart: SelectedChart = selected_chart
     member this.LocalScores: LocalScores = local_scores
     member this.OnlineScores: OnlineScores = online_scores

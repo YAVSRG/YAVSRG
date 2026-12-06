@@ -5,10 +5,10 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Prelude
+open Prelude.Web.Requests
 open Prelude.State.Localisation
 open Interlude.UI
-open Prelude.Web.Requests
-open Interlude.Features.Online
+open Interlude
 
 type StatsHeader(data: ProfileData) =
     inherit Container(NodeType.None)
@@ -79,7 +79,7 @@ type private Profile(ctx: PlayerListContext) =
     inherit Container(NodeType.None)
 
     let load_profile (container: WebRequestContainer<_>) =
-        if Network.IsLoggedIn then
+        if Game.Network.IsLoggedIn then
             match ctx.CurrentPlayer with
             | Some p ->
                 Players.Profile.View.get(
@@ -165,28 +165,28 @@ type private Profile(ctx: PlayerListContext) =
                     .Icon(Icons.USER_PLUS)
                     .TextColor(Colors.text_green_2)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> not data.IsFriend && data.Username <> Network.Username),
+                    .Conditional(fun () -> not data.IsFriend && data.Username <> Game.Network.Username),
 
                 // Profile settings
                 InlaidButton(%"profile_settings", (fun () -> ProfileSettingsPage(data, profile_color).Show()))
                     .Icon(Icons.SETTINGS)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> data.Username = Network.Username && has_colors),
+                    .Conditional(fun () -> data.Username = Game.Network.Username && has_colors),
 
                 // Invite button
                 InlaidButton(
                     %"online.players.profile.invite_to_lobby",
                     (fun () ->
-                        Network.Lobby.Value.InvitePlayer(data.Username)
+                        Game.Network.Lobby.Value.InvitePlayer(data.Username)
                         Notifications.Result(%"notification.lobby_invite_sent", data.Username)
                     )
                 )
                     .Icon(Icons.SEND)
                     .Position(Position.ShrinkR(380.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
                     .Conditional(fun () ->
-                        Network.Lobby.IsSome
-                        && data.Username <> Network.Username
-                        && not(Network.Lobby.Value.Players.ContainsKey(data.Username))
+                        Game.Network.Lobby.IsSome
+                        && data.Username <> Game.Network.Username
+                        && not(Game.Network.Lobby.Value.Players.ContainsKey(data.Username))
                     )
             )
         :> Widget

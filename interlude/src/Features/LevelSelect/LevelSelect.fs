@@ -193,7 +193,7 @@ module LevelSelect =
 
     let choose_this_chart () : unit =
         Game.SelectedChart.WhenLoadedWithSong(fun info ->
-            match Network.Lobby with
+            match Game.Network.Lobby with
             | Some lobby ->
                 if Screen.change ScreenType.Lobby Transitions.Default then
                     lobby.SelectChart(

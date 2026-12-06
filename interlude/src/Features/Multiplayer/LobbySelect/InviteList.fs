@@ -4,7 +4,7 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude.Web.Network
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type InviteCard(invite: LobbyInvite) =
     inherit FrameContainer(NodeType.None)
@@ -14,7 +14,7 @@ type InviteCard(invite: LobbyInvite) =
 
     let accept_invite (this: InviteCard) : unit =
         dismiss_invite(this)
-        Network.JoinLobby(invite.LobbyId)
+        Game.Network.JoinLobby(invite.LobbyId)
 
     let BUTTON_SIZE = 50.0f
 
@@ -36,7 +36,7 @@ type InviteList() =
     member this.UpdateList() : unit =
         container.Clear()
 
-        for l in Network.LobbyInvites do
+        for l in Game.Network.LobbyInvites do
             container.Add(InviteCard l)
 
     //if

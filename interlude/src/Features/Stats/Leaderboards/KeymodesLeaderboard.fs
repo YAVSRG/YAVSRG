@@ -5,16 +5,16 @@ open Percyqaz.Flux.UI
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.Graphics
 open Prelude
+open Prelude.Web.Requests
 open Prelude.State
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
-open Prelude.Web.Requests
+open Interlude
 
 type PlayerInfo(rank: int, data: Stats.Leaderboard.KeymodeLeaderboardEntry) =
     inherit StaticWidget(NodeType.None)
 
-    let is_you = data.Username = Network.Username
+    let is_you = data.Username = Game.Network.Username
     let playtime = format_long_time data.Playtime
     let color = Color.FromArgb(data.Color)
 
@@ -140,7 +140,7 @@ type private KeymodesLeaderboard() =
     static let keymode = Setting.simple 4
 
     let load (container: WebRequestContainer<_>) =
-        if Network.IsLoggedIn then
+        if Game.Network.IsLoggedIn then
             (if monthly.Value then Stats.Leaderboard.MonthlyKeymode.get else Stats.Leaderboard.Keymode.get) (
                 keymode.Value,
                 sort_by.Value,

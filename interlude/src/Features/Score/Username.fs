@@ -5,7 +5,7 @@ open Percyqaz.Flux.UI
 open Prelude.Web.Network
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type Username() =
     inherit StaticWidget(NodeType.None)
@@ -14,10 +14,10 @@ type Username() =
         let area = this.Bounds.Shrink(30.0f, 0.0f).ShrinkB(15.0f)
 
         let username =
-            if Network.Username <> "" then Network.Username else %"network.connection.not_logged_in"
+            if Game.Network.Username <> "" then Game.Network.Username else %"network.connection.not_logged_in"
 
         let icon, color =
-            match Network.Status with
+            match Game.Network.Status with
             | NetworkStatus.NotConnected
             | NetworkStatus.Connecting
             | NetworkStatus.ConnectionFailed -> Icons.USER_X, Colors.grey_2

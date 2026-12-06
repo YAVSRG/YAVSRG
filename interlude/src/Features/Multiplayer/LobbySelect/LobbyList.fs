@@ -4,7 +4,7 @@ open Percyqaz.Flux.UI
 open Prelude.Web
 open Prelude.State.Localisation
 open Interlude.UI
-open Interlude.Features.Online
+open Interlude
 
 type LobbyInfoCard(info: LobbyInfo) =
     inherit FrameContainer(NodeType.None)
@@ -27,7 +27,7 @@ type LobbyInfoCard(info: LobbyInfo) =
                 .Align(Alignment.RIGHT)
                 .Position(Position.SliceT(50.0f).Shrink(5.0f)),
 
-            MouseListener().OnLeftClick(fun () -> Network.JoinLobby(info.Id))
+            MouseListener().OnLeftClick(fun () -> Game.Network.JoinLobby(info.Id))
         )
 
         base.Init(parent)
@@ -43,7 +43,7 @@ type LobbyList() =
     let mutable no_lobbies = false
     // todo: loading state
 
-    let refresh_list () = Network.GetLobbyList()
+    let refresh_list () = Game.Network.GetLobbyList()
 
     let create_lobby () = CreateLobbyPage().Show()
 

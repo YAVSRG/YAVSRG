@@ -27,7 +27,7 @@ type OverallHeader() =
 
     override this.Init(parent: Widget) : unit =
         this.Add(
-            Text(if Network.Username <> "" then Network.Username else %"stats.name_placeholder")
+            Text(if Game.Network.Username <> "" then Game.Network.Username else %"stats.name_placeholder")
                 .Position(Position.SliceT(100.0f).ShrinkX(10.0f))
                 .Align(Alignment.LEFT),
 
