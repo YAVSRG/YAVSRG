@@ -165,13 +165,13 @@ type private Profile(ctx: PlayerListContext) =
                     .Icon(Icons.USER_PLUS)
                     .TextColor(Colors.text_green_2)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> not data.IsFriend && data.Username <> Network.Credentials.Username),
+                    .Conditional(fun () -> not data.IsFriend && data.Username <> Network.Username),
 
                 // Profile settings
                 InlaidButton(%"profile_settings", (fun () -> ProfileSettingsPage(data, profile_color).Show()))
                     .Icon(Icons.SETTINGS)
                     .Position(Position.ShrinkR(40.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
-                    .Conditional(fun () -> data.Username = Network.Credentials.Username && has_colors),
+                    .Conditional(fun () -> data.Username = Network.Username && has_colors),
 
                 // Invite button
                 InlaidButton(
@@ -185,7 +185,7 @@ type private Profile(ctx: PlayerListContext) =
                     .Position(Position.ShrinkR(380.0f).SliceT(InlaidButton.HEIGHT).SliceR(300.0f))
                     .Conditional(fun () ->
                         Network.Lobby.IsSome
-                        && data.Username <> Network.Credentials.Username
+                        && data.Username <> Network.Username
                         && not(Network.Lobby.Value.Players.ContainsKey(data.Username))
                     )
             )

@@ -15,7 +15,7 @@ open Interlude.Features.Online
 type PlayerXP(rank: int, username: string, color: Color, xp: int64, playtime: float) =
     inherit StaticWidget(NodeType.None)
 
-    let is_you = username = Network.Credentials.Username
+    let is_you = username = Network.Username
     let playtime = format_long_time playtime
     let level = xp |> current_level
 

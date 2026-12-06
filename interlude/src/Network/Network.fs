@@ -271,6 +271,8 @@ type Network(game_thread: IGameThread) =
     member this.Status: NetworkStatus = status
     member this.IsLoggedIn: bool = status = NetworkStatus.LoggedIn
     member this.Credentials: Credentials = credentials
+    /// Returns last known username if you aren't logged in
+    member this.Username: string = credentials.Username
     member this.Lobby: Lobby option = lobby
     member this.LobbyInvites: LobbyInvite list = lobby_invites
 

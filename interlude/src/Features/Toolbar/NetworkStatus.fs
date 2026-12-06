@@ -47,7 +47,7 @@ type NetworkStatus() as this =
             | NetworkStatus.Connecting -> Icons.GLOBE + "  " + %"network.connection.connecting" + "..", Colors.grey_1
             | NetworkStatus.ConnectionFailed -> Icons.WIFI_OFF + "  " + %"network.connection.offline", Colors.red_accent
             | NetworkStatus.Connected -> Icons.GLOBE + "  " + %"network.connection.not_logged_in", Colors.green_accent
-            | NetworkStatus.LoggedIn -> Icons.GLOBE + "  " + Network.Credentials.Username, Colors.green_accent
+            | NetworkStatus.LoggedIn -> Icons.GLOBE + "  " + Network.Username, Colors.green_accent
 
         Render.rect area Colors.shadow_1.O2
         Text.fill_b(Style.font, text, area.Shrink(10.0f, 5.0f), (color, Colors.shadow_1), Alignment.CENTER)

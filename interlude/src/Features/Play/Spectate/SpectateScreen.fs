@@ -27,7 +27,7 @@ type SpectateScreen =
 
         let cycle_spectator (screen: IPlayScreen) =
             let users_available_to_spectate =
-                lobby.Replays.Keys |> Seq.where(fun name -> name <> Network.Credentials.Username) |> Array.ofSeq
+                lobby.Replays.Keys |> Seq.where(fun name -> name <> Network.Username) |> Array.ofSeq
 
             let next_user =
                 match Array.tryFindIndex (fun u -> u = currently_spectating) users_available_to_spectate with

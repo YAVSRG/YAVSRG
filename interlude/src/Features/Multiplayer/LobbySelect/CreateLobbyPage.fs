@@ -10,8 +10,7 @@ open Interlude.UI
 type CreateLobbyPage() =
     inherit Page()
 
-    let name =
-        Setting.simple(Network.Credentials.Username + "'s lobby") |> Setting.alphanumeric
+    let name = Setting.simple(Network.Username + "'s lobby") |> Setting.alphanumeric
 
     let submit () = Network.CreateLobby(name.Value)
 

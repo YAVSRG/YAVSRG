@@ -14,7 +14,7 @@ open Prelude.Web.Requests
 type PlayerInfo(rank: int, data: Stats.Leaderboard.KeymodeLeaderboardEntry) =
     inherit StaticWidget(NodeType.None)
 
-    let is_you = data.Username = Network.Credentials.Username
+    let is_you = data.Username = Network.Username
     let playtime = format_long_time data.Playtime
     let color = Color.FromArgb(data.Color)
 

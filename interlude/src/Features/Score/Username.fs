@@ -13,10 +13,7 @@ type Username() =
         let area = this.Bounds.Shrink(30.0f, 0.0f).ShrinkB(15.0f)
 
         let username =
-            if Network.Credentials.Username <> "" then
-                Network.Credentials.Username
-            else
-                %"network.connection.not_logged_in"
+            if Network.Username <> "" then Network.Username else %"network.connection.not_logged_in"
 
         let icon, color =
             match Network.Status with

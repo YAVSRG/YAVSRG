@@ -52,7 +52,7 @@ type MultiplayerScreen =
         lobby.StartPlaying()
 
         lobby.AddReplayInfo(
-            Network.Credentials.Username,
+            Network.Username,
             {
                 ReplaySource = liveplay
                 ScoreProcessor = scoring

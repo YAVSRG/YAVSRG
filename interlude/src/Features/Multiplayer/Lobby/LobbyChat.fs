@@ -25,7 +25,7 @@ type LobbyChat(lobby: Lobby) =
         let w = Text.measure(Style.font, sender) * 0.6f * MESSAGE_HEIGHT
 
         let sender_color =
-            if sender = Network.Credentials.Username then
+            if sender = Network.Username then
                 Colors.text_subheading // todo: know your own username color
             else
                 lobby.Players.[sender].Color, Colors.shadow_2
