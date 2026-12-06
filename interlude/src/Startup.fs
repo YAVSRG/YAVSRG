@@ -5,10 +5,11 @@ open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Charts
+open Prelude.Web.Requests
+open Prelude.State
+open Prelude.State.Localisation
 open Prelude.State.ChartDatabase
 open Prelude.State.UserDatabase
-open Prelude.State
-open Prelude.Web.Requests
 open Interlude
 open Interlude.Options
 open Interlude.Content
@@ -88,6 +89,12 @@ module Startup =
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
         Mounts.init()
         Network.init()
+        NetworkEvents.disconnected.Add(fun reason -> Notifications.Error(%"notification.network.disconnected", reason))
+
+        NetworkEvents.registration_failed.Add(fun reason ->
+            Notifications.Error(%"notification.network.registrationfailed", reason)
+        )
+
         DiscordRPC.init()
         Updates.check_for_updates()
         WindowThread.on_file_drop.Add(FileDrop.handle_many)

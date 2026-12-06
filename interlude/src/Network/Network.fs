@@ -8,8 +8,6 @@ open Percyqaz.Flux.Windowing
 open Prelude
 open Prelude.Gameplay.Replays
 open Prelude.Web
-open Prelude.State.Localisation
-open Interlude.UI
 
 module NetworkEvents =
 
@@ -36,6 +34,9 @@ module NetworkEvents =
 
     let leave_lobby_ev = Event<unit>()
     let leave_lobby = leave_lobby_ev.Publish
+
+    let disconnected_ev = Event<string>()
+    let disconnected = disconnected_ev.Publish
 
 module Network =
 
@@ -81,7 +82,7 @@ module Network =
             | Downstream.DISCONNECT reason ->
                 Logging.Info "Disconnected from server: %s" reason
                 kicked_no_reconnect <- true
-                Notifications.Error(%"notification.network.disconnected", reason)
+                GameThread.defer(fun () -> NetworkEvents.disconnected_ev.Trigger(reason))
             | Downstream.HANDSHAKE_SUCCESS ->
                 if credentials.Token <> "" then
                     this.Send(Upstream.LOGIN(credentials.Token))
@@ -95,7 +96,6 @@ module Network =
                 GameThread.defer(fun () -> NetworkEvents.waiting_registration_ev.Trigger(discord_tag))
             | Downstream.REGISTRATION_FAILED reason ->
                 Logging.Info "Registration failed: %s" reason
-                Notifications.Error(%"notification.network.registrationfailed", reason)
                 GameThread.defer(fun () -> NetworkEvents.registration_failed_ev.Trigger(reason))
             | Downstream.AUTH_TOKEN token ->
                 credentials.Token <- token
