@@ -7,14 +7,15 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
+open Prelude.Web
+open Prelude.Web.Network
 open Prelude.State.Localisation
 open Prelude.State.UserDatabase
-open Prelude.Web
 open Interlude.UI
 open Interlude.Features.Score
 open Interlude.Features.Online
 
-type LobbyChat(lobby: Lobby) =
+type LobbyChat(lobby: Lobby<ScoreInfo>) =
     inherit Container(NodeType.None)
 
     let MESSAGE_HEIGHT = 40.0f

@@ -5,7 +5,9 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Gameplay.Replays
+open Prelude.State.UserDatabase
 open Prelude.Web
+open Prelude.Web.Network
 open Interlude.Features.Online
 open Interlude.Features.Play
 
@@ -18,7 +20,7 @@ type MultiplayerScores(ctx: HudContext) =
         | HudContextInner.Multiplayer replays -> replays
         | HudContextInner.Spectate replays -> replays
         | _ ->
-            let replays = Dictionary<string, LobbyPlayerReplayInfo>()
+            let replays = Dictionary<string, LobbyPlayerReplayInfo<ScoreInfo>>()
 
             let refresh () =
                 replays.Clear()
@@ -51,10 +53,10 @@ type MultiplayerScores(ctx: HudContext) =
 
         replays
         |> Seq.map (|KeyValue|)
-        |> Seq.sortByDescending(fun (_: string, replay_info: LobbyPlayerReplayInfo) ->
+        |> Seq.sortByDescending(fun (_: string, replay_info: LobbyPlayerReplayInfo<ScoreInfo>) ->
             replay_info.ScoreProcessor.Accuracy
         )
-        |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo) ->
+        |> Seq.iter(fun (username: string, replay_info: LobbyPlayerReplayInfo<ScoreInfo>) ->
             let color = if username = Network.Username then Color.SkyBlue else Color.White
 
             Text.draw(Style.font, username, 20.0f, x, y, color)

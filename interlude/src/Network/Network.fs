@@ -1,5 +1,6 @@
 namespace Interlude.Features.Online
 
+open Prelude.State.UserDatabase
 open Prelude.Web.Network
 open Percyqaz.Flux.Windowing
 
@@ -13,4 +14,4 @@ module Network__DonkeyBridge =
                 override this.IsCurrent() : bool = GameThread.is_game_thread()
             }
 
-        Network(game_thread)
+        Network<ScoreInfo>(game_thread)

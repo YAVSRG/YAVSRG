@@ -7,7 +7,9 @@ open Percyqaz.Flux.Windowing
 open Percyqaz.Flux.UI
 open Prelude
 open Prelude.Mods
+open Prelude.State.UserDatabase
 open Prelude.Web
+open Prelude.Web.Network
 open Prelude.State
 open Prelude.State.Localisation
 open Prelude.State.Library
@@ -52,7 +54,7 @@ module LobbySelectedChart =
 
     let is_loaded_or_loading () = is_loading || info_if_selected().IsSome
 
-    let attempt_match_lobby_chart (lobby: Lobby) =
+    let attempt_match_lobby_chart (lobby: Lobby<ScoreInfo>) =
         last_seen_lobby_chart <- lobby.Chart
 
         match lobby.Chart with
@@ -110,7 +112,7 @@ module LobbySelectedChart =
                     chart.Mods |> Map.ofArray |> Map.filter(fun id _ -> Mods.AVAILABLE_MODS.ContainsKey(id))
                 )
 
-    let on_screen_enter (lobby: Lobby) =
+    let on_screen_enter (lobby: Lobby<ScoreInfo>) =
         Game.SelectedChart.IfLoaded(fun info ->
             is_loading <- false
             last_seen_loaded_chart <- Some info
@@ -132,7 +134,7 @@ module LobbySelectedChart =
             | None -> ()
         )
 
-type LobbySelectedChart(lobby: Lobby) =
+type LobbySelectedChart(lobby: Lobby<ScoreInfo>) =
     inherit Container(NodeType.None)
 
     override this.Init(parent: Widget) : unit =

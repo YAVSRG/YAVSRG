@@ -196,7 +196,14 @@ module LevelSelect =
             match Network.Lobby with
             | Some lobby ->
                 if Screen.change ScreenType.Lobby Transitions.Default then
-                    lobby.SelectChart(info.ChartMeta, info.Rate, info.SelectedMods)
+                    lobby.SelectChart(
+                        info.ChartMeta.Hash,
+                        info.ChartMeta.Artist,
+                        info.ChartMeta.Title,
+                        info.ChartMeta.Creator,
+                        info.Rate,
+                        info.SelectedMods
+                    )
             | None ->
                 if Game.SelectedChart.Autoplay then
                     Screen.change_new

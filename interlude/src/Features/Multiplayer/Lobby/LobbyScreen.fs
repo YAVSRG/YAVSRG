@@ -8,6 +8,7 @@ open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Scoring
 open Prelude.Calculator
 open Prelude.Web
+open Prelude.Web.Network
 open Prelude.State
 open Prelude.State.Localisation
 open Prelude.State.UserDatabase
@@ -20,7 +21,7 @@ open Interlude.Features.Online
 open Interlude.Features.LevelSelect
 open Interlude.Features.Rulesets
 
-type LobbySettingsPage(lobby: Lobby) =
+type LobbySettingsPage(lobby: Lobby<ScoreInfo>) =
     inherit Page()
 
     let settings = lobby.Settings
@@ -50,7 +51,7 @@ type LobbySettingsPage(lobby: Lobby) =
 
     override this.Title = %"lobby"
 
-type LobbyUI(lobby: Lobby) =
+type LobbyUI(lobby: Lobby<ScoreInfo>) =
     inherit Container(NodeType.None)
 
     override this.Init(parent: Widget) : unit =

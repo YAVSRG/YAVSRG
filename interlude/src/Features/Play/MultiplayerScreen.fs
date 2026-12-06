@@ -16,6 +16,7 @@ open Interlude
 open Interlude.Options
 open Interlude.UI
 open Prelude.Web
+open Prelude.Web.Network
 open Interlude.Features.Pacemaker
 open Interlude.Features.Gameplay
 open Interlude.Features.Online
@@ -23,7 +24,7 @@ open Interlude.Features.Score
 
 type MultiplayerScreen =
 
-    static member Create(info: LoadedChartInfo, lobby: Lobby) : Screen =
+    static member Create(info: LoadedChartInfo, lobby: Lobby<ScoreInfo>) : Screen =
 
         let ruleset = Game.Rulesets.GetCurrent(info.ChartMeta)
         let first_note = info.WithMods.FirstNote

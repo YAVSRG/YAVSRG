@@ -20,10 +20,10 @@ type LobbyPlayer =
     static member Create(color: int) : LobbyPlayer =
         { Color = Color.FromArgb(color); Status = LobbyPlayerStatus.NotReady }
 
-type LobbyPlayerReplayInfo =
-    { ReplaySource: ReplaySource; ScoreProcessor: ScoreProcessor; GetScoreInfo: unit -> ScoreInfo }
+type LobbyPlayerReplayInfo<'ScoreInfo> =
+    { ReplaySource: ReplaySource; ScoreProcessor: ScoreProcessor; GetScoreInfo: unit -> 'ScoreInfo }
 
-type Lobby(client: Client, your_username: string, players: (string * int32) array) =
+type Lobby<'ScoreInfo>(client: Client, your_username: string, players: (string * int32) array) =
 
     let players =
         let d = Dictionary<string, LobbyPlayer>()
@@ -33,7 +33,7 @@ type Lobby(client: Client, your_username: string, players: (string * int32) arra
 
         d
 
-    let replays = Dictionary<string, LobbyPlayerReplayInfo>()
+    let replays = Dictionary<string, LobbyPlayerReplayInfo<'ScoreInfo>>()
 
     let chat_message_ev = Event<string * string>()
     let system_message_ev = Event<string>()
@@ -167,27 +167,29 @@ type Lobby(client: Client, your_username: string, players: (string * int32) arra
     member this.AbandonPlaying() : unit =
         client.Send(Upstream.FINISH_PLAYING(true))
 
-    member this.SelectChart(chart_meta: ChartMeta, rate: Rate, mods: ModState) : unit = // todo: take single LoadedChartInfo parameter instead
+    member this.SelectChart
+        (chart_id: string, artist: string, title: string, creator: string, rate: Rate, mods: ModState)
+        : unit = // todo: overload should exist that just takes LoadingChartInfo from Prelude.State
         if this.YouAreHost then
             client.Send(
                 Upstream.SELECT_CHART(
                     {
-                        Hash = chart_meta.Hash
-                        Artist = chart_meta.Artist
-                        Title = chart_meta.Title
-                        Creator = chart_meta.Creator
+                        Hash = chart_id
+                        Artist = artist
+                        Title = title
+                        Creator = creator
                         Rate = rate
                         Mods = Map.toArray mods
                     }
                 )
             )
 
-    member this.GetReplayInfo(username: string) : LobbyPlayerReplayInfo option =
+    member this.GetReplayInfo(username: string) : LobbyPlayerReplayInfo<'ScoreInfo> option =
         match replays.TryGetValue(username) with
         | true, data -> Some data
         | false, _ -> None
 
-    member this.AddReplayInfo(username: string, info: LobbyPlayerReplayInfo) : unit =
+    member this.AddReplayInfo(username: string, info: LobbyPlayerReplayInfo<'ScoreInfo>) : unit =
         if replays.ContainsKey(username) then
             Logging.Warn "%s already has replay info" username
 

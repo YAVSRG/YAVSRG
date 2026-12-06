@@ -20,13 +20,13 @@ type IGameThread =
     abstract member Defer: action: (unit -> unit) -> unit
     abstract member IsCurrent: unit -> bool
 
-type Network(game_thread: IGameThread) =
+type Network<'ScoreInfo>(game_thread: IGameThread) =
 
     let mutable api_initialised: bool = false
     let mutable kicked_no_reconnect: bool = false
     let mutable status: NetworkStatus = NetworkStatus.NotConnected
     let mutable lobby_invites: LobbyInvite list = []
-    let mutable lobby: Lobby option = None
+    let mutable lobby: Lobby<'ScoreInfo> option = None
 
     let credentials = Credentials.Load()
 
@@ -43,7 +43,7 @@ type Network(game_thread: IGameThread) =
     let successful_login_ev = Event<string>()
     let receive_lobby_list_ev = Event<LobbyInfo array>()
     let receive_invite_ev = Event<string * Guid>()
-    let join_lobby_ev = Event<Lobby>()
+    let join_lobby_ev = Event<Lobby<'ScoreInfo>>()
     let leave_lobby_ev = Event<unit>()
     let disconnected_ev = Event<string>()
 
@@ -271,7 +271,7 @@ type Network(game_thread: IGameThread) =
     member this.Credentials: Credentials = credentials
     /// Returns last known username if you aren't logged in
     member this.Username: string = credentials.Username
-    member this.Lobby: Lobby option = lobby
+    member this.Lobby: Lobby<'ScoreInfo> option = lobby
     member this.LobbyInvites: LobbyInvite list = lobby_invites
 
     member this.ShouldAttemptReconnect: bool =

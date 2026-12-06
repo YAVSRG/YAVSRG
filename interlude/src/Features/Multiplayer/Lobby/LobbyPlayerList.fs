@@ -3,13 +3,15 @@ namespace Interlude.Features.Multiplayer
 open Percyqaz.Flux.UI
 open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Input
+open Prelude.State.UserDatabase
 open Prelude.Web
+open Prelude.Web.Network
 open Prelude.State.Localisation
 open Interlude.UI
 open Interlude.Features.Online
 open Interlude.Features.Online.Players
 
-type Player(lobby: Lobby, name: string, player: LobbyPlayer) =
+type Player(lobby: Lobby<ScoreInfo>, name: string, player: LobbyPlayer) =
     inherit StaticWidget(NodeType.None)
 
     override this.Draw() : unit =
@@ -44,7 +46,7 @@ type Player(lobby: Lobby, name: string, player: LobbyPlayer) =
 
     member this.Name = name
 
-type LobbyPlayerList(lobby: Lobby) =
+type LobbyPlayerList(lobby: Lobby<ScoreInfo>) =
     inherit Container(NodeType.None)
 
     let other_players = FlowContainer.Vertical<Widget>(50.0f, Spacing = 5.0f)
