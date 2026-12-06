@@ -26,7 +26,7 @@ type RegisterPage(discord_tag: string) =
 
     override this.Content() : Widget =
 
-        this.DisposeOnClose(Network.successful_login.Subscribe(fun _ -> Menu.Back()))
+        this.DisposeOnClose(Network.OnLoginSucceeded.Subscribe(fun _ -> Menu.Back()))
 
         page_container()
             .With(

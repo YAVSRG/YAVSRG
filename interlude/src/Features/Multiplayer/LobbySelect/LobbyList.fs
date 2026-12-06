@@ -43,7 +43,7 @@ type LobbyList() =
     let mutable no_lobbies = false
     // todo: loading state
 
-    let refresh_list () = Network.GetLobbiesList()
+    let refresh_list () = Network.GetLobbyList()
 
     let create_lobby () = CreateLobbyPage().Show()
 

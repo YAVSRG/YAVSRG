@@ -23,14 +23,19 @@ type NetworkStatus() as this =
         this.Add(dropdown_wrapper)
         base.Init(parent)
 
-        Network.login_failed.Add(fun reason ->
+        Network.OnLoginFailed.Add(fun reason ->
             if Screen.current_type <> ScreenType.SplashScreen then
                 Notifications.Error(%"notification.network.loginfailed", reason)
         )
 
-        Network.successful_login.Add(fun name ->
+        Network.OnLoginSucceeded.Add(fun name ->
             if Screen.current_type <> ScreenType.SplashScreen then
                 Notifications.System([ name ] %> "notification.network.login")
+        )
+
+        Network.OnDisconnected.Add(fun reason ->
+            if Screen.current_type <> ScreenType.SplashScreen then
+                Notifications.Error(%"notification.network.disconnected", reason)
         )
 
     override this.Draw() : unit =

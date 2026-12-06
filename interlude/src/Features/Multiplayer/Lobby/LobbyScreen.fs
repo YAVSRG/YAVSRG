@@ -185,7 +185,7 @@ type LobbyScreen() =
     let current_lobby = None
 
     do
-        Network.on_join_lobby.Add(fun lobby ->
+        Network.OnJoinLobby.Add(fun lobby ->
             let lobby_ui = LobbyUI(lobby)
             current_lobby_ui.Current <- lobby_ui
         )

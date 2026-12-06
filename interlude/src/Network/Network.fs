@@ -215,7 +215,7 @@ type Network(game_thread: IGameThread) =
     member this.CreateLobby(requested_name: string) : unit =
         client.Send(Upstream.CREATE_LOBBY(requested_name))
 
-    member this.GetLobbiesList() : unit = client.Send(Upstream.GET_LOBBIES)
+    member this.GetLobbyList() : unit = client.Send(Upstream.GET_LOBBIES)
 
     member this.LoginWithToken() : unit =
         assert game_thread.IsCurrent()
@@ -277,15 +277,15 @@ type Network(game_thread: IGameThread) =
     member this.ShouldAttemptReconnect: bool =
         status = NetworkStatus.NotConnected && not kicked_no_reconnect
 
-    member this.waiting_registration = waiting_registration_ev.Publish
-    member this.login_failed = login_failed_ev.Publish
-    member this.registration_failed = registration_failed_ev.Publish
-    member this.successful_login = successful_login_ev.Publish
-    member this.receive_lobby_list = receive_lobby_list_ev.Publish
-    member this.receive_invite = receive_invite_ev.Publish
-    member this.on_join_lobby = join_lobby_ev.Publish
-    member this.on_leave_lobby = leave_lobby_ev.Publish
-    member this.disconnected = disconnected_ev.Publish
+    member this.OnWaitingRegistration = waiting_registration_ev.Publish
+    member this.OnRegistrationFailed = registration_failed_ev.Publish
+    member this.OnLoginFailed = login_failed_ev.Publish
+    member this.OnLoginSucceeded = successful_login_ev.Publish
+    member this.OnGetLobbyList = receive_lobby_list_ev.Publish
+    member this.OnReceiveLobbyInvite = receive_invite_ev.Publish
+    member this.OnJoinLobby = join_lobby_ev.Publish
+    member this.OnLeaveLobby = leave_lobby_ev.Publish
+    member this.OnDisconnected = disconnected_ev.Publish
 
 [<AutoOpen>]
 module Network__DonkeyBridge =
