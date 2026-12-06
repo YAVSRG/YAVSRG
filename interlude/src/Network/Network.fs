@@ -18,7 +18,18 @@ type NetworkStatus =
     | Connected
     | LoggedIn
 
+type IGameThread =
+    abstract member Defer: action: (unit -> unit) -> unit
+    abstract member IsCurrent: unit -> bool
+
 module Network =
+
+    let GameThread =
+        { new IGameThread with
+            override this.Defer(action: unit -> unit) : unit = GameThread.defer(action)
+            override this.IsCurrent() : bool = GameThread.is_game_thread()
+        }
+
     let waiting_registration_ev = Event<string>()
     let login_failed_ev = Event<string>()
     let registration_failed_ev = Event<string>()
@@ -58,7 +69,7 @@ module Network =
         | Downstream.DISCONNECT reason ->
             Logging.Info "Disconnected from server: %s" reason
             kicked_no_reconnect <- true
-            GameThread.defer(fun () -> disconnected_ev.Trigger(reason))
+            GameThread.Defer(fun () -> disconnected_ev.Trigger(reason))
         | Downstream.HANDSHAKE_SUCCESS ->
             if credentials.Token <> "" then
                 client.Send(Upstream.LOGIN(credentials.Token))
@@ -69,17 +80,17 @@ module Network =
                 open_url url
         | Downstream.COMPLETE_REGISTRATION_WITH_DISCORD discord_tag ->
             Logging.Debug "Linking an account with: %s" discord_tag
-            GameThread.defer(fun () -> waiting_registration_ev.Trigger(discord_tag))
+            GameThread.Defer(fun () -> waiting_registration_ev.Trigger(discord_tag))
         | Downstream.REGISTRATION_FAILED reason ->
             Logging.Info "Registration failed: %s" reason
-            GameThread.defer(fun () -> registration_failed_ev.Trigger(reason))
+            GameThread.Defer(fun () -> registration_failed_ev.Trigger(reason))
         | Downstream.AUTH_TOKEN token ->
             credentials.Token <- token
             client.Send(Upstream.LOGIN(credentials.Token))
         | Downstream.LOGIN_SUCCESS name ->
             Logging.Info "Logged in as %s" name
 
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 credentials.Username <- name
                 status <- NetworkStatus.LoggedIn
                 API.Client.authenticate credentials.Token
@@ -88,52 +99,52 @@ module Network =
         | Downstream.LOGIN_FAILED reason ->
             Logging.Info "Login failed: %s" reason
             credentials.Token <- ""
-            GameThread.defer(fun () -> login_failed_ev.Trigger(reason))
+            GameThread.Defer(fun () -> login_failed_ev.Trigger(reason))
 
-        | Downstream.LOBBY_LIST lobbies -> GameThread.defer(fun () -> receive_lobby_list_ev.Trigger(lobbies))
+        | Downstream.LOBBY_LIST lobbies -> GameThread.Defer(fun () -> receive_lobby_list_ev.Trigger(lobbies))
         | Downstream.YOU_JOINED_LOBBY(players: (string * int32) array) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 lobby <- Some(Lobby(client, credentials.Username, players))
                 join_lobby_ev.Trigger(lobby.Value)
             )
         | Downstream.INVITED_TO_LOBBY(by_user, lobby_id) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 lobby_invites <- { InvitedBy = by_user; LobbyId = lobby_id } :: lobby_invites
                 receive_invite_ev.Trigger(by_user, lobby_id)
             )
 
         | Downstream.YOU_LEFT_LOBBY ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 lobby <- None
                 leave_lobby_ev.Trigger()
             )
-        | Downstream.YOU_ARE_HOST b -> GameThread.defer(fun () -> lobby.Value.YouAreHost <- b)
+        | Downstream.YOU_ARE_HOST b -> GameThread.Defer(fun () -> lobby.Value.YouAreHost <- b)
         | Downstream.PLAYER_JOINED_LOBBY(username, color) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.PlayerJoined(username, color)
             )
         | Downstream.PLAYER_LEFT_LOBBY username ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.PlayerLeft(username)
             )
         | Downstream.SELECT_CHART lc ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.ChartSelected(lc)
             )
         | Downstream.LOBBY_SETTINGS settings ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.UpdateSettings(settings)
             )
         | Downstream.LOBBY_EVENT(kind, data) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.LobbyEvent(kind, data)
@@ -141,49 +152,49 @@ module Network =
         | Downstream.SYSTEM_MESSAGE msg ->
             Logging.Info "[NETWORK] %s" msg
 
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.SystemMessage(msg)
             )
         | Downstream.CHAT(sender, msg) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.ChatMessage(sender, msg)
             )
         | Downstream.PLAYER_STATUS(username, status) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.PlayerStatus(username, status)
             )
         | Downstream.COUNTDOWN(reason, seconds) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.StartCountdown(reason, seconds)
             )
         | Downstream.GAME_COUNTDOWN b ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.Countdown <- b
             )
         | Downstream.GAME_START ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.GameStart()
             )
         | Downstream.GAME_END ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby -> lobby.GameEnd()
             )
         | Downstream.PLAY_DATA(username, timestamp, data) ->
-            GameThread.defer(fun () ->
+            GameThread.Defer(fun () ->
                 match lobby with
                 | None -> Logging.Debug "Unexpected lobby packet: %A" packet
                 | Some lobby ->
@@ -216,19 +227,19 @@ module Network =
             client.Connect()
 
     let login_with_token () : unit =
-        assert GameThread.is_game_thread()
+        assert GameThread.IsCurrent()
         client.Send(Upstream.LOGIN(credentials.Token))
 
     let begin_login () : unit =
-        assert GameThread.is_game_thread()
+        assert GameThread.IsCurrent()
         client.Send(Upstream.LOGIN_WITH_DISCORD)
 
     let complete_registration (desired_username: string) : unit =
-        assert GameThread.is_game_thread()
+        assert GameThread.IsCurrent()
         client.Send(Upstream.COMPLETE_REGISTRATION_WITH_DISCORD(desired_username))
 
     let logout () : unit =
-        assert GameThread.is_game_thread()
+        assert GameThread.IsCurrent()
         leave_lobby_ev.Trigger()
         lobby <- None
 
@@ -239,7 +250,7 @@ module Network =
 
     let disconnect () : unit =
         if lobby.IsSome then
-            GameThread.defer leave_lobby_ev.Trigger
+            GameThread.Defer(leave_lobby_ev.Trigger)
 
         lobby <- None
         client.Disconnect()
@@ -255,7 +266,7 @@ module Network =
         credentials.Save()
 
     let join_lobby (id: Guid) : unit =
-        assert GameThread.is_game_thread()
+        assert GameThread.IsCurrent()
         client.Send(Upstream.JOIN_LOBBY(id))
 
     let waiting_registration = waiting_registration_ev.Publish
