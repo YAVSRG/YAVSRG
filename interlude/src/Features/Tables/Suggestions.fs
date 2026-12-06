@@ -228,7 +228,7 @@ type SuggestionsList(table: Table) =
     inherit
         WebRequestContainer<Tables.Suggestions.List.Response>(
             fun this ->
-                if Network.status = Network.Status.LoggedIn then
+                if Network.status = NetworkStatus.LoggedIn then
                     Tables.Suggestions.List.get(
                         table.Id,
                         fun response ->

@@ -114,7 +114,7 @@ module Gameplay =
 
         if mod_status = ModStatus.Ranked then
 
-            if Network.status = Network.Status.LoggedIn && not standardised_score.IsFailed then
+            if Network.status = NetworkStatus.LoggedIn && not standardised_score.IsFailed then
                 upload_score standardised_score
 
             let new_bests, improvement_flags =

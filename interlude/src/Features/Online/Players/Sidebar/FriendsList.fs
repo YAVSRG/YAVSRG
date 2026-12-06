@@ -11,7 +11,7 @@ type private FriendsList(ctx: PlayerListContext) =
     inherit
         WebRequestContainer<Friends.List.Response>(
             fun this ->
-                if Network.status = Network.Status.LoggedIn then
+                if Network.status = NetworkStatus.LoggedIn then
                     Friends.List.get(fun response ->
                         GameThread.defer(fun () ->
                             match response with

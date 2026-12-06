@@ -35,7 +35,7 @@ module DiscordRPC =
             client.ClearPresence()
 
     let large_image_text () : string =
-        if Network.status = Network.Status.LoggedIn then Network.credentials.Username else "www.yavsrg.net"
+        if Network.status = NetworkStatus.LoggedIn then Network.credentials.Username else "www.yavsrg.net"
 
     let in_menus (details: string) =
         if not client.IsDisposed then

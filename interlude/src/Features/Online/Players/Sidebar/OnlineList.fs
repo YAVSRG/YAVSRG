@@ -10,7 +10,7 @@ type private OnlineList(ctx: PlayerListContext) =
     inherit
         WebRequestContainer<Players.Online.Response>(
             fun this ->
-                if Network.status = Network.Status.LoggedIn then
+                if Network.status = NetworkStatus.LoggedIn then
                     Players.Online.get(fun response ->
                         GameThread.defer(fun () ->
                             match response with

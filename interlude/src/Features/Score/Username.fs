@@ -20,11 +20,11 @@ type Username() =
 
         let icon, color =
             match Network.status with
-            | Network.NotConnected
-            | Network.Connecting
-            | Network.ConnectionFailed -> Icons.USER_X, Colors.grey_2
-            | Network.Connected
-            | Network.LoggedIn -> Icons.GLOBE, Colors.green_accent
+            | NetworkStatus.NotConnected
+            | NetworkStatus.Connecting
+            | NetworkStatus.ConnectionFailed -> Icons.USER_X, Colors.grey_2
+            | NetworkStatus.Connected
+            | NetworkStatus.LoggedIn -> Icons.GLOBE, Colors.green_accent
 
         Render.rect area Colors.shadow_1.O2
 

@@ -140,7 +140,7 @@ type private KeymodesLeaderboard() =
     static let keymode = Setting.simple 4
 
     let load (container: WebRequestContainer<_>) =
-        if Network.status = Network.Status.LoggedIn then
+        if Network.status = NetworkStatus.LoggedIn then
             (if monthly.Value then Stats.Leaderboard.MonthlyKeymode.get else Stats.Leaderboard.Keymode.get) (
                 keymode.Value,
                 sort_by.Value,

@@ -20,7 +20,7 @@ type SearchList =
             WebRequestContainer<Players.Search.Response>(
                 fun this ->
                     if query.Value.Trim().Length > 0 then
-                        if Network.status = Network.Status.LoggedIn then
+                        if Network.status = NetworkStatus.LoggedIn then
                             Players.Search.get(
                                 query.Value,
                                 fun response ->

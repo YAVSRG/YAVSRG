@@ -138,7 +138,7 @@ type private ActivityLeaderboard() =
     static let monthly = Setting.simple false
 
     let load (container: WebRequestContainer<_>) =
-        if Network.status = Network.Status.LoggedIn then
+        if Network.status = NetworkStatus.LoggedIn then
             (if monthly.Value then Stats.Leaderboard.MonthlyXP.get else Stats.Leaderboard.XP.get) (
                 by_playtime.Value,
                 fun response ->

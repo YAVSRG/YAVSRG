@@ -38,17 +38,18 @@ module NetworkEvents =
     let disconnected_ev = Event<string>()
     let disconnected = disconnected_ev.Publish
 
+[<RequireQualifiedAccess>]
+type NetworkStatus =
+    | NotConnected
+    | Connecting
+    | ConnectionFailed
+    | Connected
+    | LoggedIn
+
 module Network =
 
-    type Status =
-        | NotConnected
-        | Connecting
-        | ConnectionFailed
-        | Connected
-        | LoggedIn
-
     let mutable kicked_no_reconnect = false
-    let mutable status = NotConnected
+    let mutable status = NetworkStatus.NotConnected
 
     let mutable lobby_invites: LobbyInvite list = []
     let mutable lobby: Lobby option = None
@@ -66,11 +67,15 @@ module Network =
         inherit Client(target_ip, 32767)
 
         override this.OnConnected() : unit =
-            GameThread.defer(fun () -> status <- Connected)
+            GameThread.defer(fun () -> status <- NetworkStatus.Connected)
 
         override this.OnDisconnected() : unit =
             GameThread.defer(fun () ->
-                status <- if status = Connecting then ConnectionFailed else NotConnected
+                status <-
+                    if status = NetworkStatus.Connecting then
+                        NetworkStatus.ConnectionFailed
+                    else
+                        NetworkStatus.NotConnected
 
                 if lobby.IsSome then
                     lobby <- None
@@ -105,7 +110,7 @@ module Network =
 
                 GameThread.defer(fun () ->
                     credentials.Username <- name
-                    status <- LoggedIn
+                    status <- NetworkStatus.LoggedIn
                     API.Client.authenticate credentials.Token
                     NetworkEvents.successful_login_ev.Trigger(name)
                 )
@@ -231,10 +236,10 @@ module Network =
             API.Client.init("https://" + credentials.Api)
             api_initialised <- true
 
-        if status <> NotConnected && status <> ConnectionFailed then
+        if status <> NetworkStatus.NotConnected && status <> NetworkStatus.ConnectionFailed then
             ()
         else
-            status <- Connecting
+            status <- NetworkStatus.Connecting
             client.Connect()
 
     let login_with_token () =
@@ -254,9 +259,9 @@ module Network =
         NetworkEvents.leave_lobby_ev.Trigger()
         lobby <- None
 
-        if status = LoggedIn then
+        if status = NetworkStatus.LoggedIn then
             client.Send(Upstream.LOGOUT)
-            status <- Connected
+            status <- NetworkStatus.Connected
             credentials.Token <- ""
 
     let disconnect () =
@@ -271,7 +276,7 @@ module Network =
             connect()
 
     let deinit () =
-        if status <> NotConnected then
+        if status <> NetworkStatus.NotConnected then
             client.Disconnect()
 
         credentials.Save()

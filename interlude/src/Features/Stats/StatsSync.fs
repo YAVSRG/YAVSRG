@@ -9,7 +9,7 @@ open Interlude.Features.Online
 module StatsSync =
 
     let upload_online_stats () =
-        if Network.status = Network.LoggedIn then
+        if Network.status = NetworkStatus.LoggedIn then
             match Game.Stats.SyncUpstream() with
             | None -> ()
             | Some upstream_data ->

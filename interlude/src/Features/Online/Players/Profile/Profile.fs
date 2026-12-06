@@ -79,7 +79,7 @@ type private Profile(ctx: PlayerListContext) =
     inherit Container(NodeType.None)
 
     let load_profile (container: WebRequestContainer<_>) =
-        if Network.status = Network.Status.LoggedIn then
+        if Network.status = NetworkStatus.LoggedIn then
             match ctx.CurrentPlayer with
             | Some p ->
                 Players.Profile.View.get(
