@@ -29,16 +29,6 @@ module Network =
     let leave_lobby_ev = Event<unit>()
     let disconnected_ev = Event<string>()
 
-    let waiting_registration = waiting_registration_ev.Publish
-    let login_failed = login_failed_ev.Publish
-    let registration_failed = registration_failed_ev.Publish
-    let successful_login = successful_login_ev.Publish
-    let receive_lobby_list = receive_lobby_list_ev.Publish
-    let receive_invite = receive_invite_ev.Publish
-    let on_join_lobby = join_lobby_ev.Publish
-    let on_leave_lobby = leave_lobby_ev.Publish
-    let disconnected = disconnected_ev.Publish
-
     let mutable kicked_no_reconnect: bool = false
     let mutable status: NetworkStatus = NetworkStatus.NotConnected
     let mutable lobby_invites: LobbyInvite list = []
@@ -207,13 +197,12 @@ module Network =
                             .ImportLiveBlock(Time.of_number timestamp, br)
             )
 
-    type NetworkClient() =
-        inherit Client(target_ip, 32767)
-        override this.OnConnected() : unit = on_connected.OnGameThread()
-        override this.OnDisconnected() : unit = on_disconnected.OnGameThread()
-        override this.OnPacketReceived(packet: Downstream) : unit = on_packet_received(this, packet)
-
-    let client = NetworkClient()
+    let client =
+        { new Client(target_ip, 32767) with
+            override this.OnConnected() : unit = on_connected.OnGameThread()
+            override this.OnDisconnected() : unit = on_disconnected.OnGameThread()
+            override this.OnPacketReceived(packet: Downstream) : unit = on_packet_received(this, packet)
+        }
 
     let mutable private api_initialised = false
 
@@ -268,3 +257,13 @@ module Network =
     let join_lobby (id: Guid) : unit =
         assert GameThread.is_game_thread()
         client.Send(Upstream.JOIN_LOBBY(id))
+
+    let waiting_registration = waiting_registration_ev.Publish
+    let login_failed = login_failed_ev.Publish
+    let registration_failed = registration_failed_ev.Publish
+    let successful_login = successful_login_ev.Publish
+    let receive_lobby_list = receive_lobby_list_ev.Publish
+    let receive_invite = receive_invite_ev.Publish
+    let on_join_lobby = join_lobby_ev.Publish
+    let on_leave_lobby = leave_lobby_ev.Publish
+    let disconnected = disconnected_ev.Publish
