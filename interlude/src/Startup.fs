@@ -89,9 +89,9 @@ module Startup =
         Game.SelectedChart.OnKeymodeChanged.Add(options.HandleKeymodeChange)
         Mounts.init()
         Network.init()
-        NetworkEvents.disconnected.Add(fun reason -> Notifications.Error(%"notification.network.disconnected", reason))
+        Network.disconnected.Add(fun reason -> Notifications.Error(%"notification.network.disconnected", reason))
 
-        NetworkEvents.registration_failed.Add(fun reason ->
+        Network.registration_failed.Add(fun reason ->
             Notifications.Error(%"notification.network.registrationfailed", reason)
         )
 

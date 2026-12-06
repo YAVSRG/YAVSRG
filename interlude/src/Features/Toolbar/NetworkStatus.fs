@@ -23,12 +23,12 @@ type NetworkStatus() as this =
         this.Add(dropdown_wrapper)
         base.Init(parent)
 
-        NetworkEvents.login_failed.Add(fun reason ->
+        Network.login_failed.Add(fun reason ->
             if Screen.current_type <> ScreenType.SplashScreen then
                 Notifications.Error(%"notification.network.loginfailed", reason)
         )
 
-        NetworkEvents.successful_login.Add(fun name ->
+        Network.successful_login.Add(fun name ->
             if Screen.current_type <> ScreenType.SplashScreen then
                 Notifications.System([ name ] %> "notification.network.login")
         )

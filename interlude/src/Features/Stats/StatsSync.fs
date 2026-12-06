@@ -35,4 +35,4 @@ module StatsSync =
 
     let init () =
         Game.UserData.OnScoreSaved.Add(fun _ -> upload_online_stats())
-        NetworkEvents.successful_login.Add(fun _ -> sync_online_stats())
+        Network.successful_login.Add(fun _ -> sync_online_stats())

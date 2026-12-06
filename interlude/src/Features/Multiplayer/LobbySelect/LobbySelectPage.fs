@@ -21,9 +21,9 @@ type LobbySelectPage() =
     override this.Content() : Widget =
 
         this.DisposeOnClose(
-            NetworkEvents.receive_lobby_list.Subscribe(fun lobbies -> lobby_list.UpdateList(lobbies)),
-            NetworkEvents.receive_invite.Subscribe(fun _ -> invite_list.UpdateList()),
-            NetworkEvents.join_lobby.Subscribe(fun _ ->
+            Network.receive_lobby_list.Subscribe(fun lobbies -> lobby_list.UpdateList(lobbies)),
+            Network.receive_invite.Subscribe(fun _ -> invite_list.UpdateList()),
+            Network.on_join_lobby.Subscribe(fun _ ->
                 Menu.Exit()
                 Screen.change ScreenType.Lobby Transitions.Default |> ignore
             )

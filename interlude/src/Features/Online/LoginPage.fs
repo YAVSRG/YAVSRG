@@ -19,15 +19,15 @@ type LoginPage() =
     override this.Content() : Widget =
 
         this.DisposeOnClose(
-            NetworkEvents.successful_login.Subscribe(fun _ -> Menu.Back()),
+            Network.successful_login.Subscribe(fun _ -> Menu.Back()),
 
-            NetworkEvents.waiting_registration.Subscribe(fun discord_tag ->
+            Network.waiting_registration.Subscribe(fun discord_tag ->
                 waiting_for_browser <- false
                 RegisterPage(discord_tag).Show()
             ),
 
-            NetworkEvents.login_failed.Subscribe(fun _ -> waiting_for_browser <- false),
-            NetworkEvents.registration_failed.Subscribe(fun _ -> waiting_for_browser <- false)
+            Network.login_failed.Subscribe(fun _ -> waiting_for_browser <- false),
+            Network.registration_failed.Subscribe(fun _ -> waiting_for_browser <- false)
         )
 
         page_container()
