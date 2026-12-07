@@ -71,6 +71,7 @@ type ImportOsuScoresTask(root_folder: string, library: Library) =
 
         let mutable scores = 0
         let mutable new_scores = 0
+        let save_data = library.UserData.GetChartData(chart_hash)
 
         for score in beatmap_score_data.Scores do
             let replay_file =
@@ -86,6 +87,7 @@ type ImportOsuScoresTask(root_folder: string, library: Library) =
                         library.UserData.DeleteScore(chart_hash, score.Timestamp)
 
                     library.UserData.SaveScore(chart_hash, score)
+                    save_data.LastPlayed <- max save_data.LastPlayed score.Timestamp
 
                     scores <- scores + 1
 
