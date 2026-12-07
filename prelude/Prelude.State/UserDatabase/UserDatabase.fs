@@ -157,15 +157,18 @@ and UserDatabase =
 
                 if DbScores.delete_by_timestamp chart_id timestamp this.Database > 0 then
                     remove_score_from_cache()
-                    this.ScoreDeletedEvent.Trigger(chart_id, timestamp)
                     true
                 else
-                    Logging.Debug("No score matched timestamp to be deleted")
                     false
             )
 
     member this.DeleteScore(score_info: ScoreInfo) : bool =
-        this.DeleteScore(score_info.ChartMeta.Hash, score_info.TimePlayed)
+        if this.DeleteScore(score_info.ChartMeta.Hash, score_info.TimePlayed) then
+            this.ScoreDeletedEvent.Trigger(score_info.ChartMeta.Hash, score_info.TimePlayed)
+            true
+        else
+            Logging.Debug("No score matched timestamp to be deleted")
+            false
 
     member this.GetScoresInTimeRange(start_time: int64, end_time: int64) : (string * Score) array =
         DbScores.get_between start_time end_time this.Database
