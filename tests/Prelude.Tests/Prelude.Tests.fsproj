@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
     <GenerateProgramFile>false</GenerateProgramFile>
     <IsTestProject>true</IsTestProject>
+    <RunSettingsFilePath>..\.runsettings</RunSettingsFilePath>
   </PropertyGroup>
   <ItemGroup>
     <None Include="test_data\Osz\2089086 The Living Tombstone - My Ordinary Life (Speed up Ver.).osz">
