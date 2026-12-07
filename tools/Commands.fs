@@ -76,7 +76,6 @@ module Commands =
             .WithCommand("skin_add", "Add a local skin to YAVSRG's skin repo", "folder_name", Skins.add_skin)
 
             .WithCommand("run", "Build and run the client in debug mode", Play.debug_run)
-            .WithCommand("test", "Build and run all tests", Test.run)
 
             .WithCommand(
                 "backbeat_bulk_upload",
