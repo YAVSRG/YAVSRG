@@ -6,6 +6,7 @@ open NUnit.Framework
 open Prelude
 
 [<SetUpFixture>]
+[<Explicit("Integration tests need server running in Docker, excluded from general 'dotnet test'")>]
 type Setup() =
 
     [<OneTimeSetUp>]

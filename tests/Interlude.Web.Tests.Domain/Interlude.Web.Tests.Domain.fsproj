@@ -2,10 +2,10 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-
     <IsPackable>false</IsPackable>
     <GenerateProgramFile>false</GenerateProgramFile>
     <IsTestProject>true</IsTestProject>
+    <RunSettingsFilePath>..\.runsettings</RunSettingsFilePath>
   </PropertyGroup>
 
   <ItemGroup>
