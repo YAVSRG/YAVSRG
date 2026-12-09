@@ -46,7 +46,7 @@ type Pacemaker(ctx: HudContext) =
 
         match ctx.State.Pacemaker with
         | PacemakerState.None -> ()
-        | PacemakerState.Accuracy x ->
+        | PacemakerState.Accuracy(x, _) ->
             if position_cooldown.Complete then
                 ahead_by <- ctx.State.Scoring.PointsScored - ctx.State.Scoring.MaxPossiblePoints * x
                 update_flag_position()
@@ -54,7 +54,7 @@ type Pacemaker(ctx: HudContext) =
 
             flag_position.Update(elapsed_ms)
             position_cooldown.Update(elapsed_ms)
-        | PacemakerState.Replay(_, opposing_score) ->
+        | PacemakerState.Replay(_, _, opposing_score) ->
             if position_cooldown.Complete then
                 opposing_score.Update(time_last_frame)
                 ahead_by <- ctx.State.Scoring.PointsScored - opposing_score.PointsScored

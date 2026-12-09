@@ -40,6 +40,7 @@ type QuitOutBehaviour =
 type PacemakerSettings =
     {
         Accuracy: float
+        FailThreshold: float
         Lamp: int
         PersonalBest: PacemakerPersonalBestMode
         Mode: PacemakerMode
@@ -48,6 +49,7 @@ type PacemakerSettings =
     static member Default =
         {
             Accuracy = 0.95
+            FailThreshold = 0.01
             Lamp = 0
             PersonalBest = PacemakerPersonalBestMode.IfBetter
             Mode = PacemakerMode.Accuracy

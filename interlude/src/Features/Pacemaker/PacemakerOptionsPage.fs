@@ -18,6 +18,9 @@ type PacemakerOptionsPage() =
 
     let accuracy = existing.Accuracy |> Setting.bounded(0.0, 1.0) |> Setting.round 4
 
+    let fail_threshold =
+        existing.FailThreshold |> Setting.bounded(0.0, 0.1) |> Setting.round 4
+
     let lamp = Setting.simple existing.Lamp
 
     let use_personal_best = Setting.simple existing.PersonalBest
@@ -85,6 +88,7 @@ type PacemakerOptionsPage() =
         options.SavePacemakerOptions(
             {
                 Accuracy = accuracy.Value
+                FailThreshold = fail_threshold.Value
                 Lamp = lamp.Value
                 Mode = mode.Value
                 PersonalBest = use_personal_best.Value
