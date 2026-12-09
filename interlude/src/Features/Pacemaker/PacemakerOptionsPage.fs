@@ -79,7 +79,18 @@ type PacemakerOptionsPage() =
                     )
                 )
                     .Help(Help.Info("gameplay.pacemaker.use_personal_best"))
-                    .Pos(11)
+                    .Pos(11),
+                PageSetting(
+                    %"gameplay.pacemaker.fail_threshold",
+                    Slider(
+                        fail_threshold |> Setting.f32,
+                        Step = 0.0001f,
+                        Format = (fun v -> sprintf "%.3g%%" (v * 100.0f))
+                    )
+                )
+                    .Help(Help.Info("gameplay.pacemaker.fail_threshold"))
+                    .Pos(13)
+                    .Conditional(options.EnablePacemakerFailMidway.get_Value)
             )
 
     override this.Title = sprintf "%s %s" Icons.FLAG (%"gameplay.pacemaker")

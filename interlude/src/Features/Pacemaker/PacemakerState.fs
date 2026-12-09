@@ -29,7 +29,7 @@ type PacemakerState =
     member this.Description(can_fail_midway: bool, scoring: ScoreProcessor) : string =
         let acc_threshold_warning (threshold: float) =
             if can_fail_midway then
-                " (" + [ sprintf "%2g%%" (threshold * 100.0) ] %> "pacemaker.fail_threshold_tip" + ")"
+                " (" + [ sprintf "%.3g%%" (threshold * 100.0) ] %> "pacemaker.fail_threshold_tip" + ")"
             else
                 ""
 
