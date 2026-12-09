@@ -1046,6 +1046,7 @@ osz_export.confirm=Export!
 osz_export.hp=HP difficulty
 osz_export.od=Overall difficulty (OD)
 pacemaker.accuracy=Target
+pacemaker.fail_threshold_tip=Fail if %0 behind
 pacemaker.full_combo=Full combo
 pacemaker.n_combo_breaks=%0x combo break, or better
 pacemaker.n_judgements=%0x %1, or better

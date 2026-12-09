@@ -27,9 +27,11 @@ type PacemakerState =
     | ComboBreaks of target_max_count: int
 
     member this.Description(can_fail_midway: bool, scoring: ScoreProcessor) : string =
-
         let acc_threshold_warning (threshold: float) =
-            if can_fail_midway then sprintf " (Fail if %2g%% behind)" (threshold * 100.0) else ""
+            if can_fail_midway then
+                " (" + [ sprintf "%2g%%" (threshold * 100.0) ] %> "pacemaker.fail_threshold_tip" + ")"
+            else
+                ""
 
         match this with
         | PacemakerState.None -> ""
@@ -57,15 +59,17 @@ type PacemakerState =
                 sprintf "%s %s" Icons.FLAG ([ target_max_count.ToString() ] %> "pacemaker.n_combo_breaks")
 
     member this.IsFailedMidway(chart_time: Time, scoring: ScoreProcessor) : bool =
+        let acc_threshold_grace_period () =
+            scoring.MaxPossiblePoints >= 50.0 || chart_time > 10000.0f<ms>
+
         match this with
         | PacemakerState.None -> false
 
         | PacemakerState.Accuracy(target, threshold) ->
-            (scoring.MaxPossiblePoints >= 50.0 || chart_time > 10000.0f<ms>) && target - scoring.Accuracy > threshold
+            acc_threshold_grace_period() && target - scoring.Accuracy > threshold
 
         | PacemakerState.Replay(_, threshold, replay) ->
-            (scoring.MaxPossiblePoints >= 50.0 || chart_time > 10000.0f<ms>)
-            && replay.Accuracy - scoring.Accuracy > threshold
+            acc_threshold_grace_period() && replay.Accuracy - scoring.Accuracy > threshold
 
         | PacemakerState.Judgement(judgement, target_max_count) ->
             let inline has_worse_judgement () : bool =
