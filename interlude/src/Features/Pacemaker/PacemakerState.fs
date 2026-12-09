@@ -1,5 +1,6 @@
 namespace Interlude.Features.Pacemaker
 
+open Prelude
 open Prelude.Mods
 open Prelude.Gameplay.Replays
 open Prelude.Gameplay.Rulesets
@@ -20,20 +21,28 @@ type PacemakerCreationContext =
 [<RequireQualifiedAccess>]
 type PacemakerState =
     | None
-    | Accuracy of float
-    | Replay of float * ScoreProcessor
+    | Accuracy of float * float
+    | Replay of float * float * ScoreProcessor
     | Judgement of judgement: int * target_max_count: int
     | ComboBreaks of target_max_count: int
 
-    member this.Description(scoring: ScoreProcessor) : string =
+    member this.Description(can_fail_midway: bool, scoring: ScoreProcessor) : string =
+        let acc_threshold_warning (threshold: float) =
+            if can_fail_midway then
+                " (" + [ sprintf "%.3g%%" (threshold * 100.0) ] %> "pacemaker.fail_threshold_tip" + ")"
+            else
+                ""
+
         match this with
         | PacemakerState.None -> ""
 
-        | PacemakerState.Accuracy accuracy ->
+        | PacemakerState.Accuracy(accuracy, threshold) ->
             sprintf "%s %s: %s" Icons.FLAG (%"pacemaker.accuracy") (scoring.Ruleset.FormatAccuracy(accuracy))
+            + acc_threshold_warning(threshold)
 
-        | PacemakerState.Replay(accuracy, _) ->
+        | PacemakerState.Replay(accuracy, threshold, _) ->
             sprintf "%s %s: %s" Icons.FLAG (%"pacemaker.vs_score") (scoring.Ruleset.FormatAccuracy(accuracy))
+            + acc_threshold_warning(threshold)
 
         | PacemakerState.Judgement(judgement, target_max_count) ->
             let judgement_name = scoring.Ruleset.JudgementName(judgement)
@@ -49,11 +58,18 @@ type PacemakerState =
             else
                 sprintf "%s %s" Icons.FLAG ([ target_max_count.ToString() ] %> "pacemaker.n_combo_breaks")
 
-    member this.IsFailedMidway(scoring: ScoreProcessor) : bool =
+    member this.IsFailedMidway(chart_time: Time, scoring: ScoreProcessor) : bool =
+        let acc_threshold_grace_period () =
+            scoring.MaxPossiblePoints >= 50.0 || chart_time > 10000.0f<ms>
+
         match this with
         | PacemakerState.None -> false
-        | PacemakerState.Accuracy _ -> false
-        | PacemakerState.Replay _ -> false
+
+        | PacemakerState.Accuracy(target, threshold) ->
+            acc_threshold_grace_period() && target - scoring.Accuracy > threshold
+
+        | PacemakerState.Replay(_, threshold, replay) ->
+            acc_threshold_grace_period() && replay.Accuracy - scoring.Accuracy > threshold
 
         | PacemakerState.Judgement(judgement, target_max_count) ->
             let inline has_worse_judgement () : bool =
@@ -72,9 +88,9 @@ type PacemakerState =
     member this.IsFailedAtEnd(scoring: ScoreProcessor) : bool =
         match this with
         | PacemakerState.None -> false
-        | PacemakerState.Accuracy x -> scoring.Accuracy < x
+        | PacemakerState.Accuracy(x, _) -> scoring.Accuracy < x
 
-        | PacemakerState.Replay(_, vs_score) ->
+        | PacemakerState.Replay(_, _, vs_score) ->
             vs_score.ProcessEntireReplay()
             scoring.Accuracy < vs_score.Accuracy
 
@@ -98,11 +114,11 @@ type PacemakerState =
         let ruleset = ruleset_info.Ruleset
         let ruleset_hash = ruleset_info.Hash
 
-        let inline create_from_score (score_info: ScoreInfo) =
+        let inline create_from_score (pacemaker_settings: PacemakerSettings, score_info: ScoreInfo) =
             let replay_scoring =
                 ScoreProcessor.Create(ruleset_info, score_info.Replay, score_info.WithMods, score_info.Rate)
 
-            PacemakerState.Replay(score_info.Accuracy, replay_scoring)
+            PacemakerState.Replay(score_info.Accuracy, pacemaker_settings.FailThreshold, replay_scoring)
 
         let inline create_from_accuracy (pacemaker_settings: PacemakerSettings) : PacemakerState =
             let personal_best_accuracy =
@@ -117,9 +133,10 @@ type PacemakerState =
                 let with_mods = ModState.apply score.Mods info.Chart
                 let replay = Replay.FromByteArray(score.Replay)
                 let scoring = ScoreProcessor.Create(ruleset_info, replay, with_mods, score.Rate)
-                PacemakerState.Replay(final_accuracy, scoring)
+                PacemakerState.Replay(final_accuracy, pacemaker_settings.FailThreshold, scoring)
 
-            let inline use_accuracy (accuracy: float) = PacemakerState.Accuracy(accuracy)
+            let inline use_accuracy (accuracy: float) =
+                PacemakerState.Accuracy(accuracy, pacemaker_settings.FailThreshold)
 
             match personal_best_accuracy with
             | Some(best_accuracy, _, timestamp) when should_use_personal_best(best_accuracy) ->
@@ -151,7 +168,9 @@ type PacemakerState =
 
         match ctx with
         | PacemakerCreationContext.None -> PacemakerState.None
-        | PacemakerCreationContext.FromScore score_info -> create_from_score(score_info)
+        | PacemakerCreationContext.FromScore score_info ->
+            let pacemaker_settings = options.GetPacemakerOptions()
+            create_from_score(pacemaker_settings, score_info)
 
         | PacemakerCreationContext.FromUserSetting ->
             let pacemaker_settings = options.GetPacemakerOptions()

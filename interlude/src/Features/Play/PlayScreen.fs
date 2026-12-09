@@ -71,7 +71,7 @@ type PlayScreen =
         let start_overlay =
             StartOverlay(
                 info,
-                pacemaker_state.Description(scoring),
+                pacemaker_state.Description(options.EnablePacemakerFailMidway.Value, scoring),
                 fun () ->
                     fade_in.Target <- 1.0f
                     Background.dim(float32 options.BackgroundDim.Value)
@@ -144,7 +144,15 @@ type PlayScreen =
                     stats_exit_reason <- ExitReason.Quit
 
             fade_in.Target <- 0.5f
-            this.Add(FailOverlay(pacemaker_state.Description(scoring), retry, view_score, skip_song))
+
+            this.Add(
+                FailOverlay(
+                    pacemaker_state.Description(options.EnablePacemakerFailMidway.Value, scoring),
+                    retry,
+                    view_score,
+                    skip_song
+                )
+            )
 
         let finish_play (this: IPlayScreen) =
             liveplay.Finish()
@@ -169,7 +177,15 @@ type PlayScreen =
 
             if pacemaker_state.IsFailedAtEnd(scoring) then
                 fade_in.Target <- 0.5f
-                this.Add(FailOverlay(pacemaker_state.Description(scoring), retry, view_score, skip_song))
+
+                this.Add(
+                    FailOverlay(
+                        pacemaker_state.Description(options.EnablePacemakerFailMidway.Value, scoring),
+                        retry,
+                        view_score,
+                        skip_song
+                    )
+                )
             else
                 view_score()
 
@@ -265,7 +281,9 @@ type PlayScreen =
                     this.State.Scoring.Update(liveplay_position)
                     liveplay_position <- max liveplay_position chart_time
 
-                    if options.EnablePacemakerFailMidway.Value && pacemaker_state.IsFailedMidway(scoring) then
+                    if
+                        options.EnablePacemakerFailMidway.Value && pacemaker_state.IsFailedMidway(chart_time, scoring)
+                    then
                         fail_midway this
 
                     if this.State.Scoring.Finished then
