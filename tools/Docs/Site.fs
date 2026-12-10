@@ -1,5 +1,6 @@
 namespace YAVSRG.CLI
 
+open System.Text.Encodings.Web
 open System.Text.RegularExpressions
 open System.IO
 open Percyqaz.Data.Markdown
@@ -37,7 +38,7 @@ module Site =
         and private span (s: MarkdownSpan) =
             match s with
             | Literal(text, _) -> text
-            | InlineCode(code, _) -> sprintf "<code>%s</code>" code
+            | InlineCode(code, _) -> sprintf "<code>%s</code>" (HtmlEncoder.Default.Encode(code))
             | Strong(body, _) -> sprintf "<strong>%s</strong>" (spans body)
             | Emphasis(body, _) -> sprintf "<em>%s</em>" (spans body)
             | DirectLink(body, link, _title, _) -> sprintf "<a href=\"%s\">%s</a>" link (spans body)
@@ -143,9 +144,6 @@ module Site =
 
         for page in all_pages do
             let edit_link =
-                if page.SourcePath = "" then
-                    ""
-                else
                     let relative = Path.GetRelativePath(YAVSRG_PATH, page.SourcePath).Replace('\\', '/')
                     sprintf "https://github.com/YAVSRG/YAVSRG/edit/main/%s" relative
 
@@ -156,7 +154,6 @@ module Site =
                     .Replace("{{content}}", rewrite_markdown_links page.Html)
                     .Replace("{{sidebar}}", render_sidebar all_pages page.Filename)
                     .Replace("{{edit_link}}", edit_link)
-                    .Replace("{{edit_visibility}}", (if edit_link = "" then " hidden" else ""))
                     .Replace("{{counterpart_label}}", { wiki with IsDeveloper = not wiki.IsDeveloper }.Label)
                     .Replace("{{counterpart_path}}", wiki.CounterpartPath)
 
