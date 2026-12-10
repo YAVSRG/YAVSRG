@@ -8,8 +8,8 @@ open Markdig.Extensions
 module Site =
 
     module MarkdownToHtml =
-        
-        let md_to_html(md: string) : string =
+
+        let md_to_html (md: string) : string =
             let pipeline = MarkdownPipelineBuilder().UseSoftlineBreakAsHardlineBreak().Build()
             let doc = Markdown.Parse(md, pipeline)
             Markdown.ToHtml(doc, pipeline)
@@ -32,7 +32,8 @@ module Site =
             IsDeveloper: bool
         }
 
-        member this.Label = if this.IsDeveloper then "Interlude Developer Wiki" else "Interlude Wiki"
+        member this.Label =
+            if this.IsDeveloper then "Interlude Developer Wiki" else "Interlude Wiki"
 
     let private parse_wiki_file (path: string) =
         let text = File.ReadAllText(path).Replace("\r", "")
@@ -104,8 +105,8 @@ module Site =
 
         for page in all_pages do
             let edit_link =
-                    let relative = Path.GetRelativePath(YAVSRG_PATH, page.SourcePath).Replace('\\', '/')
-                    sprintf "https://github.com/YAVSRG/YAVSRG/edit/main/%s" relative
+                let relative = Path.GetRelativePath(YAVSRG_PATH, page.SourcePath).Replace('\\', '/')
+                sprintf "https://github.com/YAVSRG/YAVSRG/edit/main/%s" relative
 
             let page_html =
                 wiki_template
