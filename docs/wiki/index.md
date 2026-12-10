@@ -1,3 +1,7 @@
+---
+title: Welcome
+---
+
 # Welcome to the Interlude Wiki!
 
 This is the place to go for extended information on how a particular feature works.  

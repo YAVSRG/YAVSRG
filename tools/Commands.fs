@@ -8,12 +8,9 @@ module Commands =
 
     // todo: ensure checked out to a branch
     let release_all_in_one () =
-        Wiki.generate_toc()
+        Version.version_change()
         Site.generate_site()
-        Shell.Exec("git", "add docs") |> ignore
-        Shell.Exec("git", "add site") |> ignore
-        Shell.Exec("git", "commit -m \"chore(site): Update site changelog & wiki\"") |> ignore
-        Version.create_publish_commit()
+        Shell.Exec("git", sprintf "commit -a -m \"🏷️ release: Version %s\"" (Version.version())) |> ignore
 
     let register (ctx: ShellContext) =
         ctx
@@ -61,7 +58,6 @@ module Commands =
 
             .WithCommand("bundle_assets", "Bundle all assets for build pipeline", Assets.bundle_assets)
 
-            .WithCommand("generate_wiki_toc", "Generate markdown wiki table of contents", Wiki.generate_toc)
             .WithCommand("generate_site", "Generate site and wiki pages", Site.generate_site)
 
             .WithCommand("server_run_docker", "Runs the game server locally in docker", Server.run_in_docker)

@@ -1400,7 +1400,7 @@ Some settings that I think make more sense as user preference are **still part o
 Please note that your existing HUD settings will be reset by this update - The original config files will not be deleted in case you need to refer to them
 
 # What's new
-- New ingame editor for positioning your HUD elements! You can now click and drag OR use arrow keys
+- New ingame editor for positioning your HUD elements! You can now click and drag OR use arrow keys  
   Please break it and report bugs, I will do a follow up patch based on your feedback
 - Menuing around customising HUD elements ha been redesigned a bit to explain these changes around noteskins
 
@@ -1522,7 +1522,7 @@ Dropping an update before I move house, containing even more stuff directly from
 
 # Improvements
 - Explosion scale soft cap lifted from 200% to 500%
-- Huge stride/improvement in pattern analysis and recommendation algorithm again
+- Huge stride/improvement in pattern analysis and recommendation algorithm again  
   You will have to recache patterns once again to use endless mode
 - (Advanced) setting to disable the confirmation to exit the game
 
@@ -1625,8 +1625,8 @@ I mostly did some more UI improvements :)
 
 # Improvements
 - New skinning feature! You can now add `stageleft` and `stageright` textures to your playfield via a noteskin  
-  Currently this can't be done via the ingame UI, you will need to manually enable it in noteskin.json + add the stageleft.png and stageright.png manually  
-  Contact me in Discord for a detailed tutorial
+  - Currently this can't be done via the ingame UI, you will need to manually enable it in noteskin.json + add the stageleft.png and stageright.png manually  
+  - Contact me in Discord for a detailed tutorial
 - Improved the UI for import screen even more (including a pretty slick indicator when an import is in progress)
 - Rearranged the UI for noteskin selection
 - Fixed a crash when running a freshly installed Interlude on your computer
@@ -1726,7 +1726,7 @@ Feature update 2 of a few in a short span of time!
 # New replay mode features
 - You can pause replays (with space)
 - You can speed up and slow down replays to get a better look (with the normal rate changing keybinds)
-- New hit overlay in replay mode that highlights what judgements and ms deviations every input was awarded
+- New hit overlay in replay mode that highlights what judgements and ms deviations every input was awarded  
   Particularly useful for reading off release timings even on weird skins
 - Playfield dimming effect is now an adjustable slider so you can get the right contrast for the overlay over your notes
 
@@ -1745,7 +1745,7 @@ Feature update 1 of a few in a short span of time
 
 # New features
 - You can set a mode on your presets so when it is selected, all changes are automatically saved to it and you don't need to manually save before switching to another preset
-- You can set your presets to automatically switch depending on the keymode of the chart you are looking at in level select
+- You can set your presets to automatically switch depending on the keymode of the chart you are looking at in level select  
   Example use: To use a different scroll speed, hit position and noteskin for 4k and 7k
   
 How the render engine loads textures has been improved to make this possible, swapping noteskins should be seamless due to preloading the noteskins used by your presets
@@ -1790,7 +1790,7 @@ I will be organising myself over the holiday for hopefully many fast feature upd
 ====
 
 # New features
-- Changed how noteskin textures are rendered/sampled to reduce jagged edges on certain monitors
+- Changed how noteskin textures are rendered/sampled to reduce jagged edges on certain monitors  
   It is on by default for your noteskins, but if you use bars/don't like this, it can be turned off for a crisper look
 - You can now set custom column spacings, per column, per keymode via Options > Noteskins > Playfield
 
@@ -2227,10 +2227,11 @@ Here's some new stuff I added in between weekend excursions
 
 # New cache system
 - Implemented a new organisation system for the cache and Songs folder  
-  YOUR CACHE WILL BE BROKEN WHEN YOU UPDATE, AND A RECACHE WILL BE NEEDED
-  A RECACHE WILL MIGRATE YOUR EXISTING CHARTS TO THE NEW FOLDER STRUCTURE
-  THE RECACHE WILL RUN AUTOMATICALLY WHEN YOU UPDATE AND OPEN THE GAME
-  If that fails, you can still rerun it from Options > Debug > Rebuild cache
+
+  YOUR CACHE WILL BE BROKEN WHEN YOU UPDATE, AND A RECACHE WILL BE NEEDED  
+  A RECACHE WILL MIGRATE YOUR EXISTING CHARTS TO THE NEW FOLDER STRUCTURE  
+  THE RECACHE WILL RUN AUTOMATICALLY WHEN YOU UPDATE AND OPEN THE GAME  
+  If that fails, you can still rerun it from Options > Debug > Rebuild cache  
 - New cache system will simplify many things in the future, like multiplayer downloads
   
 # New features
@@ -2305,7 +2306,7 @@ With your feedback, it will become even more useful
 # Improvements
 - Mod select menu looks a little less poo
 - Noteskin select menu is different, let me know what you think (I have more changes planned but am under time constraints)
-- The 'chart suggestions' feature is now an experimental feature you opt into in the 'Advanced' options menu
+- The 'chart suggestions' feature is now an experimental feature you opt into in the 'Advanced' options menu  
   When you press the random key, it now just gives you an actually random chart by default
 
 # Bug fixes
@@ -2321,9 +2322,9 @@ With your feedback, it will become even more useful
 A few fixes and improvements
 
 # New features
-- The 'Graph Settings' button does something after all this time
+- The 'Graph Settings' button does something after all this time  
   You can now set a mode for a line graph to render, by default it shows your combo progression over time
-- Game now tracks some stats like number of notes hit and your total playtime
+- Game now tracks some stats like number of notes hit and your total playtime  
   This will become a screen you can look at eventually, for now it is hidden away in stats.json (and controls the session time display on the score screen)
   
 # Bug fixes
@@ -2331,7 +2332,7 @@ A few fixes and improvements
 - Scrolling in containers with the arrow keys is no longer janky
 - Scrolling in containers with the mouse wheel is no longer janky
 
-I've also been improving the secret pattern analyser and some of its reports will be showing in level select soon
+I've also been improving the secret pattern analyser and some of its reports will be showing in level select soon  
 You can currently see the output by enabling Printerlude and typing `patterns` in the console
 
 0.6.20
@@ -2340,45 +2341,45 @@ You can currently see the output by enabling Printerlude and typing `patterns` i
 More things you asked for
 
 # 'Vanishing notes' mode
-LNs should also pass the receptors if not hit, and snap into the receptors when hit. They don't at the moment, this is a BUG
-Unfortunately my render code is very old and delicate and I will need a big brain to fix this
+LNs should also pass the receptors if not hit, and snap into the receptors when hit. They don't at the moment, this is a BUG  
+Unfortunately my render code is very old and delicate and I will need a big brain to fix this  
 
 I did however fix a bug with previews - All notes now look like they are being hit perfectly on previews
 
 # Other bug fixes, improvements
-- From now on, any newly cached charts will not break if the Interlude folder is moved somewhere else
+- From now on, any newly cached charts will not break if the Interlude folder is moved somewhere else  
   Run Debug > Rebuild cache in the options menu to apply this fix to your existing charts
 - Optimised the level select screen. For very big open folders (10,000+) charts you should see double the framerate
 - Optimised the 'What's new' screen. As changelogs piled up the screen was starting to run at about 30fps
 
 # New and improved: Progress meter
-Turns out peppy had it right all along, the best way to display chart progress is the familiar pie chart
-The progress meter is now a pie chart, you can reposition it, change the size and colors, etc like the rest of the HUD
+Turns out peppy had it right all along, the best way to display chart progress is the familiar pie chart  
+The progress meter is now a pie chart, you can reposition it, change the size and colors, etc like the rest of the HUD  
 
 !! Existing users: You should click the 'Reset' button on the positioning for your Progress Meter as it will be using the old position of the falling dot
 
 0.6.19
 ====
 
-Some requested features to make the engine feel a little more familiar (mostly for 4k players)
+Some requested features to make the engine feel a little more familiar (mostly for 4k players)  
 I won't go into too much detail because Discord has a 2000 character limit
 
 # 'Vanishing notes' setting
-Go to Debug > Check this setting to make notes render like they do in Stepmania/similar engines
+Go to Debug > Check this setting to make notes render like they do in Stepmania/similar engines  
 Hit notes will vanish and unhit notes will scroll past the receptors until they are hit or count as missed
 
-4k players who play other games and have their reading directly tied to this visual cue, this may make you feel more at home
+4k players who play other games and have their reading directly tied to this visual cue, this may make you feel more at home  
 This is not enabled by default, you need to enable it!
 
 # 'Automatic sync' setting
-Go to Debug > Check this setting to enable automatic sync
-Local offset will be adjusted whenever you finish/restart a chart
-This means you can retry the intro of a chart 1 or 2 times to sync it
-For manual syncing tools, visit Practice mode
+Go to Debug > Check this setting to enable automatic sync  
+Local offset will be adjusted whenever you finish/restart a chart  
+This means you can retry the intro of a chart 1 or 2 times to sync it  
+For manual syncing tools, visit Practice mode  
 
 # 'Prioritise low judges' setting
-Gameplay > HUD > Judgement Meter
-When this setting is OFF (default, and this is new behaviour), the judgement meter always shows the most recent judge
+Gameplay > HUD > Judgement Meter  
+When this setting is OFF (default, and this is new behaviour), the judgement meter always shows the most recent judge  
 When this setting is ON, the judgement meter shows the worst judgement in the last 500ms (or however long the fade time is set)
 
 You may find this less confusing and more familiar, even though it is objectively less useful IMO
@@ -2391,7 +2392,7 @@ You may find this less confusing and more familiar, even though it is objectivel
 
 A couple of bug fixes + progress towards table community workflow
 
-If you have an Interlude account, there is a bot in the Discord that lets you search for songs and charts
+If you have an Interlude account, there is a bot in the Discord that lets you search for songs and charts  
 This same database will power other things like getting a chart you don't have in multiplayer, and installing missing charts for tables
 
 I've mostly been working on that but here are some changes to the client too
@@ -2420,14 +2421,14 @@ Lots of things have changed about tables internally
 
 Something to tide you over while I work on server infrastructure
 
-Accounts are no longer temporary and now is the time to grab your desired username
+Accounts are no longer temporary and now is the time to grab your desired username  
 Early users get the permanent "early tester" badge which will show up on profiles later
 
 # Other changes
 - Some small UI adjustments (buttons now have yellow text on hover)
 - The osu beatmap search has been improved with some new ways to sort and filter charts
 
-As always please report bugs or anything that doesn't seem right quickly upon discovering it
+As always please report bugs or anything that doesn't seem right quickly upon discovering it  
 (and thank you to those that are doing so already :)))
 
 0.6.16
@@ -2438,7 +2439,7 @@ Multiplayer technical leaps
 I'm testing out the new account registration system 
 You can now link an account to your Discord account and that account is how you log into Interlude
 
-**Please note: ** Accounts are currently temporary and get wiped whenever the server restarts
+**Please note: ** Accounts are currently temporary and get wiped whenever the server restarts  
 No data is held against them other than your Discord ID so try and break it/find bugs before I start storing data for real
 
 You have a couple weeks cause I'm going on holiday
@@ -2449,7 +2450,7 @@ You have a couple weeks cause I'm going on holiday
 
 ## Other fixes/improvements
 - The Interlude.exe icon might be back, I'm not really sure until it goes through the build pipeline
-- I've rewritten some major parts of Prelude, hence some time between releases to see if I spot any bugs
+- I've rewritten some major parts of Prelude, hence some time between releases to see if I spot any bugs  
   You may see some improvements in background image detection for .sm files and various metadata conversion fixes
 - Fixed a rare crash when interacting with osu! song search
 - osu! downloads use a different mirror (perhaps multiple mirror options coming soon)
@@ -2462,14 +2463,14 @@ Features and changes that came directly from playtesters in the Discord
 Thank you all for playing and giving feedback
 
 ## Bug fixes
-- Fixed bug in osu! and Wife hit detection reported by Eliminate
+- Fixed bug in osu! and Wife hit detection reported by Eliminate  
   Now you will cbrush just as Mina and Peppy intended
   
 ## Improvements
 - Startup sound effect is no longer DEAFENING as suggested by Jude
 
 ## New features
-- Added "No holds" mod as suggested by Wagg
+- Added "No holds" mod as suggested by Wagg  
   This is not ranked and will not count towards pbs
 - Added Early/Late meter as suggested by lemonmaster
 
@@ -2482,8 +2483,8 @@ Thank you all for playing and giving feedback
 
 ## Features
 - The fabled Judgement Meter HUD item has made a return after many years being commented out
-  Currently it displays all judgements (there is no way to turn off Marvellous/300g from being displayed)
-  Hiding the "perfect" judgements will be added when the early/late meter is added which will also be soon
+  - Currently it displays all judgements (there is no way to turn off Marvellous/300g from being displayed)
+  - Hiding the "perfect" judgements will be added when the early/late meter is added which will also be soon
 
 0.6.15.1
 ====
@@ -2502,10 +2503,10 @@ There will be more stuff later today
 
 ## Features
 - Added gameplay setting presets
-  These can be loaded and saved via Options > Gameplay
-  Stores your scroll speed, hit position, upscroll setting, visual offset, noteskin and lane cover settings
+  - These can be loaded and saved via Options > Gameplay
+  - Stores your scroll speed, hit position, upscroll setting, visual offset, noteskin and lane cover settings
   
-  Try it and tell me what you think
+Try it and tell me what you think
 
 0.6.15
 ====
@@ -2525,9 +2526,9 @@ Fast release on request of Wagg
 ====
 
 ## New stuff
-- Rulesets are no longer part of themes. Instead, rulesets are saved in the new Rulesets folder.
+- Rulesets are no longer part of themes. Instead, rulesets are saved in the new Rulesets folder.  
   The game starts with only SC (J4) installed. You can add your favourite rulesets by going to Imports > Rulesets and using the
-- New ingame downloader for rulesets
+- New ingame downloader for rulesets  
   This is where updates for rulesets will be distributed from now on (although it could be prettier)
   - osu! rulesets have been updated so that the lamp names are better and more useful
 - There's no longer a reason to create your own theme (unless you want to try it out for fun) so I've relegated themes to the debug menu, and noteskin management is done from the Gameplay section of options
@@ -2537,12 +2538,11 @@ Fast release on request of Wagg
   - Tapping the arrow keys with the slider selected allows sane adjustments
 - When adjusting HUD components in the options menu, you can now *hold down* the arrow keys to move things around
 - Multiplayer is open to a slightly wider audience because you don't need to enable console commands to use it any more
-- **PRACTICE MODE**
-  This is a new screen available from level select (see the new target icon, hotkey is V)
-  PRACTICE MODE allows you to play the current chart from a point of your choosing, for practice. There are hotkeys for pausing and retrying from the same point.
-  While paused, you can receive suggestions on what scroll speed, hit position, visual offset or audio offset to use to compensate for how early or late you currently hit when you practice.
-  I encourage you to try using this tool to sort out synchronisation issues and provide any feedback you might have!
-  
+- **PRACTICE MODE**  
+  This is a new screen available from level select (see the new target icon, hotkey is V)  
+  PRACTICE MODE allows you to play the current chart from a point of your choosing, for practice. There are hotkeys for pausing and retrying from the same point.  
+  While paused, you can receive suggestions on what scroll speed, hit position, visual offset or audio offset to use to compensate for how early or late you currently hit when you practice.  
+  I encourage you to try using this tool to sort out synchronisation issues and provide any feedback you might have!  
   After a first round of testing this tool will also be available from multiplayer lobbies so that you can check your synchronisation on those pesky charts you've never played before
   
 Also fixed a bug in the display of miss counts on the score screen
@@ -2654,11 +2654,11 @@ Here's some more multiplayer features!
 ### Features
 - When round ends, you can now see lamp and grade scored by you and other players
 - Pressing "Start round" now has a 5 second countdown so it's less abrupt
-- Added lobby setting: Host rotation (can be turned on/off)
+- Added lobby setting: Host rotation (can be turned on/off)  
   Automatically passes host to the next player whenever a round successfully completes
-- Added lobby setting: Automatic countdown (can be turned on/off)
-  The round countdown automatically begins if everyone is ready
-  If someone is no longer ready, it automatically cancels
+- Added lobby setting: Automatic countdown (can be turned on/off)  
+  - The round countdown automatically begins if everyone is ready
+  - If someone is no longer ready, it automatically cancels
   
 ### Fixes
 - Occasional issues with automatic login on game start
@@ -2671,12 +2671,12 @@ Instead of adding more features to deal with this, there will later be a "Song q
 
 Multiplayer bug fix update
 
-- You can now see invites to lobbies on the lobby list screen
+- You can now see invites to lobbies on the lobby list screen  
   (notifications/alerts when you aren't on this screen are yet to come)
 - Fixed like a good few dozen crash bugs
 - Some small UI improvements while in the lobby screen (mostly indicators for missing a chart)
 - Multiplayer results printed to the chat look a bit better
-- Added a temporary display of live scores while you're playing
+- Added a temporary display of live scores while you're playing  
   This is enabled if Pacemaker is enabled in your theme (and uses its placement data)
 
 0.6.10
@@ -2753,7 +2753,7 @@ Yet Another Quality Of Life Update
 - New feature: There is a clickable back button on options menus (alternative to pressing escape)
 - New feature: You can export your noteskins as .isk files via the noteskins menu
 - Bug fix: Sort by Technical rating is gone
-- Improvement: The mod menu/pacemaker UI has been split
+- Improvement: The mod menu/pacemaker UI has been split  
   And so it shall stay for the time being, so I've removed the WIP markers
 
 0.6.8.5
@@ -2772,7 +2772,7 @@ Bug fix update, Yippee!
 
 Small update grindset
 
-- New feature: Sound effects
+- New feature: Sound effects  
   More will come from this in the future but for now I've brought back a familiar sound when launching the game :)
 - Bug fix: "Favourite" rulesets as picked from the options screen now stay selected even when changing themes
 
@@ -2832,9 +2832,7 @@ Interlude is getting tables because:
 Following on from 0.6.7's collections update, the "Table" library mode and buttons now do more stuff
 
 - Clicking 'Manage Tables' displays a menu where you can select any installed tables if you have any (Check discord for initial release of a test table to try this out)
-
 - Added some hidden stuff for creating and editing your own table. You can toggle it on via Printerlude if you're curious
-
 - I'm in the process of setting up:
 	- Some nice tooling for contributing to tables and publishing changelogs when they get updated
 	- Some infrastructure for installing tables into your Interlude client from the 'Manage Tables' menu
@@ -2845,75 +2843,59 @@ Following on from 0.6.7's collections update, the "Table" library mode and butto
 Collections and quality-of-life update
 
 ## Collections
-
 - Collections have been rewritten. As previously mentioned if anyone has collections they want to keep let me know in the discord.
-  
-- There are two kinds of collection: Folders and Playlists
-  Folders are groups of charts like osu! 'collections'
-  Playlists are ordered lists of charts including the gameplay modifiers and a specific rate for the chart
-  
-- Added library views: All, Collections and Table
-  These are what gets shown on level select.
-  
-  'Table' view is a placeholder for more fleshed out table features
-  'Collections' view lists all collections
-  'All' is just the normal list of every chart you have
-
-- You can quick-add and quick-remove charts from a 'selected' collection (more info is provided by the relevant menus)
+- There are two kinds of collection: Folders and Playlists  
+  - Folders are groups of charts like osu! 'collections'  
+  - Playlists are ordered lists of charts including the gameplay modifiers and a specific rate for the chart
+- Added library views: All, Collections and Table  
+  These are what gets shown on level select.  
+  - 'Table' view is a placeholder for more fleshed out table features  
+  - 'Collections' view lists all collections  
+  - 'All' is just the normal list of every chart you have  
+- You can quick-add and quick-remove charts from a 'selected' collection (more info is provided by the relevant menus)  
   This is a lot quicker and more convenient than going through the right-click menus.
-
-- Collections can be assigned various icons, and these are shown in level select. The display icons are a bit smaller and look better when you also have a comment on the chart.
+- Collections can be assigned various icons, and these are shown in level select.  
+  The display icons are a bit smaller and look better when you also have a comment on the chart.
 
 ## QOL
 
 - Hotkeys can now be individually reset in the keybinds menu
 - Hotkeys can now be reset all at once in the keybinds menu
   **I would recommend doing this as some bindings have been changed and will not automatically change when you update**
-
-- Scoreboard looks a little different :)
-  Also you can now focus it by pressing Z (by default)
-  This lets you navigate it with the keyboard/press enter to view the screen for a score
-  
-- You can press . (by default) to open the context menu for charts (or for scores with the above scoreboard navigation feature)
+- Scoreboard looks a little different :)  
+  - Also you can now focus it by pressing Z (by default)  
+  - This lets you navigate it with the keyboard/press enter to view the screen for a score  
+- You can press . (by default) to open the context menu for charts (or for scores with the above scoreboard navigation feature)  
   Equivalent to right-clicking.
-
 - Added and updated a BUNCH of hotkeys around level select for ease of navigation with keyboard-only if that pleases you
-
 - The hotkey for many level select buttons are shown when displaying the tooltip info for that button. The key to show these is still ? (by default)
-
 - Fixed several bugs:
   - Etterna pack downloads should be up again (caused by expired certificate)
   - Scoreboard refreshes when selecting mods with "Current mods" filter active
   - Some others
-  
 - Various locale consistency fixes
 
 0.6.6
 ====
 
-- Fixed yet another bug in the auto updater
-  It couldn't tell the difference between 0.6.5.1 and 0.6.5.2 so thought the game was up to date
-  So I created this feature release (albeit small) that you can update to
-  
-- Added a changelog button to the main menu
-  It reuses the ingame wiki feature to view the full Interlude changelog
-  It turns yellow when an update is available
-  
-- Ingame wiki/changelog now has a button at the top to install updates
+- Fixed yet another bug in the auto updater  
+  - It couldn't tell the difference between 0.6.5.1 and 0.6.5.2 so thought the game was up to date  
+  - So I created this feature release (albeit small) that you can update to
+- Added a changelog button to the main menu  
+  - It reuses the ingame wiki feature to view the full Interlude changelog  
+  - It turns yellow when an update is available
+- Ingame wiki/changelog now has a button at the top to install updates  
   You can also still update via the debug menu
-  
 - Added a Discord button the main menu. It links to the discord :)
 
 0.6.5.2
 ====
 
-- Removed "Goals" collection type, this is in advance of a new goals system in the future :)
-  This will break your collections.json if you have a Goals collection (I'm certain nobody is)
-  
-  There are other collections changes coming up which may break collections
-  When the time comes, if anyone really does have collections they want to preserve give me a shout in the discord
-  
-- You can now hold right-click to fast scroll on scrolling containers.
+- Removed "Goals" collection type, this is in advance of a new goals system in the future :)  
+  - This will break your collections.json if you have a Goals collection (I'm certain nobody is)  
+  - There are other collections changes coming up which may break collections  
+  - When the time comes, if anyone really does have collections they want to preserve give me a shout in the discord
+- You can now hold right-click to fast scroll on scrolling containers.  
   This is to help with navigating Imports > Etterna packs and Options > Keybinds > Hotkeys
 
 0.6.5.1
@@ -2944,13 +2926,13 @@ If you are on 0.6.2 or below the auto update should work fine, it was to do with
 - You can now set and use per-ruleset pacemakers (e.g. If you are on Wife3 you can set a pacemaker for 93.5%)
 - Pacemakers can either be an accuracy target or a lamp target
 - When enabled, your pace compared to accuracy targets is shown with a flag (a bit like the crown in osu! lobbies)
-- Lamp targets as shown as the amount of "lives" you have
-  Getting the wrong judgement loses a life
-  When you run out of lives, you missed out on the lamp!
-- Special feature: Challenging scores!
-  To challenge a score, right click it in the scoreboard and select "Challenge"
-  This will make it a pacemaker as you play, and indicate if you are ahead or behind the existing score's pace
-  Being ahead/behind is updated based on the accuracy you had at that point in the chart (not final accuracy of that score)
+- Lamp targets as shown as the amount of "lives" you have  
+  - Getting the wrong judgement loses a life  
+  - When you run out of lives, you missed out on the lamp!  
+- Special feature: Challenging scores!  
+  - To challenge a score, right click it in the scoreboard and select "Challenge"  
+  - This will make it a pacemaker as you play, and indicate if you are ahead or behind the existing score's pace  
+  - Being ahead/behind is updated based on the accuracy you had at that point in the chart (not final accuracy of that score)
   
 To access pacemaker settings you can either:
 - Configure them as before under Options > Gameplay > Pacemaker

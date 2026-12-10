@@ -16,6 +16,7 @@ module Constants =
     let RELEASES_PATH = Path.Combine(YAVSRG_PATH, "releases")
     let SITE_PATH = Path.Combine(YAVSRG_PATH, "site")
     let WIKI_FILES_PATH = Path.Combine(YAVSRG_PATH, "docs", "wiki")
+    let DEVELOPER_WIKI_FILES_PATH = Path.Combine(YAVSRG_PATH, "docs", "developers")
     let FULL_CHANGELOG_PATH = Path.Combine(YAVSRG_PATH, "docs", "changelog.md")
     let LATEST_CHANGELOG_PATH = Path.Combine(YAVSRG_PATH, "docs", "changelog-latest.md")
     let DOTNET_VERSION = "net9.0"

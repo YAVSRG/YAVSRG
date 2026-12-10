@@ -1,61 +1,99 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Quaver - Interlude Wiki</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="../../tailwind@2.0.1.min.css" rel="stylesheet">
-    <link href="../../style.css" rel="stylesheet" />
-    <link rel="icon" type="image/x-icon" href="../../favicon.png" />
-  </head>
-  <body class="background-2 akrobat flex flex-row">
-    <div class="flex flex-col top-0 w-full fixed">
-      <div class="py-2 sticky-header">
-        <div
-          class="flex flex-row w-full items-center justify-between container mx-auto">
-          <div class="flex flex-row items-center justify-center text-2xl">
-            <img class="h-10 ml-10 mr-6" src="../../favicon.png" />
-            <a class="mr-8" href="../../index.html">Home</a>
-            <a class="mr-8" href="../changelog.html">News</a>
-            <a class="mr-8 underline" href="index.html">Wiki</a>
-          </div>
-          <div
-            class="flex flex-row items-center justify-center text-2xl mr-10 gap-x-6">
-            <a href="../../discord.html">
-              <svg viewBox="0 0 127.14 96.36" class="h-6"
-                xmlns="http://www.w3.org/2000/svg"><path fill="currentColor"
-                  d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z" /></svg>
-            </a>
-            <a href="https://github.com/YAVSRG/YAVSRG">
-              <svg viewBox="0 0 98 96" class="h-8"
-                xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
-                  fill="currentColor" /></svg>
-            </a>
-          </div>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="theme-color" content="#042125"/>
+        <title>Quaver - Interlude Wiki</title>
+        <link href="../../tailwind@2.0.1.min.css" rel="stylesheet">
+        <link href="../../style.css" rel="stylesheet"/>
+        <link rel="icon" type="image/x-icon" href="../../favicon.png"/>
+    </head>
+    <body class="page">
+        <header class="header">
+            <div class="header-inner">
+				<nav class="top-links" aria-label="Site navigation">
+					<img class="header-favicon" src="../../favicon.png"/> <a class="header-link" href="../../index.html">Home</a> <a class="header-link" href="../changelog.html">News</a> <a class="header-link" href="../wiki/index.html">Wiki</a>
+				</nav>
+				<div class="header-icon-links">
+					<a href="../../discord.html">
+					<svg viewBox="0 0 127.14 96.36" class="header-icon-discord" xmlns="http://www.w3.org/2000/svg">
+						<path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+					</svg>
+					</a> <a href="https://github.com/YAVSRG/YAVSRG">
+					<svg viewBox="0 0 98 96" class="header-icon-github" xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="currentColor"/>
+					</svg>
+					</a>
+				</div>
+			</div>
+        </header>
+        <div class="wiki-layout">
+            <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Interlude Wiki pages">
+                <div class="wiki-sidebar-heading">Interlude Wiki</div>
+                <nav class="wiki-page-list"><a class="wiki-sidebar-link wiki-home-link" href="index.html">Welcome</a><a class="wiki-sidebar-link" href="adding_songs.html">Adding songs</a>
+<a class="wiki-sidebar-link" href="skinning_huds.html">HUD layouts</a>
+<a class="wiki-sidebar-link" href="how_to_play.html">How to play</a>
+<a class="wiki-sidebar-link" href="performance_input.html">Input</a>
+<a class="wiki-sidebar-link" href="performance_diagnosis.html">Introduction</a>
+<a class="wiki-sidebar-link" href="skinning.html">Introduction</a>
+<a class="wiki-sidebar-link" href="level_select.html">Level select</a>
+<a class="wiki-sidebar-link" href="skinning_noteskins.html">Noteskins</a>
+<a class="wiki-sidebar-link" href="migrate_quaver.html" aria-current="page">Quaver</a>
+<a class="wiki-sidebar-link" href="performance_recording.html">Recording</a>
+<a class="wiki-sidebar-link" href="rulesets.html">Rulesets</a>
+<a class="wiki-sidebar-link" href="migrate_sm_etterna.html">StepMania/Etterna</a>
+<a class="wiki-sidebar-link" href="migrate_osu_mania.html">osu!mania</a></nav>
+                <div class="wiki-sidebar-switch">
+                    <span>See also</span><a href="../developers/index.html">Interlude Developer Wiki</a>
+                </div>
+            </aside>
+            <main class="wiki-main" id="wiki-content">
+                <div class="wiki-mobile-bar">
+                    <button class="wiki-menu-button" type="button" aria-expanded="false" aria-controls="wiki-sidebar"><span>☰ Interlude Wiki</span></button>
+                </div>
+                <article class="wiki-article">
+                    <div class="wiki-article-content markdown"><h1 id="migrating-from-quaver">Migrating from Quaver</h1>
+<p>Already play Quaver? This guide will walk you through migrating most of your data to Interlude.</p>
+<p>If you encounter any bugs or things that don't look right, feel free to ask in the Discord server.</p>
+<p>::::</p>
+<h2 id="step-1-songs">Step 1: Songs</h2>
+<p>In Options &gt; Library, there is a tool for linking your existing Quaver Songs library to Interlude.<br />
+It will first try to auto detect the folder, but if that doesn't work you can just link by dropping your Quaver <strong>'Songs' folder</strong> onto the Interlude window <strong>when the menu asks you to.</strong></p>
+<p>By linking your libraries instead of fully importing them, audio files and background images are not copied, so the Interlude version of the song library should only be a few MB (saves on drive space if you play both).<br />
+There is also an option to automatically import newly added charts whenever Interlude launches.</p>
+<p>It may take a few minutes to complete the import, but it will work in the background and you can play what songs have already been imported.</p>
+<p>You can also download new osu! Beatmaps or Etterna packs ingame via the Import screen.</p>
+<p>::::</p>
+<h2 id="step-2-noteskins">Step 2: Noteskins</h2>
+<p>There is no automatic conversion process for Quaver skins, but on the Noteskins tab of the Import screen, there is a button to detect and import skins from osu!<br />
+The game will prompt you for which keymode to import, and then try its best to convert the skin to a matching Interlude noteskin.</p>
+<p>If you don't have an equivalent osu!mania skin, you could try you hand at porting your skin by renaming files manually - see the <a href="skinning.html">Noteskins guide</a>.</p>
+<p>Alternatively, there are many noteskins available for download from the same screen - If you use a common skin it may already be there!</p>
+<p>::::</p>
+<h2 id="step-4-scroll-speed-visual-and-audio-sync">Step 4: Scroll speed, visual and audio sync</h2>
+<p>Under Options &gt; Gameplay &gt; Scroll speed, there is an indicator of what Interlude scroll speed is equal to what Quaver scroll speed.<br />
+Once that's set up, I recommend using Practice Mode to adjust your hit position and audio sync to your comfort.</p>
+</div>
+                    <div class="wiki-edit">
+                        <a href="https://github.com/YAVSRG/YAVSRG/edit/main/docs/wiki/migrate_quaver.md">Edit on GitHub</a>
+                    </div>
+                </article>
+            </main>
         </div>
-      </div>
-    </div>
-    <div class="flex flex-col h-screen w-full justify-between">
-
-      <div class="mx-4 pt-20">
-        <!-- content -->
-        <div class="w-full p-10 space-y-8">
-          <div class="frame text-2xl container flex flex-col mx-auto p-4"><h1 class="text-3xl">Migrating from Quaver</h1><p class="leading-8 mb-4">Already play Quaver? This guide will walk you through migrating most of your data to Interlude.</p><p class="leading-8 mb-4">If you encounter any bugs or things that don't look right, feel free to ask in the Discord server.</p></div><div class="frame text-2xl container flex flex-col mx-auto p-4"><h2 class="text-3xl">Step 1: Songs</h2><p class="leading-8 mb-4">In Options &gt; Library, there is a tool for linking your existing Quaver Songs library to Interlude.<br/>It will first try to auto detect the folder, but if that doesn't work you can just link by dropping your Quaver <strong>'Songs' folder</strong> onto the Interlude window <strong>when the menu asks you to.</strong></p><p class="leading-8 mb-4">By linking your libraries instead of fully importing them, audio files and background images are not copied, so the Interlude version of the song library should only be a few MB (saves on drive space if you play both).<br/>There is also an option to automatically import newly added charts whenever Interlude launches.</p><p class="leading-8 mb-4">It may take a few minutes to complete the import, but it will work in the background and you can play what songs have already been imported.</p><p class="leading-8 mb-4">You can also download new osu! Beatmaps or Etterna packs ingame via the Import screen.</p></div><div class="frame text-2xl container flex flex-col mx-auto p-4"><h2 class="text-3xl">Step 2: Noteskins</h2><p class="leading-8 mb-4">There is no automatic conversion process for Quaver skins, but on the Noteskins tab of the Import screen, there is a button to detect and import skins from osu!<br/>The game will prompt you for which keymode to import, and then try its best to convert the skin to a matching Interlude noteskin.</p><p class="leading-8 mb-4">If you don't have an equivalent osu!mania skin, you could try you hand at porting your skin by renaming files manually - see the <a class="underline" href="skinning.html">Noteskins guide</a>.</p><p class="leading-8 mb-4">Alternatively, there are many noteskins available for download from the same screen - If you use a common skin it may already be there!</p></div><div class="frame text-2xl container flex flex-col mx-auto p-4"><h2 class="text-3xl">Step 4: Scroll speed, visual and audio sync</h2><p class="leading-8 mb-4">Under Options &gt; Gameplay &gt; Scroll speed, there is an indicator of what Interlude scroll speed is equal to what Quaver scroll speed.<br/>Once that's set up, I recommend using Practice Mode to adjust your hit position and audio sync to your comfort.</p></div>
-        </div>
-      </div>
-
-      <!-- footer -->
-      <footer
-        class="footer text-2xl px-4 flex flex-col lg:flex-row items-center justify-center gap-x-5">
-        <span>© Percyqaz 2018-2026</span>
-        <div></div>
-        <a href="../../terms_of_service.html">Terms</a>
-        <a href="../../privacy_policy.html">Privacy</a>
-        <a href="mailto:dmca@yavsrg.net">DMCA</a>
-      </footer>
-
-    </div>
-  </body>
+		<footer class="footer">
+			<span>© Percyqaz 2018-2026</span>
+			<div></div>
+			<a href="terms_of_service.html">Terms</a> <a href="privacy_policy.html">Privacy</a> <a href="mailto:dmca@yavsrg.net">DMCA</a>
+		</footer>
+        <script>
+      const menuButton = document.querySelector('.wiki-menu-button');
+      const sidebar = document.querySelector('.wiki-sidebar');
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        sidebar.classList.toggle('wiki-sidebar-open', !isOpen);
+      });
+        </script>
+    </body>
 </html>

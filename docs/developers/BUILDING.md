@@ -1,3 +1,7 @@
+---
+title: Building from source
+---
+
 ## Requirements
 
 - [Git](https://git-scm.com/downloads) **including Git Bash if you're on Windows (option in the installer)**

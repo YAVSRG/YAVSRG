@@ -1,3 +1,7 @@
+---
+title: Contributing
+---
+
 # Contributing to Interlude
 
 Thank you for taking the time to contribute to Interlude!

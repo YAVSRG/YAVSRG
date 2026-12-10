@@ -1,24 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
-	<PackAsTool>true</PackAsTool>
-	<ToolCommandName>yavsrg</ToolCommandName>
-	<PackageOutputPath>./nupkg</PackageOutputPath>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>yavsrg</ToolCommandName>
+    <PackageOutputPath>./nupkg</PackageOutputPath>
   </PropertyGroup>
-
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <Tailcalls>True</Tailcalls>
     <Optimize>True</Optimize>
   </PropertyGroup>
-
   <ItemGroup>
     <Compile Include="Constants.fs" />
     <Compile Include="Shell.fs" />
     <Compile Include="SourceFiles.fs" />
-    <Compile Include="Docs\Wiki.fs" />
-    <Compile Include="Docs\Site.fs" />
     <Compile Include="Codebase\Formatting.fs" />
     <Compile Include="Client\Localisation.fs" />
     <Compile Include="Client\Version.fs" />
@@ -31,21 +26,20 @@
     <Compile Include="Content\Charts\Check.fs" />
     <Compile Include="Content\Charts\Upload.fs" />
     <Compile Include="Content\Skins.fs" />
+    <Compile Include="Docs\Wiki.fs" />
+    <Compile Include="Docs\Site.fs" />
     <Compile Include="Commands.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Include="Backblaze.Client" Version="1.0.1" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\libraries\Percyqaz.Shell\src\Percyqaz.Shell.fsproj" />
     <ProjectReference Include="..\prelude\Prelude.State\Prelude.State.fsproj" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Update="FSharp.Core" Version="9.0.201" />
   </ItemGroup>
-
 </Project>
