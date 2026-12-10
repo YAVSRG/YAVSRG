@@ -33,6 +33,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Backblaze.Client" Version="1.0.1" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\libraries\Percyqaz.Shell\src\Percyqaz.Shell.fsproj" />

@@ -1,58 +1,17 @@
 namespace YAVSRG.CLI
 
-open System.Text.Encodings.Web
 open System.Text.RegularExpressions
 open System.IO
-open Percyqaz.Data.Markdown
+open Markdig
 
 module Site =
 
     module MarkdownToHtml =
-
-        let rec private paragraph (p: MarkdownParagraph) =
-            match p with
-            | Heading(size, body, _) -> sprintf "<h%i>%s</h%i>" size (spans body) size
-            | Paragraph(body, _) -> sprintf "<p>%s</p>" (spans body)
-            | Span(body, _) -> spans body
-            | ListBlock(_kind, items, _) ->
-                let content =
-                    items |> List.map(fun ps -> sprintf "<li>%s</li>" (paragraphs ps)) |> String.concat ""
-
-                sprintf "<ul>%s</ul>" content
-            | HorizontalRule(_char, _) -> "<hr/>"
-            | CodeBlock(code, _, _, _language, _, _) -> sprintf "<pre><code>%s</code></pre>" code
-            | QuotedBlock(ps, _) -> sprintf "<blockquote>%s</blockquote>" (paragraphs ps)
-            | YamlFrontmatter _
-            | TableBlock _
-            | OutputBlock _
-            | OtherBlock _
-            | LatexBlock _
-            | EmbedParagraphs _
-            | InlineHtmlBlock _ -> ""
-
-        and private paragraphs (ps: MarkdownParagraphs) =
-            List.map paragraph ps |> String.concat ""
-
-        and private spans (ss: MarkdownSpans) = List.map span ss |> String.concat ""
-
-        and private span (s: MarkdownSpan) =
-            match s with
-            | Literal(text, _) -> text
-            | InlineCode(code, _) -> sprintf "<code>%s</code>" (HtmlEncoder.Default.Encode(code))
-            | Strong(body, _) -> sprintf "<strong>%s</strong>" (spans body)
-            | Emphasis(body, _) -> sprintf "<em>%s</em>" (spans body)
-            | DirectLink(body, link, _title, _) -> sprintf "<a href=\"%s\">%s</a>" link (spans body)
-            | DirectImage(_body, link, title, _) ->
-                sprintf "<img src=\"%s\" alt=\"%s\" />" link (Option.defaultValue "" title)
-            | IndirectImage(_body, _link, _key, _) -> ""
-            | IndirectLink(_body, _original, _key, _) -> ""
-            | AnchorLink(_link, _) -> ""
-            | HardLineBreak _ -> "<br/>"
-            | EmbedSpans(_custom_spans, _) -> ""
-            | LatexDisplayMath(_code, _) -> ""
-            | LatexInlineMath(_code, _) -> ""
-
-        let render_document (md: MarkdownDocument) = paragraphs md.Paragraphs
+        
+        let md_to_html(md: string) : string =
+            let pipeline = MarkdownPipelineBuilder().Build()
+            let doc = Markdown.Parse(md, pipeline)
+            Markdown.ToHtml(doc, pipeline)
 
     //// WIKI GENERATOR
 
@@ -91,7 +50,7 @@ module Site =
         if not(header_info.ContainsKey("title")) then
             failwithf "Page at '%s' is missing 'title'" path
 
-        let html = split.[2] |> Markdown.Parse |> MarkdownToHtml.render_document
+        let html = split.[2] |> MarkdownToHtml.md_to_html
 
         {
             Title = header_info.["title"]
@@ -178,12 +137,12 @@ module Site =
         let build_page (file: string) (title: string) (content: string) =
             File.WriteAllText(file, template.Replace("{{title}}", title).Replace("{{content}}", content))
 
-        Markdown.Parse(File.ReadAllText(Path.Combine(SITE_PATH, "templates", "terms_of_service.md")))
-        |> MarkdownToHtml.render_document
+        File.ReadAllText(Path.Combine(SITE_PATH, "templates", "terms_of_service.md"))
+        |> MarkdownToHtml.md_to_html
         |> build_page (Path.Combine(SITE_PATH, "files", "terms_of_service.html")) "Terms of Service"
 
-        Markdown.Parse(File.ReadAllText(Path.Combine(SITE_PATH, "templates", "privacy_policy.md")))
-        |> MarkdownToHtml.render_document
+        File.ReadAllText(Path.Combine(SITE_PATH, "templates", "privacy_policy.md"))
+        |> MarkdownToHtml.md_to_html
         |> build_page (Path.Combine(SITE_PATH, "files", "privacy_policy.html")) "Privacy Policy"
 
     let private generate_changelog () : unit =
@@ -197,8 +156,7 @@ module Site =
             |> re.Split
             |> Array.map _.Trim()
             |> Array.except [ "" ]
-            |> Array.map Markdown.Parse
-            |> Array.map MarkdownToHtml.render_document
+            |> Array.map MarkdownToHtml.md_to_html
             |> Array.map(sprintf "<div class=\"frame container flex flex-col mx-auto p-4\">%s</div>")
             |> String.concat ""
 
