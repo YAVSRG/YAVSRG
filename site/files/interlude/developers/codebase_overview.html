@@ -43,11 +43,11 @@
                     <button class="wiki-menu-button" type="button" aria-expanded="false" aria-controls="wiki-sidebar"><span>☰ Interlude Developer Wiki</span></button>
                 </div>
                 <article class="wiki-article">
-                    <div class="wiki-article-content markdown"><h4>Brief overview of parts of the codebase</h4>
+                    <div class="wiki-article-content markdown"><h4 id="brief-overview-of-parts-of-the-codebase">Brief overview of parts of the codebase</h4>
 <p>For people reading it/trying to find it</p>
 <p>Projects not mentioned are probably deliberately mentioned because there is nothing of use to you there</p>
 <p>If this is not up to date or you can't find what you're looking for, ask in <a href="https://yavsrg.net/discord">the Discord</a></p>
-<h2>YAVSRG.CLI</h2>
+<h2 id="yavsrgcli">YAVSRG.CLI</h2>
 <p>Contains meta-tools to help with working on other projects in this repository<br />
 Can be installed as a <code>yavsrg</code> command on the command line, and contains tools to:</p>
 <ul>
@@ -56,7 +56,7 @@ Can be installed as a <code>yavsrg</code> command on the command line, and conta
 <li>Perform first-time setup for developers who want to build and run the client/server locally</li>
 <li>Various tools just for me for maintenance purposes</li>
 </ul>
-<h2>Prelude</h2>
+<h2 id="prelude">Prelude</h2>
 <p>Core library for Interlude, it's a library which means its functions can be used independently of the game client<br />
 i.e. someone could make a tool using Prelude that uses its ability to parse osu! storyboards, or to manipulate Interlude noteskins</p>
 <p>It contains code for:</p>
@@ -68,10 +68,10 @@ i.e. someone could make a tool using Prelude that uses its ability to parse osu!
 <li>Chart caching, sorting, grouping, searching, filtering</li>
 <li>Difficulty calculation and pattern analysis</li>
 </ul>
-<h2>Prelude.Playground</h2>
+<h2 id="preludeplayground">Prelude.Playground</h2>
 <p>Console app where I write scripts to hand-test Prelude features<br />
 Also contains some historical projects where I've used Prelude as a tool for generating storyboards/custom osu! beatmaps which can serve as examples</p>
-<h1>Percyqaz.Flux</h1>
+<h1 id="percyqazflux">Percyqaz.Flux</h1>
 <p>Core game engine and framework<br />
 It is a separate library so I can reuse it as a component for future projects (like a chart editor, and some future other games maybe)</p>
 <p>It contains code for:</p>
@@ -80,7 +80,7 @@ It is a separate library so I can reuse it as a component for future projects (l
 <li>Handling all input, rendering, audio</li>
 <li>Stuff for building a UI out of components called Widgets</li>
 </ul>
-<h2>Interlude</h2>
+<h2 id="interlude">Interlude</h2>
 <p>The game client</p>
 <p>Consists of:</p>
 <ul>
@@ -88,10 +88,10 @@ It is a separate library so I can reuse it as a component for future projects (l
 <li>Loading game content via Prelude</li>
 <li>Features powered by Prelude</li>
 </ul>
-<h2>Interlude.Web.Shared</h2>
+<h2 id="interludewebshared">Interlude.Web.Shared</h2>
 <p>Contains the online protocol for Interlude client &lt;-&gt; Interlude server<br />
 Both the socket protocol for sending packets live (for multiplayer) and the request formats for the Web API</p>
-<h2>Interlude.Web</h2>
+<h2 id="interludeweb">Interlude.Web</h2>
 <p>Contains the web server for Interlude online features, which hosts:</p>
 <ul>
 <li>A discord bot primarily for admin commands and monitoring</li>

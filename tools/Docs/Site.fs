@@ -3,13 +3,22 @@ namespace YAVSRG.CLI
 open System.Text.RegularExpressions
 open System.IO
 open Markdig
+open Markdig.Extensions.AutoIdentifiers
 
 module Site =
 
     module MarkdownToHtml =
 
-        let md_to_html (md: string) : string =
-            let pipeline = MarkdownPipelineBuilder().UseSoftlineBreakAsHardlineBreak().Build()
+        let md_to_html (heading_slugs: bool) (md: string) : string =
+            let pipeline =
+                if heading_slugs then
+                    MarkdownPipelineBuilder()
+                        .UseSoftlineBreakAsHardlineBreak()
+                        .UseAutoIdentifiers(AutoIdentifierOptions.GitHub)
+                        .Build()
+                else
+                    MarkdownPipelineBuilder().UseSoftlineBreakAsHardlineBreak().Build()
+
             let doc = Markdown.Parse(md, pipeline)
             Markdown.ToHtml(doc, pipeline)
 
@@ -51,7 +60,7 @@ module Site =
         if not(header_info.ContainsKey("title")) then
             failwithf "Page at '%s' is missing 'title'" path
 
-        let html = split.[2] |> MarkdownToHtml.md_to_html
+        let html = split.[2] |> MarkdownToHtml.md_to_html true
 
         {
             Title = header_info.["title"]
@@ -143,11 +152,11 @@ module Site =
             File.WriteAllText(file, template.Replace("{{title}}", title).Replace("{{content}}", content))
 
         File.ReadAllText(Path.Combine(SITE_PATH, "templates", "terms_of_service.md"))
-        |> MarkdownToHtml.md_to_html
+        |> MarkdownToHtml.md_to_html false
         |> build_page (Path.Combine(SITE_PATH, "files", "terms_of_service.html")) "Terms of Service"
 
         File.ReadAllText(Path.Combine(SITE_PATH, "templates", "privacy_policy.md"))
-        |> MarkdownToHtml.md_to_html
+        |> MarkdownToHtml.md_to_html false
         |> build_page (Path.Combine(SITE_PATH, "files", "privacy_policy.html")) "Privacy Policy"
 
     let private generate_changelog () : unit =
@@ -161,7 +170,7 @@ module Site =
             |> re.Split
             |> Array.map _.Trim()
             |> Array.except [ "" ]
-            |> Array.map MarkdownToHtml.md_to_html
+            |> Array.map(MarkdownToHtml.md_to_html false)
             |> Array.map(sprintf "<div class=\"frame container flex flex-col mx-auto p-4\">%s</div>")
             |> String.concat ""
 

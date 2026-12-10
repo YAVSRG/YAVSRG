@@ -43,7 +43,7 @@
                     <button class="wiki-menu-button" type="button" aria-expanded="false" aria-controls="wiki-sidebar"><span>☰ Interlude Developer Wiki</span></button>
                 </div>
                 <article class="wiki-article">
-                    <div class="wiki-article-content markdown"><h2>Requirements</h2>
+                    <div class="wiki-article-content markdown"><h2 id="requirements">Requirements</h2>
 <ul>
 <li><a href="https://git-scm.com/downloads">Git</a> <strong>including Git Bash if you're on Windows (option in the installer)</strong></li>
 <li><a href="https://dotnet.microsoft.com/en-us/download/dotnet/9.0">.NET 9 SDK</a> <strong>be sure you get the SDK, not the Runtime</strong></li>
@@ -53,18 +53,18 @@
 <pre><code class="language-bash">echo 'example'
 </code></pre>
 <hr />
-<h2>Building</h2>
-<h3>1. Clone the repository</h3>
+<h2 id="building">Building</h2>
+<h3 id="1-clone-the-repository">1. Clone the repository</h3>
 <p>First navigate somewhere you want to store the codebase, then:</p>
 <pre><code class="language-bash">git clone https://github.com/YAVSRG/YAVSRG.git --recurse-submodules
 cd YAVSRG
 </code></pre>
 <p><a href="#i-forgot---recurse-submodules-when-checking-out-now-what">FAQ: Forgot --recurse-submodules</a></p>
-<h3>2. Install required dotnet tools</h3>
+<h3 id="2-install-required-dotnet-tools">2. Install required dotnet tools</h3>
 <pre><code class="language-bash">dotnet tool restore
 </code></pre>
 <p>Successful result: <code>Restore was successful.</code></p>
-<h3>3. Build and run the game once</h3>
+<h3 id="3-build-and-run-the-game-once">3. Build and run the game once</h3>
 <pre><code class="language-bash">./scripts/yavsrg.sh run
 </code></pre>
 <p><a href="#permission-denied-error">FAQ: Permission denied</a></p>
@@ -72,7 +72,7 @@ cd YAVSRG
 <p>If the game opens, you're all set! See the <a href="CONTRIBUTING.html">contributor guide</a> for the process of submitting fixes or features</p>
 <p>After this, usual <code>dotnet run</code> and <code>dotnet build</code> commands will work correctly, and your IDE of choice should be able to build and run the game<br />
 If you don't have a preferred IDE, I would recommend <a href="https://www.jetbrains.com/rider/">JetBrains Rider</a> for its good F# support</p>
-<h3>4. <strong>(Optional)</strong> Add <code>yavsrg</code> command to your path</h3>
+<h3 id="4-optional-add-yavsrg-command-to-your-path">4. <strong>(Optional)</strong> Add <code>yavsrg</code> command to your path</h3>
 <p>If you are working in multiple worktrees at once, stick to running the script directly as that will run in the worktree it's being executed in<br />
 This adds <code>yavsrg</code> globally so you can run commands quickly e.g. <code>yavsrg run</code> vs <code>./scripts/yavsrg.sh run</code>:</p>
 <pre><code class="language-bash">./scripts/yavsrg.sh update_cli
@@ -83,24 +83,24 @@ This adds <code>yavsrg</code> globally so you can run commands quickly e.g. <cod
 </code></pre>
 <p>You should see a list of commands, rather than a not found error</p>
 <p><a href="#dotnet-tool-yavsrg-not-found">FAQ: Command not found</a></p>
-<h3>5. <strong>(Optional)</strong> Share data with another installation of Interlude</h3>
+<h3 id="5-optional-share-data-with-another-installation-of-interlude">5. <strong>(Optional)</strong> Share data with another installation of Interlude</h3>
 <p>In YAVSRG/interlude/src/bin/Debug/net9.0/config.json you can edit <code>WorkingDirectory</code> to whatever is convenient</p>
 <p>I use <code>&quot;C:/Interlude/dev&quot;</code> on Windows</p>
 <p>If you previously installed Interlude somewhere else, setting it to that path means both copies share data</p>
-<h2>Common issues</h2>
-<h3>I forgot --recurse-submodules when checking out, now what?</h3>
+<h2 id="common-issues">Common issues</h2>
+<h3 id="i-forgot---recurse-submodules-when-checking-out-now-what">I forgot --recurse-submodules when checking out, now what?</h3>
 <p>This will fix them:</p>
 <pre><code class="language-bash">git submodule update --init libraries/Percyqaz.Common libraries/Percyqaz.Data libraries/Percyqaz.Shell
 </code></pre>
-<h3>Permission denied error</h3>
+<h3 id="permission-denied-error">Permission denied error</h3>
 <p>If running <code>yavsrg.sh</code> gives a permission error/cannot be executed, give it execute permission</p>
 <pre><code class="language-bash">chmod +x ./scripts/yavsrg.sh
 </code></pre>
-<h3>Missing DLLs</h3>
+<h3 id="missing-dlls">Missing DLLs</h3>
 <p>The <code>run</code> command ensures you have the correct libraries for your platform placed in YAVSRG/interlude/src/bin/Debug/net9.0<br />
 If not, the game will let you know on launch - Look for them here https://github.com/YAVSRG/YAVSRG/tree/main/engine/lib (you need both the main and the fx one)</p>
 <p>If your platform isn't there contact me in the discord or search online for it</p>
-<h3>Dotnet tool yavsrg not found</h3>
+<h3 id="dotnet-tool-yavsrg-not-found">Dotnet tool yavsrg not found</h3>
 <p>Try this first, it will temporarily fix it until you reopen the terminal:</p>
 <pre><code class="language-bash">export PATH=$HOME/.dotnet/tools:$PATH
 </code></pre>
