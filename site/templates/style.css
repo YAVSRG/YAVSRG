@@ -618,26 +618,25 @@ a:hover {
         display: block;
     }
     .wiki-main {
-        padding: 0 20px;
+        padding-left: 20px;
+        padding-right: 20px;
     }
     .wiki-mobile-bar {
         display: flex;
         align-items: center;
-        gap: 14px;
+		justify-items: left;
         min-height: 56px;
-        color: #cbd4d7;
-        border-bottom: 1px solid #ffffff26;
-        margin-bottom: 25px;
-        font-size: .9rem;
+        margin: 16px 0;
     }
     .wiki-menu-button {
-        border: 1px solid #ffffff55;
+        border: 5px solid var(--cyan-accent);
         border-radius: 5px;
         background: var(--cyan);
         padding: 8px 11px;
         color: white;
-        font: inherit;
-        cursor: pointer;
+		font-size: 1.5rem;
+		line-height: 2rem;
+		text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
     }
     .wiki-menu-button span {
         margin-left: 5px;
