@@ -468,7 +468,7 @@ a:hover {
 .wiki-main {
 	height: 100%;
 	max-width: 1540px;
-	margin-left: min(0, calc((100vw - 1540px) / 2));
+	margin-left: max(0px, calc((100vw - 1540px) / 2 - 260px));
     display: flex;
     flex-direction: column;
     padding: 60px 0 0 0;
