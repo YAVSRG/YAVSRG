@@ -3,13 +3,14 @@ namespace YAVSRG.CLI
 open System.Text.RegularExpressions
 open System.IO
 open Markdig
+open Markdig.Extensions
 
 module Site =
 
     module MarkdownToHtml =
         
         let md_to_html(md: string) : string =
-            let pipeline = MarkdownPipelineBuilder().Build()
+            let pipeline = MarkdownPipelineBuilder().UseSoftlineBreakAsHardlineBreak().Build()
             let doc = Markdown.Parse(md, pipeline)
             Markdown.ToHtml(doc, pipeline)
 

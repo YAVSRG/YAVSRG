@@ -2332,7 +2332,7 @@ A few fixes and improvements
 - Scrolling in containers with the arrow keys is no longer janky
 - Scrolling in containers with the mouse wheel is no longer janky
 
-I've also been improving the secret pattern analyser and some of its reports will be showing in level select soon
+I've also been improving the secret pattern analyser and some of its reports will be showing in level select soon  
 You can currently see the output by enabling Printerlude and typing `patterns` in the console
 
 0.6.20
@@ -2341,8 +2341,8 @@ You can currently see the output by enabling Printerlude and typing `patterns` i
 More things you asked for
 
 # 'Vanishing notes' mode
-LNs should also pass the receptors if not hit, and snap into the receptors when hit. They don't at the moment, this is a BUG
-Unfortunately my render code is very old and delicate and I will need a big brain to fix this
+LNs should also pass the receptors if not hit, and snap into the receptors when hit. They don't at the moment, this is a BUG  
+Unfortunately my render code is very old and delicate and I will need a big brain to fix this  
 
 I did however fix a bug with previews - All notes now look like they are being hit perfectly on previews
 
@@ -2353,33 +2353,33 @@ I did however fix a bug with previews - All notes now look like they are being h
 - Optimised the 'What's new' screen. As changelogs piled up the screen was starting to run at about 30fps
 
 # New and improved: Progress meter
-Turns out peppy had it right all along, the best way to display chart progress is the familiar pie chart
-The progress meter is now a pie chart, you can reposition it, change the size and colors, etc like the rest of the HUD
+Turns out peppy had it right all along, the best way to display chart progress is the familiar pie chart  
+The progress meter is now a pie chart, you can reposition it, change the size and colors, etc like the rest of the HUD  
 
 !! Existing users: You should click the 'Reset' button on the positioning for your Progress Meter as it will be using the old position of the falling dot
 
 0.6.19
 ====
 
-Some requested features to make the engine feel a little more familiar (mostly for 4k players)
+Some requested features to make the engine feel a little more familiar (mostly for 4k players)  
 I won't go into too much detail because Discord has a 2000 character limit
 
 # 'Vanishing notes' setting
-Go to Debug > Check this setting to make notes render like they do in Stepmania/similar engines
+Go to Debug > Check this setting to make notes render like they do in Stepmania/similar engines  
 Hit notes will vanish and unhit notes will scroll past the receptors until they are hit or count as missed
 
-4k players who play other games and have their reading directly tied to this visual cue, this may make you feel more at home
+4k players who play other games and have their reading directly tied to this visual cue, this may make you feel more at home  
 This is not enabled by default, you need to enable it!
 
 # 'Automatic sync' setting
-Go to Debug > Check this setting to enable automatic sync
-Local offset will be adjusted whenever you finish/restart a chart
-This means you can retry the intro of a chart 1 or 2 times to sync it
-For manual syncing tools, visit Practice mode
+Go to Debug > Check this setting to enable automatic sync  
+Local offset will be adjusted whenever you finish/restart a chart  
+This means you can retry the intro of a chart 1 or 2 times to sync it  
+For manual syncing tools, visit Practice mode  
 
 # 'Prioritise low judges' setting
-Gameplay > HUD > Judgement Meter
-When this setting is OFF (default, and this is new behaviour), the judgement meter always shows the most recent judge
+Gameplay > HUD > Judgement Meter  
+When this setting is OFF (default, and this is new behaviour), the judgement meter always shows the most recent judge  
 When this setting is ON, the judgement meter shows the worst judgement in the last 500ms (or however long the fade time is set)
 
 You may find this less confusing and more familiar, even though it is objectively less useful IMO
@@ -2392,7 +2392,7 @@ You may find this less confusing and more familiar, even though it is objectivel
 
 A couple of bug fixes + progress towards table community workflow
 
-If you have an Interlude account, there is a bot in the Discord that lets you search for songs and charts
+If you have an Interlude account, there is a bot in the Discord that lets you search for songs and charts  
 This same database will power other things like getting a chart you don't have in multiplayer, and installing missing charts for tables
 
 I've mostly been working on that but here are some changes to the client too
@@ -2421,14 +2421,14 @@ Lots of things have changed about tables internally
 
 Something to tide you over while I work on server infrastructure
 
-Accounts are no longer temporary and now is the time to grab your desired username
+Accounts are no longer temporary and now is the time to grab your desired username  
 Early users get the permanent "early tester" badge which will show up on profiles later
 
 # Other changes
 - Some small UI adjustments (buttons now have yellow text on hover)
 - The osu beatmap search has been improved with some new ways to sort and filter charts
 
-As always please report bugs or anything that doesn't seem right quickly upon discovering it
+As always please report bugs or anything that doesn't seem right quickly upon discovering it  
 (and thank you to those that are doing so already :)))
 
 0.6.16
@@ -2439,7 +2439,7 @@ Multiplayer technical leaps
 I'm testing out the new account registration system 
 You can now link an account to your Discord account and that account is how you log into Interlude
 
-**Please note: ** Accounts are currently temporary and get wiped whenever the server restarts
+**Please note: ** Accounts are currently temporary and get wiped whenever the server restarts  
 No data is held against them other than your Discord ID so try and break it/find bugs before I start storing data for real
 
 You have a couple weeks cause I'm going on holiday
@@ -2526,9 +2526,9 @@ Fast release on request of Wagg
 ====
 
 ## New stuff
-- Rulesets are no longer part of themes. Instead, rulesets are saved in the new Rulesets folder.
+- Rulesets are no longer part of themes. Instead, rulesets are saved in the new Rulesets folder.  
   The game starts with only SC (J4) installed. You can add your favourite rulesets by going to Imports > Rulesets and using the
-- New ingame downloader for rulesets
+- New ingame downloader for rulesets  
   This is where updates for rulesets will be distributed from now on (although it could be prettier)
   - osu! rulesets have been updated so that the lamp names are better and more useful
 - There's no longer a reason to create your own theme (unless you want to try it out for fun) so I've relegated themes to the debug menu, and noteskin management is done from the Gameplay section of options
@@ -2538,12 +2538,11 @@ Fast release on request of Wagg
   - Tapping the arrow keys with the slider selected allows sane adjustments
 - When adjusting HUD components in the options menu, you can now *hold down* the arrow keys to move things around
 - Multiplayer is open to a slightly wider audience because you don't need to enable console commands to use it any more
-- **PRACTICE MODE**
-  This is a new screen available from level select (see the new target icon, hotkey is V)
-  PRACTICE MODE allows you to play the current chart from a point of your choosing, for practice. There are hotkeys for pausing and retrying from the same point.
-  While paused, you can receive suggestions on what scroll speed, hit position, visual offset or audio offset to use to compensate for how early or late you currently hit when you practice.
-  I encourage you to try using this tool to sort out synchronisation issues and provide any feedback you might have!
-  
+- **PRACTICE MODE**  
+  This is a new screen available from level select (see the new target icon, hotkey is V)  
+  PRACTICE MODE allows you to play the current chart from a point of your choosing, for practice. There are hotkeys for pausing and retrying from the same point.  
+  While paused, you can receive suggestions on what scroll speed, hit position, visual offset or audio offset to use to compensate for how early or late you currently hit when you practice.  
+  I encourage you to try using this tool to sort out synchronisation issues and provide any feedback you might have!  
   After a first round of testing this tool will also be available from multiplayer lobbies so that you can check your synchronisation on those pesky charts you've never played before
   
 Also fixed a bug in the display of miss counts on the score screen
