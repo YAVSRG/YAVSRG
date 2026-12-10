@@ -202,7 +202,7 @@ module Site =
             |> Array.except [ "" ]
             |> Array.map Markdown.Parse
             |> Array.map MarkdownToHtml.render_document
-            |> Array.map(sprintf "<div class=\"frame text-2xl container flex flex-col mx-auto p-4\">%s</div>")
+            |> Array.map(sprintf "<div class=\"frame container flex flex-col mx-auto p-4\">%s</div>")
             |> String.concat ""
 
         File.WriteAllText(
