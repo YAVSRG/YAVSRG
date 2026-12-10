@@ -1,11 +1,9 @@
 @font-face {
     font-family: 'akrobatblack';
-    src: url('akrobat-black-webfont.woff2') format('woff2'),
-         url('akrobat-black-webfont.woff') format('woff');
+    src: url('akrobat-black-webfont.woff2') format('woff2'), url('akrobat-black-webfont.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }
-
 :root {
     --shadow-1: #050308;
     --shadow-2: #0a0911;
@@ -30,122 +28,227 @@
     --red-shadow: #6e190d;
     --yellow-accent: #ffe670;
 }
-
 .akrobat {
     font-family: 'akrobatblack';
     color: white;
 }
-
 p {
     color: #e5e6ec;
 }
-
 li {
     color: #e5e6ec;
 }
-
 .text-2xl {
+	font-size: 1.5rem;
+	line-height: 2rem;
     text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
 }
-
 .text-3xl {
     text-shadow: var(--shadow-2-2a) 2px 2px 0;
 }
-
 .text-4xl {
     text-shadow: var(--shadow-2-2a) 3px 3px 0;
 }
-
 .text-5xl {
     text-shadow: var(--shadow-2-2a) 4px 4px 0;
 }
-
 .text-6xl {
     text-shadow: var(--shadow-2-2a) 5px 5px 0;
 }
-
 .text-green {
     color: var(--green-accent);
 }
-
 .cool-shadow {
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .button {
     background-color: var(--cyan-2);
     border-radius: 5px;
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .button:hover {
     background-color: var(--cyan);
     color: var(--yellow-accent);
 }
-
 .button-dark:hover {
     background-color: var(--cyan-shadow);
 }
-
 .hang-button {
     background-color: var(--shadow-2-1a);
 }
-
 .hang-button:hover {
     background-color: var(--shadow-2-1a);
     color: var(--yellow-accent);
 }
-
 .background-1 {
     background-color: var(--cyan-2);
 }
-
 .background-2 {
     background-color: var(--cyan-shadow);
 }
-
+.page {
+    background-color: var(--cyan-shadow);
+    font-family: 'akrobatblack';
+    color: white;
+}
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    justify-content: space-between;
+}
+.page-heading {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 2.5rem;
+    margin-top: 2.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+.page-title {
+    font-size: 3.75rem;
+    line-height: 1;
+    text-shadow: var(--shadow-2-2a) 5px 5px 0;
+}
+.page-content-section {
+    width: 100%;
+    padding: 2.5rem;
+    padding-top: 1rem;
+    background-color: var(--cyan-shadow);
+}
+.page-content-section > * + * {
+    margin-top: 2rem;
+}
+.page-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem;
+    background-color: var(--cyan);
+    border-radius: 5px;
+    border: 5px solid var(--cyan-accent);
+    box-shadow: var(--shadow-2-3a) 5px 5px 0;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+@media (min-width: 640px) {
+    .page-heading, .page-content {
+        max-width: 640px;
+    }
+}
+@media (min-width: 768px) {
+    .page-heading, .page-content {
+        max-width: 768px;
+    }
+}
+@media (min-width: 1024px) {
+    .page-heading, .page-content {
+        max-width: 1024px;
+    }
+}
+@media (min-width: 1280px) {
+    .page-heading, .page-content {
+        max-width: 1280px;
+    }
+}
+@media (min-width: 1536px) {
+    .page-heading, .page-content {
+        max-width: 1536px;
+    }
+}
 .background-3 {
     background-color: var(--cyan-shadow-dark);
 }
-
 .frame {
     background-color: var(--cyan);
     border-radius: 5px;
     border: 5px solid var(--cyan-accent);
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .frame-darker {
     background-color: var(--cyan-shadow);
     border-radius: 5px;
     border: 5px solid var(--cyan-accent);
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .frame-green {
     background-color: var(--green);
     border-radius: 5px;
     border: 5px solid var(--green-accent);
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .frame-red {
     background-color: var(--red);
     border-radius: 5px;
     border: 5px solid var(--red-accent);
     box-shadow: var(--shadow-2-3a) 5px 5px 0;
 }
-
 .header {
     background-color: var(--cyan);
     border-bottom: 5px solid var(--cyan-accent);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
 }
-
+.header-inner {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (min-width: 640px) {
+    .header-inner {
+        max-width: 640px;
+    }
+}
+@media (min-width: 768px) {
+    .header-inner {
+        max-width: 768px;
+    }
+}
+@media (min-width: 1024px) {
+    .header-inner {
+        max-width: 1024px;
+    }
+}
+@media (min-width: 1280px) {
+    .header-inner {
+        max-width: 1280px;
+    }
+}
+@media (min-width: 1536px) {
+    .header-inner {
+        max-width: 1536px;
+    }
+}
 .footer {
     background-color: var(--cyan);
     border-top: 5px solid var(--cyan-accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    padding: 0 1rem;
+    column-gap: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
 }
-
+@media (min-width: 1024px) {
+    .footer {
+        flex-direction: row;
+    }
+}
 .overlay {
     position: absolute;
     left: 0;
@@ -154,14 +257,12 @@ li {
     height: 100%;
     background-image: linear-gradient(185deg, #00000000 55%, #28283399 80%);
 }
-
 hr {
     width: 95%;
     border-top: 5px solid #ffffff;
     box-shadow: var(--shadow-2-1a) 5px 5px 0;
-    margin: 20px auto
+    margin: 20px auto;
 }
-
 .feather {
     width: 30px;
     height: 30px;
@@ -172,18 +273,383 @@ hr {
     filter: drop-shadow(2px 2px 0 var(--shadow-2-2a));
     fill: none;
 }
-
 a {
     transition: 0.2s;
 }
-
 a:hover {
     color: var(--yellow-accent);
     scale: 1.1;
     transition: 0.2s;
 }
-
 .sticky-header {
     background: var(--cyan);
     border-bottom: 5px solid var(--cyan-accent);
+}
+.wiki-header {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 28px;
+    background: var(--cyan);
+    border-bottom: 3px solid var(--cyan-accent);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.header-favicon {
+    height: 2.5rem;
+    margin-left: 2.5rem;
+    margin-right: 1.5rem;
+}
+.top-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+.header-link {
+    margin-right: 2rem;
+}
+.header-icon-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    margin-right: 2.5rem;
+    column-gap: 1.5rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+.header-icon-discord {
+    height: 1.5rem;
+}
+.header-icon-github {
+    height: 2rem;
+}
+.wiki-page {
+    background-color: var(--cyan-shadow);
+    min-height: 100vh;
+    color: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-shadow: none;
+}
+.wiki-page a {
+    text-decoration: none;
+}
+.wiki-page a:hover {
+    scale: 1;
+}
+.wiki-brand, .wiki-top-links, .wiki-github {
+    display: flex;
+    align-items: center;
+}
+.wiki-brand {
+    gap: 10px;
+    color: white;
+    font-weight: 750;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+.wiki-brand img {
+    width: 34px;
+    height: 34px;
+}
+.wiki-top-links {
+    gap: 20px;
+    flex: 1;
+}
+.wiki-top-links a, .wiki-github {
+    color: #fff;
+    font-size: .95rem;
+}
+.wiki-github {
+    padding: 8px 12px;
+    border: 1px solid #ffffff66;
+    border-radius: 5px;
+}
+.wiki-layout {
+    max-width: 1440px;
+    margin: 0 20px;
+    min-height: calc(100vh - 37px);
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+}
+.wiki-sidebar {
+    align-self: start;
+    position: sticky;
+    top: 64px;
+    max-height: calc(100vh - 37px);
+    overflow-y: auto;
+    padding: 28px 18px 24px;
+    border-right: 1px solid #ffffff26;
+	line-height: 1.5rem;
+	font-size: 1.2rem;
+    text-shadow: var(--shadow-2-2a) 1.2px 1.2px 0;
+}
+.wiki-sidebar-heading {
+    padding: 0 12px 14px;
+    color: var(--cyan-accent);
+    text-transform: uppercase;
+}
+.wiki-page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.wiki-sidebar-link {
+    display: block;
+    padding: 9px 12px;
+    color: #e5e6ec;
+    border-radius: 5px;
+}
+.wiki-sidebar-link:hover, .wiki-sidebar-link[aria-current="page"] {
+    background: #1d869d;
+    color: #fff;
+}
+.wiki-sidebar-link[aria-current="page"] {
+    box-shadow: inset 3px 0 var(--cyan-accent);
+}
+.wiki-home-link {
+    margin-bottom: 7px;
+    font-weight: 650;
+}
+.wiki-sidebar-switch {
+    margin: 24px 8px 0;
+    padding-top: 17px;
+    border-top: 1px solid #ffffff26;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: .8rem;
+}
+.wiki-sidebar-switch {
+	color: #bbbbbb;
+    text-transform: uppercase;
+	font-size: 1.2rem;
+	line-height: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.2px 1.2px 0;
+}
+.wiki-sidebar-switch a, .wiki-edit a {
+    color: var(--cyan-accent);
+}
+.wiki-edit a {
+    color: var(--cyan-accent);
+	font-size: 1.5rem;
+	line-height: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+.wiki-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 34px clamp(20px, 5vw, 72px) 0;
+}
+.wiki-article {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    flex: 1;
+    padding-top: 2.5rem;
+    margin-top: 2.5rem;
+}
+.markdown {
+    color: #e5e6ec;
+    overflow-wrap: anywhere;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-shadow: var(--shadow-2-2a) 1.5px 1.5px 0;
+}
+.markdown h1, .markdown h2, .markdown h3 {
+    color: #fff;
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 1rem;
+}
+.markdown h1 {
+    font-size: 2.2rem;
+    text-shadow: var(--shadow-2-2a) 2px 2px 0;
+}
+.markdown h2 {
+    font-size: 1.8rem;
+    text-shadow: var(--shadow-2-2a) 1.8px 1.8px 0;
+}
+.markdown h3 {
+    font-size: 1.6rem;
+    text-shadow: var(--shadow-2-2a) 1.6px 1.6px 0;
+}
+.markdown p {
+    color: #e5e6ec;
+    margin: 0 0 1rem;
+}
+.markdown ul, .markdown ol {
+    margin: 0 0 1rem;
+}
+.markdown ul ul {
+    margin: 0 0 0rem;
+}
+.markdown li {
+    color: #e5e6ec;
+	margin-left: 2rem;
+}
+.markdown ul li {
+    list-style: disc;
+}
+.markdown ol li {
+    list-style: decimal;
+}
+.markdown a {
+    color: var(--cyan-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.markdown a:hover {
+    color: var(--yellow-accent);
+}
+.markdown code {
+    padding: .12em .35em;
+    color: #fff;
+    background: #0a0911;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .9em;
+}
+.markdown pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #0a0911;
+    border: 1px solid #ffffff26;
+    border-radius: 6px;
+    margin: 0 0 1rem;
+}
+.markdown pre code {
+    padding: 0;
+}
+.markdown blockquote {
+    margin: 1rem 0;
+    padding: 2px 16px;
+    border-left: 3px solid var(--cyan-accent);
+    color: #d1d9dc;
+}
+.markdown img {
+    max-width: 100%;
+    height: auto;
+}
+.markdown hr {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-top: 1px solid #ffffff30;
+    box-shadow: none;
+}
+.wiki-edit {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid #ffffff26;
+    font-size: .9rem;
+}
+.wiki-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin: 56px -24px 0;
+    padding: 22px 12px;
+    border-top: 1px solid #ffffff26;
+    color: #cbd4d7;
+}
+.wiki-mobile-bar {
+    display: none;
+}
+.wiki-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 50;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+}
+.wiki-skip-link:focus {
+    left: 10px;
+}
+@media (max-width: 760px) {
+    .wiki-header {
+        min-height: 56px;
+        padding: 0 14px;
+        gap: 14px;
+    }
+    .wiki-brand img {
+        width: 30px;
+        height: 30px;
+    }
+    .wiki-top-links {
+        gap: 12px;
+    }
+    .wiki-top-links a {
+        font-size: .8rem;
+    }
+    .wiki-github {
+        display: none;
+    }
+    .wiki-layout {
+        display: block;
+        min-height: calc(100vh - 56px);
+    }
+    .wiki-sidebar {
+        display: none;
+        position: fixed;
+        top: 56px;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        width: min(86vw, 320px);
+        max-height: none;
+        background: var(--cyan-shadow-dark);
+        border-right: 1px solid #ffffff33;
+        box-shadow: 10px 0 30px #0008;
+    }
+    .wiki-sidebar.wiki-sidebar-open {
+        display: block;
+    }
+    .wiki-main {
+        padding: 0 20px;
+    }
+    .wiki-mobile-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 56px;
+        color: #cbd4d7;
+        border-bottom: 1px solid #ffffff26;
+        margin-bottom: 25px;
+        font-size: .9rem;
+    }
+    .wiki-menu-button {
+        border: 1px solid #ffffff55;
+        border-radius: 5px;
+        background: var(--cyan);
+        padding: 8px 11px;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+    }
+    .wiki-menu-button span {
+        margin-left: 5px;
+    }
+    .wiki-article-content h1 {
+        font-size: 1.8rem;
+    }
+    .wiki-article-content h2 {
+        font-size: 1.5rem;
+    }
+    .wiki-article-content h3 {
+        font-size: 1.5rem;
+    }
+    .wiki-footer {
+        margin-top: 40px;
+    }
 }
