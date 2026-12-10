@@ -79,6 +79,7 @@ module FileDrop =
             try
                 File.Copy(path, Path.Combine(get_game_folder "Skins", Path.GetFileName(path)))
                 Game.Skins.Load()
+                Notifications.Result(%"notification.install_skin")
             with err ->
                 Logging.Error "Error moving/importing dropped skin: %O" err
 
