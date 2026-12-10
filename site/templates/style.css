@@ -279,22 +279,21 @@ a:hover {
     scale: 1.1;
     transition: 0.2s;
 }
+p.markdown {
+	line-height: 2rem;
+	margin-bottom: 1rem;
+}
+h1.markdown {
+	font-size: 1.875rem;
+	line-height: 2.25rem;
+}
+li.markdown {
+	list-style-type: disc;
+	margin-left: 2rem;
+}
 .sticky-header {
     background: var(--cyan);
     border-bottom: 5px solid var(--cyan-accent);
-}
-.wiki-page {
-    background-color: var(--cyan-shadow);
-    min-height: 100vh;
-    color: #fff;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-shadow: none;
-}
-.wiki-page a {
-    text-decoration: none;
-}
-.wiki-page a:hover {
-    scale: 1;
 }
 .wiki-header {
     min-height: 64px;
@@ -341,6 +340,19 @@ a:hover {
 }
 .header-icon-github {
     height: 2rem;
+}
+.wiki-page {
+    background-color: var(--cyan-shadow);
+    min-height: 100vh;
+    color: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-shadow: none;
+}
+.wiki-page a {
+    text-decoration: none;
+}
+.wiki-page a:hover {
+    scale: 1;
 }
 .wiki-brand, .wiki-top-links, .wiki-github {
     display: flex;
@@ -449,58 +461,62 @@ a:hover {
     padding-top: 2.5rem;
     margin-top: 2.5rem;
 }
-.wiki-article-content {
+.markdown {
     color: #e5e6ec;
     font-size: 1rem;
     line-height: 1.75;
     overflow-wrap: anywhere;
 }
-.wiki-article-content h1, .wiki-article-content h2, .wiki-article-content h3, .wiki-article-content h4 {
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
     color: #fff;
     line-height: 1.25;
     margin: 1.8em 0 .65em;
     font-weight: 700;
     text-shadow: none;
 }
-.wiki-article-content h1 {
-    margin-top: 0;
+.markdown h1 {
     font-size: 2.2rem;
+    text-shadow: var(--shadow-2-2a) 2px 2px 0;
+    margin: 0 0 1rem;
 }
-.wiki-article-content h2 {
+.markdown h2 {
     font-size: 1.65rem;
-    border-bottom: 1px solid #ffffff30;
-    padding-bottom: .35em;
+    margin: 0 0 1rem;
 }
-.wiki-article-content h3 {
+.markdown h3 {
     font-size: 1.3rem;
+    margin: 0 0 1rem;
 }
-.wiki-article-content p {
+.markdown p {
     color: #e5e6ec;
     margin: 0 0 1rem;
 }
-.wiki-article-content ul, .wiki-article-content ol {
+.markdown ul ol {
     margin: .5rem 0 1.25rem;
     padding-left: 1.6rem;
 }
-.wiki-article-content li {
-    color: #e5e6ec;
-    margin: .25rem 0;
+.markdown ul, .markdown ol {
+    margin: 0 0 1rem;
 }
-.wiki-article-content ul li {
+.markdown li {
+    color: #e5e6ec;
+	margin-left: 2rem;
+}
+.markdown ul li {
     list-style: disc;
 }
-.wiki-article-content ol li {
+.markdown ol li {
     list-style: decimal;
 }
-.wiki-article-content a {
+.markdown a {
     color: var(--cyan-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-.wiki-article-content a:hover {
+.markdown a:hover {
     color: var(--yellow-accent);
 }
-.wiki-article-content code {
+.markdown code {
     padding: .12em .35em;
     color: #fff;
     background: #0a0911;
@@ -508,27 +524,27 @@ a:hover {
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     font-size: .9em;
 }
-.wiki-article-content pre {
+.markdown pre {
     padding: 16px;
     overflow-x: auto;
     background: #0a0911;
     border: 1px solid #ffffff26;
     border-radius: 6px;
 }
-.wiki-article-content pre code {
+.markdown pre code {
     padding: 0;
 }
-.wiki-article-content blockquote {
+.markdown blockquote {
     margin: 1rem 0;
     padding: 2px 16px;
     border-left: 3px solid var(--cyan-accent);
     color: #d1d9dc;
 }
-.wiki-article-content img {
+.markdown img {
     max-width: 100%;
     height: auto;
 }
-.wiki-article-content hr {
+.markdown hr {
     width: 100%;
     margin: 1.5rem 0;
     border-top: 1px solid #ffffff30;
