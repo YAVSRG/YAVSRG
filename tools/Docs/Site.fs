@@ -3,7 +3,6 @@ namespace YAVSRG.CLI
 open System.Text.RegularExpressions
 open System.IO
 open Markdig
-open Markdig.Extensions
 
 module Site =
 
@@ -122,7 +121,11 @@ module Site =
 
     let private generate_index (version: string) : unit =
         let release_date =
-            File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
+            match Shell.Eval("git", "log -1 --format=%cd --date=format:%d-%m-%Y refs/tags/interlude-v" + version) with
+            | 0, date when date.Trim() <> "" -> date.Trim()
+            | _ ->
+                printfn "Using file time as time of last update"
+                File.GetLastWriteTime(Path.Combine(LATEST_CHANGELOG_PATH)).ToUniversalTime().ToString("dd-MM-yyyy")
 
         let template =
             File.ReadAllText(Path.Combine(SITE_PATH, "templates", "index_template.html"))
