@@ -419,7 +419,7 @@ a:hover {
     background: var(--cyan);
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 200;
 }
 .wiki-page {
     background-color: var(--cyan-shadow);
@@ -562,18 +562,6 @@ a:hover {
 .wiki-mobile-bar {
     display: none;
 }
-.wiki-skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 50;
-    padding: 10px;
-    background: #fff;
-    color: #000;
-}
-.wiki-skip-link:focus {
-    left: 10px;
-}
 @media (max-width: 1024px) {
     .wiki-header {
         min-height: 56px;
@@ -603,15 +591,14 @@ a:hover {
     }
     .wiki-sidebar {
         display: none;
-        position: fixed;
-        top: 56px;
+        position: absolute;
+        top: 72px;
         bottom: 0;
-        left: 0;
-        z-index: 30;
+        left: 20px;
         width: min(86vw, 320px);
-        max-height: none;
         background: var(--cyan-shadow-dark);
-        border-right: 1px solid #ffffff33;
+        border: 5px solid var(--cyan-accent);
+		border-radius: 5px;
         box-shadow: 10px 0 30px #0008;
     }
     .wiki-sidebar.wiki-sidebar-open {
