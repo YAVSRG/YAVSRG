@@ -295,15 +295,17 @@ a:hover {
     color: #fff;
     line-height: 1.25;
     font-weight: 700;
-    margin: 0 0 1rem;
+    margin: 3rem 0 1rem;
 }
 .markdown h1 {
     font-size: 2.2rem;
     text-shadow: var(--shadow-2-2a) 2px 2px 0;
+	border-bottom: 5px solid var(--cyan-accent);
 }
 .markdown h2 {
     font-size: 1.8rem;
     text-shadow: var(--shadow-2-2a) 1.8px 1.8px 0;
+	border-bottom: 5px solid var(--cyan-accent);
 }
 .markdown h3 {
     font-size: 1.6rem;
@@ -537,7 +539,7 @@ a:hover {
 .wiki-article {
 	height: 100%;
 	width: 100%;
-    padding: 4rem 2.5rem 2.5rem 2.5rem;
+    padding: 2.5rem;
     display: flex;
 	flex-direction: column;
 	background: var(--cyan);

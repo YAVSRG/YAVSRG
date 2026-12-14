@@ -12,7 +12,6 @@ open Interlude
 open Interlude.Resources
 open Interlude.UI
 open Interlude.Features.Online
-open Interlude.Features.Wiki
 open Interlude.Features.OptionsMenu
 open Interlude.Features.LevelSelect
 
@@ -111,13 +110,17 @@ type MainMenuScreen() =
             options_button,
             quit_button,
 
-            AngledButton(Icons.STAR + " " + %"menu.changelog", WikiBrowserPage.ShowChangelog, Palette.MAIN_100)
+            AngledButton(
+                Icons.STAR + " " + %"menu.changelog",
+                (fun () -> open_url("https://yavsrg.net/interlude/changelog")),
+                Palette.MAIN_100
+            )
                 .LeanRight(false)
                 .Position(Position.SliceB(AngledButton.HEIGHT).SliceR(300.0f)),
 
             AngledButton(
                 Icons.MESSAGE_SQUARE + " " + %"menu.discord",
-                (fun () -> open_url "https://yavsrg.net/discord"),
+                (fun () -> open_url("https://yavsrg.net/discord")),
                 Palette.DARK_100
             )
                 .Position(Position.SliceB(AngledButton.HEIGHT).SliceR(300.0f).TranslateX(-325.0f))
@@ -134,9 +137,9 @@ type MainMenuScreen() =
             if RecalculatePatternsTask.RecalculationNeeded(Game.Charts) then
                 Library.LibraryActions.recalculate_patterns()
 
-            if Game.Stats.NotesHit = 0 then
-                // todo: quick start wizard instead
-                WikiBrowserPage.Show()
+        // todo: quick start wizard
+        // if Game.Stats.NotesHit = 0 then
+        //     WikiBrowserPage.Show()
 
         splash_text <- choose_splash()
         Screen.logo.MoveMenu()

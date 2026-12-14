@@ -77,9 +77,6 @@
     <Compile Include="Features\BackgroundTasks\BackgroundTaskTracking.fs" />
     <Compile Include="Features\BackgroundTasks\BackgroundTaskProgressBar.fs" />
     <Compile Include="Features\BackgroundTasks\BackgroundTaskList.fs" />
-    <Compile Include="Features\Wiki\MarkdownUI.fs" />
-    <Compile Include="Features\Wiki\WikiState.fs" />
-    <Compile Include="Features\Wiki\WikiBrowserPage.fs" />
     <Compile Include="Features\Online\RegisterPage.fs" />
     <Compile Include="Features\Online\LoginPage.fs" />
     <Compile Include="Features\Online\Players\Sidebar\PlayerListContext.fs" />
