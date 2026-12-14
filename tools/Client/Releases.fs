@@ -98,8 +98,8 @@ Information, future updates and support available at:
             Path.Combine(INTERLUDE_SOURCE_PATH, "bin", "Release", DOTNET_VERSION, info.RuntimeId)
 
         let clean_dir = Path.Combine(RELEASES_PATH, $"Interlude-{info.Name}")
-        
-        let inline copy_file(name: string) : unit =
+
+        let inline copy_file (name: string) : unit =
             File.Copy(Path.Combine(build_dir, "publish", name), Path.Combine(clean_dir, name))
 
         try
