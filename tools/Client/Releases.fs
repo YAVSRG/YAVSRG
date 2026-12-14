@@ -92,12 +92,15 @@ Information, future updates and support available at:
                 ExecutableFile = "Interlude"
             }
 
-    let build_platform (info: BuildPlatformInfo) =
+    let build_platform (info: BuildPlatformInfo) : unit =
 
         let build_dir =
             Path.Combine(INTERLUDE_SOURCE_PATH, "bin", "Release", DOTNET_VERSION, info.RuntimeId)
 
         let clean_dir = Path.Combine(RELEASES_PATH, $"Interlude-{info.Name}")
+
+        let inline copy_file (name: string) : unit =
+            File.Copy(Path.Combine(build_dir, "publish", name), Path.Combine(clean_dir, name))
 
         try
             Directory.Delete(build_dir, true)
@@ -119,29 +122,12 @@ Information, future updates and support available at:
 
         Directory.CreateDirectory(clean_dir) |> ignore
 
-        File.Copy(
-            Path.Combine(YAVSRG_PATH, "engine", "lib", info.RuntimeId, info.BassLibraryFile),
-            Path.Combine(clean_dir, info.BassLibraryFile)
-        )
-
-        File.Copy(
-            Path.Combine(YAVSRG_PATH, "engine", "lib", info.RuntimeId, info.BassFxLibraryFile),
-            Path.Combine(clean_dir, info.BassFxLibraryFile)
-        )
-
-        File.Copy(Path.Combine(build_dir, "publish", info.ExecutableFile), Path.Combine(clean_dir, info.ExecutableFile))
-
-        File.Copy(
-            Path.Combine(build_dir, "publish", info.GLFWLibraryFile),
-            Path.Combine(clean_dir, info.GLFWLibraryFile)
-        )
-
-        File.Copy(
-            Path.Combine(build_dir, "publish", info.SQLiteLibraryFile),
-            Path.Combine(clean_dir, info.SQLiteLibraryFile)
-        )
-
-        File.Copy(Path.Combine(build_dir, "publish", info.NfdLibraryFile), Path.Combine(clean_dir, info.NfdLibraryFile))
+        copy_file(info.ExecutableFile)
+        copy_file(info.BassLibraryFile)
+        copy_file(info.BassFxLibraryFile)
+        copy_file(info.GLFWLibraryFile)
+        copy_file(info.SQLiteLibraryFile)
+        copy_file(info.NfdLibraryFile)
 
         File.WriteAllText(Path.Combine(clean_dir, "README.txt"), README.Trim() + "\n")
 

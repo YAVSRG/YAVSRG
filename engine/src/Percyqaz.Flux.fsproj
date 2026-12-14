@@ -3,6 +3,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <NoWarn>NU1903,NU1902</NoWarn>
     <CETCompat>false</CETCompat>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Resources\FeatherIcons.fs" />
@@ -71,6 +72,54 @@
     <PackageReference Include="SixLabors.ImageSharp" Version="1.0.4" />
     <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="1.0.0-beta13" />
   </ItemGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+        <Content Include="../lib/linux-x64/libbass.so"
+                 Link="libbass.so"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="../lib/linux-x64/libbass_fx.so"
+                 Link="libbass_fx.so"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+        <Content Include="../lib/win-x64/bass.dll"
+                 Link="bass.dll"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="../lib/win-x64/bass_fx.dll"
+                 Link="bass_fx.dll"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == 'osx-x64'">
+        <Content Include="../lib/osx-x64/libbass.dylib"
+                 Link="libbass.dylib"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="../lib/osx-x64/libbass_fx.dylib"
+                 Link="libbass_fx.dylib"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == 'osx-arm64'">
+        <Content Include="../lib/osx-arm64/libbass.dylib"
+                 Link="libbass.dylib"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="../lib/osx-arm64/libbass_fx.dylib"
+                 Link="libbass_fx.dylib"
+                 ExcludeFromSingleFile="true"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\libraries\Percyqaz.Common\src\Percyqaz.Common.fsproj" />
   </ItemGroup>
