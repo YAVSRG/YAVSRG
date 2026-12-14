@@ -18,7 +18,6 @@ Top secret tips for keyboard navigation:
 - `PageDown`, `PageUp`, `Home` and `End` let you navigate by entire groups at once
 - `.` opens the right-click menu for the selected chart
 
-::::
 
 ## Scoreboard
 
@@ -29,14 +28,12 @@ Scores can be right-clicked on to open up a menu - One of the options is to **ch
 
 Secret tip: You can press `Z` to enable keyboard navigation of the scores list, and `.` to open the menu for scores
 
-::::
 
 ## Preview
 
 Press the preview button (default hotkey `A`) to open a live preview of the chart before you play it.  
 Handy for inspecting a chart before playing it in full.
 
-::::
 
 ## Mods & Pacemaker
 
@@ -47,16 +44,12 @@ The mod menu is also where you can set a **pacemaker**, or enable the **Autoplay
 
 Got an idea for a modifier? Suggest it in the Discord!
 
-::::
-
 ## Random chart suggestions
 
 Hitting the 'random chart' button (hotkey `R`) will select a random chart from the visible charts.
 
 Under Options > Advanced Settings you can enable Random Suggestions to get a 'recommended' chart instead of a random one.  
 In this case an algorithm will try to find similar charts (by patterns, length, difficulty, etc) and switch to one of those.
-
-::::
 
 ## Collections
 

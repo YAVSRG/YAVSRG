@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Skinning
 folder: Skinning
 ---
 # Skins
@@ -36,5 +36,33 @@ A skin is a folder with:
 - An optional `HUD` folder containing HUD config and textures
 - An optional `Noteskin` folder containing Noteskin config and textures
 
-Click here to read more about [Noteskins](skinning_noteskins.html).  
-Click here to read more about [HUD layouts](skinning_huds.html).  
+# Noteskins
+
+A **Noteskin** folder consists of a `noteskin.json` and texture files for various elements.
+
+For a guide on how texture files work, see the [introduction page](skinning.html).
+
+A custom Noteskin allows you to:
+
+- Change how notes look
+- Change the playfield size/column width
+- Change the spacing between playfield columns
+- Configure animations such as note explosions, lighting when you press a key, etc
+
+A full guide on these options may be written in future, for now *you can see all your options ingame via the Noteskin editor*.
+
+# HUD layouts
+
+A **HUD** layout folder consists of a `hud.json` and texture files for various elements.
+
+For a guide on how texture files work, see the [introduction page](skinning.html).
+
+A custom HUD layout allows you to:
+
+- Toggle and reposition HUD elements which show during gameplay
+- Change settings for HUD elements affecting their appearance and what they display
+- Use textures as custom fonts or backdrops on some HUD elements
+
+Examples of elements include: Accuracy and Combo indicators, Skip button, Timing display, etc.  
+
+A full list with specific details may be written in future, for now *you can see a complete list ingame via the HUD editor*.

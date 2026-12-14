@@ -9,8 +9,6 @@ When a note lines up with the receptors, press the corresponding button for that
 
 There are also "hold notes" or "long notes" - For these notes you must press and hold the key for the column until the tail of the note reaches the receptor, when you must release the key.
 
-::::
-
 # Scoring
 
 You are scored on your accuracy as you play, which is displayed as a percentage.  
