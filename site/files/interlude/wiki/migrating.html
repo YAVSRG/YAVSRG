@@ -4,7 +4,7 @@
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="theme-color" content="#042125"/>
-        <title>Quaver - Interlude Wiki</title>
+        <title>Migrating from other games - Interlude Wiki</title>
         <link href="../../tailwind@2.0.1.min.css" rel="stylesheet">
         <link href="../../style.css" rel="stylesheet"/>
         <link rel="icon" type="image/x-icon" href="../../favicon.png"/>
@@ -32,18 +32,12 @@
             <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Interlude Wiki pages">
                 <div class="wiki-sidebar-heading">Interlude Wiki</div>
                 <nav class="wiki-page-list"><a class="wiki-sidebar-link wiki-home-link" href="index.html">Welcome</a><a class="wiki-sidebar-link" href="adding_songs.html">Adding songs</a>
-<a class="wiki-sidebar-link" href="skinning_huds.html">HUD layouts</a>
 <a class="wiki-sidebar-link" href="how_to_play.html">How to play</a>
-<a class="wiki-sidebar-link" href="performance_input.html">Input</a>
-<a class="wiki-sidebar-link" href="performance_diagnosis.html">Introduction</a>
-<a class="wiki-sidebar-link" href="skinning.html">Introduction</a>
 <a class="wiki-sidebar-link" href="level_select.html">Level select</a>
-<a class="wiki-sidebar-link" href="skinning_noteskins.html">Noteskins</a>
-<a class="wiki-sidebar-link" href="migrate_quaver.html" aria-current="page">Quaver</a>
-<a class="wiki-sidebar-link" href="performance_recording.html">Recording</a>
+<a class="wiki-sidebar-link" href="migrating.html" aria-current="page">Migrating from other games</a>
 <a class="wiki-sidebar-link" href="rulesets.html">Rulesets</a>
-<a class="wiki-sidebar-link" href="migrate_sm_etterna.html">StepMania/Etterna</a>
-<a class="wiki-sidebar-link" href="migrate_osu_mania.html">osu!mania</a></nav>
+<a class="wiki-sidebar-link" href="skinning.html">Skinning</a>
+<a class="wiki-sidebar-link" href="performance.html">Smoothness & Latency</a></nav>
                 <div class="wiki-sidebar-switch">
                     <span>See also</span><a href="../developers/index.html">Interlude Developer Wiki</a>
                 </div>
@@ -53,30 +47,45 @@
                     <button class="wiki-menu-button" type="button" aria-expanded="false" aria-controls="wiki-sidebar"><span>☰ Interlude Wiki</span></button>
                 </div>
                 <article class="wiki-article">
-                    <div class="wiki-article-content markdown"><h1 id="migrating-from-quaver">Migrating from Quaver</h1>
-<p>Already play Quaver? This guide will walk you through migrating most of your data to Interlude.</p>
-<p>If you encounter any bugs or things that don't look right, feel free to ask in the Discord server.</p>
-<p>::::</p>
-<h2 id="step-1-songs">Step 1: Songs</h2>
-<p>In Options &gt; Library, there is a tool for linking your existing Quaver Songs library to Interlude.<br />
-It will first try to auto detect the folder, but if that doesn't work you can just link by dropping your Quaver <strong>'Songs' folder</strong> onto the Interlude window <strong>when the menu asks you to.</strong></p>
-<p>By linking your libraries instead of fully importing them, audio files and background images are not copied, so the Interlude version of the song library should only be a few MB (saves on drive space if you play both).<br />
+                    <div class="wiki-article-content markdown"><h1 id="migrating-from-other-games">Migrating from other games</h1>
+<p>Already play another VSRG? This guide will walk you through migrating most of your data to Interlude.</p>
+<h2 id="songs">Songs</h2>
+<p>In Options &gt; Library, there is a tool for linking your existing songs library to Interlude.<br />
+Games currently supported:</p>
+<ul>
+<li>osu!stable</li>
+<li>Quaver</li>
+<li>Etterna</li>
+<li>StepMania</li>
+</ul>
+<p>osu!lazer is not supported currently, but may be added soon due by popular request.</p>
+<p>You can have multiple songs libraries linked at once.<br />
+When importing a songs library, it will first try to auto detect the folder, or otherwise guide to you point Interlude at the correct songs folder for the game.</p>
+<p>By linking your libraries instead of importing them normally, audio files and background images are not copied, so the Interlude version of the song library should only be a few MB (saves on drive space if you play both).<br />
 There is also an option to automatically import newly added charts whenever Interlude launches.</p>
 <p>It may take a few minutes to complete the import, but it will work in the background and you can play what songs have already been imported.</p>
-<p>You can also download new osu! Beatmaps or Etterna packs ingame via the Import screen.</p>
-<p>::::</p>
-<h2 id="step-2-noteskins">Step 2: Noteskins</h2>
-<p>There is no automatic conversion process for Quaver skins, but on the Noteskins tab of the Import screen, there is a button to detect and import skins from osu!<br />
-The game will prompt you for which keymode to import, and then try its best to convert the skin to a matching Interlude noteskin.</p>
-<p>If you don't have an equivalent osu!mania skin, you could try you hand at porting your skin by renaming files manually - see the <a href="skinning.html">Noteskins guide</a>.</p>
-<p>Alternatively, there are many noteskins available for download from the same screen - If you use a common skin it may already be there!</p>
-<p>::::</p>
-<h2 id="step-4-scroll-speed-visual-and-audio-sync">Step 4: Scroll speed, visual and audio sync</h2>
-<p>Under Options &gt; Gameplay &gt; Scroll speed, there is an indicator of what Interlude scroll speed is equal to what Quaver scroll speed.<br />
-Once that's set up, I recommend using Practice Mode to adjust your hit position and audio sync to your comfort.</p>
+<h2 id="scores">Scores</h2>
+<p><em>Currently only available for osu!stable</em></p>
+<p>When importing your osu!stable songs library, you have an option to also import your existing scores into Interlude.<br />
+Again this will run in the background and may take a few minutes.</p>
+<h2 id="noteskins">Noteskins</h2>
+<p><strong>osu!mania</strong>: In Options &gt; Noteskins, there is a button to detect and import skins from osu! - Dropping or importing the .osk also works.<br />
+<strong>Etterna/StepMania</strong>: You can drag noteskin folders onto the game or import them through the &quot;Import a file/folder&quot; menus.<br />
+The game will prompt you for which keymode to import, and then try its best to convert to a matching Interlude noteskin.</p>
+<p>Alternatively, there are many noteskins available for download in the Discord - If you use a common skin it may already be there!</p>
+<h2 id="scroll-speed-visual-and-audio-sync">Scroll speed, visual and audio sync</h2>
+<p>Under Options &gt; Gameplay &gt; Scroll speed, there is an indicator of what Interlude scroll speed is equal to what osu!/Etterna/Quaver scroll speed.<br />
+Once that's set up, use Practice Mode (V on level select) to adjust your hit position and audio sync to your comfort.</p>
+<p>Suggested order to make changes:</p>
+<ul>
+<li>Mute game audio while playing a section of a chart in practice mode</li>
+<li>Once scroll speed looks right to you, adjusting hitposition until it looks right</li>
+<li>Once hitposition looks right to you, adjust visual offset if needed</li>
+<li>Unmute game audio and continue playing to adjust audio offset as needed</li>
+</ul>
 </div>
                     <div class="wiki-edit">
-                        <a href="https://github.com/YAVSRG/YAVSRG/edit/main/docs/wiki/migrate_quaver.md">Edit on GitHub</a>
+                        <a href="https://github.com/YAVSRG/YAVSRG/edit/main/docs/wiki/migrating.md">Edit on GitHub</a>
                     </div>
                 </article>
             </main>

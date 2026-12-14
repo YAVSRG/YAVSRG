@@ -4,7 +4,7 @@
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="theme-color" content="#042125"/>
-        <title>Introduction - Interlude Wiki</title>
+        <title>Skinning - Interlude Wiki</title>
         <link href="../../tailwind@2.0.1.min.css" rel="stylesheet">
         <link href="../../style.css" rel="stylesheet"/>
         <link rel="icon" type="image/x-icon" href="../../favicon.png"/>
@@ -32,18 +32,12 @@
             <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Interlude Wiki pages">
                 <div class="wiki-sidebar-heading">Interlude Wiki</div>
                 <nav class="wiki-page-list"><a class="wiki-sidebar-link wiki-home-link" href="index.html">Welcome</a><a class="wiki-sidebar-link" href="adding_songs.html">Adding songs</a>
-<a class="wiki-sidebar-link" href="skinning_huds.html">HUD layouts</a>
 <a class="wiki-sidebar-link" href="how_to_play.html">How to play</a>
-<a class="wiki-sidebar-link" href="performance_input.html">Input</a>
-<a class="wiki-sidebar-link" href="performance_diagnosis.html">Introduction</a>
-<a class="wiki-sidebar-link" href="skinning.html" aria-current="page">Introduction</a>
 <a class="wiki-sidebar-link" href="level_select.html">Level select</a>
-<a class="wiki-sidebar-link" href="skinning_noteskins.html">Noteskins</a>
-<a class="wiki-sidebar-link" href="migrate_quaver.html">Quaver</a>
-<a class="wiki-sidebar-link" href="performance_recording.html">Recording</a>
+<a class="wiki-sidebar-link" href="migrating.html">Migrating from other games</a>
 <a class="wiki-sidebar-link" href="rulesets.html">Rulesets</a>
-<a class="wiki-sidebar-link" href="migrate_sm_etterna.html">StepMania/Etterna</a>
-<a class="wiki-sidebar-link" href="migrate_osu_mania.html">osu!mania</a></nav>
+<a class="wiki-sidebar-link" href="skinning.html" aria-current="page">Skinning</a>
+<a class="wiki-sidebar-link" href="performance.html">Smoothness & Latency</a></nav>
                 <div class="wiki-sidebar-switch">
                     <span>See also</span><a href="../developers/index.html">Interlude Developer Wiki</a>
                 </div>
@@ -79,8 +73,28 @@
 <li>An optional <code>HUD</code> folder containing HUD config and textures</li>
 <li>An optional <code>Noteskin</code> folder containing Noteskin config and textures</li>
 </ul>
-<p>Click here to read more about <a href="skinning_noteskins.html">Noteskins</a>.<br />
-Click here to read more about <a href="skinning_huds.html">HUD layouts</a>.</p>
+<h1 id="noteskins">Noteskins</h1>
+<p>A <strong>Noteskin</strong> folder consists of a <code>noteskin.json</code> and texture files for various elements.</p>
+<p>For a guide on how texture files work, see the <a href="skinning.html">introduction page</a>.</p>
+<p>A custom Noteskin allows you to:</p>
+<ul>
+<li>Change how notes look</li>
+<li>Change the playfield size/column width</li>
+<li>Change the spacing between playfield columns</li>
+<li>Configure animations such as note explosions, lighting when you press a key, etc</li>
+</ul>
+<p>A full guide on these options may be written in future, for now <em>you can see all your options ingame via the Noteskin editor</em>.</p>
+<h1 id="hud-layouts">HUD layouts</h1>
+<p>A <strong>HUD</strong> layout folder consists of a <code>hud.json</code> and texture files for various elements.</p>
+<p>For a guide on how texture files work, see the <a href="skinning.html">introduction page</a>.</p>
+<p>A custom HUD layout allows you to:</p>
+<ul>
+<li>Toggle and reposition HUD elements which show during gameplay</li>
+<li>Change settings for HUD elements affecting their appearance and what they display</li>
+<li>Use textures as custom fonts or backdrops on some HUD elements</li>
+</ul>
+<p>Examples of elements include: Accuracy and Combo indicators, Skip button, Timing display, etc.</p>
+<p>A full list with specific details may be written in future, for now <em>you can see a complete list ingame via the HUD editor</em>.</p>
 </div>
                     <div class="wiki-edit">
                         <a href="https://github.com/YAVSRG/YAVSRG/edit/main/docs/wiki/skinning.md">Edit on GitHub</a>
