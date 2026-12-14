@@ -139,8 +139,5 @@ type WikiBrowserPage() =
 
     override this.Title = %"menu.wiki"
 
-    static member Show() : unit = (WikiBrowserPage() :> Page).Show()
-
-    static member ShowChangelog() : unit =
-        load_resource Changelog
-        (WikiBrowserPage() :> Page).Show()
+    static member Show() : unit =
+        open_url("https://yavsrg.net/interlude/wiki")

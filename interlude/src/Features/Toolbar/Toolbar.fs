@@ -4,6 +4,7 @@ open Percyqaz.Flux.Graphics
 open Percyqaz.Flux.Audio
 open Percyqaz.Flux.Input
 open Percyqaz.Flux.UI
+open Prelude
 open Prelude.State.Localisation
 open Interlude
 open Interlude.UI
@@ -11,7 +12,6 @@ open Interlude.Content
 open Interlude.Options
 open Interlude.Features.Import
 open Interlude.Features.Stats
-open Interlude.Features.Wiki
 open Interlude.Features.OptionsMenu
 open Interlude.Features.OptionsMenu.Library
 open Interlude.Features.Printerlude
@@ -113,7 +113,7 @@ type Toolbar() =
                             .Icon(Icons.TRENDING_UP)
                             .Hotkey("stats"),
 
-                        InlaidButton(%"menu.wiki", WikiBrowserPage.Show)
+                        InlaidButton(%"menu.wiki", fun () -> open_url("https://yavsrg.net/interlude/wiki"))
                             .Icon(Icons.BOOK_OPEN)
                             .Hotkey("wiki")
                             .Conditional(fun () -> Screen.current_type = ScreenType.MainMenu)
