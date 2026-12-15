@@ -42,10 +42,13 @@ type VideoModePicker =
                         Items =
                             Monitors.get_current_supported_video_modes()
                             |> Seq.filter(fun mode ->
-                                mode.RefreshRate = current_mode.RefreshRate && (mode.Height * ax = mode.Width * ay)
-                                || (mode.Width, mode.Height) = (max_width, max_height)
+                                mode.RefreshRate = current_mode.RefreshRate
+                                && ((mode.Height * ax = mode.Width * ay)
+                                    || (mode.Width, mode.Height) = (max_width, max_height))
                             )
-                            |> Seq.map(fun mode -> mode, sprintf "%ix%i" mode.Width mode.Height)
+                            |> Seq.map(fun mode ->
+                                mode, sprintf "%ix%i (%ihz)" mode.Width mode.Height mode.RefreshRate
+                            )
                         ColorFunc = K Colors.text
                         Setting = setting
                     }
