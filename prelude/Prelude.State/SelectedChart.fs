@@ -361,10 +361,10 @@ type SelectedChart
         auto_play_audio <- _auto_play_audio
 
         loaded_info <- None
+        collections_on_chart_changed library_ctx rate selected_mods
         let selected = selection_info().Value
 
         chart_change_started.Trigger(selected)
-        collections_on_chart_changed library_ctx rate selected_mods
         check_keymode_changed(chart_meta.Keys, selected_mods.Value)
 
         on_song_load_succeeded <- []
