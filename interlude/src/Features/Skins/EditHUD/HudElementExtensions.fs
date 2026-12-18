@@ -25,6 +25,7 @@ type HudElementExtensions =
         | HudElement.SkipButton -> %"hud.skip_button"
         | HudElement.Judgement -> %"hud.judgement"
         | HudElement.EarlyLate -> %"hud.early_late"
+        | HudElement.SDMean -> %"hud.sdmean"
         | HudElement.ProgressPie -> %"hud.progress_pie"
         | HudElement.JudgementCounter -> %"hud.judgement_counter"
         | HudElement.RateMods -> %"hud.ratemodmeter"
@@ -53,6 +54,7 @@ type HudElementExtensions =
         | HudElement.ColumnErrorBars -> cast ColumnErrorBars
         | HudElement.Combo -> cast Combo
         | HudElement.SkipButton -> cast SkipButton
+        | HudElement.SDMean -> cast SDMean
         | HudElement.Judgement -> cast Judgement
         | HudElement.EarlyLate -> cast EarlyLate
         | HudElement.ProgressPie -> cast ProgressPie
@@ -98,6 +100,10 @@ type HudElementExtensions =
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with EarlyLateMeterEnabled = v }))
                 (fun () -> Game.HUD.EarlyLateMeterEnabled)
+        | HudElement.SDMean ->
+            Setting.make
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with SDMeanEnabled = v }))
+                (fun () -> Game.HUD.SDMeanEnabled)
         | HudElement.ProgressPie ->
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with ProgressMeterEnabled = v }))
@@ -152,6 +158,10 @@ type HudElementExtensions =
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with SkipButtonPosition = v }))
                 (fun () -> Game.HUD.SkipButtonPosition)
+        | HudElement.SDMean ->
+            Setting.make
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with SDMeanPosition = v }))
+                (fun () -> Game.HUD.SDMeanPosition)
         | HudElement.Judgement ->
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with JudgementMeterPosition = v }))
@@ -207,6 +217,7 @@ type HudElementExtensions =
         | HudElement.ColumnErrorBars -> all_defaults.ColumnErrorBarsPosition
         | HudElement.Combo -> all_defaults.ComboPosition
         | HudElement.SkipButton -> all_defaults.SkipButtonPosition
+        | HudElement.SDMean -> all_defaults.SDMeanPosition
         | HudElement.Judgement -> all_defaults.JudgementMeterPosition
         | HudElement.EarlyLate -> all_defaults.EarlyLateMeterPosition
         | HudElement.ProgressPie -> all_defaults.ProgressMeterPosition
@@ -227,6 +238,7 @@ type HudElementExtensions =
         | HudElement.ColumnErrorBars -> ColumnErrorBarsPage()
         | HudElement.Combo -> ComboPage()
         | HudElement.SkipButton -> SkipButtonPage()
+        | HudElement.SDMean -> SDMeanPage()
         | HudElement.Judgement -> JudgementPage()
         | HudElement.EarlyLate -> EarlyLatePage()
         | HudElement.ProgressPie -> ProgressPiePage()

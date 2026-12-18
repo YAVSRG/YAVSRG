@@ -18,6 +18,7 @@ type HudContextExtensions =
         | HudElement.SkipButton -> true
         | HudElement.Judgement -> ctx.Config.JudgementMeterEnabled
         | HudElement.EarlyLate -> ctx.Config.EarlyLateMeterEnabled
+        | HudElement.SDMean -> ctx.Config.SDMeanEnabled
         | HudElement.ProgressPie -> ctx.Config.ProgressMeterEnabled
         | HudElement.JudgementCounter -> ctx.Config.JudgementCounterEnabled
         | HudElement.RateMods -> ctx.Config.RateModMeterEnabled
@@ -38,6 +39,7 @@ type HudContextExtensions =
         | HudElement.SkipButton -> ctx.Config.SkipButtonPosition
         | HudElement.Judgement -> ctx.Config.JudgementMeterPosition
         | HudElement.EarlyLate -> ctx.Config.EarlyLateMeterPosition
+        | HudElement.SDMean -> ctx.Config.SDMeanPosition
         | HudElement.ProgressPie -> ctx.Config.ProgressMeterPosition
         | HudElement.JudgementCounter -> ctx.Config.JudgementCounterPosition
         | HudElement.RateMods -> ctx.Config.RateModMeterPosition
@@ -67,6 +69,7 @@ type HudContextExtensions =
         | HudElement.SkipButton -> cast SkipButton
         | HudElement.Judgement -> cast Judgement
         | HudElement.EarlyLate -> cast EarlyLate
+        | HudElement.SDMean -> cast SDMean
         | HudElement.ProgressPie -> cast ProgressPie
         | HudElement.JudgementCounter -> cast JudgementCounter
         | HudElement.RateMods -> cast RateMods

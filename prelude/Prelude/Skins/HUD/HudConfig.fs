@@ -15,6 +15,7 @@ type HudElement =
     | SkipButton
     | Judgement
     | EarlyLate
+    | SDMean
     | ProgressPie
     | JudgementCounter
     | RateMods
@@ -41,6 +42,7 @@ type HudElement =
             JudgementCounter
             Judgement
             EarlyLate
+            SDMean
             RateMods
             BPM
             InputMeter
@@ -67,6 +69,7 @@ type HudElement =
             RateMods
             BPM
             Pacemaker
+            SDMean
             InputMeter
             KeysPerSecond
             CustomImage
@@ -88,6 +91,11 @@ type ProgressPieLabel =
     | None = 0
     | Countdown = 1
     | Percentage = 2
+
+type SDMeanTextType =
+    | SD = 0
+    | Mean = 1
+    | SD_Mean = 2
 
 type ErrorBarMovingAverageType =
     | None = 0
@@ -206,6 +214,11 @@ type HudConfig =
 
         SkipButtonPosition: HudPosition
         SkipButtonBackground: BackgroundTextureOptions
+
+        SDMeanEnabled: bool
+        SDMeanPosition: HudPosition
+        SDMeanTextType: SDMeanTextType
+        SDMeanGradients: bool
 
         JudgementMeterEnabled: bool
         JudgementMeterPosition: HudPosition
@@ -381,6 +394,18 @@ type HudConfig =
                     AlignmentX = 0.5f
                     AlignmentY = 0.5f
                 }
+
+            SDMeanPosition =
+                {
+                    RelativeToPlayfield = true
+                    Left = -532.5f, 0.5f
+                    Top = -75.0f, 0.5f
+                    Right = -327.5f, 0.5f
+                    Bottom = 35.0f, 0.5f
+                }
+            SDMeanEnabled = false
+            SDMeanTextType = SDMeanTextType.SD_Mean
+            SDMeanGradients = false
 
             JudgementMeterEnabled = true
             JudgementMeterPosition =
