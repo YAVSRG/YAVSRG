@@ -53,9 +53,8 @@ type EarlyLate(ctx: HudContext) =
             let time_ago = ctx.State.CurrentChartTime() - time
 
             if time_ago < duration then
-                let opacity = 
-                    if fadetext then Math.Clamp(int(255.0f - time_ago / duration * 255.0f), 0, 255)
-                    else 255
+                let opacity =
+                    if fadetext then Math.Clamp(int(255.0f - time_ago / duration * 255.0f), 0, 255) else 255
 
                 if ctx.Config.EarlyLateMeterUseTexture then
                     Render.tex_quad

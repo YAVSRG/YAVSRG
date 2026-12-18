@@ -16,6 +16,7 @@ type EarlyLatePage() =
         config.EarlyLateMeterDuration |> Setting.bounded(100.0f<ms / rate>, 2000.0f<ms / rate>)
 
     let fadetext = Setting.simple config.EarlyLateFadeText
+
     let frame_time =
         config.EarlyLateMeterFrameTime |> Setting.bounded(2.0f<ms / rate>, 500.0f<ms / rate>)
 
