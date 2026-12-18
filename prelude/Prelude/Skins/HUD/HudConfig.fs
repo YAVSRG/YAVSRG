@@ -220,6 +220,7 @@ type HudConfig =
         EarlyLateMeterEnabled: bool
         EarlyLateMeterPosition: HudPosition
         EarlyLateMeterDuration: float32<ms / rate>
+        EarlyLateFadeText: bool
         EarlyLateMeterUseTexture: bool
         EarlyLateMeterFrameTime: float32<ms / rate>
         EarlyLateMeterEarlyText: string
@@ -409,6 +410,7 @@ type HudConfig =
                     Bottom = -150.0f, 0.5f
                 }
             EarlyLateMeterDuration = 200.0f<ms / rate>
+            EarlyLateFadeText = true
             EarlyLateMeterUseTexture = false
             EarlyLateMeterFrameTime = 20.0f<ms / rate>
             EarlyLateMeterEarlyText = "Early"

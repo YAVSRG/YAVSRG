@@ -15,6 +15,8 @@ type EarlyLatePage() =
     let duration =
         config.EarlyLateMeterDuration |> Setting.bounded(100.0f<ms / rate>, 2000.0f<ms / rate>)
 
+    let fadetext = Setting.simple config.EarlyLateFadeText
+
     let frame_time =
         config.EarlyLateMeterFrameTime |> Setting.bounded(2.0f<ms / rate>, 500.0f<ms / rate>)
 
@@ -29,6 +31,7 @@ type EarlyLatePage() =
         Game.Skins.SaveHUDConfig(
             { Game.HUD with
                 EarlyLateMeterDuration = duration.Value
+                EarlyLateFadeText = fadetext.Value
                 EarlyLateMeterUseTexture = use_texture.Value
                 EarlyLateMeterEarlyText = early_text.Value
                 EarlyLateMeterEarlyColor = early_color.Value
@@ -45,36 +48,39 @@ type EarlyLatePage() =
                 PageSetting(%"hud.early_late.duration", Slider(duration |> Setting.uom, Step = 5f))
                     .Help(Help.Info("hud.early_late.duration"))
                     .Pos(0),
+                PageSetting(%"hud.early_late.fadetext", Checkbox fadetext)
+                    .Help(Help.Info("hud.early_late.fadetext"))
+                    .Pos(2),
                 PageSetting(%"hud.early_late.usetexture", Checkbox use_texture)
                     .Help(Help.Info("hud.early_late.usetexture"))
-                    .Pos(2)
+                    .Pos(4)
             )
             .WithConditional(
                 use_texture.Get,
 
                 PageSetting(%"hud.early_late.frametime", Slider(frame_time |> Setting.uom, Step = 5f))
                     .Help(Help.Info("hud.early_late.frametime"))
-                    .Pos(4)
+                    .Pos(6)
             )
             .WithConditional(
                 use_texture.Get >> not,
 
                 PageTextEntry(%"hud.early_late.earlytext", early_text)
                     .Help(Help.Info("hud.early_late.earlytext"))
-                    .Pos(4),
+                    .Pos(6),
                 PageSetting(
                     %"hud.early_late.earlycolor",
                     ColorPicker(%"hud.early_late.earlycolor", early_color, false).Preview(early_text.get_Value)
                 )
                     .Help(Help.Info("hud.early_late.earlycolor"))
-                    .Pos(6),
-                PageTextEntry(%"hud.early_late.latetext", late_text).Help(Help.Info("hud.early_late.latetext")).Pos(9),
+                    .Pos(8),
+                PageTextEntry(%"hud.early_late.latetext", late_text).Help(Help.Info("hud.early_late.latetext")).Pos(11),
                 PageSetting(
                     %"hud.early_late.latecolor",
                     ColorPicker(%"hud.early_late.latecolor", late_color, false).Preview(late_text.get_Value)
                 )
                     .Help(Help.Info("hud.early_late.latecolor"))
-                    .Pos(11)
+                    .Pos(13)
             )
 
     override this.Title = %"hud.early_late"
